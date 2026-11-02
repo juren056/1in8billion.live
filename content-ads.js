@@ -10,6 +10,12 @@ function loadSDK(publisher){
  return sdk;
 }
 function storedChoice(){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&['allow','deny'].includes(value.value)&&Number.isFinite(value.at)&&value.at<=Date.now()&&Date.now()-value.at<180*86400000?value.value:null;}catch{return null;}}
+// Auto ads need the shared AdSense code before a manual placement is visible.
+// Format, frequency and placement decisions are managed in the AdSense dashboard.
+export function startAutomaticAdvertising(publisher,policy){
+ if(!policy?.allowed||location.search||location.hash||navigator.globalPrivacyControl===true||storedChoice()==='deny')return Promise.resolve(false);
+ return loadSDK(publisher).then(()=>true).catch(()=>false);
+}
 export function installAdvertising(slot,policy){
  const zone=slot.closest('[data-ad-view]');let visible=false,loading=false,ready=false,submitted=false,failed=false;
  slot.setAttribute('aria-label',c.label);
