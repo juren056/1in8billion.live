@@ -28,3 +28,5 @@ test('edge ad eligibility fails closed for unknown location, protected regions, 
  assert.equal((await(await worker.fetch(request('US',true),{CONTENT_ADS_ENABLED:'true'})).json()).allowed,false);
  assert.equal((await(await worker.fetch(request('JP'),{})).json()).allowed,false);
 });
+
+import{checks}from'./v2-contract.mjs';test('v2 ad inventory preserves legal exclusions, slot and startup',checks.ads);

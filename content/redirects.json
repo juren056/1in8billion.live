@@ -1,0 +1,5284 @@
+{
+ "newPages": [
+  "/",
+  "/play/",
+  "/codex/",
+  "/passport/",
+  "/about/",
+  "/privacy/",
+  "/terms/",
+  "/alternatives/1in8b/",
+  "/zh-cn/",
+  "/zh-cn/play/",
+  "/zh-cn/codex/",
+  "/zh-cn/passport/",
+  "/zh-cn/about/",
+  "/zh-cn/privacy/",
+  "/zh-cn/terms/",
+  "/zh-cn/alternatives/1in8b/",
+  "/es/",
+  "/es/play/",
+  "/es/codex/",
+  "/es/passport/",
+  "/es/about/",
+  "/es/privacy/",
+  "/es/terms/",
+  "/es/alternatives/1in8b/",
+  "/pt-br/",
+  "/pt-br/play/",
+  "/pt-br/codex/",
+  "/pt-br/passport/",
+  "/pt-br/about/",
+  "/pt-br/privacy/",
+  "/pt-br/terms/",
+  "/pt-br/alternatives/1in8b/",
+  "/fr/",
+  "/fr/play/",
+  "/fr/codex/",
+  "/fr/passport/",
+  "/fr/about/",
+  "/fr/privacy/",
+  "/fr/terms/",
+  "/fr/alternatives/1in8b/",
+  "/de/",
+  "/de/play/",
+  "/de/codex/",
+  "/de/passport/",
+  "/de/about/",
+  "/de/privacy/",
+  "/de/terms/",
+  "/de/alternatives/1in8b/",
+  "/ru/",
+  "/ru/play/",
+  "/ru/codex/",
+  "/ru/passport/",
+  "/ru/about/",
+  "/ru/privacy/",
+  "/ru/terms/",
+  "/ru/alternatives/1in8b/",
+  "/ja/",
+  "/ja/play/",
+  "/ja/codex/",
+  "/ja/passport/",
+  "/ja/about/",
+  "/ja/privacy/",
+  "/ja/terms/",
+  "/ja/alternatives/",
+  "/ko/",
+  "/ko/play/",
+  "/ko/codex/",
+  "/ko/passport/",
+  "/ko/about/",
+  "/ko/privacy/",
+  "/ko/terms/",
+  "/zh-tw/",
+  "/zh-tw/play/",
+  "/zh-tw/codex/",
+  "/zh-tw/passport/",
+  "/zh-tw/about/",
+  "/zh-tw/privacy/",
+  "/zh-tw/terms/",
+  "/th/",
+  "/th/play/",
+  "/th/codex/",
+  "/th/passport/",
+  "/th/about/",
+  "/th/privacy/",
+  "/th/terms/"
+ ],
+ "hreflangClusters": [
+  {
+   "page": "home",
+   "alternates": {
+    "en": "/",
+    "zh-CN": "/zh-cn/",
+    "es": "/es/",
+    "pt-BR": "/pt-br/",
+    "fr": "/fr/",
+    "de": "/de/",
+    "ru": "/ru/",
+    "ja": "/ja/",
+    "ko": "/ko/",
+    "zh-TW": "/zh-tw/",
+    "th": "/th/",
+    "x-default": "/"
+   }
+  },
+  {
+   "page": "play",
+   "alternates": {
+    "en": "/play/",
+    "zh-CN": "/zh-cn/play/",
+    "es": "/es/play/",
+    "pt-BR": "/pt-br/play/",
+    "fr": "/fr/play/",
+    "de": "/de/play/",
+    "ru": "/ru/play/",
+    "ja": "/ja/play/",
+    "ko": "/ko/play/",
+    "zh-TW": "/zh-tw/play/",
+    "th": "/th/play/",
+    "x-default": "/play/"
+   }
+  },
+  {
+   "page": "codex",
+   "alternates": {
+    "en": "/codex/",
+    "zh-CN": "/zh-cn/codex/",
+    "es": "/es/codex/",
+    "pt-BR": "/pt-br/codex/",
+    "fr": "/fr/codex/",
+    "de": "/de/codex/",
+    "ru": "/ru/codex/",
+    "ja": "/ja/codex/",
+    "ko": "/ko/codex/",
+    "zh-TW": "/zh-tw/codex/",
+    "th": "/th/codex/",
+    "x-default": "/codex/"
+   }
+  },
+  {
+   "page": "passport",
+   "alternates": {
+    "en": "/passport/",
+    "zh-CN": "/zh-cn/passport/",
+    "es": "/es/passport/",
+    "pt-BR": "/pt-br/passport/",
+    "fr": "/fr/passport/",
+    "de": "/de/passport/",
+    "ru": "/ru/passport/",
+    "ja": "/ja/passport/",
+    "ko": "/ko/passport/",
+    "zh-TW": "/zh-tw/passport/",
+    "th": "/th/passport/",
+    "x-default": "/passport/"
+   }
+  },
+  {
+   "page": "about",
+   "alternates": {
+    "en": "/about/",
+    "zh-CN": "/zh-cn/about/",
+    "es": "/es/about/",
+    "pt-BR": "/pt-br/about/",
+    "fr": "/fr/about/",
+    "de": "/de/about/",
+    "ru": "/ru/about/",
+    "ja": "/ja/about/",
+    "ko": "/ko/about/",
+    "zh-TW": "/zh-tw/about/",
+    "th": "/th/about/",
+    "x-default": "/about/"
+   }
+  },
+  {
+   "page": "privacy",
+   "alternates": {
+    "en": "/privacy/",
+    "zh-CN": "/zh-cn/privacy/",
+    "es": "/es/privacy/",
+    "pt-BR": "/pt-br/privacy/",
+    "fr": "/fr/privacy/",
+    "de": "/de/privacy/",
+    "ru": "/ru/privacy/",
+    "ja": "/ja/privacy/",
+    "ko": "/ko/privacy/",
+    "zh-TW": "/zh-tw/privacy/",
+    "th": "/th/privacy/",
+    "x-default": "/privacy/"
+   }
+  },
+  {
+   "page": "terms",
+   "alternates": {
+    "en": "/terms/",
+    "zh-CN": "/zh-cn/terms/",
+    "es": "/es/terms/",
+    "pt-BR": "/pt-br/terms/",
+    "fr": "/fr/terms/",
+    "de": "/de/terms/",
+    "ru": "/ru/terms/",
+    "ja": "/ja/terms/",
+    "ko": "/ko/terms/",
+    "zh-TW": "/zh-tw/terms/",
+    "th": "/th/terms/",
+    "x-default": "/terms/"
+   }
+  },
+  {
+   "page": "alternatives",
+   "alternates": {
+    "en": "/alternatives/1in8b/",
+    "ja": "/ja/alternatives/",
+    "zh-CN": "/zh-cn/alternatives/1in8b/",
+    "es": "/es/alternatives/1in8b/",
+    "pt-BR": "/pt-br/alternatives/1in8b/",
+    "fr": "/fr/alternatives/1in8b/",
+    "de": "/de/alternatives/1in8b/",
+    "ru": "/ru/alternatives/1in8b/",
+    "x-default": "/alternatives/1in8b/"
+   }
+  }
+ ],
+ "redirects": [
+  {
+   "from": "/how-it-works/",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/birth-odds/",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/countries/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ja/how-it-works/",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ja/birth-odds/",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ja/countries/",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ko/how-it-works/",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ko/birth-odds/",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ko/countries/",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-tw/how-it-works/",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-tw/birth-odds/",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-tw/countries/",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/sources/",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/contact/",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/compare/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ja/compare/",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ko/compare/",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-tw/compare/",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/compare/japan-vs-united-states/",
+   "to": "/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/compare/south-korea-vs-japan/",
+   "to": "/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/compare/india-vs-united-states/",
+   "to": "/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/guides/choosing-a-life-simulator/",
+   "to": "/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/guides/quick-play/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/guides/birth-share-vs-population-share/",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/guides/replay-links/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/guides/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ja/guides/quick-play/",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ja/guides/birth-share-vs-population-share/",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ja/guides/replay-links/",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ja/guides/choosing-a-life-simulator/",
+   "to": "/ja/alternatives/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ja/guides/",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ko/guides/quick-play/",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ko/guides/birth-share-vs-population-share/",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ko/guides/replay-links/",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ko/guides/choosing-a-life-simulator/",
+   "to": "/ko/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ko/guides/",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-tw/guides/quick-play/",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-tw/guides/birth-share-vs-population-share/",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-tw/guides/replay-links/",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-tw/guides/choosing-a-life-simulator/",
+   "to": "/zh-tw/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-tw/guides/",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/guides/model-experiment/",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/countries/japan/",
+   "to": "/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/countries/india/",
+   "to": "/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/countries/united-states/",
+   "to": "/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/countries/south-korea/",
+   "to": "/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/countries/china/",
+   "to": "/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/countries/nigeria/",
+   "to": "/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/guides/auto-mode/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/guides/speed-controls/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/compare/china-vs-united-states/",
+   "to": "/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/compare/taiwan-vs-japan/",
+   "to": "/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/compare/nigeria-vs-united-states/",
+   "to": "/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/keepsake/",
+   "to": "/passport/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ja/keepsake/",
+   "to": "/ja/passport/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ko/keepsake/",
+   "to": "/ko/passport/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-tw/keepsake/",
+   "to": "/zh-tw/passport/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/how-it-works/",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/birth-odds/",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/countries/",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/sources/",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/contact/",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/compare/",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/compare/japan-vs-united-states/",
+   "to": "/zh-cn/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/compare/south-korea-vs-japan/",
+   "to": "/zh-cn/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/compare/india-vs-united-states/",
+   "to": "/zh-cn/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/guides/choosing-a-life-simulator/",
+   "to": "/zh-cn/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/guides/quick-play/",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/guides/birth-share-vs-population-share/",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/guides/replay-links/",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/guides/",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/guides/model-experiment/",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/countries/japan/",
+   "to": "/zh-cn/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/countries/india/",
+   "to": "/zh-cn/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/countries/united-states/",
+   "to": "/zh-cn/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/countries/south-korea/",
+   "to": "/zh-cn/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/countries/china/",
+   "to": "/zh-cn/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/countries/nigeria/",
+   "to": "/zh-cn/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/guides/auto-mode/",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/guides/speed-controls/",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/compare/china-vs-united-states/",
+   "to": "/zh-cn/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/compare/taiwan-vs-japan/",
+   "to": "/zh-cn/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/compare/nigeria-vs-united-states/",
+   "to": "/zh-cn/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/zh-cn/keepsake/",
+   "to": "/zh-cn/passport/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/how-it-works/",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/birth-odds/",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/countries/",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/sources/",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/contact/",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/compare/",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/compare/japan-vs-united-states/",
+   "to": "/es/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/compare/south-korea-vs-japan/",
+   "to": "/es/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/compare/india-vs-united-states/",
+   "to": "/es/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/guides/choosing-a-life-simulator/",
+   "to": "/es/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/guides/quick-play/",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/guides/birth-share-vs-population-share/",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/guides/replay-links/",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/guides/",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/guides/model-experiment/",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/countries/japan/",
+   "to": "/es/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/countries/india/",
+   "to": "/es/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/countries/united-states/",
+   "to": "/es/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/countries/south-korea/",
+   "to": "/es/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/countries/china/",
+   "to": "/es/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/countries/nigeria/",
+   "to": "/es/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/guides/auto-mode/",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/guides/speed-controls/",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/compare/china-vs-united-states/",
+   "to": "/es/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/compare/taiwan-vs-japan/",
+   "to": "/es/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/compare/nigeria-vs-united-states/",
+   "to": "/es/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/es/keepsake/",
+   "to": "/es/passport/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/how-it-works/",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/birth-odds/",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/countries/",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/sources/",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/contact/",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/compare/",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/compare/japan-vs-united-states/",
+   "to": "/pt-br/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/compare/south-korea-vs-japan/",
+   "to": "/pt-br/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/compare/india-vs-united-states/",
+   "to": "/pt-br/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/guides/choosing-a-life-simulator/",
+   "to": "/pt-br/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/guides/quick-play/",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/guides/birth-share-vs-population-share/",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/guides/replay-links/",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/guides/",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/guides/model-experiment/",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/countries/japan/",
+   "to": "/pt-br/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/countries/india/",
+   "to": "/pt-br/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/countries/united-states/",
+   "to": "/pt-br/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/countries/south-korea/",
+   "to": "/pt-br/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/countries/china/",
+   "to": "/pt-br/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/countries/nigeria/",
+   "to": "/pt-br/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/guides/auto-mode/",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/guides/speed-controls/",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/compare/china-vs-united-states/",
+   "to": "/pt-br/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/compare/taiwan-vs-japan/",
+   "to": "/pt-br/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/compare/nigeria-vs-united-states/",
+   "to": "/pt-br/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/pt-br/keepsake/",
+   "to": "/pt-br/passport/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/how-it-works/",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/birth-odds/",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/countries/",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/sources/",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/contact/",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/compare/",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/compare/japan-vs-united-states/",
+   "to": "/fr/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/compare/south-korea-vs-japan/",
+   "to": "/fr/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/compare/india-vs-united-states/",
+   "to": "/fr/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/guides/choosing-a-life-simulator/",
+   "to": "/fr/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/guides/quick-play/",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/guides/birth-share-vs-population-share/",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/guides/replay-links/",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/guides/",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/guides/model-experiment/",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/countries/japan/",
+   "to": "/fr/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/countries/india/",
+   "to": "/fr/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/countries/united-states/",
+   "to": "/fr/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/countries/south-korea/",
+   "to": "/fr/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/countries/china/",
+   "to": "/fr/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/countries/nigeria/",
+   "to": "/fr/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/guides/auto-mode/",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/guides/speed-controls/",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/compare/china-vs-united-states/",
+   "to": "/fr/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/compare/taiwan-vs-japan/",
+   "to": "/fr/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/compare/nigeria-vs-united-states/",
+   "to": "/fr/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/fr/keepsake/",
+   "to": "/fr/passport/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/how-it-works/",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/birth-odds/",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/countries/",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/sources/",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/contact/",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/compare/",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/compare/japan-vs-united-states/",
+   "to": "/de/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/compare/south-korea-vs-japan/",
+   "to": "/de/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/compare/india-vs-united-states/",
+   "to": "/de/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/guides/choosing-a-life-simulator/",
+   "to": "/de/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/guides/quick-play/",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/guides/birth-share-vs-population-share/",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/guides/replay-links/",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/guides/",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/guides/model-experiment/",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/countries/japan/",
+   "to": "/de/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/countries/india/",
+   "to": "/de/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/countries/united-states/",
+   "to": "/de/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/countries/south-korea/",
+   "to": "/de/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/countries/china/",
+   "to": "/de/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/countries/nigeria/",
+   "to": "/de/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/guides/auto-mode/",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/guides/speed-controls/",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/compare/china-vs-united-states/",
+   "to": "/de/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/compare/taiwan-vs-japan/",
+   "to": "/de/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/compare/nigeria-vs-united-states/",
+   "to": "/de/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/de/keepsake/",
+   "to": "/de/passport/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/how-it-works/",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/birth-odds/",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/countries/",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/sources/",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/contact/",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/compare/",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/compare/japan-vs-united-states/",
+   "to": "/ru/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/compare/south-korea-vs-japan/",
+   "to": "/ru/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/compare/india-vs-united-states/",
+   "to": "/ru/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/guides/choosing-a-life-simulator/",
+   "to": "/ru/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/guides/quick-play/",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/guides/birth-share-vs-population-share/",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/guides/replay-links/",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/guides/",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/guides/model-experiment/",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/countries/japan/",
+   "to": "/ru/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/countries/india/",
+   "to": "/ru/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/countries/united-states/",
+   "to": "/ru/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/countries/south-korea/",
+   "to": "/ru/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/countries/china/",
+   "to": "/ru/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/countries/nigeria/",
+   "to": "/ru/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/guides/auto-mode/",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/guides/speed-controls/",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/compare/china-vs-united-states/",
+   "to": "/ru/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/compare/taiwan-vs-japan/",
+   "to": "/ru/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/compare/nigeria-vs-united-states/",
+   "to": "/ru/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/ru/keepsake/",
+   "to": "/ru/passport/",
+   "status": 301,
+   "kind": "legacy-page"
+  },
+  {
+   "from": "/how-it-works",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/how-it-works/index.html",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/birth-odds",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/birth-odds/index.html",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/countries",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/countries/index.html",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ja/how-it-works",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ja/how-it-works/index.html",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ja/birth-odds",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ja/birth-odds/index.html",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ja/countries",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ja/countries/index.html",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ko/how-it-works",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ko/how-it-works/index.html",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ko/birth-odds",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ko/birth-odds/index.html",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ko/countries",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ko/countries/index.html",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-tw/how-it-works",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-tw/how-it-works/index.html",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-tw/birth-odds",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-tw/birth-odds/index.html",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-tw/countries",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-tw/countries/index.html",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/sources",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/sources/index.html",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/contact",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/contact/index.html",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/compare",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/compare/index.html",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ja/compare",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ja/compare/index.html",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ko/compare",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ko/compare/index.html",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-tw/compare",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-tw/compare/index.html",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/compare/japan-vs-united-states",
+   "to": "/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/compare/japan-vs-united-states/index.html",
+   "to": "/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/compare/south-korea-vs-japan",
+   "to": "/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/compare/south-korea-vs-japan/index.html",
+   "to": "/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/compare/india-vs-united-states",
+   "to": "/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/compare/india-vs-united-states/index.html",
+   "to": "/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/guides/choosing-a-life-simulator",
+   "to": "/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/guides/choosing-a-life-simulator/index.html",
+   "to": "/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/guides/quick-play",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/guides/quick-play/index.html",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/guides/birth-share-vs-population-share",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/guides/birth-share-vs-population-share/index.html",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/guides/replay-links",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/guides/replay-links/index.html",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/guides",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/guides/index.html",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ja/guides/quick-play",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ja/guides/quick-play/index.html",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ja/guides/birth-share-vs-population-share",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ja/guides/birth-share-vs-population-share/index.html",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ja/guides/replay-links",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ja/guides/replay-links/index.html",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ja/guides/choosing-a-life-simulator",
+   "to": "/ja/alternatives/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ja/guides/choosing-a-life-simulator/index.html",
+   "to": "/ja/alternatives/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ja/guides",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ja/guides/index.html",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ko/guides/quick-play",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ko/guides/quick-play/index.html",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ko/guides/birth-share-vs-population-share",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ko/guides/birth-share-vs-population-share/index.html",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ko/guides/replay-links",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ko/guides/replay-links/index.html",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ko/guides/choosing-a-life-simulator",
+   "to": "/ko/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ko/guides/choosing-a-life-simulator/index.html",
+   "to": "/ko/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ko/guides",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ko/guides/index.html",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-tw/guides/quick-play",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-tw/guides/quick-play/index.html",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-tw/guides/birth-share-vs-population-share",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-tw/guides/birth-share-vs-population-share/index.html",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-tw/guides/replay-links",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-tw/guides/replay-links/index.html",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-tw/guides/choosing-a-life-simulator",
+   "to": "/zh-tw/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-tw/guides/choosing-a-life-simulator/index.html",
+   "to": "/zh-tw/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-tw/guides",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-tw/guides/index.html",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/guides/model-experiment",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/guides/model-experiment/index.html",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/countries/japan",
+   "to": "/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/countries/japan/index.html",
+   "to": "/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/countries/india",
+   "to": "/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/countries/india/index.html",
+   "to": "/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/countries/united-states",
+   "to": "/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/countries/united-states/index.html",
+   "to": "/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/countries/south-korea",
+   "to": "/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/countries/south-korea/index.html",
+   "to": "/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/countries/china",
+   "to": "/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/countries/china/index.html",
+   "to": "/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/countries/nigeria",
+   "to": "/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/countries/nigeria/index.html",
+   "to": "/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/guides/auto-mode",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/guides/auto-mode/index.html",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/guides/speed-controls",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/guides/speed-controls/index.html",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/compare/china-vs-united-states",
+   "to": "/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/compare/china-vs-united-states/index.html",
+   "to": "/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/compare/taiwan-vs-japan",
+   "to": "/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/compare/taiwan-vs-japan/index.html",
+   "to": "/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/compare/nigeria-vs-united-states",
+   "to": "/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/compare/nigeria-vs-united-states/index.html",
+   "to": "/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/keepsake",
+   "to": "/passport/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/keepsake/index.html",
+   "to": "/passport/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ja/keepsake",
+   "to": "/ja/passport/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ja/keepsake/index.html",
+   "to": "/ja/passport/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ko/keepsake",
+   "to": "/ko/passport/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ko/keepsake/index.html",
+   "to": "/ko/passport/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-tw/keepsake",
+   "to": "/zh-tw/passport/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-tw/keepsake/index.html",
+   "to": "/zh-tw/passport/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/how-it-works",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/how-it-works/index.html",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/birth-odds",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/birth-odds/index.html",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/countries",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/countries/index.html",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/sources",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/sources/index.html",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/contact",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/contact/index.html",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/compare",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/compare/index.html",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/compare/japan-vs-united-states",
+   "to": "/zh-cn/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/compare/japan-vs-united-states/index.html",
+   "to": "/zh-cn/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/compare/south-korea-vs-japan",
+   "to": "/zh-cn/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/compare/south-korea-vs-japan/index.html",
+   "to": "/zh-cn/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/compare/india-vs-united-states",
+   "to": "/zh-cn/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/compare/india-vs-united-states/index.html",
+   "to": "/zh-cn/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/guides/choosing-a-life-simulator",
+   "to": "/zh-cn/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/guides/choosing-a-life-simulator/index.html",
+   "to": "/zh-cn/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/guides/quick-play",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/guides/quick-play/index.html",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/guides/birth-share-vs-population-share",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/guides/birth-share-vs-population-share/index.html",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/guides/replay-links",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/guides/replay-links/index.html",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/guides",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/guides/index.html",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/guides/model-experiment",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/guides/model-experiment/index.html",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/countries/japan",
+   "to": "/zh-cn/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/countries/japan/index.html",
+   "to": "/zh-cn/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/countries/india",
+   "to": "/zh-cn/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/countries/india/index.html",
+   "to": "/zh-cn/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/countries/united-states",
+   "to": "/zh-cn/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/countries/united-states/index.html",
+   "to": "/zh-cn/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/countries/south-korea",
+   "to": "/zh-cn/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/countries/south-korea/index.html",
+   "to": "/zh-cn/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/countries/china",
+   "to": "/zh-cn/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/countries/china/index.html",
+   "to": "/zh-cn/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/countries/nigeria",
+   "to": "/zh-cn/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/countries/nigeria/index.html",
+   "to": "/zh-cn/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/guides/auto-mode",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/guides/auto-mode/index.html",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/guides/speed-controls",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/guides/speed-controls/index.html",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/compare/china-vs-united-states",
+   "to": "/zh-cn/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/compare/china-vs-united-states/index.html",
+   "to": "/zh-cn/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/compare/taiwan-vs-japan",
+   "to": "/zh-cn/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/compare/taiwan-vs-japan/index.html",
+   "to": "/zh-cn/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/compare/nigeria-vs-united-states",
+   "to": "/zh-cn/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/compare/nigeria-vs-united-states/index.html",
+   "to": "/zh-cn/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/zh-cn/keepsake",
+   "to": "/zh-cn/passport/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/zh-cn/keepsake/index.html",
+   "to": "/zh-cn/passport/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/how-it-works",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/how-it-works/index.html",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/birth-odds",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/birth-odds/index.html",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/countries",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/countries/index.html",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/sources",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/sources/index.html",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/contact",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/contact/index.html",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/compare",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/compare/index.html",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/compare/japan-vs-united-states",
+   "to": "/es/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/compare/japan-vs-united-states/index.html",
+   "to": "/es/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/compare/south-korea-vs-japan",
+   "to": "/es/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/compare/south-korea-vs-japan/index.html",
+   "to": "/es/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/compare/india-vs-united-states",
+   "to": "/es/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/compare/india-vs-united-states/index.html",
+   "to": "/es/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/guides/choosing-a-life-simulator",
+   "to": "/es/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/guides/choosing-a-life-simulator/index.html",
+   "to": "/es/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/guides/quick-play",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/guides/quick-play/index.html",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/guides/birth-share-vs-population-share",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/guides/birth-share-vs-population-share/index.html",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/guides/replay-links",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/guides/replay-links/index.html",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/guides",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/guides/index.html",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/guides/model-experiment",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/guides/model-experiment/index.html",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/countries/japan",
+   "to": "/es/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/countries/japan/index.html",
+   "to": "/es/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/countries/india",
+   "to": "/es/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/countries/india/index.html",
+   "to": "/es/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/countries/united-states",
+   "to": "/es/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/countries/united-states/index.html",
+   "to": "/es/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/countries/south-korea",
+   "to": "/es/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/countries/south-korea/index.html",
+   "to": "/es/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/countries/china",
+   "to": "/es/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/countries/china/index.html",
+   "to": "/es/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/countries/nigeria",
+   "to": "/es/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/countries/nigeria/index.html",
+   "to": "/es/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/guides/auto-mode",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/guides/auto-mode/index.html",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/guides/speed-controls",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/guides/speed-controls/index.html",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/compare/china-vs-united-states",
+   "to": "/es/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/compare/china-vs-united-states/index.html",
+   "to": "/es/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/compare/taiwan-vs-japan",
+   "to": "/es/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/compare/taiwan-vs-japan/index.html",
+   "to": "/es/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/compare/nigeria-vs-united-states",
+   "to": "/es/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/compare/nigeria-vs-united-states/index.html",
+   "to": "/es/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/es/keepsake",
+   "to": "/es/passport/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/es/keepsake/index.html",
+   "to": "/es/passport/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/how-it-works",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/how-it-works/index.html",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/birth-odds",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/birth-odds/index.html",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/countries",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/countries/index.html",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/sources",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/sources/index.html",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/contact",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/contact/index.html",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/compare",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/compare/index.html",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/compare/japan-vs-united-states",
+   "to": "/pt-br/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/compare/japan-vs-united-states/index.html",
+   "to": "/pt-br/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/compare/south-korea-vs-japan",
+   "to": "/pt-br/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/compare/south-korea-vs-japan/index.html",
+   "to": "/pt-br/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/compare/india-vs-united-states",
+   "to": "/pt-br/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/compare/india-vs-united-states/index.html",
+   "to": "/pt-br/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/guides/choosing-a-life-simulator",
+   "to": "/pt-br/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/guides/choosing-a-life-simulator/index.html",
+   "to": "/pt-br/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/guides/quick-play",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/guides/quick-play/index.html",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/guides/birth-share-vs-population-share",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/guides/birth-share-vs-population-share/index.html",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/guides/replay-links",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/guides/replay-links/index.html",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/guides",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/guides/index.html",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/guides/model-experiment",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/guides/model-experiment/index.html",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/countries/japan",
+   "to": "/pt-br/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/countries/japan/index.html",
+   "to": "/pt-br/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/countries/india",
+   "to": "/pt-br/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/countries/india/index.html",
+   "to": "/pt-br/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/countries/united-states",
+   "to": "/pt-br/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/countries/united-states/index.html",
+   "to": "/pt-br/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/countries/south-korea",
+   "to": "/pt-br/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/countries/south-korea/index.html",
+   "to": "/pt-br/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/countries/china",
+   "to": "/pt-br/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/countries/china/index.html",
+   "to": "/pt-br/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/countries/nigeria",
+   "to": "/pt-br/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/countries/nigeria/index.html",
+   "to": "/pt-br/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/guides/auto-mode",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/guides/auto-mode/index.html",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/guides/speed-controls",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/guides/speed-controls/index.html",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/compare/china-vs-united-states",
+   "to": "/pt-br/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/compare/china-vs-united-states/index.html",
+   "to": "/pt-br/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/compare/taiwan-vs-japan",
+   "to": "/pt-br/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/compare/taiwan-vs-japan/index.html",
+   "to": "/pt-br/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/compare/nigeria-vs-united-states",
+   "to": "/pt-br/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/compare/nigeria-vs-united-states/index.html",
+   "to": "/pt-br/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/pt-br/keepsake",
+   "to": "/pt-br/passport/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/pt-br/keepsake/index.html",
+   "to": "/pt-br/passport/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/how-it-works",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/how-it-works/index.html",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/birth-odds",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/birth-odds/index.html",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/countries",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/countries/index.html",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/sources",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/sources/index.html",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/contact",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/contact/index.html",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/compare",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/compare/index.html",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/compare/japan-vs-united-states",
+   "to": "/fr/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/compare/japan-vs-united-states/index.html",
+   "to": "/fr/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/compare/south-korea-vs-japan",
+   "to": "/fr/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/compare/south-korea-vs-japan/index.html",
+   "to": "/fr/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/compare/india-vs-united-states",
+   "to": "/fr/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/compare/india-vs-united-states/index.html",
+   "to": "/fr/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/guides/choosing-a-life-simulator",
+   "to": "/fr/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/guides/choosing-a-life-simulator/index.html",
+   "to": "/fr/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/guides/quick-play",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/guides/quick-play/index.html",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/guides/birth-share-vs-population-share",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/guides/birth-share-vs-population-share/index.html",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/guides/replay-links",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/guides/replay-links/index.html",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/guides",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/guides/index.html",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/guides/model-experiment",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/guides/model-experiment/index.html",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/countries/japan",
+   "to": "/fr/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/countries/japan/index.html",
+   "to": "/fr/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/countries/india",
+   "to": "/fr/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/countries/india/index.html",
+   "to": "/fr/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/countries/united-states",
+   "to": "/fr/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/countries/united-states/index.html",
+   "to": "/fr/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/countries/south-korea",
+   "to": "/fr/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/countries/south-korea/index.html",
+   "to": "/fr/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/countries/china",
+   "to": "/fr/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/countries/china/index.html",
+   "to": "/fr/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/countries/nigeria",
+   "to": "/fr/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/countries/nigeria/index.html",
+   "to": "/fr/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/guides/auto-mode",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/guides/auto-mode/index.html",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/guides/speed-controls",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/guides/speed-controls/index.html",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/compare/china-vs-united-states",
+   "to": "/fr/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/compare/china-vs-united-states/index.html",
+   "to": "/fr/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/compare/taiwan-vs-japan",
+   "to": "/fr/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/compare/taiwan-vs-japan/index.html",
+   "to": "/fr/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/compare/nigeria-vs-united-states",
+   "to": "/fr/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/compare/nigeria-vs-united-states/index.html",
+   "to": "/fr/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/fr/keepsake",
+   "to": "/fr/passport/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/fr/keepsake/index.html",
+   "to": "/fr/passport/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/how-it-works",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/how-it-works/index.html",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/birth-odds",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/birth-odds/index.html",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/countries",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/countries/index.html",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/sources",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/sources/index.html",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/contact",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/contact/index.html",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/compare",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/compare/index.html",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/compare/japan-vs-united-states",
+   "to": "/de/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/compare/japan-vs-united-states/index.html",
+   "to": "/de/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/compare/south-korea-vs-japan",
+   "to": "/de/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/compare/south-korea-vs-japan/index.html",
+   "to": "/de/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/compare/india-vs-united-states",
+   "to": "/de/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/compare/india-vs-united-states/index.html",
+   "to": "/de/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/guides/choosing-a-life-simulator",
+   "to": "/de/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/guides/choosing-a-life-simulator/index.html",
+   "to": "/de/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/guides/quick-play",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/guides/quick-play/index.html",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/guides/birth-share-vs-population-share",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/guides/birth-share-vs-population-share/index.html",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/guides/replay-links",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/guides/replay-links/index.html",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/guides",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/guides/index.html",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/guides/model-experiment",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/guides/model-experiment/index.html",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/countries/japan",
+   "to": "/de/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/countries/japan/index.html",
+   "to": "/de/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/countries/india",
+   "to": "/de/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/countries/india/index.html",
+   "to": "/de/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/countries/united-states",
+   "to": "/de/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/countries/united-states/index.html",
+   "to": "/de/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/countries/south-korea",
+   "to": "/de/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/countries/south-korea/index.html",
+   "to": "/de/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/countries/china",
+   "to": "/de/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/countries/china/index.html",
+   "to": "/de/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/countries/nigeria",
+   "to": "/de/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/countries/nigeria/index.html",
+   "to": "/de/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/guides/auto-mode",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/guides/auto-mode/index.html",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/guides/speed-controls",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/guides/speed-controls/index.html",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/compare/china-vs-united-states",
+   "to": "/de/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/compare/china-vs-united-states/index.html",
+   "to": "/de/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/compare/taiwan-vs-japan",
+   "to": "/de/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/compare/taiwan-vs-japan/index.html",
+   "to": "/de/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/compare/nigeria-vs-united-states",
+   "to": "/de/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/compare/nigeria-vs-united-states/index.html",
+   "to": "/de/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/de/keepsake",
+   "to": "/de/passport/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/de/keepsake/index.html",
+   "to": "/de/passport/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/how-it-works",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/how-it-works/index.html",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/birth-odds",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/birth-odds/index.html",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/countries",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/countries/index.html",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/sources",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/sources/index.html",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/contact",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/contact/index.html",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/compare",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/compare/index.html",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/compare/japan-vs-united-states",
+   "to": "/ru/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/compare/japan-vs-united-states/index.html",
+   "to": "/ru/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/compare/south-korea-vs-japan",
+   "to": "/ru/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/compare/south-korea-vs-japan/index.html",
+   "to": "/ru/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/compare/india-vs-united-states",
+   "to": "/ru/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/compare/india-vs-united-states/index.html",
+   "to": "/ru/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/guides/choosing-a-life-simulator",
+   "to": "/ru/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/guides/choosing-a-life-simulator/index.html",
+   "to": "/ru/alternatives/1in8b/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/guides/quick-play",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/guides/quick-play/index.html",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/guides/birth-share-vs-population-share",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/guides/birth-share-vs-population-share/index.html",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/guides/replay-links",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/guides/replay-links/index.html",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/guides",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/guides/index.html",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/guides/model-experiment",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/guides/model-experiment/index.html",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/countries/japan",
+   "to": "/ru/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/countries/japan/index.html",
+   "to": "/ru/play/?country=japan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/countries/india",
+   "to": "/ru/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/countries/india/index.html",
+   "to": "/ru/play/?country=india",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/countries/united-states",
+   "to": "/ru/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/countries/united-states/index.html",
+   "to": "/ru/play/?country=united-states",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/countries/south-korea",
+   "to": "/ru/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/countries/south-korea/index.html",
+   "to": "/ru/play/?country=south-korea",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/countries/china",
+   "to": "/ru/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/countries/china/index.html",
+   "to": "/ru/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/countries/nigeria",
+   "to": "/ru/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/countries/nigeria/index.html",
+   "to": "/ru/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/guides/auto-mode",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/guides/auto-mode/index.html",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/guides/speed-controls",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/guides/speed-controls/index.html",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/compare/china-vs-united-states",
+   "to": "/ru/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/compare/china-vs-united-states/index.html",
+   "to": "/ru/play/?country=china",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/compare/taiwan-vs-japan",
+   "to": "/ru/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/compare/taiwan-vs-japan/index.html",
+   "to": "/ru/play/?country=taiwan",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/compare/nigeria-vs-united-states",
+   "to": "/ru/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/compare/nigeria-vs-united-states/index.html",
+   "to": "/ru/play/?country=nigeria",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/ru/keepsake",
+   "to": "/ru/passport/",
+   "status": 301,
+   "kind": "legacy-page-no-slash"
+  },
+  {
+   "from": "/ru/keepsake/index.html",
+   "to": "/ru/passport/",
+   "status": 301,
+   "kind": "legacy-page-index-html"
+  },
+  {
+   "from": "/og.png",
+   "to": "/public-assets/og.png",
+   "status": 301,
+   "kind": "asset"
+  },
+  {
+   "from": "/support/",
+   "to": "/about/",
+   "status": 301,
+   "kind": "legacy-support-noindex"
+  },
+  {
+   "from": "/zh-cn/support/",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "legacy-support-noindex"
+  },
+  {
+   "from": "/es/support/",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "legacy-support-noindex"
+  },
+  {
+   "from": "/pt-br/support/",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "legacy-support-noindex"
+  },
+  {
+   "from": "/fr/support/",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "legacy-support-noindex"
+  },
+  {
+   "from": "/de/support/",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "legacy-support-noindex"
+  },
+  {
+   "from": "/ru/support/",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "legacy-support-noindex"
+  },
+  {
+   "from": "/ja/support/",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "legacy-support-noindex"
+  },
+  {
+   "from": "/ko/support/",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "legacy-support-noindex"
+  },
+  {
+   "from": "/zh-tw/support/",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "legacy-support-noindex"
+  },
+  {
+   "from": "/undefined/",
+   "to": "/",
+   "status": 301,
+   "kind": "legacy-undefined"
+  },
+  {
+   "from": "/undefined/guides/replay-links/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-undefined"
+  },
+  {
+   "from": "/undefined/countries/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-undefined"
+  },
+  {
+   "from": "/undefined/compare/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-undefined"
+  },
+  {
+   "from": "/undefined/guides/quick-play/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-undefined"
+  },
+  {
+   "from": "/undefined/guides/",
+   "to": "/play/",
+   "status": 301,
+   "kind": "legacy-undefined"
+  },
+  {
+   "from": "/index.html",
+   "to": "/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/play/index.html",
+   "to": "/play/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/play",
+   "to": "/play/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/codex/index.html",
+   "to": "/codex/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/codex",
+   "to": "/codex/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/passport/index.html",
+   "to": "/passport/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/passport",
+   "to": "/passport/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/about/index.html",
+   "to": "/about/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/about",
+   "to": "/about/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/privacy/index.html",
+   "to": "/privacy/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/privacy",
+   "to": "/privacy/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/terms/index.html",
+   "to": "/terms/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/terms",
+   "to": "/terms/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/alternatives/1in8b/index.html",
+   "to": "/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/alternatives/1in8b",
+   "to": "/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-cn/index.html",
+   "to": "/zh-cn/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-cn",
+   "to": "/zh-cn/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-cn/play/index.html",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-cn/play",
+   "to": "/zh-cn/play/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-cn/codex/index.html",
+   "to": "/zh-cn/codex/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-cn/codex",
+   "to": "/zh-cn/codex/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-cn/passport/index.html",
+   "to": "/zh-cn/passport/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-cn/passport",
+   "to": "/zh-cn/passport/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-cn/about/index.html",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-cn/about",
+   "to": "/zh-cn/about/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-cn/privacy/index.html",
+   "to": "/zh-cn/privacy/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-cn/privacy",
+   "to": "/zh-cn/privacy/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-cn/terms/index.html",
+   "to": "/zh-cn/terms/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-cn/terms",
+   "to": "/zh-cn/terms/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-cn/alternatives/1in8b/index.html",
+   "to": "/zh-cn/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-cn/alternatives/1in8b",
+   "to": "/zh-cn/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/es/index.html",
+   "to": "/es/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/es",
+   "to": "/es/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/es/play/index.html",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/es/play",
+   "to": "/es/play/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/es/codex/index.html",
+   "to": "/es/codex/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/es/codex",
+   "to": "/es/codex/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/es/passport/index.html",
+   "to": "/es/passport/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/es/passport",
+   "to": "/es/passport/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/es/about/index.html",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/es/about",
+   "to": "/es/about/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/es/privacy/index.html",
+   "to": "/es/privacy/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/es/privacy",
+   "to": "/es/privacy/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/es/terms/index.html",
+   "to": "/es/terms/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/es/terms",
+   "to": "/es/terms/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/es/alternatives/1in8b/index.html",
+   "to": "/es/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/es/alternatives/1in8b",
+   "to": "/es/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/pt-br/index.html",
+   "to": "/pt-br/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/pt-br",
+   "to": "/pt-br/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/pt-br/play/index.html",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/pt-br/play",
+   "to": "/pt-br/play/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/pt-br/codex/index.html",
+   "to": "/pt-br/codex/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/pt-br/codex",
+   "to": "/pt-br/codex/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/pt-br/passport/index.html",
+   "to": "/pt-br/passport/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/pt-br/passport",
+   "to": "/pt-br/passport/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/pt-br/about/index.html",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/pt-br/about",
+   "to": "/pt-br/about/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/pt-br/privacy/index.html",
+   "to": "/pt-br/privacy/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/pt-br/privacy",
+   "to": "/pt-br/privacy/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/pt-br/terms/index.html",
+   "to": "/pt-br/terms/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/pt-br/terms",
+   "to": "/pt-br/terms/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/pt-br/alternatives/1in8b/index.html",
+   "to": "/pt-br/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/pt-br/alternatives/1in8b",
+   "to": "/pt-br/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/fr/index.html",
+   "to": "/fr/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/fr",
+   "to": "/fr/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/fr/play/index.html",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/fr/play",
+   "to": "/fr/play/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/fr/codex/index.html",
+   "to": "/fr/codex/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/fr/codex",
+   "to": "/fr/codex/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/fr/passport/index.html",
+   "to": "/fr/passport/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/fr/passport",
+   "to": "/fr/passport/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/fr/about/index.html",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/fr/about",
+   "to": "/fr/about/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/fr/privacy/index.html",
+   "to": "/fr/privacy/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/fr/privacy",
+   "to": "/fr/privacy/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/fr/terms/index.html",
+   "to": "/fr/terms/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/fr/terms",
+   "to": "/fr/terms/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/fr/alternatives/1in8b/index.html",
+   "to": "/fr/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/fr/alternatives/1in8b",
+   "to": "/fr/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/de/index.html",
+   "to": "/de/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/de",
+   "to": "/de/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/de/play/index.html",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/de/play",
+   "to": "/de/play/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/de/codex/index.html",
+   "to": "/de/codex/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/de/codex",
+   "to": "/de/codex/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/de/passport/index.html",
+   "to": "/de/passport/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/de/passport",
+   "to": "/de/passport/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/de/about/index.html",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/de/about",
+   "to": "/de/about/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/de/privacy/index.html",
+   "to": "/de/privacy/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/de/privacy",
+   "to": "/de/privacy/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/de/terms/index.html",
+   "to": "/de/terms/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/de/terms",
+   "to": "/de/terms/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/de/alternatives/1in8b/index.html",
+   "to": "/de/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/de/alternatives/1in8b",
+   "to": "/de/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ru/index.html",
+   "to": "/ru/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ru",
+   "to": "/ru/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ru/play/index.html",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ru/play",
+   "to": "/ru/play/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ru/codex/index.html",
+   "to": "/ru/codex/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ru/codex",
+   "to": "/ru/codex/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ru/passport/index.html",
+   "to": "/ru/passport/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ru/passport",
+   "to": "/ru/passport/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ru/about/index.html",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ru/about",
+   "to": "/ru/about/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ru/privacy/index.html",
+   "to": "/ru/privacy/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ru/privacy",
+   "to": "/ru/privacy/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ru/terms/index.html",
+   "to": "/ru/terms/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ru/terms",
+   "to": "/ru/terms/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ru/alternatives/1in8b/index.html",
+   "to": "/ru/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ru/alternatives/1in8b",
+   "to": "/ru/alternatives/1in8b/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ja/index.html",
+   "to": "/ja/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ja",
+   "to": "/ja/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ja/play/index.html",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ja/play",
+   "to": "/ja/play/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ja/codex/index.html",
+   "to": "/ja/codex/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ja/codex",
+   "to": "/ja/codex/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ja/passport/index.html",
+   "to": "/ja/passport/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ja/passport",
+   "to": "/ja/passport/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ja/about/index.html",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ja/about",
+   "to": "/ja/about/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ja/privacy/index.html",
+   "to": "/ja/privacy/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ja/privacy",
+   "to": "/ja/privacy/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ja/terms/index.html",
+   "to": "/ja/terms/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ja/terms",
+   "to": "/ja/terms/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ja/alternatives/index.html",
+   "to": "/ja/alternatives/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ja/alternatives",
+   "to": "/ja/alternatives/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ko/index.html",
+   "to": "/ko/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ko",
+   "to": "/ko/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ko/play/index.html",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ko/play",
+   "to": "/ko/play/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ko/codex/index.html",
+   "to": "/ko/codex/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ko/codex",
+   "to": "/ko/codex/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ko/passport/index.html",
+   "to": "/ko/passport/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ko/passport",
+   "to": "/ko/passport/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ko/about/index.html",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ko/about",
+   "to": "/ko/about/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ko/privacy/index.html",
+   "to": "/ko/privacy/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ko/privacy",
+   "to": "/ko/privacy/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/ko/terms/index.html",
+   "to": "/ko/terms/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/ko/terms",
+   "to": "/ko/terms/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-tw/index.html",
+   "to": "/zh-tw/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-tw",
+   "to": "/zh-tw/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-tw/play/index.html",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-tw/play",
+   "to": "/zh-tw/play/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-tw/codex/index.html",
+   "to": "/zh-tw/codex/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-tw/codex",
+   "to": "/zh-tw/codex/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-tw/passport/index.html",
+   "to": "/zh-tw/passport/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-tw/passport",
+   "to": "/zh-tw/passport/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-tw/about/index.html",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-tw/about",
+   "to": "/zh-tw/about/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-tw/privacy/index.html",
+   "to": "/zh-tw/privacy/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-tw/privacy",
+   "to": "/zh-tw/privacy/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/zh-tw/terms/index.html",
+   "to": "/zh-tw/terms/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/zh-tw/terms",
+   "to": "/zh-tw/terms/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/th/index.html",
+   "to": "/th/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/th",
+   "to": "/th/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/th/play/index.html",
+   "to": "/th/play/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/th/play",
+   "to": "/th/play/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/th/codex/index.html",
+   "to": "/th/codex/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/th/codex",
+   "to": "/th/codex/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/th/passport/index.html",
+   "to": "/th/passport/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/th/passport",
+   "to": "/th/passport/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/th/about/index.html",
+   "to": "/th/about/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/th/about",
+   "to": "/th/about/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/th/privacy/index.html",
+   "to": "/th/privacy/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/th/privacy",
+   "to": "/th/privacy/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  },
+  {
+   "from": "/th/terms/index.html",
+   "to": "/th/terms/",
+   "status": 301,
+   "kind": "normalize-index-html"
+  },
+  {
+   "from": "/th/terms",
+   "to": "/th/terms/",
+   "status": 301,
+   "kind": "normalize-trailing-slash"
+  }
+ ]
+}

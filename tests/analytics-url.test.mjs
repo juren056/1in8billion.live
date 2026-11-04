@@ -31,6 +31,6 @@ test("only safe campaign labels survive analytics URLs", () => {
     "https://1in8billion.live/",
   );
   const output = fs.readFileSync("dist/analytics-config.js", "utf8");
-  assert.ok(output.includes("safeAnalyticsUrl(location.href)"));
-  assert.ok(output.includes("function safeAnalyticsUrl"));
+  assert.ok(output.includes("page_location:location.origin+location.pathname"));
+  assert.ok(!output.includes("location.search"));
 });

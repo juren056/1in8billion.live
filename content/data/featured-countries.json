@@ -1,0 +1,639 @@
+{
+  "worldBirths": {
+    "value": 132110264,
+    "source": "un-wpp-2024",
+    "year": 2023
+  },
+  "countries": [
+    {
+      "iso2": "JP",
+      "iso3": "JPN",
+      "slug": "japan",
+      "name": "Japan",
+      "births": {
+        "value": 749884,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 0.57,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 0.776,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "IN",
+      "iso3": "IND",
+      "slug": "india",
+      "name": "India",
+      "births": {
+        "value": 23219489,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 17.58,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 24.022,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "US",
+      "iso3": "USA",
+      "slug": "united-states",
+      "name": "United States",
+      "births": {
+        "value": 3657476,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 2.77,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 3.784,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "KR",
+      "iso3": "KOR",
+      "slug": "south-korea",
+      "name": "South Korea",
+      "births": {
+        "value": 236394,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 0.18,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 0.245,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "CN",
+      "iso3": "CHN",
+      "slug": "china",
+      "name": "China",
+      "births": {
+        "value": 8899881,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 6.74,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 9.207,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "NG",
+      "iso3": "NGA",
+      "slug": "nigeria",
+      "name": "Nigeria",
+      "births": {
+        "value": 7509758,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 5.68,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 7.769,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "TW",
+      "iso3": "TWN",
+      "slug": "taiwan",
+      "name": "Taiwan",
+      "births": {
+        "value": 132404,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 0.1,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 0.137,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "BD",
+      "iso3": "BGD",
+      "slug": "bangladesh",
+      "name": "Bangladesh",
+      "births": {
+        "value": 3489953,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 2.64,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 3.611,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "PK",
+      "iso3": "PAK",
+      "slug": "pakistan",
+      "name": "Pakistan",
+      "births": {
+        "value": 6882058,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 5.21,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 7.12,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "ID",
+      "iso3": "IDN",
+      "slug": "indonesia",
+      "name": "Indonesia",
+      "births": {
+        "value": 4482359,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 3.39,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 4.637,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "CD",
+      "iso3": "COD",
+      "slug": "dr-congo",
+      "name": "DR Congo",
+      "births": {
+        "value": 4369683,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 3.31,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 4.521,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "ET",
+      "iso3": "ETH",
+      "slug": "ethiopia",
+      "name": "Ethiopia",
+      "births": {
+        "value": 4105685.0000000005,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 3.11,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 4.248,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "BR",
+      "iso3": "BRA",
+      "slug": "brazil",
+      "name": "Brazil",
+      "births": {
+        "value": 2601670,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.97,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 2.692,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "EG",
+      "iso3": "EGY",
+      "slug": "egypt",
+      "name": "Egypt",
+      "births": {
+        "value": 2405717,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.82,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 2.489,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "TZ",
+      "iso3": "TZA",
+      "slug": "tanzania",
+      "name": "Tanzania",
+      "births": {
+        "value": 2346391,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.78,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 2.427,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "MX",
+      "iso3": "MEX",
+      "slug": "mexico",
+      "name": "Mexico",
+      "births": {
+        "value": 2037689,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.54,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 2.108,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "PH",
+      "iso3": "PHL",
+      "slug": "philippines",
+      "name": "Philippines",
+      "births": {
+        "value": 1840477,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.39,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.904,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "UG",
+      "iso3": "UGA",
+      "slug": "uganda",
+      "name": "Uganda",
+      "births": {
+        "value": 1712750,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.3,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.772,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "SD",
+      "iso3": "SDN",
+      "slug": "sudan",
+      "name": "Sudan",
+      "births": {
+        "value": 1682049,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.27,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.74,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "KE",
+      "iso3": "KEN",
+      "slug": "kenya",
+      "name": "Kenya",
+      "births": {
+        "value": 1499998,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.14,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.552,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "AF",
+      "iso3": "AFG",
+      "slug": "afghanistan",
+      "name": "Afghanistan",
+      "births": {
+        "value": 1469029,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.11,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.52,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "VN",
+      "iso3": "VNM",
+      "slug": "vietnam",
+      "name": "Vietnam",
+      "births": {
+        "value": 1387961,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.05,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.436,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "YE",
+      "iso3": "YEM",
+      "slug": "yemen",
+      "name": "Yemen",
+      "births": {
+        "value": 1386914,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.05,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.435,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "AO",
+      "iso3": "AGO",
+      "slug": "angola",
+      "name": "Angola",
+      "births": {
+        "value": 1381370,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 1.05,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.429,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "RU",
+      "iso3": "RUS",
+      "slug": "russia",
+      "name": "Russia",
+      "births": {
+        "value": 1297207,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 0.98,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.342,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "MZ",
+      "iso3": "MOZ",
+      "slug": "mozambique",
+      "name": "Mozambique",
+      "births": {
+        "value": 1260855,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 0.95,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.304,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "ZA",
+      "iso3": "ZAF",
+      "slug": "south-africa",
+      "name": "South Africa",
+      "births": {
+        "value": 1186793,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 0.9,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.228,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "IR",
+      "iso3": "IRN",
+      "slug": "iran",
+      "name": "Iran",
+      "births": {
+        "value": 1173463,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 0.89,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.214,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "IQ",
+      "iso3": "IRQ",
+      "slug": "iraq",
+      "name": "Iraq",
+      "births": {
+        "value": 1159682,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 0.88,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.2,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    },
+    {
+      "iso2": "NE",
+      "iso3": "NER",
+      "slug": "niger",
+      "name": "Niger",
+      "births": {
+        "value": 1095892,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "worldShare": {
+        "value": 0.83,
+        "source": "un-wpp-2024",
+        "year": 2023
+      },
+      "weight": {
+        "value": 1.134,
+        "source": "un-wpp-2024",
+        "year": 2023
+      }
+    }
+  ]
+}

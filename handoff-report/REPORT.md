@@ -5,14 +5,14 @@
 | Milestone | Status | Commit | Date (Asia/Shanghai) | Summary |
 |---|---|---|---|---|
 | M0 | done | this commit | 2026-11-04 | Isolated local worktree; merged supplied packages; baseline recorded |
-| M1 | in progress | — | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
-| M2 | todo | — | — | Seven-chapter game and sound |
+| M1 | done | this commit | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
+| M2 | in progress | — | 2026-11-04 | Seven-chapter game and sound |
 | M3 | todo | — | — | Codex, passport, challenge and export |
 | M4 | todo | — | — | Cited birth data |
 | M5 | todo | — | — | Eleven locales and content |
 | M6 | todo | — | — | Advertising, accessibility, performance, final acceptance |
 
-Next: M1 — implement the allowlist static build and verify the frozen routes locally.
+Next: M2 — implement the deterministic seven-chapter game and authored zh-CN/en narrative.
 
 ## 2. Check output
 
@@ -22,13 +22,17 @@ M0: `npm run verify` failed on the untouched baseline: homepage critical assets 
 
 `node handoff/tools/check-urls-selftest.mjs`: SELFTEST PASS; compliant mock passes, all 12 injected defects caught, repo-only leakage and frozen-inventory mutations rejected.
 
+M1: build generated 85 frozen pages and 843 explicit 301s. `npm run verify` passed after migrating obsolete v1 page assertions to v2 contracts (112 tests, with the independent Clarity loader and advertising inventory tests subsequently preserved/added; local dev repeated the full checks successfully). Exact supplied redirect JSON equality is enforced by tests. `check-urls --base http://127.0.0.1:8787`: 1002 checks, PASS. Offline PASS and selftest SELFTEST PASS. JS worst 12649 bytes gzip including deferred sound; CSS 3334 bytes gzip. Browser smoke: four homepage screenshots at 390/1280 in en/zh-CN, no overflow or page exceptions.
+
+The old visual/page tests that asserted removed v1 carousels, 258 routes or paid keepsake screens were rewritten in their existing filenames for the frozen v2 requirements. Their source reference is retained in legacy-test-reference; legacy engine and payment/API tests remain.
+
 ## 3. Lighthouse and axe
 
 Not yet run. Supplied live baseline: home performance 23, LCP 7.8s, CLS 0.827, TBT 690ms; zh-CN performance 30. Final local measurements are indicative and require preview rechecking by owner.
 
 ## 4. Screenshots
 
-Pending implementation. Targets are the supplied handoff/images/key-screens/ files, at 390×844 and 1280×800 in English and Simplified Chinese.
+Initial home screenshots are available: home-390-en.png, home-1280-en.png, home-390-zh-cn.png and home-1280-zh-cn.png. Other screens pending. Targets are the supplied handoff/images/key-screens/ files, at 390×844 and 1280×800 in English and Simplified Chinese.
 
 ## 5. Open questions
 
@@ -36,6 +40,7 @@ Pending implementation. Targets are the supplied handoff/images/key-screens/ fil
 - Legacy ORDERS database issue is owner-only; preserve all current D1 configuration and vars. No infrastructure workaround or credentials access.
 - Meta-copy CSV draft rows require owner/native-language approval before launch.
 - Old v1 sources remain in repository; excluded from new dist rather than deleted.
+- At M1 only en and zh-CN body copy is authored; nine other locale bodies are explicitly marked translation-pending in source JSON. Do not claim M5 complete or launch this intermediate build.
 - Product narrative design explicitly defers daily shared lives and regional packs beyond the 30-country MVP. No fabricated live counters.
 
 ## 6. Owner launch steps

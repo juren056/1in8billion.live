@@ -9,7 +9,8 @@
     "not_found_handling": "404-page",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/api/*"
+      "/api/*",
+      "/yandex_5a1d54042883dd6c.html"
     ]
   },
   "main": "src/worker.js",

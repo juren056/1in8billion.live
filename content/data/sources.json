@@ -1,0 +1,84 @@
+{
+  "_note": "Starter for content/data/sources.json (AGENTS.md §11). Every figure in content/data/*.json must reference one of these ids and carry its own year. Re-check each URL when you fetch the data; if you cannot fetch a figure, leave the feature out (never keep a prototype number).",
+  "checked": "2026-11-04 (Asia/Shanghai): all url fields answered HTTP 200 except data.unicef.org, which blocks scripted requests (childmortality.org is used instead)",
+  "sources": [
+    {
+      "id": "un-wpp-2024",
+      "org": "UN DESA, Population Division",
+      "dataset": "World Population Prospects 2024 — Demographic Indicators, Medium variant",
+      "indicators": [
+        "Births (thousands)",
+        "TPopulation1July (thousands)",
+        "CBR (births per 1,000)",
+        "LEx (life expectancy at birth)"
+      ],
+      "year": "2023 (latest estimate year in WPP 2024)",
+      "url": "https://population.un.org/wpp/",
+      "download": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+      "license": "CC BY 3.0 IGO",
+      "cite_as": "UN DESA, World Population Prospects 2024",
+      "use_for": "birth shares (birth-country probability), births, population; the only allowed source that also covers Taiwan (as 'China, Taiwan Province of China')"
+    },
+    {
+      "id": "un-igme-2024",
+      "org": "UN Inter-agency Group for Child Mortality Estimation (UNICEF, WHO, World Bank, UN DESA)",
+      "dataset": "Child mortality estimates (under-five, infant, neonatal mortality rate)",
+      "indicators": [
+        "U5MR",
+        "IMR",
+        "NMR"
+      ],
+      "year": "latest year in the release used (state it)",
+      "url": "https://childmortality.org/",
+      "cite_as": "UN IGME (UNICEF et al.)",
+      "use_for": "child survival figures"
+    },
+    {
+      "id": "who-gho",
+      "org": "World Health Organization",
+      "dataset": "Global Health Observatory",
+      "indicators": [
+        "WHOSIS_000001 Life expectancy at birth (years)",
+        "WHOSIS_000002 Healthy life expectancy (HALE)"
+      ],
+      "year": "latest available (state it)",
+      "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/life-expectancy-at-birth-(years)",
+      "api": "https://www.who.int/data/gho/info/gho-odata-api",
+      "cite_as": "WHO Global Health Observatory",
+      "use_for": "life expectancy, health"
+    },
+    {
+      "id": "wb-wdi",
+      "org": "World Bank",
+      "dataset": "World Development Indicators",
+      "indicators": [
+        "NY.GDP.PCAP.PP.CD GDP per capita, PPP (current international $)",
+        "SI.POV.DDAY Poverty headcount ratio at $3.00 a day (2021 PPP) (% of population)",
+        "SP.URB.TOTL.IN.ZS Urban population (% of total)",
+        "SE.SEC.CMPT.LO.ZS Lower secondary completion rate",
+        "SP.DYN.IMRT.IN Infant mortality rate",
+        "SP.DYN.LE00.IN Life expectancy at birth"
+      ],
+      "year": "most recent value per country (store the year per figure)",
+      "url": "https://data.worldbank.org/",
+      "api": "https://api.worldbank.org/v2/country/{ISO3}/indicator/{CODE}?format=json&mrv=1",
+      "license": "CC BY 4.0",
+      "cite_as": "World Bank, World Development Indicators",
+      "use_for": "income, poverty, urbanisation, education; no Taiwan data"
+    },
+    {
+      "id": "ihme-gbd-2021",
+      "org": "Institute for Health Metrics and Evaluation (IHME)",
+      "dataset": "Global Burden of Disease Study 2021 (GBD Results tool)",
+      "indicators": [
+        "leading causes of death / DALYs by country"
+      ],
+      "year": "2021",
+      "url": "https://vizhub.healthdata.org/gbd-results/",
+      "about": "https://www.healthdata.org/research-analysis/gbd",
+      "license": "IHME free-of-charge non-commercial user agreement — owner must accept before use; otherwise leave GBD figures out",
+      "cite_as": "IHME, GBD 2021",
+      "use_for": "optional: causes of death/disability (leave out if the terms are not accepted)"
+    }
+  ]
+}

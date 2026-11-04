@@ -9,8 +9,5 @@ test('Clarity adds one asynchronous loader without changing GA4 globals, events 
  ctx.clarity('event','test');assert.deepEqual(JSON.parse(JSON.stringify(Array.from(ctx.clarity.q,args=>Array.from(args)))),[['event','test']]);
  assert.equal(clarityTag(''),'');assert.throws(()=>clarityTag('bad</script>'));assert.throws(()=>clarityTag('https://evil.test'));
 });
-test('all public pages contain exactly one Clarity project; private exports and family views are masked',()=>{
- for(const route of JSON.parse(fs.readFileSync('dist/routes.json'))){const html=fs.readFileSync('dist'+route+'index.html','utf8');assert.equal((html.match(/data-site-clarity/g)||[]).length,1,route);assert.equal((html.match(/z10y02dkut/g)||[]).length,1,route);assert.equal((html.match(/src="\/analytics-config.js"/g)||[]).length,1,route);assert(!html.includes('clarity("consent'));if(html.includes('id="view-life"'))for(const id of['view-life','view-end','view-tree','view-shelf','pauseModal','feedbackModal','birthCertModal'])assert.match(html,new RegExp('id="'+id+'" data-clarity-mask="true"'));if(route.endsWith('/keepsake/'))assert.match(html,/id="premiumPreview" data-clarity-mask="true"/);if(route.endsWith('/privacy/'))assert(html.includes('id="clarity-privacy"')&&html.includes('https://privacy.microsoft.com/privacystatement'));}
- for(const path of['404.html','keepsake/success/index.html','keepsake/cancel/index.html'])assert(!fs.readFileSync('dist/'+path,'utf8').includes('data-site-clarity'));
- const lifeReturn=fs.readFileSync('life-return.js','utf8');assert(!lifeReturn.includes('localCollection'));assert(!lifeReturn.includes('collection.setAttribute'));
-});
+
+import{checks}from'./v2-contract.mjs';test('v2 Clarity: all routes and private game content',checks.privacy);
