@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>此生 · 设计系统</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/app.css">
+<style>body{padding:40px 24px 80px;max-width:1100px;margin:0 auto}h1{font:700 32px var(--f-display)}h2{font:600 13px var(--f-mono);letter-spacing:.14em;color:var(--c-mut);margin:36px 0 12px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.sw div{border-radius:12px;padding:70px 12px 10px;font:500 12px/1.4 var(--f-mono);border:1px solid var(--c-line)}
+.ty p{margin:6px 0;display:flex;gap:16px;align-items:baseline}.ty small{font:500 11px var(--f-mono);color:var(--c-mut);width:170px;flex:none}
+.sp{display:flex;gap:10px;align-items:flex-end}.sp i{display:block;background:var(--c-choice);opacity:.8}.sp span{font:11px var(--f-mono);color:var(--c-mut);display:block;margin-top:4px}
+.mo{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.mo div{padding:12px;border-radius:12px;background:var(--c-surface);font:12px/1.5 var(--f-mono)}.mo b{display:block;font:600 14px var(--f-body);margin-bottom:4px}
+.track{height:4px;background:#ffffff14;border-radius:2px;margin-top:10px;position:relative}.track i{position:absolute;left:0;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--c-choice);animation:mv 2s infinite alternate}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--c-line);text-align:left;vertical-align:top}th{color:var(--c-mut);font:500 11px var(--f-mono);letter-spacing:.1em}
+</style></head><body>
+<p class="kicker">1in8billion.live · 「此生」A+C 混合定稿 · v3</p><h1>设计系统 · 一套令牌，五个屏幕</h1>
+<h2>颜色 · 底色与纸面</h2><div class="sw">
+<div style="background:var(--c-space)">space #04060D<br>太空底</div><div style="background:var(--c-ink)">ink #0A1020<br>面板</div><div style="background:#ffffff0b">surface 白 4%<br>玻璃面</div><div style="background:var(--c-text);color:#000">text #F2EEE6</div><div style="background:var(--c-mut);color:#000">mut #9AA3B5</div>
+<div style="background:var(--c-paper);color:#000">paper #F4EADA<br>卡片 / 护照</div><div style="background:var(--c-paper-ink)">paper-ink #1B1715</div></div>
+<h2>颜色 · 三色因果（全站语义固定，不做装饰用途）</h2><div class="sw">
+<div style="background:var(--c-origin);color:#000">origin #3CC8B0<br>出身</div><div style="background:var(--c-luck);color:#000">luck #9B8CFF<br>运气</div><div style="background:var(--c-choice);color:#000">choice #F4B942<br>选择 / 主按钮</div><div style="background:var(--c-ritual)">ritual #E2532F<br>关键抉择 / 海报</div><div style="background:var(--c-stamp)">stamp #C8442F<br>邮戳</div><div style="background:var(--c-wax)">wax #9C1E24<br>火漆</div></div>
+<h2>字体</h2><div class="ty">
+<p><small>display · Noto Serif SC 700</small><span style="font:700 40px var(--f-display)">媒人来了</span></p>
+<p><small>latin · Instrument Serif</small><span style="font:400 48px var(--f-latin)">Nusrat Jahan 63</span></p>
+<p><small>bengali · Noto Serif Bengali</small><span lang="bn" style="font:400 28px var(--f-bn)">নুসরাত জাহান</span></p>
+<p><small>body · Inter / Noto Sans SC</small><span style="font-size:16px">邻村的媒人坐在门口喝茶。母亲一遍遍擦同一个碗。</span></p>
+<p><small>mono · DM Mono</small><span style="font:500 12px var(--f-mono);letter-spacing:.12em">22.82°N 89.55°E · 数据 · UNICEF</span></p>
+<p><small>字号阶梯</small><span style="font-family:var(--f-mono);font-size:12px">12 · 14 · 16 · 20 · 28 · 40 · 64 · 120（正文最小 12）</span></p></div>
+<h2>间距 · 4 点网格 · 圆角 · 触控</h2><div class="sp">
+<div><i style="width:4px;height:4px"></i><span>4</span></div><div><i style="width:8px;height:8px"></i><span>8</span></div><div><i style="width:12px;height:12px"></i><span>12</span></div><div><i style="width:16px;height:16px"></i><span>16</span></div><div><i style="width:20px;height:20px"></i><span>20</span></div><div><i style="width:24px;height:24px"></i><span>24</span></div><div><i style="width:32px;height:32px"></i><span>32</span></div><div><i style="width:48px;height:48px"></i><span>48</span></div><div><i style="width:64px;height:64px"></i><span>64</span></div>
+<div style="margin-left:30px"><i style="width:60px;height:48px;border-radius:10px"></i><span>r-s 10</span></div><div><i style="width:60px;height:48px;border-radius:16px"></i><span>r-m 16</span></div><div><i style="width:60px;height:48px;border-radius:24px"></i><span>r-l 24</span></div><div><i style="width:90px;height:48px;border-radius:999px"></i><span>tap-min 48</span></div></div>
+<h2>动效曲线与时长</h2><div class="mo">
+<div><b>ease-out</b>cubic-bezier(.16,1,.3,1)<br>进入、揭晓、文字<div class="track"><i style="animation-timing-function:cubic-bezier(.16,1,.3,1)"></i></div></div>
+<div><b>ease-inout</b>cubic-bezier(.65,0,.35,1)<br>镜头推进、屏幕切换<div class="track"><i style="animation-timing-function:cubic-bezier(.65,0,.35,1)"></i></div></div>
+<div><b>ease-spring</b>cubic-bezier(.34,1.56,.64,1)<br>卡片回弹、印章、城市滚轮<div class="track"><i style="animation-timing-function:cubic-bezier(.34,1.56,.64,1)"></i></div></div>
+<div><b>ease-in</b>cubic-bezier(.55,0,1,.45)<br>卡片飞出<div class="track"><i style="animation-timing-function:cubic-bezier(.55,0,1,.45)"></i></div></div>
+<div><b>时长</b>micro 120 · short 240 · med 480 · long 900 · ritual 1600 ms<br>hold 650 ms（关键长按）</div>
+<div><b>柔和模式</b>short→1ms · med→160 · long→240 · ritual→300；无闪光、无震动、无星点闪烁</div></div>
+<style>@keyframes mv{to{left:calc(100% - 12px)}}</style>
+<h2>声音提示（WebAudio 合成，0 个音频文件，柔和模式静音）</h2>
+<table><tr><th>提示</th><th>合成</th><th>只在这里出现</th></tr>
+<tr><td>tick</td><td>1800 Hz 正弦 30 ms</td><td>城市滚轮、Tab 切换</td></tr><tr><td>whoosh</td><td>低通噪声 0.9 s</td><td>太空→摇篮推进开始</td></tr>
+<tr><td>heartbeat</td><td>55/48 Hz 双击</td><td>出生瞬间、关键长按按下</td></tr><tr><td>flip</td><td>高通噪声 80 ms</td><td>命运牌翻开、滑卡</td></tr>
+<tr><td>chime</td><td>660/880/1320 Hz 琶音</td><td>关键抉择确认</td></tr><tr><td>echo</td><td>520+780 Hz 长尾</td><td>过去的选择产生回响</td></tr>
+<tr><td>river</td><td>220→330 Hz 滑音</td><td>河流延伸一段</td></tr><tr><td>star</td><td>1.2–1.8 kHz 随机</td><td>结局星座点亮</td></tr><tr><td>stamp</td><td>低频噪声 + 90 Hz</td><td>护照盖章</td></tr></table>
+<h2>组件</h2><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<button class="cta" style="width:240px">开 始 此 生</button><button class="ghost">跳过动画</button><span class="pill" style="display:inline-flex;align-items:center">柔和</span>
+<span class="tag o">出身</span><span class="tag l">运气</span><span class="tag c">选择</span><span class="sample">示意数据</span>
+<div style="background:var(--c-paper);padding:10px;border-radius:12px;display:flex;gap:10px"><div class="stamp round o" style="width:84px;--rot:-6deg"><b>9</b><span>蹚水上学</span><small>SCHOOL</small></div><div class="stamp rect c" style="width:84px;--rot:4deg"><b>24</b><span>开裁缝铺</span><small>ASHULIA</small></div></div></div>
+<div class="cause big" style="padding:20px 0 0;max-width:420px"><div class="cause-bar"><i class="o" style="width:41%"></i><i class="l" style="width:22%"></i><i class="c" style="width:37%"></i></div><div class="cause-lg"><span class="t-o">出身 41%</span><span class="t-l">运气 22%</span><span class="t-c">选择 37%</span></div></div>
+</body></html>

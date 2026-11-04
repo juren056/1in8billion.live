@@ -1,0 +1,262 @@
+{
+ "version": "final-2026-11-04",
+ "status": "frozen — changes require the owner's (黄总) written sign-off; see docs/SEO-LAYOUT-FINAL.md",
+ "origin": "https://1in8billion.live",
+ "languages": [
+  {
+   "prefix": "",
+   "hreflang": "en",
+   "ogLocale": "en_US",
+   "sitemap": "/sitemap-en.xml"
+  },
+  {
+   "prefix": "zh-cn",
+   "hreflang": "zh-CN",
+   "ogLocale": "zh_CN",
+   "sitemap": "/sitemap-zh-cn.xml"
+  },
+  {
+   "prefix": "zh-tw",
+   "hreflang": "zh-TW",
+   "ogLocale": "zh_TW",
+   "sitemap": "/sitemap-zh-tw.xml"
+  },
+  {
+   "prefix": "ja",
+   "hreflang": "ja",
+   "ogLocale": "ja_JP",
+   "sitemap": "/sitemap-ja.xml"
+  },
+  {
+   "prefix": "ko",
+   "hreflang": "ko",
+   "ogLocale": "ko_KR",
+   "sitemap": "/sitemap-ko.xml"
+  },
+  {
+   "prefix": "es",
+   "hreflang": "es",
+   "ogLocale": "es_ES",
+   "sitemap": "/sitemap-es.xml"
+  },
+  {
+   "prefix": "pt-br",
+   "hreflang": "pt-BR",
+   "ogLocale": "pt_BR",
+   "sitemap": "/sitemap-pt-br.xml"
+  },
+  {
+   "prefix": "fr",
+   "hreflang": "fr",
+   "ogLocale": "fr_FR",
+   "sitemap": "/sitemap-fr.xml"
+  },
+  {
+   "prefix": "de",
+   "hreflang": "de",
+   "ogLocale": "de_DE",
+   "sitemap": "/sitemap-de.xml"
+  },
+  {
+   "prefix": "ru",
+   "hreflang": "ru",
+   "ogLocale": "ru_RU",
+   "sitemap": "/sitemap-ru.xml"
+  },
+  {
+   "prefix": "th",
+   "hreflang": "th",
+   "ogLocale": "th_TH",
+   "sitemap": "/sitemap-th.xml"
+  }
+ ],
+ "corePageTypes": [
+  "home",
+  "play",
+  "codex",
+  "passport",
+  "about",
+  "privacy",
+  "terms"
+ ],
+ "frozenPages": [
+  "/",
+  "/about/",
+  "/alternatives/1in8b/",
+  "/codex/",
+  "/de/",
+  "/de/about/",
+  "/de/alternatives/1in8b/",
+  "/de/codex/",
+  "/de/passport/",
+  "/de/play/",
+  "/de/privacy/",
+  "/de/terms/",
+  "/es/",
+  "/es/about/",
+  "/es/alternatives/1in8b/",
+  "/es/codex/",
+  "/es/passport/",
+  "/es/play/",
+  "/es/privacy/",
+  "/es/terms/",
+  "/fr/",
+  "/fr/about/",
+  "/fr/alternatives/1in8b/",
+  "/fr/codex/",
+  "/fr/passport/",
+  "/fr/play/",
+  "/fr/privacy/",
+  "/fr/terms/",
+  "/ja/",
+  "/ja/about/",
+  "/ja/alternatives/",
+  "/ja/codex/",
+  "/ja/passport/",
+  "/ja/play/",
+  "/ja/privacy/",
+  "/ja/terms/",
+  "/ko/",
+  "/ko/about/",
+  "/ko/codex/",
+  "/ko/passport/",
+  "/ko/play/",
+  "/ko/privacy/",
+  "/ko/terms/",
+  "/passport/",
+  "/play/",
+  "/privacy/",
+  "/pt-br/",
+  "/pt-br/about/",
+  "/pt-br/alternatives/1in8b/",
+  "/pt-br/codex/",
+  "/pt-br/passport/",
+  "/pt-br/play/",
+  "/pt-br/privacy/",
+  "/pt-br/terms/",
+  "/ru/",
+  "/ru/about/",
+  "/ru/alternatives/1in8b/",
+  "/ru/codex/",
+  "/ru/passport/",
+  "/ru/play/",
+  "/ru/privacy/",
+  "/ru/terms/",
+  "/terms/",
+  "/th/",
+  "/th/about/",
+  "/th/codex/",
+  "/th/passport/",
+  "/th/play/",
+  "/th/privacy/",
+  "/th/terms/",
+  "/zh-cn/",
+  "/zh-cn/about/",
+  "/zh-cn/alternatives/1in8b/",
+  "/zh-cn/codex/",
+  "/zh-cn/passport/",
+  "/zh-cn/play/",
+  "/zh-cn/privacy/",
+  "/zh-cn/terms/",
+  "/zh-tw/",
+  "/zh-tw/about/",
+  "/zh-tw/codex/",
+  "/zh-tw/passport/",
+  "/zh-tw/play/",
+  "/zh-tw/privacy/",
+  "/zh-tw/terms/"
+ ],
+ "frozenPagesSha256": "7b95a1e6d0c670d3658a7d09912e2a12e0a71b792a067c288b2dea4ecdcaf93b",
+ "reservedPatterns": [
+  {
+   "type": "country",
+   "regex": "^(?:/(?:zh-cn|zh-tw|ja|ko|es|pt-br|fr|de|ru|th))?/countries/(?<slug>[a-z0-9]+(?:-[a-z0-9]+)*)/$",
+   "slugSource": "seo/country-slugs.csv"
+  },
+  {
+   "type": "country-hub",
+   "regex": "^(?:/(?:zh-cn|zh-tw|ja|ko|es|pt-br|fr|de|ru|th))?/countries/$"
+  },
+  {
+   "type": "compare",
+   "regex": "^(?:/(?:zh-cn|zh-tw|ja|ko|es|pt-br|fr|de|ru|th))?/compare/(?<a>[a-z0-9]+(?:-[a-z0-9]+)*)-vs-(?<b>[a-z0-9]+(?:-[a-z0-9]+)*)/$",
+   "slugSource": "seo/country-slugs.csv (a ≠ b; the first published order is permanent, the reverse order is never a page)"
+  },
+  {
+   "type": "compare-hub",
+   "regex": "^(?:/(?:zh-cn|zh-tw|ja|ko|es|pt-br|fr|de|ru|th))?/compare/$"
+  },
+  {
+   "type": "guide",
+   "regex": "^(?:/(?:zh-cn|zh-tw|ja|ko|es|pt-br|fr|de|ru|th))?/guides/(?<slug>[a-z0-9]+(?:-[a-z0-9]+)*)/$",
+   "slugRule": "English, lowercase ASCII, ≤ 60 chars, same slug in every language"
+  },
+  {
+   "type": "guide-hub",
+   "regex": "^(?:/(?:zh-cn|zh-tw|ja|ko|es|pt-br|fr|de|ru|th))?/guides/$"
+  },
+  {
+   "type": "alternatives",
+   "regex": "^(?:/(?:zh-cn|zh-tw|ja|ko|es|pt-br|fr|de|ru|th))?/alternatives/(?<slug>[a-z0-9]+(?:-[a-z0-9]+)*)/$",
+   "slugRule": "the compared site, e.g. 1in8b; same slug in every language; not under /ja/ for 1in8b (see exceptions)"
+  }
+ ],
+ "exceptions": {
+  "/ja/alternatives/": "legacy ja URL of the 1in8b comparison; stays forever; it is the ja member of the alternatives/1in8b cluster"
+ },
+ "forbiddenPaths": [
+  "/en/",
+  "/ja/alternatives/1in8b/",
+  "/alternatives/",
+  "/zh-cn/alternatives/",
+  "/es/alternatives/",
+  "/pt-br/alternatives/",
+  "/fr/alternatives/",
+  "/de/alternatives/",
+  "/ru/alternatives/",
+  "/ko/alternatives/",
+  "/zh-tw/alternatives/",
+  "/th/alternatives/"
+ ],
+ "fixedFiles": [
+  "/robots.txt",
+  "/sitemap.xml",
+  "/sitemap-en.xml",
+  "/sitemap-zh-cn.xml",
+  "/sitemap-zh-tw.xml",
+  "/sitemap-ja.xml",
+  "/sitemap-ko.xml",
+  "/sitemap-es.xml",
+  "/sitemap-pt-br.xml",
+  "/sitemap-fr.xml",
+  "/sitemap-de.xml",
+  "/sitemap-ru.xml",
+  "/sitemap-th.xml",
+  "/ads.txt",
+  "/llms.txt",
+  "/yandex_5a1d54042883dd6c.html",
+  "/favicon.ico",
+  "/manifest.json",
+  "/sw.js",
+  "/release.json",
+  "/data/countries.json",
+  "/LICENSE",
+  "/analytics-config.js",
+  "/routes.json"
+ ],
+ "fixedFilePatterns": [
+  "^/public-assets/[a-z0-9.-]+$",
+  "^/assets/[A-Za-z0-9._-]+$",
+  "^/[0-9a-f]{32}\\.txt$",
+  "^/api/.*$"
+ ],
+ "queryParams": {
+  "/play/": [
+   "country",
+   "seed"
+  ],
+  "/": [
+   "edu"
+  ]
+ }
+}

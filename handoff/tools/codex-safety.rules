@@ -1,0 +1,70 @@
+# Optional Codex rules for 黄总's computer (defence in depth for AGENTS.md §0.3).
+# Copy this file to ~/.codex/rules/1in8billion-safety.rules (Windows: %USERPROFILE%\.codex\rules\), then restart Codex.
+# Test: codex execpolicy check --pretty --rules ~/.codex/rules/1in8billion-safety.rules -- git push origin rewrite/v2
+# Rules only apply to commands Codex asks to run outside the sandbox (network, .git writes); AGENTS.md forbids these commands anyway.
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "forbidden",
+    justification = "Codex never pushes (AGENTS.md §0.2). The owner runs git push himself after reading handoff-report/REPORT.md.",
+    match = ["git push", "git push -u origin rewrite/v2"],
+)
+
+prefix_rule(
+    pattern = ["git", "remote", ["add", "set-url", "remove", "rm", "rename"]],
+    decision = "forbidden",
+    justification = "Do not change remotes (AGENTS.md §0.2).",
+    match = ["git remote add x https://example.com/x.git", "git remote set-url origin x"],
+    not_match = ["git remote -v"],
+)
+
+prefix_rule(
+    pattern = ["gh"],
+    decision = "forbidden",
+    justification = "No gh commands; the owner opens the draft PR with the text from handoff-report/REPORT.md (AGENTS.md §0.3).",
+    match = ["gh pr create", "gh api repos/x/y"],
+)
+
+prefix_rule(
+    pattern = ["wrangler", ["deploy", "publish", "rollback", "secret", "login", "logout", "versions", "deployments", "kv", "r2", "delete"]],
+    decision = "forbidden",
+    justification = "Only the local npx wrangler dev is allowed; the preview upload is an owner step (AGENTS.md §0.3).",
+    match = ["wrangler deploy", "wrangler versions upload --preview-alias rewrite-v2", "wrangler login"],
+    not_match = ["wrangler dev"],
+)
+
+prefix_rule(
+    pattern = ["npx", "wrangler", ["deploy", "publish", "rollback", "secret", "login", "logout", "versions", "deployments", "kv", "r2", "delete"]],
+    decision = "forbidden",
+    justification = "Only the local npx wrangler dev is allowed; the preview upload is an owner step (AGENTS.md §0.3).",
+    match = ["npx wrangler deploy", "npx wrangler versions upload --preview-alias rewrite-v2", "npx wrangler versions deploy", "npx wrangler secret put X"],
+    not_match = ["npx wrangler dev --ip 127.0.0.1 --port 8787"],
+)
+
+prefix_rule(
+    pattern = ["wrangler", "d1"],
+    decision = "prompt",
+    justification = "Only 'wrangler d1 ... --local' is allowed. Reject anything without --local (AGENTS.md §0.3).",
+    match = ["wrangler d1 migrations apply ORDERS --local"],
+)
+
+prefix_rule(
+    pattern = ["npx", "wrangler", "d1"],
+    decision = "prompt",
+    justification = "Only 'wrangler d1 ... --local' is allowed. Reject anything without --local (AGENTS.md §0.3).",
+    match = ["npx wrangler d1 migrations apply ORDERS --local"],
+)
+
+prefix_rule(
+    pattern = ["npx", "wrangler", "dev", "--remote"],
+    decision = "forbidden",
+    justification = "wrangler dev must stay local (AGENTS.md §0.3).",
+    match = ["npx wrangler dev --remote"],
+)
+
+prefix_rule(
+    pattern = ["stripe"],
+    decision = "forbidden",
+    justification = "No Stripe CLI (AGENTS.md §0.3).",
+    match = ["stripe listen"],
+)

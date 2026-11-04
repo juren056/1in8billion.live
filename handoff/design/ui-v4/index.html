@@ -1,0 +1,146 @@
+<!doctype html><html lang="zh-Hans" data-soft="0"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04060D">
+<title>此生 · 1in8billion.live（v4 小说感与复玩原型）</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/app.css">
+</head><body>
+<a class="skip" href="#main">跳到主要内容</a>
+<canvas id="globe" class="globe" aria-hidden="true"></canvas>
+<div class="crib" id="crib" aria-hidden="true"><div></div></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<header class="bar" id="bar">
+  <button class="brand" data-go="home" aria-label="回到首页">此生</button>
+  <div class="bar-r">
+    <span class="age-chip" id="ageChip" hidden></span>
+    <button class="pill" data-go="passport" id="toPassport" aria-label="打开护照夹">护照夹 <b id="ppCount">2</b></button>
+    <a class="pill pill-a" href="codex.html" id="toCodex" aria-label="打开结局图鉴">图鉴</a>
+    <button class="pill" id="softBtn" aria-pressed="false" aria-label="柔和模式：减少动效、静音、弱化刺激内容">柔和</button>
+    <button class="pill" id="sndBtn" aria-pressed="true" aria-label="声音开关">声音</button>
+  </div>
+</header>
+
+<main id="main">
+<!-- 1 首页 -->
+<section class="screen" id="s-home" data-screen="home" aria-label="首页">
+  <div class="home-hero">
+    <p class="kicker">8,000,000,000 个光点 · 其中一个马上是你</p>
+    <p class="lead">此刻，你会出生在</p>
+    <div class="slot" aria-live="off"><div class="slot-in" id="slot"></div></div>
+    <p class="meta"><span>每秒约 <b>4.2</b> 人出生</span><span>你打开页面后 <b id="bornN">0</b> 个人生已经开始</span><span class="sample">示意数据</span></p>
+  </div>
+  <div class="dock home-dock">
+    <button class="cta" id="startBtn">开 始 此 生</button>
+    <button class="daily" id="dailyBtn"><span class="daily-k">今日同命</span><span class="daily-t">同一个开局 · <b>12,408</b> 人已活过</span><span class="daily-go" aria-hidden="true">→</span></button>
+    <div class="mode" role="radiogroup" aria-label="模式"><button role="radio" aria-checked="true" data-mode="full">完整 · 约 30 分钟 · 七章</button><button role="radio" aria-checked="false" data-mode="quick">速览 · 3 分钟</button></div>
+  </div>
+</section>
+
+<!-- 2 出生揭晓 -->
+<section class="screen" id="s-birth" data-screen="birth" aria-label="出生揭晓">
+  <div class="alt" id="alt"><span class="alt-l">离地高度</span><span class="alt-v" id="altV">400,000 km</span>
+    <div class="rail" id="rail"><span>太空</span><span>国家</span><span>村庄</span><span>摇篮</span></div></div>
+  <div class="coord" id="coord">22.82°N 89.55°E · 库尔纳</div>
+  <div class="fate-deck" id="fateDeck" aria-label="三张命运牌"></div>
+  <div class="birth-name" id="birthName">
+    <p class="where" id="bWhere">孟加拉 · 库尔纳 · 雨季末 · 06:41</p>
+    <h1 class="nm" id="nm" aria-label="Nusrat Jahan"></h1>
+    <p class="native" id="bNative"><span lang="bn">নুসরাত জাহান</span> · 努斯拉特·贾汉 · 女孩 <span class="sample">示意数据</span></p>
+  </div>
+  <div class="dock birth-dock" id="birthDock">
+    <button class="cta" id="liveBtn">展 开 此 生</button>
+    <button class="ghost" id="skipBtn">跳过动画</button>
+  </div>
+</section>
+
+<!-- 2b 人生愿望 -->
+<section class="screen" id="s-wish" data-screen="wish" aria-label="选择人生愿望">
+  <div class="wish-wrap">
+    <p class="kicker">出生之前，你只能许一个愿</p>
+    <h2 class="wish-h">这一生，你最想要什么？</h2>
+    <p class="wish-sub">愿望不会改变你出生在哪里。它只决定故事最后怎样给你打分，以及哪些人会更在意你的选择。</p>
+    <div class="wishes" id="wishes" role="radiogroup" aria-label="三个人生愿望"></div>
+    <p class="wish-note">隐藏愿望会在图鉴里留下剪影 · 示意数据</p>
+  </div>
+  <div class="dock wish-dock"><button class="cta" id="wishBtn" disabled>就 这 样 活</button></div>
+</section>
+
+<!-- 3 人生进行中 -->
+<section class="screen" id="s-play" data-screen="play" aria-label="人生进行中">
+  <div class="cause" id="cause" role="img" aria-label="三色因果条">
+    <div class="cause-bar"><i class="o"></i><i class="l"></i><i class="c"></i></div>
+    <div class="cause-lg"><span class="t-o">出身 <b id="cO">0</b>%</span><span class="t-l">运气 <b id="cL">0</b>%</span><span class="t-c">选择 <b id="cC">0</b>%</span></div>
+  </div>
+  <div class="river" aria-hidden="true"><svg id="river" viewBox="0 0 100 1000" preserveAspectRatio="none"></svg></div>
+    <div class="chapline"><span id="chapK">第 1 章 · 婴幼</span><span id="chapDots" class="dots" aria-label="七章进度"></span></div>
+  <div class="panel" id="panel">
+    <div class="tabpane" id="tp-story" role="tabpanel" aria-label="故事">
+      <div class="stage"><div class="stack" id="stack"></div></div>
+      <div class="reader" id="reader" hidden></div>
+      <div class="thumbs" id="thumbs" role="group" aria-label="选择"></div>
+      <p class="hint" id="hint">左右滑卡，或用下方三个按钮 · 键盘 ← ↑ →</p>
+    </div>
+    <div class="tabpane" id="tp-people" role="tabpanel" aria-label="人物" hidden></div>
+    <div class="tabpane" id="tp-mem" role="tabpanel" aria-label="记忆" hidden></div>
+    <div class="tabpane" id="tp-data" role="tabpanel" aria-label="数据" hidden></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="人生面板">
+    <button role="tab" aria-selected="true" data-tab="story">故事</button>
+    <button role="tab" aria-selected="false" data-tab="people">人物</button>
+    <button role="tab" aria-selected="false" data-tab="mem">记忆</button>
+    <button role="tab" aria-selected="false" data-tab="data">数据</button>
+  </nav>
+</section>
+
+<!-- 4 结局 -->
+<section class="screen" id="s-ending" data-screen="ending" aria-label="结局与分享卡">
+  <div class="end-wrap">
+    <div class="poster-col">
+      <p class="kicker center" id="endK">63 颗星 · 每一年一颗</p>
+      <div class="poster" id="poster"><canvas id="posterCv" aria-label="由这一生生成的海报"></canvas></div>
+      <div class="fmt" role="group" aria-label="分享格式"><button class="on">9:16 故事</button><button>1:1 方图</button><button>直播结尾画面</button></div>
+    </div>
+    <div class="end-txt">
+      <p class="kicker">一生 63 年 · 2026–2089 · 示意数据</p>
+      <h2 class="end-h">Nusrat Jahan<br>在孟加拉活了 63 年</h2>
+      <p class="epi" id="epi">“我没有选出生的河，但我选了自己去哪片海。”</p>
+      <div class="wishr" id="wishR"></div>
+      <div class="unlock">
+        <div class="ending-code" id="endCode"></div>
+        <div class="thread" id="threadCard"></div>
+      </div>
+      <div class="whatif"><button class="wi-btn" id="whatIfBtn"><span class="wi-k">如果当时</span><span class="wi-t">回到 14 岁那个晚上</span><span class="wi-d" id="wiD">上一次：请外婆说情</span></button></div>
+      <div class="nextlife"><p class="ch-k">下一生</p><div id="nextLives"></div></div>
+      <div class="cause big"><div class="cause-bar"><i class="o" style="width:41%"></i><i class="l" style="width:22%"></i><i class="c" style="width:37%"></i></div>
+        <div class="cause-lg"><span class="t-o">出身 41%</span><span class="t-l">运气 22%</span><span class="t-c">选择 37%</span></div></div>
+      <ul class="end-stats" id="endStats"></ul>
+      <div class="challenge"><p class="ch-k">同命挑战链接</p><p class="ch-u"><span id="chUrl">1in8billion.live/s/K7Q2</span><button class="mini" id="copyBtn">复制</button></p>
+        <p class="ch-d">朋友会从同一个出生地、同一个家庭开始，活完后两张海报并排对比。</p></div>
+    </div>
+  </div>
+  <div class="dock end-dock">
+    <button class="cta" id="shareBtn">保存并分享海报</button>
+    <button class="ghost" id="toPP">收进护照夹 →</button>
+  </div>
+</section>
+
+<!-- 5 护照夹 -->
+<section class="screen" id="s-passport" data-screen="passport" aria-label="护照夹">
+  <div class="pp-head"><p class="kicker">我的护照夹 · 每一生一页</p><h2 class="pp-h">3 本护照 · <span id="ppStamps">0</span> 枚章 · 3 个国家</h2>
+    <div class="pp-prog"><span>集章进度 · 南亚 1/8 · 西非 1/16 · 东亚 1/5</span><span class="sample">示意数据</span></div>
+    <a class="pp-codex" href="codex.html">结局图鉴 · 孟加拉 1/12 · 172 国中读过 3 国 →</a></div>
+  <div class="pp-shelf" id="shelf"></div>
+  <div class="dock pp-dock"><button class="cta" id="againBtn">再活一次</button><button class="ghost" id="ppChallenge">发起同命挑战</button></div>
+</section>
+</main>
+
+<div class="ov title-card" id="titleCard" aria-live="polite" hidden>
+  <p class="tc-k" id="tcK">第 三 章</p><h2 class="tc-t" id="tcT"></h2><p class="tc-s" id="tcS"></p><p class="tc-e" id="tcE"></p>
+  <p class="tc-tap">轻触继续</p>
+</div>
+<div class="ov hook" id="hookScr" hidden>
+  <div class="hk-in"><p class="hk-k" id="hkK">第二章 完</p><p class="hk-t" id="hkT"></p><p class="hk-type" id="hkType"></p></div>
+  <div class="dock hk-dock"><button class="cta" id="hkNext">下一章</button><button class="ghost" id="hkSave">今晚先读到这里 · 存档</button></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/sound.js"></script><script src="js/life.js"></script><script src="js/novel.js"></script><script src="js/globe.js"></script><script src="js/app.js"></script>
+</body></html>

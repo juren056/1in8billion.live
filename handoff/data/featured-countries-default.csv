@@ -1,0 +1,31 @@
+﻿iso2,iso3,slug,name_en,wpp_location,wpp_loc_id,world_rank_births_2023,births_2023_thousands,share_of_world_births_pct,weight_within_30_pct,why_included
+JP,JPN,japan,Japan,Japan,392,39,749.884,0.57,0.776,required: legacy ?country= slug
+IN,IND,india,India,India,356,1,23219.489,17.58,24.022,required: legacy ?country= slug
+US,USA,united-states,United States,United States of America,840,8,3657.476,2.77,3.784,required: legacy ?country= slug
+KR,KOR,south-korea,South Korea,Republic of Korea,410,81,236.394,0.18,0.245,required: legacy ?country= slug
+CN,CHN,china,China,China,156,2,8899.881,6.74,9.207,required: legacy ?country= slug
+NG,NGA,nigeria,Nigeria,Nigeria,566,3,7509.758,5.68,7.769,required: legacy ?country= slug
+TW,TWN,taiwan,Taiwan,"China, Taiwan Province of China",158,99,132.404,0.10,0.137,required: legacy ?country= slug
+BD,BGD,bangladesh,Bangladesh,Bangladesh,50,9,3489.953,2.64,3.611,prototype sample country
+PK,PAK,pakistan,Pakistan,Pakistan,586,4,6882.058,5.21,7.120,"most births (UN WPP 2024, 2023)"
+ID,IDN,indonesia,Indonesia,Indonesia,360,5,4482.359,3.39,4.637,"most births (UN WPP 2024, 2023)"
+CD,COD,dr-congo,DR Congo,Democratic Republic of the Congo,180,6,4369.683,3.31,4.521,"most births (UN WPP 2024, 2023)"
+ET,ETH,ethiopia,Ethiopia,Ethiopia,231,7,4105.685,3.11,4.248,"most births (UN WPP 2024, 2023)"
+BR,BRA,brazil,Brazil,Brazil,76,10,2601.67,1.97,2.692,"most births (UN WPP 2024, 2023)"
+EG,EGY,egypt,Egypt,Egypt,818,11,2405.717,1.82,2.489,"most births (UN WPP 2024, 2023)"
+TZ,TZA,tanzania,Tanzania,United Republic of Tanzania,834,12,2346.391,1.78,2.427,"most births (UN WPP 2024, 2023)"
+MX,MEX,mexico,Mexico,Mexico,484,13,2037.689,1.54,2.108,"most births (UN WPP 2024, 2023)"
+PH,PHL,philippines,Philippines,Philippines,608,14,1840.477,1.39,1.904,"most births (UN WPP 2024, 2023)"
+UG,UGA,uganda,Uganda,Uganda,800,15,1712.75,1.30,1.772,"most births (UN WPP 2024, 2023)"
+SD,SDN,sudan,Sudan,Sudan,729,16,1682.049,1.27,1.740,"most births (UN WPP 2024, 2023)"
+KE,KEN,kenya,Kenya,Kenya,404,17,1499.998,1.14,1.552,"most births (UN WPP 2024, 2023)"
+AF,AFG,afghanistan,Afghanistan,Afghanistan,4,18,1469.029,1.11,1.520,"most births (UN WPP 2024, 2023)"
+VN,VNM,vietnam,Vietnam,Viet Nam,704,19,1387.961,1.05,1.436,"most births (UN WPP 2024, 2023)"
+YE,YEM,yemen,Yemen,Yemen,887,20,1386.914,1.05,1.435,"most births (UN WPP 2024, 2023)"
+AO,AGO,angola,Angola,Angola,24,21,1381.37,1.05,1.429,"most births (UN WPP 2024, 2023)"
+RU,RUS,russia,Russia,Russian Federation,643,22,1297.207,0.98,1.342,"most births (UN WPP 2024, 2023)"
+MZ,MOZ,mozambique,Mozambique,Mozambique,508,23,1260.855,0.95,1.304,"most births (UN WPP 2024, 2023)"
+ZA,ZAF,south-africa,South Africa,South Africa,710,24,1186.793,0.90,1.228,"most births (UN WPP 2024, 2023)"
+IR,IRN,iran,Iran,Iran (Islamic Republic of),364,25,1173.463,0.89,1.214,"most births (UN WPP 2024, 2023)"
+IQ,IRQ,iraq,Iraq,Iraq,368,26,1159.682,0.88,1.200,"most births (UN WPP 2024, 2023)"
+NE,NER,niger,Niger,Niger,562,27,1095.892,0.83,1.134,"most births (UN WPP 2024, 2023)"

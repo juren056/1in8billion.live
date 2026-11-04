@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>此生 · 声音引擎 v2 试听台</title>
+<style>
+:root{--c-space:#04060D;--c-ink:#0A1020;--c-line:#ffffff1a;--c-text:#F2EEE6;--c-mut:#9AA3B5;--c-origin:#3CC8B0;--c-luck:#9B8CFF;--c-choice:#F4B942;--c-ritual:#E2532F;--c-stamp:#C8442F}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#0E1630,var(--c-space));color:var(--c-text);font:15px/1.55 Inter,"Noto Sans CJK SC",system-ui,sans-serif;min-height:100vh}
+main{max-width:980px;margin:0 auto;padding:28px 16px 80px}h1{font:700 28px/1.2 "Noto Serif CJK SC",serif;margin:0 0 4px}h2{font:600 16px "Noto Serif CJK SC",serif;color:var(--c-choice);letter-spacing:.2em;margin:28px 0 10px}
+p.k{color:var(--c-mut);font:12px "DM Mono",monospace;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+button{font:inherit;color:inherit;background:var(--c-ink);border:1px solid var(--c-line);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;min-height:48px;transition:border-color .2s,transform .12s}
+button:hover{border-color:#ffffff40}button:active{transform:scale(.98)}button b{display:block;font-weight:600}button small{color:var(--c-mut);font-size:12px}
+button.on{border-color:var(--c-choice);box-shadow:0 0 0 1px var(--c-choice) inset}.cta{background:var(--c-choice);color:#1A1204;border:0;font:700 16px "Noto Serif CJK SC",serif;letter-spacing:.3em;border-radius:999px;padding:14px 28px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#ffffff08;border:1px solid var(--c-line);border-radius:16px;padding:14px}
+label{display:flex;gap:8px;align-items:center;color:var(--c-mut);font-size:13px}input[type=range]{accent-color:var(--c-choice);width:140px}
+.o{border-left:3px solid var(--c-origin)}.l{border-left:3px solid var(--c-luck)}.c{border-left:3px solid var(--c-choice)}.r{border-left:3px solid var(--c-ritual)}
+#st{font:12px "DM Mono",monospace;color:var(--c-mut);margin-top:10px}#log{font:12px "DM Mono",monospace;color:var(--c-origin);min-height:18px}
+</style></head><body><main>
+<h1>此生 · 声音引擎 v2 试听台</h1>
+<p class="k">sound-v2.js · 全部 WebAudio 实时合成 · 0 音频文件 · 首次点击后才发声（浏览器自动播放规则）</p>
+<div class="row">
+  <button class="cta" id="story">▶ 播放完整故事（约 90 秒）</button>
+  <button id="stopAll"><b>■ 停止音乐</b><small>Snd.stopMusic()</small></button>
+  <label>音乐 <input type="range" id="vm" min="0" max="1" step=".01"></label><label><input type="checkbox" id="mm"> 音乐静音</label>
+  <label>音效 <input type="range" id="vs" min="0" max="1" step=".01"></label><label><input type="checkbox" id="ms"> 音效静音</label>
+  <label><input type="checkbox" id="soft"> 柔和模式</label><label><select id="sm"><option value="mute">柔和=全部静音（默认）</option><option value="gentle">柔和=温和版</option></select></label>
+</div>
+<div id="log"></div><div id="st"></div>
+<h2>背景音乐 · 按阶段</h2>
+<div class="grid" id="phases"></div>
+<div class="row" style="margin-top:10px"><label>人生强度 intensity（童年 0 → 成年高潮 1）<input type="range" id="int" min="0" max="1" step=".05" value="0"></label><span id="intv">0</span></div>
+<h2>音效 · 每个 cue</h2>
+<div class="grid" id="cues"></div>
+</main>
+<script src="sound-v2.js"></script>
+<script>
+const PH=[['lobby','首页 · 八十亿光点','神秘、缓慢，远处偶尔一声心跳','o'],['countdown','出生倒计时','钟表 + 心跳 + 不协和音越开越亮','r'],['life','人生进行中','i–VI–III–VII，强度随年龄分层加入','c'],['crisis','关键抉择','小二度/三全音 + 心跳 + 低音驱动','r'],['ending','结局 · 星座','Bb–F–C–D 大调收束，释然而苦涩','l'],['passport','护照夹','八音盒，温暖怀旧','o']];
+const CU=[['ui','按钮/返回/关闭'],['tick','城市滚轮 · Tab'],['whoosh','镜头推进'],['heartbeat','出生瞬间 · 心跳'],['riser','出生前蓄力 3.6s','r'],['reveal','出生揭晓重音','r'],['fate','命运牌 · 出身',{kind:'origin'},'o'],['fate','命运牌 · 运气',{kind:'luck'},'l'],['fate','命运牌 · 选择',{kind:'choice'},'c'],['flip','翻卡 · 滑卡'],['chapter','章首标题卡'],['wish','许愿'],['chime','普通抉择确认','c'],['river','河流延伸'],['echo','回响（过去的选择）','l'],['crisis','关键抉择出现','r'],['holdStart','长按蓄力 650ms','r'],['holdCancel','长按松手取消'],['commit','关键抉择落定','r'],['hook','章末钩子'],['death','生命终点','r'],['star','星星点亮','l'],['constellation','星座完成 · 结局海报','l'],['stamp','护照盖章'],['page','翻护照页'],['unlock','图鉴解锁 · 成就','c'],['deny','不可用']];
+const $=s=>document.querySelector(s),log=t=>$('#log').textContent=t;
+$('#phases').innerHTML=PH.map(p=>`<button class="${p[3]}" data-ph="${p[0]}"><b>${p[1]}</b><small>${p[2]} · ${p[0]}</small></button>`).join('');
+$('#cues').innerHTML=CU.map((c,i)=>{const o=typeof c[2]==='object'?c[2]:null,cl=o?c[3]:c[2];return `<button class="${cl||''}" data-i="${i}"><b>${c[1]}</b><small>Snd.${c[0]}(${o?JSON.stringify(o):''})</small></button>`}).join('');
+document.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{Snd.music(b.dataset.ph,{intensity:+$('#int').value});log('音乐 → '+b.dataset.ph)});
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const c=CU[+b.dataset.i],o=typeof c[2]==='object'?c[2]:{};if(c[0]==='holdStart'){const h=Snd.holdStart();setTimeout(()=>Snd.commit(),650);log('长按 650ms → commit');return}Snd[c[0]](o);log('Snd.'+c[0])});
+$('#int').oninput=e=>{Snd.setIntensity(+e.target.value);$('#intv').textContent=e.target.value};
+$('#stopAll').onclick=()=>{Snd.stopMusic();clearT()};
+const sync=s=>{$('#vm').value=s.music;$('#vs').value=s.sfx;$('#mm').checked=!s.musicOn;$('#ms').checked=!s.sfxOn;$('#soft').checked=s.soft;$('#st').textContent=`phase=${s.phase} · intensity=${s.intensity} · unlocked=${s.unlocked} · lowPower=${s.lowPower}`;document.querySelectorAll('[data-ph]').forEach(b=>b.classList.toggle('on',b.dataset.ph===s.phase))};
+Snd.onChange(sync);sync(Snd.state);
+$('#vm').oninput=e=>Snd.setVolume('music',e.target.value);$('#vs').oninput=e=>Snd.setVolume('sfx',e.target.value);
+$('#mm').onchange=e=>Snd.setMuted('music',e.target.checked);$('#ms').onchange=e=>Snd.setMuted('sfx',e.target.checked);
+$('#soft').onchange=e=>Snd.setSoft(e.target.checked);$('#sm').onchange=e=>Snd.config({softMode:e.target.value});
+// 与 sound-showcase.mp3 相同的时间线（实时版）
+let T=[];const clearT=()=>{T.forEach(clearTimeout);T=[]};const at=(s,f,msg)=>T.push(setTimeout(()=>{f();msg&&log(msg)},s*1000));
+$('#story').onclick=()=>{clearT();Snd.stopMusic();
+ at(0,()=>Snd.music('lobby'),'0s 首页 · 八十亿光点');[3.2,6.6,9.4].forEach(t=>at(t,()=>Snd.star()));
+ at(12,()=>{Snd.ui();Snd.heartbeat()},'12s 点「开始此生」');at(12.4,()=>Snd.music('countdown'),'出生倒计时');at(14.5,()=>Snd.riser({dur:3.6}));
+ at(17.9,()=>Snd.stopMusic());at(18.1,()=>Snd.reveal(),'18s 出生揭晓');at(19.3,()=>Snd.fate({kind:'origin'}));at(19.9,()=>Snd.fate({kind:'luck'}));at(20.5,()=>Snd.fate({kind:'choice'}));
+ for(let i=0;i<6;i++)at(21.2+i*.09,()=>Snd.tick());at(22.6,()=>Snd.chapter(),'第一章');
+ at(24,()=>Snd.music('life',{intensity:0}),'24s 人生 · 童年');at(27,()=>{Snd.flip();setTimeout(()=>Snd.river(),250)});at(29.5,()=>Snd.setIntensity(.4),'少年');
+ at(31,()=>{Snd.flip();setTimeout(()=>Snd.river(),250)});at(32,()=>Snd.echo(),'回响');at(34.5,()=>Snd.setIntensity(.7),'青年');at(36.5,()=>{Snd.flip();setTimeout(()=>Snd.river(),250)});at(38.5,()=>Snd.setIntensity(1),'成年');
+ at(42.2,()=>Snd.crisis(),'42s 关键抉择出现');at(42.4,()=>Snd.music('crisis'));at(45.2,()=>Snd.holdStart());at(45.6,()=>Snd.holdCancel(),'松手了…');at(47,()=>Snd.holdStart(),'再次长按');at(47.65,()=>Snd.commit(),'落定');
+ at(48.6,()=>Snd.music('life',{intensity:.6}));at(53.8,()=>Snd.stopMusic());at(54,()=>Snd.hook(),'54s 章末钩子');
+ at(59.2,()=>Snd.death(),'59s 生命终点');at(64.2,()=>Snd.music('ending'),'结局');[65.2,65.8,66.3,66.9,67.4].forEach(t=>at(t,()=>Snd.star()));at(68.4,()=>Snd.constellation(),'星座完成');
+ at(76,()=>Snd.music('passport'),'76s 护照夹');at(76.6,()=>Snd.page());[77.6,77.74,77.88].forEach(t=>at(t,()=>Snd.stamp()));at(79.6,()=>Snd.page());at(81,()=>Snd.unlock(),'图鉴解锁');at(85.5,()=>Snd.stopMusic(),'完');};
+</script></body></html>
