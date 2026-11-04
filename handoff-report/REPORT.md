@@ -14,7 +14,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (follow-up commit) | 2026-11-04 | Final browser, migration, performance and accessibility acceptance |
 
-Next: M6 / A13 — obtain real-reader timing, physical Android records and native/cultural review; local R01–R07 repairs and automated acceptance complete. No deployment authorized.
+Next: release blocked by missing ORDERS database (Cloudflare 10181); await owner decision on binding-inheritance exception versus original-database recovery. A13 remains pending.
 
 ## 2. Check output
 
@@ -167,3 +167,14 @@ User requested review first. The review-only commit adds acceptance-review/REVIE
 R01–R07 repaired and locally reverified; source/editorial scope, new seed 5 compatibility and before/after evidence are in acceptance-repair/FIXES.md. New regression suite: 7 semantic tests; full final verification 148 pass / 0 fail. Browser scope: five viewport sizes, four Full/four Quick, actual carried-thread result, all 85 pages and native fallback controls, nine active-stage axe checks. A13 remains open.
 
 Latest budgets: total JS 36,710B gzip including deferred sound; CSS 5,914B gzip; initial home JS 10,080B gzip; conservative first load 199,793B. All below frozen limits.
+
+
+## Owner-authorized production deployment attempt (2026-11-04)
+
+Latest user instruction authorizes production deployment of application commit 33f0302a4c218386b50f82a49ee121f22433d8c6; it supersedes the earlier local-only restriction for that release action. It does not authorize replacing D1, changing DNS/vars or recovering data without evidence.
+
+Executed original configuration: `npx wrangler deploy --keep-vars --strict --tag rewrite-v2-33f0302 --message "Deploy reviewed rewrite v2 source 33f0302"`. Its fresh build/verification passed 148 tests; release.json identifies exact source 33f0302. Cloudflare rejected the version upload with error 10181: ORDERS database 4a38f0a0-81ca-4c68-8c9e-fec415638941 was not found. The standard deployment was not successful.
+
+Before/after deployment listings confirm active deployment f7a559d5-110b-400e-ba13-9d3d517a8a29 is unchanged: version 9ad624c8-e12d-43fe-828d-c3fe5e455861 at 100%. Sanitized metadata: checks/deploy-before.json and checks/deploy-after.json. Command log: checks/production-deploy.log (local ignored log). No bindings, DNS, vars, secrets or database resources changed. Direct public HTTP checks returned 403 in this tool environment; no claim of new production UI acceptance is made.
+
+Pending explicit owner exception: preserve the existing ORDERS binding through Cloudflare inheritance for this upload, leaving wrangler.jsonc unchanged and without creating/rebinding a database. The existing handoff §4 prohibits a temporary/ignored configuration workaround, so this exception was requested rather than assumed. Inheritance is not data restoration. Alternative is owner restoration of the original database before a normal deployment. Do not retry with a workaround until the owner answers.
