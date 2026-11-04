@@ -291,5 +291,21 @@
       "Mehr Zeit mit der Familie",
       "Mehr Zeit zum Ausruhen"
     ]
+  },
+  "reference": {
+    "lead": "In diesem Moment könntest du geboren werden in",
+    "soft": "Sanft",
+    "sound": "Ton",
+    "story": "Geschichte",
+    "memories": "Erinnerungen",
+    "data": "Daten",
+    "tap": "Tippen zum Fortfahren",
+    "featured": "Ausgewählte Geburtsorte",
+    "codex": "Sammlung entdecken",
+    "preview": "Geburtsort-Vorschau",
+    "birth": "Geboren",
+    "stamps": "Stempel",
+    "seal": "Siegel",
+    "books": "Pässe"
   }
 }

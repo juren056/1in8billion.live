@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "width": 390,
+      "locale": "zh-cn",
+      "full_steps": 48,
+      "completed": true,
+      "quick_lives": 2,
+      "stamps": 27,
+      "countries": 30
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "full_steps": 48,
+      "completed": true,
+      "quick_lives": 2,
+      "stamps": 27,
+      "countries": 30
+    },
+    {
+      "width": 1280,
+      "locale": "zh-cn",
+      "full_steps": 48,
+      "completed": true,
+      "quick_lives": 2,
+      "stamps": 27,
+      "countries": 30
+    },
+    {
+      "width": 1280,
+      "locale": "en",
+      "full_steps": 48,
+      "completed": true,
+      "quick_lives": 2,
+      "stamps": 27,
+      "countries": 30
+    }
+  ],
+  "errors": [],
+  "axe": [
+    {
+      "stage": "home",
+      "violations": []
+    },
+    {
+      "stage": "birth",
+      "violations": []
+    },
+    {
+      "stage": "wish",
+      "violations": []
+    },
+    {
+      "stage": "chapter-title",
+      "violations": []
+    },
+    {
+      "stage": "chapter-reader",
+      "violations": []
+    },
+    {
+      "stage": "choice",
+      "violations": []
+    },
+    {
+      "stage": "chapter-hook",
+      "violations": []
+    },
+    {
+      "stage": "ending",
+      "violations": []
+    },
+    {
+      "stage": "passport",
+      "violations": []
+    },
+    {
+      "stage": "passport-stamps",
+      "violations": []
+    },
+    {
+      "stage": "codex",
+      "violations": []
+    }
+  ]
+}

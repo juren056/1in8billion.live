@@ -1,0 +1,2 @@
+offline: 275 csv rows, 258 pages, 843 redirect rules, 85 new pages, 85 meta-copy rows
+PASS

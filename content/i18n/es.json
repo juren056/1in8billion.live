@@ -291,5 +291,21 @@
       "Pasar más tiempo en familia",
       "Reservar más tiempo para descansar"
     ]
+  },
+  "reference": {
+    "lead": "En este instante, podrías nacer en",
+    "soft": "Suave",
+    "sound": "Sonido",
+    "story": "Historia",
+    "memories": "Recuerdos",
+    "data": "Datos",
+    "tap": "Toca para continuar",
+    "featured": "Lugares de nacimiento",
+    "codex": "Explorar la colección",
+    "preview": "Vista previa del lugar",
+    "birth": "Nacimiento",
+    "stamps": "sellos",
+    "seal": "Sello",
+    "books": "pasaportes"
   }
 }

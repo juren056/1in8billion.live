@@ -1,5 +1,7 @@
 # Rewrite v2 local handoff report
 
+> 2026-11-05 local ui-v4 revision: reference layout/interaction restoration and local technical acceptance completed. This revision is not deployed. See [DESIGN-PARITY.md](DESIGN-PARITY.md); A13 human acceptance remains pending.
+
 > 2026-11-04 production release: owner explicitly authorized deployment and ORDERS binding inheritance. Version 2.0.0, source 4e96399 (application 33f0302), Cloudflare f1772f43-3c73-4319-a72a-324e31fb4056 is active at 100%. Production Chrome smoke passed for the inspected scope. No database was created/replaced; original missing D1 data is not restored. A13 human acceptance remains pending.
 
 ## 1. Progress
@@ -8,13 +10,13 @@
 |---|---|---|---|---|
 | M0 | done | b9075d0 | 2026-11-04 | Isolated local worktree; merged supplied packages; baseline recorded |
 | M1 | done | 143c863 | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
-| M2 | in progress | HEAD (acceptance repairs) | 2026-11-04 | R01–R07 repaired; A13 reader/editorial acceptance pending |
-| M3 | done | 22cc91d + HEAD | 2026-11-04 | Codex, passport, challenge and export |
+| M2 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Reference presentation/interactions restored; A13 human acceptance pending |
+| M3 | done | 22cc91d + HEAD | 2026-11-05 | Reference passport/codex, actual stamps, challenge, export/import and relay verified |
 | M4 | done | f2b147b | 2026-11-04 | Exact cited birth data and computed coverage |
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
-| M6 | in progress | HEAD (follow-up commit) | 2026-11-04 | Final browser, migration, performance and accessibility acceptance |
+| M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: A13 real-reader/device/native review and separate recovery of the original ORDERS database. Production release complete; Git push/PR remain owner steps.
+Next: A13 — owner real-reader timing, physical Android and native/cultural review of the local ui-v4 revision. Local technical acceptance passed; this revision is not deployed. Original ORDERS recovery remains separate; Git push/PR remain owner steps.
 
 ## 2. Check output
 
@@ -209,3 +211,24 @@ GSC property is sc-domain:1in8billion.live, not the unrelated restoryhelper prop
 GSC final result: sitemap submission is confirmed successful, with submission date updated to November 4. Last-read date remains November 3 and discovered pages remains 258, so new-map processing is pending. The separate homepage request was not confirmed: Google returned “提交您的索引编制请求时出现了问题。请稍后重试。” and “无法连接到 reCAPTCHA 服务”. No CAPTCHA was solved or bypassed, and no browser protection/network settings were disabled. Screenshot screenshots/gsc-home-reindex-recaptcha-error.jpg. GSC tab is retained on the correct property's sitemap report. The main sitemap submission is complete; manual homepage reindexing can be retried after the reCAPTCHA connection is restored. No other site's property was modified.
 
 Official guidance: https://developers.google.com/search/docs/appearance/favicon-in-search says the stable favicon URL is recrawled from the home page and processing may take days to weeks; no immediate search-result icon update is claimed. https://support.google.com/webmasters/answer/7451001 explains sitemap submission versus subsequent processing/crawling. This turn is verification/submission only; production application remains the released version and was not redundantly redeployed.
+
+### 2026-11-05 ui-v4 reference parity follow-up (current local revision)
+
+Restored supplied reference component structure/styles across home, birth, wish, chapter title/reader/hook, ending, passport and codex. SSR collection geometry fixes the measured codex CLS regression (about 0.754 before repair). Preserved deterministic rules, actual records, frozen SEO/i18n, V1 icons, sound V2 and API bindings. No deployment or remote mutation in this follow-up.
+
+Evidence and all 18 reference screenshot mappings: [DESIGN-PARITY.md](DESIGN-PARITY.md).
+
+Latest verification: 148 tests pass; offline/live/selftest pass (1002 local URL checks); 4 Full + 8 Quick lives; 85 pages and 15 additional narrow/tablet reader runs; nine active story states and eleven screenshot states have zero axe violations; poster/challenge/rewind/family relay/reset/import verified. Raw logs and JSON: `checks/reference-*`; screenshots: `screenshots/reference/`; Lighthouse: `lighthouse/reference/`.
+
+| Run | Page | P | A | BP | SEO | LCP ms | TBT ms | CLS |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| a | / | 94 | 100 | 77 | 100 | 919 | 290 | 0.0000 |
+| a | /play/ | 99 | 100 | 77 | 100 | 922 | 138 | 0.0000 |
+| a | /codex/ | 98 | 100 | 77 | 100 | 924 | 150 | 0.0054 |
+| a | /zh-cn/ | 88 | 100 | 77 | 100 | 921 | 470 | 0.0000 |
+| b | / | 100 | 100 | 100 | 100 | 912 | 70 | 0.0000 |
+| b | /play/ | 100 | 100 | 100 | 100 | 930 | 0 | 0.0000 |
+| b | /codex/ | 100 | 100 | 100 | 100 | 914 | 0 | 0.0054 |
+| b | /zh-cn/ | 100 | 100 | 100 | 100 | 915 | 40 | 0.0000 |
+
+A13 human timing, physical Android and native/cultural acceptance remains pending. This local visual revision is not deployed.

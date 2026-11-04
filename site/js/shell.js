@@ -13,7 +13,7 @@ async function firstGesture(){const s=await sound();s.play('ui');}
 document.addEventListener('pointerdown',firstGesture,{once:true});document.addEventListener('keydown',firstGesture,{once:true});
 function syncAudio(){let state=window.Snd?.state;try{state??=JSON.parse(localStorage.getItem('cisheng:audio-v2')||'null');}catch{}for(const b of document.querySelectorAll('[data-audio]')){const k=b.dataset.audio,on=state?.[k+'On']??true;b.setAttribute('aria-pressed',String(on));}for(const input of document.querySelectorAll('[data-volume]'))input.value=Math.round((state?.[input.dataset.volume]??(input.dataset.volume==='music'?.5:.8))*100);}
 document.querySelectorAll('[data-audio]').forEach(b=>b.addEventListener('click',async()=>{const s=await sound();const on=b.dataset.audio==='music'?s.toggleMusic():s.toggleSfx();b.setAttribute('aria-pressed',String(on));}));
-let globe;if(root.dataset.page==='home')import(config.assets.globe).then(m=>{globe=m.createGlobe(document.querySelector('#globe'));if(root.dataset.soft==='1')globe.pause();});
+let globe;if(root.dataset.page==='home')import(config.assets.globe).then(m=>{globe=m.createGlobe(document.querySelector('#globe'));const place=()=>{globe.cx=innerWidth>=900?.7:.5;globe.cy=innerWidth>=900?.54:.56;globe.draw();};place();addEventListener('resize',place);if(root.dataset.soft==='1')globe.pause();});
 document.querySelector('button[data-soft]').addEventListener('click',()=>{const soft=root.dataset.soft!=='1'||reduced.matches;root.dataset.soft=soft?'1':'0';document.querySelector('button[data-soft]').setAttribute('aria-pressed',String(soft));setSetting('soft',soft);window.Snd?.setSoft(soft);if(globe)soft?globe.pause():globe.resume();});
 document.querySelector('button[data-soft]').setAttribute('aria-pressed',String(root.dataset.soft==='1'));
 if(root.dataset.page==='play'&&config.assets.game)import(config.assets.game).then(m=>m.mountGame(config));
@@ -25,3 +25,6 @@ syncAudio();
 if(root.dataset.page==='home'){try{const saved=JSON.parse(localStorage.getItem('cisheng.v1')||'null');if(saved?.v===1&&saved.current){const a=document.createElement('a');a.href=config.prefix+'/play/';a.className='pill';a.textContent=config.copy.resume;document.querySelector('#resume-link').append(a);}}catch{}}
 
 document.addEventListener('keydown',e=>{if(e.target.getAttribute('role')!=='radio'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const group=[...e.target.closest('[role=radiogroup]').querySelectorAll('[role=radio]')],i=group.indexOf(e.target),next=e.key==='Home'?0:e.key==='End'?group.length-1:(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+group.length)%group.length;group[next].focus();group[next].click();});
+
+document.querySelectorAll('[data-passport-count]').forEach(n=>n.textContent=readProgress().lives.length);
+const slot=document.querySelector('[data-city-slot]');if(slot){let index=0;const tick=()=>{if(document.hidden||root.dataset.soft==='1')return;index=(index+1)%slot.children.length;slot.style.transform=`translateY(${-index*1.25}em)`;};setInterval(tick,1800);}

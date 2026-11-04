@@ -7,9 +7,12 @@ const write=(p,s)=>{fs.mkdirSync(path.dirname(out+p),{recursive:true});fs.writeF
 const cp=(src,to='/'+src)=>{fs.mkdirSync(path.dirname(out+to),{recursive:true});fs.copyFileSync(src,out+to);};
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,12),assetMap=new Map();
 function asset(file){if(assetMap.has(file))return assetMap.get(file);let s=fs.readFileSync('site/js/'+file,'utf8');s=s.replace(/(['"])\.\/([a-z0-9-]+\.js)\1/g,(all,q,dep)=>q+asset(dep)+q);const dest='/assets/'+file.replace('.js','.'+hash(s)+'.js');write(dest,s);assetMap.set(file,dest);return dest;}
-const css=fs.readFileSync('site/css/tokens.css','utf8')+'\n'+fs.readFileSync('site/css/site.css','utf8')+(fs.existsSync('site/css/game.css')?'\n'+fs.readFileSync('site/css/game.css','utf8'):'');
-const assets={css:'/assets/site.'+hash(css)+'.css',shell:asset('shell.js'),globe:asset('globe.js'),sound:asset('sound-v2.js')};
-if(fs.existsSync('site/js/game.js'))assets.game=asset('game.js');if(fs.existsSync('site/js/collection.js'))assets.collection=asset('collection.js');write(assets.css,css);
+const css=fs.readFileSync('site/css/tokens.css','utf8')+'\n'+fs.readFileSync('site/css/site.css','utf8');
+const referenceCss=['reference-app.css','reference-adapter.css'].map(f=>fs.readFileSync('site/css/'+f,'utf8')).join('\n');
+const finalCss=css+'\n'+referenceCss;
+const codexCss=css+'\n'+['reference-app.css','reference-codex.css','reference-adapter.css'].map(f=>fs.readFileSync('site/css/'+f,'utf8')).join('\n'),codexCssUrl='/assets/codex.'+hash(codexCss)+'.css';write(codexCssUrl,codexCss);
+const assets={css:'/assets/site.'+hash(finalCss)+'.css',shell:asset('shell.js'),globe:asset('globe.js'),sound:asset('sound-v2.js')};
+if(fs.existsSync('site/js/game.js'))assets.game=asset('game.js');if(fs.existsSync('site/js/collection.js'))assets.collection=asset('collection.js');write(assets.css,finalCss);
 function dataAsset(file,name){const s=fs.readFileSync(file);const dest='/assets/'+name+'.'+hash(s)+'.json';write(dest,s);return dest;}
 assets.countries=dataAsset('content/data/featured-countries.json','countries');
 if(fs.existsSync('content/story/en/chapters.json'))assets.storyEn=dataAsset('content/story/en/chapters.json','story-en');
@@ -21,7 +24,7 @@ for(const [lang,c] of Object.entries(copies))validateCopy(copies.en,c,lang);
 let lastmod;try{lastmod=execFileSync('git',['log','-1','--format=%cI','--','site','content/i18n','content/data','scripts/build-v2.mjs'],{encoding:'utf8'}).trim();}catch{}lastmod||='2026-11-04';
 for(const route of routes.newPages){const row=meta.get(route);if(!row)throw Error('Missing metadata '+route);const lang=languages.find(l=>l.hreflang===row.lang),c=structuredClone(copies[lang.prefix||'en']);c.dataIntro=c.dataIntro.replace('{coverage}',new Intl.NumberFormat(lang.hreflang,{maximumFractionDigits:1}).format(coverage));let body=content({type:row.page,row,c,lang});
  if(!['privacy','terms'].includes(row.page)){const ad=`<aside class="ad-space" aria-label="${esc(c.advertisement)}"><div class="content-ad" role="group" style="min-height:280px" data-content-ad data-publisher="ca-pub-2031710024449901" data-slot="9459958473"></div></aside>`;body+=ad+'<script type="module" src="/content-ads-bootstrap.js"></script>';}
- write(route+'index.html',page({route,row,lang,c,body,assets,sprite}));
+ write(route+'index.html',page({route,row,lang,c,body,assets:row.page==='codex'?{...assets,css:codexCssUrl}:assets,sprite}));
 }
 const en=languages.find(l=>l.hreflang==='en');write('/404.html',page({route:'/404.html',row:{title:'Page not found · This One Life | 1in8billion.live',description:'This page does not exist. Return to the game to begin a new life.',page:'error'},lang:en,c:copies.en,body:'<article class="content"><h1>Page not found</h1><p>This address does not exist.</p><a class="cta" href="/play/">Start this life</a></article>',assets,sprite,noindex:true}));
 write('/_redirects',routes.redirects.map(r=>`${r.from} ${r.to} 301`).join('\n')+'\n');

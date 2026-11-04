@@ -1,0 +1,14 @@
+{
+  "pages": 85,
+  "widths": [
+    320,
+    360,
+    390,
+    768,
+    1280
+  ],
+  "additional_reader_runs": 15,
+  "normal_birth_ritual": true,
+  "gesture_audio": true,
+  "errors": []
+}

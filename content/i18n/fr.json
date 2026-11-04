@@ -291,5 +291,21 @@
       "Passer plus de temps en famille",
       "Garder du temps pour se reposer"
     ]
+  },
+  "reference": {
+    "lead": "En cet instant, vous pourriez naître à",
+    "soft": "Doux",
+    "sound": "Son",
+    "story": "Histoire",
+    "memories": "Souvenirs",
+    "data": "Données",
+    "tap": "Touchez pour continuer",
+    "featured": "Lieux de naissance",
+    "codex": "Explorer la collection",
+    "preview": "Aperçu du lieu",
+    "birth": "Naissance",
+    "stamps": "tampons",
+    "seal": "Scellé",
+    "books": "passeports"
   }
 }

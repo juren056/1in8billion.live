@@ -29,4 +29,4 @@ function Globe(cv,opt={}){const c=cv.getContext('2d');const dpr=Math.min(2,windo
  document.addEventListener('visibilitychange',()=>{if(document.hidden)st.pause();else if(st.active)st.resume()});
  return st}
 
-export function createGlobe(cv){const st=Globe(cv,{n:innerWidth<600?2600:4800,scale:.42});st.active=!matchMedia("(prefers-reduced-motion:reduce)").matches;const pause=st.pause,resume=st.resume;st.pause=()=>{st.active=false;pause();st.draw();};st.resume=()=>{st.active=true;resume();};if(!st.active)st.pause();return st;}
+export function createGlobe(cv){const st=Globe(cv,{n:innerWidth<600?2600:4800,scale:.36});st.active=!matchMedia("(prefers-reduced-motion:reduce)").matches;const pause=st.pause,resume=st.resume;st.pause=()=>{st.active=false;pause();st.draw();};st.resume=()=>{st.active=true;resume();};if(!st.active)st.pause();return st;}

@@ -291,5 +291,21 @@
       "Spend more time with family",
       "Leave more room for rest"
     ]
+  },
+  "reference": {
+    "lead": "At this moment, you could be born in",
+    "soft": "Soft",
+    "sound": "Sound",
+    "story": "Story",
+    "memories": "Memories",
+    "data": "Data",
+    "tap": "Tap to continue",
+    "featured": "Featured birthplaces",
+    "codex": "Explore the codex",
+    "preview": "Country preview",
+    "birth": "Born",
+    "stamps": "stamps",
+    "seal": "Sealed",
+    "books": "passports"
   }
 }
