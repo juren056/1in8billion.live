@@ -1,0 +1,19 @@
+{
+  "dateAsiaShanghai": "2026-11-04",
+  "property": "sc-domain:1in8billion.live",
+  "sitemap": "https://1in8billion.live/sitemap.xml",
+  "submissionConfirmed": true,
+  "confirmationText": "已成功提交站点地图",
+  "submissionDate": "2026-11-04",
+  "lastReadDate": "2026-11-03",
+  "discoveredPagesFromPreviousRead": 258,
+  "new85PageMapProcessed": false,
+  "homeAlreadyIndexed": true,
+  "homeReindexRequestConfirmed": false,
+  "homeReindexError": "Google: unable to connect to reCAPTCHA service; indexing request submission failed.",
+  "screenshots": [
+    "screenshots/gsc-sitemap-submitted.jpg",
+    "screenshots/gsc-home-reindex-recaptcha-error.jpg"
+  ],
+  "otherPropertiesChanged": false
+}

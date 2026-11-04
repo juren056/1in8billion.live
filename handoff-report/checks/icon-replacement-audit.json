@@ -1,0 +1,105 @@
+{
+  "approvedFiles": [
+    {
+      "file": "public-assets/apple-touch-icon.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "7eff027358edc29368c649e2c8ed7dd4b0a6d155248343a2f06acd463edb1f31"
+    },
+    {
+      "file": "public-assets/brand.svg",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "d6550e5970fa3a92d39246a15c80aba2948bdcfd49bb8372a3d964184517acd5"
+    },
+    {
+      "file": "public-assets/favicon.ico",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "ec9c8ec282c190c102d3b582a2449c1ccb2260e59c12d8dd076c0cda4f35a0e4"
+    },
+    {
+      "file": "public-assets/icon-128.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "44628ae899ca76be632c0107d92c7df8b05bf7ed8a5143f7a5b3bd2f403b3bc6"
+    },
+    {
+      "file": "public-assets/icon-16.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "1adc59e2a2fa7decd302323f98e9ea5dd519a247d49855d2a646e72e902b54a5"
+    },
+    {
+      "file": "public-assets/icon-192.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "c906df767bfc813c46c4e04d04edfd408912776d3ac25315d362eb0b920ca1e6"
+    },
+    {
+      "file": "public-assets/icon-256.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "b8c7dc8ccef0cceef9ef94e272232b2c584476a39bea93fce61fbd3f173fec8e"
+    },
+    {
+      "file": "public-assets/icon-32.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "15abcd25b27738a82e1b82347367e0853616b1f634198ea5ac8153361e5b4ecd"
+    },
+    {
+      "file": "public-assets/icon-48.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "a7ea54e1a8b7c509736a049161d467125ef1a74aeff87202030ff1d651dbedab"
+    },
+    {
+      "file": "public-assets/icon-512.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "b76edbd48c54352848e17293447d1a811cd542d24d5ecc264929c37ff53362d1"
+    },
+    {
+      "file": "public-assets/icon-64.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "a9b291f66a091b0c49680047ec2712b29db0eda28ba4ff5099fe4b7f41c0948b"
+    },
+    {
+      "file": "public-assets/icon-96.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "ec0f7316a334e56a565650778b89b8c78725f3eb550f1cbf9824ecdb07e9c2b7"
+    },
+    {
+      "file": "public-assets/icon-maskable-512.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "5f671111a6d0077bdee879c27f8707fc6b0db87e2eb9efe3c470a93986eaaf5d"
+    },
+    {
+      "file": "public-assets/icon-master.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "7add739a20ba99fd86ec74536355f35927a734f60387842a90751442e71839a1"
+    },
+    {
+      "file": "public-assets/icon-master.svg",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "d6550e5970fa3a92d39246a15c80aba2948bdcfd49bb8372a3d964184517acd5"
+    },
+    {
+      "file": "public-assets/og.png",
+      "approvedBytes": true,
+      "replacedOld": true,
+      "sha256": "d5d7b6eb2ec81fee8059f50a4097e1856acec3eeea591a4b5cb549b24ff6a9ae"
+    }
+  ],
+  "oldIconPayloadsRemainingInPublishedOutput": [],
+  "rootIcoMatchesApproved": true,
+  "publicManifestMatchesApproved": true,
+  "production96PngMatchesApproved": true,
+  "production96PngSha256": "ec0f7316a334e56a565650778b89b8c78725f3eb550f1cbf9824ecdb07e9c2b7"
+}
