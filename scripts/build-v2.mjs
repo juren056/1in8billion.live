@@ -1,7 +1,7 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';
 import {esc,origin,languages,routes,meta,clusters,prefix} from './site-utils.mjs';
 import {page} from '../site/templates/page.mjs';import {content} from '../site/templates/content.mjs';
-const out=path.resolve('dist');if(out!==path.resolve(process.cwd(),'dist'))throw Error('Unexpected output directory');fs.rmSync(out,{recursive:true,force:true});
+const out=path.resolve('dist');if(out!==path.resolve(process.cwd(),'dist'))throw Error('Unexpected output directory');const clearFiles=dir=>{for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())clearFiles(f);else fs.rmSync(f,{force:true,maxRetries:5,retryDelay:100});}};if(fs.existsSync(out))clearFiles(out);
 const write=(p,s)=>{fs.mkdirSync(path.dirname(out+p),{recursive:true});fs.writeFileSync(out+p,s);};
 const cp=(src,to='/'+src)=>{fs.mkdirSync(path.dirname(out+to),{recursive:true});fs.copyFileSync(src,out+to);};
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,12),assetMap=new Map();
@@ -9,6 +9,10 @@ function asset(file){if(assetMap.has(file))return assetMap.get(file);let s=fs.re
 const css=fs.readFileSync('site/css/tokens.css','utf8')+'\n'+fs.readFileSync('site/css/site.css','utf8')+(fs.existsSync('site/css/game.css')?'\n'+fs.readFileSync('site/css/game.css','utf8'):'');
 const assets={css:'/assets/site.'+hash(css)+'.css',shell:asset('shell.js'),globe:asset('globe.js'),sound:asset('sound-v2.js')};
 if(fs.existsSync('site/js/game.js'))assets.game=asset('game.js');if(fs.existsSync('site/js/collection.js'))assets.collection=asset('collection.js');write(assets.css,css);
+function dataAsset(file,name){const s=fs.readFileSync(file);const dest='/assets/'+name+'.'+hash(s)+'.json';write(dest,s);return dest;}
+assets.countries=dataAsset('content/data/featured-countries.json','countries');
+if(fs.existsSync('content/story/en/chapters.json'))assets.storyEn=dataAsset('content/story/en/chapters.json','story-en');
+if(fs.existsSync('content/story/zh-cn/chapters.json'))assets.storyZh=dataAsset('content/story/zh-cn/chapters.json','story-zh-cn');
 const sprite=fs.readFileSync('site/icons/sprite.svg','utf8');
 const copies=Object.fromEntries(languages.map(l=>[l.prefix||'en',JSON.parse(fs.readFileSync('content/i18n/'+(l.prefix||'en')+'.json'))]));
 const keys=o=>Object.keys(o).sort().join('|');for(const [lang,c] of Object.entries(copies))if(keys(c)!==keys(copies.en))throw Error('Missing interface keys: '+lang);

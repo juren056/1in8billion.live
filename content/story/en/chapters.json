@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "fiction": true,
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "The first thing you keep",
+      "stage": "Infancy",
+      "ages": "0–5",
+      "epigraph": "The room is larger than the world you know.",
+      "passages": [
+        "Before you know the name of the city, you know the sound of someone coming back. A door opens. A bag is put down. The voice that says your name is tired, but it always changes when it reaches you. Outside, the day keeps its own pace. Inside, one familiar hand makes a small place feel large enough.",
+        "Your mother, {mother}, keeps {object} on a shelf you cannot reach. When you ask why it matters, she does not give a grand explanation. She sits beside you and begins with a person you have never met. The story stops when dinner needs attention. For weeks, you ask for the missing ending.",
+        "One afternoon you break a toy and hide the pieces. {friend}, a child from nearby, finds you arranging them behind a chair. Neither of you knows how to repair it. There is a long silence, then laughter. It is the first time a mistake feels less frightening because someone else has seen it.",
+        "Years later you will not remember what was served that evening. You may remember a voice, a window, the relief of being allowed to try again. Memories do not arrive labelled as important. They wait in ordinary rooms until another day gives them a meaning."
+      ],
+      "question": "Which memory will you carry?",
+      "options": [
+        "A familiar voice",
+        "An open doorway",
+        "Trying again together"
+      ],
+      "hook": "At the back of the shelf, you notice an envelope with your name on it.",
+      "key": false
+    },
+    {
+      "id": "chapter-2",
+      "title": "A place at the table",
+      "stage": "Childhood",
+      "ages": "6–12",
+      "epigraph": "There is always more to learn than the lesson on the board.",
+      "passages": [
+        "A school exercise asks you to draw the place where you feel safe. You draw the table at home. {friend} draws a road. You spend the walk back explaining your pictures to each other, each convinced that the other has missed the question. Neither teacher nor parent is there to settle it.",
+        "Your mother has started returning later. There is nothing dramatic to tell your classmates: no single terrible day, just a succession of small things that need doing. You learn where the clean cups are kept, which bag belongs by the door, how to notice when somebody would rather rest than talk.",
+        "An invitation arrives for an activity you have wanted to try. The same afternoon, someone at home needs company. You keep reading the invitation as if a different answer might be hidden between its lines. For the first time, doing one good thing means leaving another good thing undone.",
+        "You think of the memory you chose to keep. It does not solve the afternoon for you. It makes one possibility easier to imagine. You are still a child, allowed to ask for help. The adults do not know everything either; when you finally say what you want, one of them admits they had not understood."
+      ],
+      "question": "Where will this afternoon go?",
+      "options": [
+        "Stay with family",
+        "Ask someone to help",
+        "Try the new activity"
+      ],
+      "hook": "On the way home, {friend} tells you about a plan they have not told anyone else.",
+      "key": false
+    },
+    {
+      "id": "chapter-3",
+      "title": "The answer you almost give",
+      "stage": "Adolescence",
+      "ages": "13–17",
+      "epigraph": "A future can begin as a sentence you are afraid to say.",
+      "passages": [
+        "{friend} has been accepted for an opportunity away from {city}. You are pleased for them, and annoyed with yourself for wishing they would stay. They ask what you want to do next. The answer you give is sensible, practiced, easy for someone else to repeat. It is not the answer that kept you awake.",
+        "At home, you begin a conversation three times. Each time it turns into talk about something useful: an errand, a form, a bill that must be remembered. Your mother sees the unfinished sentence. Later she finds a reason to sit beside you without bringing another task.",
+        "You show her the application. She reads it slowly. She does not promise that the money, the distance or the uncertainty will be easy. Instead, she asks which part you would regret never trying. You have expected an argument for so long that being asked a real question leaves you quiet.",
+        "The envelope you noticed as a child is still on the shelf. There is no hidden fortune inside it, only a few notes written when you were too young to understand them. One says that you should have someone to call when a plan goes wrong. You look at your phone. The person you want to call is waiting for your answer."
+      ],
+      "question": "What will you say about your future?",
+      "options": [
+        "Choose the familiar route",
+        "Leave with a plan",
+        "Ask for time to learn"
+      ],
+      "hook": "The message arrives before dawn: “There is something I did not tell you.”",
+      "key": true
+    },
+    {
+      "id": "chapter-4",
+      "title": "A room of your own",
+      "stage": "Young adulthood",
+      "ages": "18–29",
+      "epigraph": "Being independent is not the same as being alone.",
+      "passages": [
+        "Your days have become a collection of unfamiliar keys and familiar alarms. Some weeks you feel that you have finally begun. Other weeks, you are certain everyone else received instructions that never reached you. {friend} sends a photograph of an untidy room. You are grateful they did not wait until it looked impressive.",
+        "The first work you are proud of is not the work anyone notices. You finish a difficult task, explain something patiently, admit a mistake before it becomes somebody else’s problem. You carry the small satisfaction home. It disappears when you compare yourself with a person whose life you know only in pictures.",
+        "Your mother calls while you are busy. You let it ring, planning to call back when you have a better story to tell. Later, the silence of the room feels different. You begin to understand that people who love you do not always need proof that the move, the course or the job was worth it. Sometimes they simply want to hear your voice.",
+        "There is a chance to spend a little time on something that belongs only to you. It will not look efficient on a schedule. You remember the future you spoke about as a teenager, and wonder whether you have quietly replaced it with the expectation of appearing to do well. Tonight, there is enough time to choose one small thing honestly."
+      ],
+      "question": "What deserves your unclaimed evening?",
+      "options": [
+        "Call someone you miss",
+        "Work on your own idea",
+        "Rest without an excuse"
+      ],
+      "hook": "A familiar name appears on a message you have almost deleted.",
+      "key": false
+    },
+    {
+      "id": "chapter-5",
+      "title": "The promise under pressure",
+      "stage": "Building a life",
+      "ages": "30–44",
+      "epigraph": "A promise becomes real when keeping it costs something.",
+      "passages": [
+        "Someone you care about asks whether you are listening. You have heard every word, but your mind is still counting the tasks left before morning. You repeat the last sentence back. They smile sadly; accuracy was not what they asked for. The conversation stays with you through an otherwise ordinary day.",
+        "An opportunity would make one part of life easier and another part harder. There is no villain forcing you to decide, no perfect option hidden behind the others. A longer journey could mean less time at home. Staying could mean watching a possibility pass. You find yourself wishing another person would tell you which regret is smaller.",
+        "You call {friend}. They remember what you chose when you were younger, including the part you prefer to leave out of the story. They do not accuse you of becoming somebody different. They ask whether your old reason still feels true. For once you let the silence last long enough to answer.",
+        "Your mother sends you {object}, carefully wrapped. There is a note saying that she thinks you are old enough to decide what should be kept. You put it on a shelf at your own height. The gesture changes nothing on tomorrow’s schedule, yet something in the room has shifted. You are no longer waiting to be given permission."
+      ],
+      "question": "Which promise will guide the decision?",
+      "options": [
+        "Protect time together",
+        "Take the uncertain chance",
+        "Make a plan with them"
+      ],
+      "hook": "The next voice message begins with a pause longer than the words that follow.",
+      "key": true
+    },
+    {
+      "id": "chapter-6",
+      "title": "The ordinary visit",
+      "stage": "Middle age",
+      "ages": "45–59",
+      "epigraph": "Some forms of love have no audience.",
+      "passages": [
+        "Your mother repeats a story you have heard many times. You know the next turn, the small joke, where she will pause to make sure you are listening. Once you would have hurried her towards the ending. Today you notice that she changes a detail you had always thought was certain.",
+        "You ask a question about the person she was before you were born. She laughs as if you have finally noticed someone who has been in the room all along. The answer is longer than you expect. There are names you do not know, a chance she never took, and a journey she remembers by the weather rather than the destination.",
+        "Later, {friend} suggests meeting. You almost send the usual reply about being busy. Instead, you name a day and a place. Both of you look older than the last photograph you kept, and neither of you knows how to begin. Within minutes, a familiar joke has done the work that a carefully prepared explanation could not.",
+        "Not everything can be repaired by one visit. Some absences have a history, and not every invitation receives an answer. Yet when you leave, you do not measure the afternoon by what it fixed. You think about the hour you actually spent there, and the difference between meaning to return and returning."
+      ],
+      "question": "What will you make room for?",
+      "options": [
+        "Listen a little longer",
+        "Say what was left unsaid",
+        "Make the next visit a date"
+      ],
+      "hook": "A younger person asks you the question you once avoided.",
+      "key": false
+    },
+    {
+      "id": "chapter-7",
+      "title": "What remains",
+      "stage": "Later life",
+      "ages": "60+",
+      "epigraph": "You do not need a perfect life to have something to give.",
+      "passages": [
+        "You find a box of things that were once too important to throw away. Some no longer tell you anything. Others bring back a whole room: the direction of the light, somebody laughing in the next room, a worry that once felt permanent and has since lost its name.",
+        "A younger person asks which decision changed your life. You are tempted to choose the grandest one. Instead you remember an ordinary evening: a call answered, an invitation accepted, a sentence finally spoken. The consequence did not arrive all at once. It became visible through the years that followed.",
+        "You do not tell them that every choice works out. Some things you hoped for remained out of reach. Some people cannot be brought back by understanding them better now. You tell them about the help you received, and about the times pride kept you from asking. You let the story contain both gratitude and regret.",
+        "When they leave, you place {object} beside the box. It is no longer a promise of a different life. It belongs to this one, with its unfinished edges. There is still someone who may hear from you today. Before you close the box, you decide what you want to pass on."
+      ],
+      "question": "How would you like this life remembered?",
+      "options": [
+        "I made room for people",
+        "I kept walking towards wonder",
+        "I learned to ask, and to give"
+      ],
+      "hook": "One story closes. A small part of it is ready to travel.",
+      "key": true
+    }
+  ],
+  "countries": {
+    "japan": {
+      "name": "Hana",
+      "mother": "Keiko",
+      "friend": "Ren",
+      "city": "Kyoto",
+      "object": "a blue cloth pouch"
+    },
+    "india": {
+      "name": "Ananya",
+      "mother": "Meera",
+      "friend": "Arjun",
+      "city": "Pune",
+      "object": "a small brass bell"
+    },
+    "united-states": {
+      "name": "Alex",
+      "mother": "Elena",
+      "friend": "Sam",
+      "city": "Chicago",
+      "object": "a worn baseball cap"
+    },
+    "south-korea": {
+      "name": "Jiwoo",
+      "mother": "Sunhee",
+      "friend": "Minjun",
+      "city": "Busan",
+      "object": "a handwritten recipe"
+    },
+    "china": {
+      "name": "林遥",
+      "mother": "陈岚",
+      "friend": "周宁",
+      "city": "杭州",
+      "object": "an old train ticket"
+    },
+    "nigeria": {
+      "name": "Ada",
+      "mother": "Ngozi",
+      "friend": "Chidi",
+      "city": "Enugu",
+      "object": "a red notebook"
+    },
+    "taiwan": {
+      "name": "林予安",
+      "mother": "陳慧",
+      "friend": "陳以晴",
+      "city": "臺中",
+      "object": "a folded paper crane"
+    },
+    "bangladesh": {
+      "name": "Nusrat",
+      "mother": "Rokeya",
+      "friend": "Shirin",
+      "city": "Khulna",
+      "object": "a small silver anklet"
+    },
+    "pakistan": {
+      "name": "Amina",
+      "mother": "Farah",
+      "friend": "Zain",
+      "city": "Lahore",
+      "object": "a green scarf"
+    },
+    "indonesia": {
+      "name": "Ayu",
+      "mother": "Sari",
+      "friend": "Dimas",
+      "city": "Yogyakarta",
+      "object": "a wooden toy boat"
+    },
+    "dr-congo": {
+      "name": "Chantal",
+      "mother": "Marie",
+      "friend": "Patrick",
+      "city": "Kinshasa",
+      "object": "a photograph in an envelope"
+    },
+    "ethiopia": {
+      "name": "Hana",
+      "mother": "Almaz",
+      "friend": "Dawit",
+      "city": "Addis Ababa",
+      "object": "a handwoven bookmark"
+    },
+    "brazil": {
+      "name": "Clara",
+      "mother": "Ana",
+      "friend": "Rafael",
+      "city": "Recife",
+      "object": "a faded music notebook"
+    },
+    "egypt": {
+      "name": "Nour",
+      "mother": "Mariam",
+      "friend": "Omar",
+      "city": "Alexandria",
+      "object": "a sea-smoothed stone"
+    },
+    "tanzania": {
+      "name": "Asha",
+      "mother": "Neema",
+      "friend": "Juma",
+      "city": "Dar es Salaam",
+      "object": "a stitched schoolbag"
+    },
+    "mexico": {
+      "name": "Lucía",
+      "mother": "Elena",
+      "friend": "Diego",
+      "city": "Puebla",
+      "object": "a small clay bird"
+    },
+    "philippines": {
+      "name": "Maya",
+      "mother": "Luz",
+      "friend": "Carlo",
+      "city": "Iloilo",
+      "object": "a carefully kept postcard"
+    },
+    "uganda": {
+      "name": "Sarah",
+      "mother": "Grace",
+      "friend": "Daniel",
+      "city": "Kampala",
+      "object": "a little tin box"
+    },
+    "sudan": {
+      "name": "Salma",
+      "mother": "Huda",
+      "friend": "Adam",
+      "city": "Khartoum",
+      "object": "a key without its door"
+    },
+    "kenya": {
+      "name": "Amani",
+      "mother": "Wanjiru",
+      "friend": "Kamau",
+      "city": "Nakuru",
+      "object": "a carefully repaired radio"
+    },
+    "afghanistan": {
+      "name": "Laila",
+      "mother": "Zahra",
+      "friend": "Ahmad",
+      "city": "Herat",
+      "object": "a patterned fabric square"
+    },
+    "vietnam": {
+      "name": "Mai",
+      "mother": "Lan",
+      "friend": "Minh",
+      "city": "Huế",
+      "object": "an old fountain pen"
+    },
+    "yemen": {
+      "name": "Amal",
+      "mother": "Fatima",
+      "friend": "Sami",
+      "city": "Sana’a",
+      "object": "a polished wooden box"
+    },
+    "angola": {
+      "name": "Lúcia",
+      "mother": "Maria",
+      "friend": "Paulo",
+      "city": "Benguela",
+      "object": "a small shell"
+    },
+    "russia": {
+      "name": "Anya",
+      "mother": "Irina",
+      "friend": "Misha",
+      "city": "Kazan",
+      "object": "a knitted mitten"
+    },
+    "mozambique": {
+      "name": "Celina",
+      "mother": "Ana",
+      "friend": "Tomás",
+      "city": "Maputo",
+      "object": "a folded market bag"
+    },
+    "south-africa": {
+      "name": "Naledi",
+      "mother": "Thandi",
+      "friend": "Sipho",
+      "city": "Durban",
+      "object": "a marked-up library card"
+    },
+    "iran": {
+      "name": "Sara",
+      "mother": "Maryam",
+      "friend": "Reza",
+      "city": "Shiraz",
+      "object": "a pressed flower"
+    },
+    "iraq": {
+      "name": "Noor",
+      "mother": "Zainab",
+      "friend": "Ali",
+      "city": "Basra",
+      "object": "a drawing of a courtyard"
+    },
+    "niger": {
+      "name": "Aïcha",
+      "mother": "Mariam",
+      "friend": "Moussa",
+      "city": "Niamey",
+      "object": "a little beaded bracelet"
+    }
+  }
+}

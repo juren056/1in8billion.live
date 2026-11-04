@@ -6,13 +6,13 @@
 |---|---|---|---|---|
 | M0 | done | this commit | 2026-11-04 | Isolated local worktree; merged supplied packages; baseline recorded |
 | M1 | done | this commit | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
-| M2 | in progress | — | 2026-11-04 | Seven-chapter game and sound |
-| M3 | todo | — | — | Codex, passport, challenge and export |
+| M2 | done | this commit | 2026-11-04 | Seven-chapter game and sound |
+| M3 | in progress | — | 2026-11-04 | Codex, passport, challenge and export |
 | M4 | todo | — | — | Cited birth data |
 | M5 | todo | — | — | Eleven locales and content |
 | M6 | todo | — | — | Advertising, accessibility, performance, final acceptance |
 
-Next: M2 — implement the deterministic seven-chapter game and authored zh-CN/en narrative.
+Next: M3 — implement validated passport export/import and real collection unlocks.
 
 ## 2. Check output
 
@@ -25,6 +25,10 @@ M0: `npm run verify` failed on the untouched baseline: homepage critical assets 
 M1: build generated 85 frozen pages and 843 explicit 301s. `npm run verify` passed after migrating obsolete v1 page assertions to v2 contracts (112 tests, with the independent Clarity loader and advertising inventory tests subsequently preserved/added; local dev repeated the full checks successfully). Exact supplied redirect JSON equality is enforced by tests. `check-urls --base http://127.0.0.1:8787`: 1002 checks, PASS. Offline PASS and selftest SELFTEST PASS. JS worst 12649 bytes gzip including deferred sound; CSS 3334 bytes gzip. Browser smoke: four homepage screenshots at 390/1280 in en/zh-CN, no overflow or page exceptions.
 
 The old visual/page tests that asserted removed v1 carousels, 258 routes or paid keepsake screens were rewritten in their existing filenames for the frozen v2 requirements. Their source reference is retained in legacy-test-reference; legacy engine and payment/API tests remain.
+
+M2: deterministic Full/Quick engine and country-specific fictional cast for 30 featured countries; seven original zh-CN/en chapter readings, three wishes, two choices per Full chapter, three Full key holds / one Quick key hold, actual-choice echoes, time allocation, energy, ending score and stored unlocks. Five new engine tests pass. Local dev full verification passed; worst JS 21810 bytes gzip including deferred sound, CSS 4712 bytes gzip. Full browser runs (four: en/zh-CN by 390/1280) passed, covering 14 decisions, cancelled/committed keyboard long presses, completion once, reload retention, no overflow and no page errors. Screenshot review caught stale scroll positioning; fixed and rerun. Local URL gate 1002 checks PASS; offline PASS; SELFTEST PASS.
+
+Windows preview held directory handles: build now clears output files while retaining directory containers. No old file is copied implicitly; allowlist remains enforced.
 
 ## 3. Lighthouse and axe
 

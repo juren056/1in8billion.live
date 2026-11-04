@@ -4,7 +4,7 @@ const q=new URLSearchParams(location.search);if(q.get('edu')==='1')document.quer
 let mode='full';try{mode=sessionStorage.getItem('cisheng:mode')||'full';}catch{}
 function syncMode(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-checked',b.dataset.mode===mode?'true':'false'));}
 syncMode();document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;try{sessionStorage.setItem('cisheng:mode',mode);}catch{}syncMode();}));
-let soundPromise;function sound(){return soundPromise??=import(config.assets.sound).then(()=>{window.Snd.setSoft(root.dataset.soft==='1');window.Snd.music(root.dataset.page==='passport'?'passport':'lobby');return window.Snd;});}
+let soundPromise;function sound(){return soundPromise??=import(config.assets.sound).then(()=>{window.Snd.setSoft(root.dataset.soft==='1');window.Snd.unlock();window.Snd.music(root.dataset.page==='passport'?'passport':'lobby');window.Snd.onChange(syncAudio);return window.Snd;});}
 async function firstGesture(){const s=await sound();s.play('ui');}
 document.addEventListener('pointerdown',firstGesture,{once:true});document.addEventListener('keydown',firstGesture,{once:true});
 function syncAudio(){for(const b of document.querySelectorAll('[data-audio]')){const k=b.dataset.audio,on=window.Snd?.state?.[k+'On']??true;b.setAttribute('aria-pressed',String(on));}}
