@@ -1,0 +1,30 @@
+{
+  "source": "c03ba12c3a91d82501b67f104c76f4359c029cc8",
+  "worker_version": "c0e2e80a-b983-40df-8d2f-f84434f69696",
+  "deployment": "f522d165-8dad-417d-a10c-735849f628ff",
+  "created_on": "2026-11-04T18:07:16.771661Z",
+  "traffic": 100,
+  "observed_in_owner_chrome": {
+    "release_json_matches_source": true,
+    "zh_home_ui_v4": true,
+    "home_start_enters_birth": true,
+    "birth_to_wish_to_chapter_to_reader": true,
+    "first_choice_result_saved": true,
+    "fr_notice_visible": true,
+    "fr_viewport_inner_width": 390,
+    "fr_document_scroll_width": 375,
+    "fr_notice_center_hit": true,
+    "codex_existing_record_loaded": true,
+    "passport_existing_record_and_9_stamps_loaded": true,
+    "legacy_how_it_works_to_about": true,
+    "unlisted_zh_hans_has_not_found_body": true
+  },
+  "limits": [
+    "No production full URL gate/load test",
+    "No physical Android/native cultural/real reading timing sign-off",
+    "No real payment or ad click/fill validation",
+    "No database recovery or mutation",
+    "Browser navigation does not independently measure raw redirect/404 status"
+  ],
+  "binding_comparison": "Exact sanitized binding names/types/IDs and five configured public vars equal before and after; no secret values read."
+}

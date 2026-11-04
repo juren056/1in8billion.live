@@ -1,5 +1,7 @@
 # Rewrite v2 local handoff report
 
+> 2026-11-05 02:07 Shanghai: owner-authorized ui-v4 source c03ba12 is LIVE at 100%, Worker c0e2e80a-b983-40df-8d2f-f84434f69696, deployment f522d165-8dad-417d-a10c-735849f628ff. Bindings retained; actual Chrome smoke passed for the inspected scope. See [RELEASE-c03ba12.md](RELEASE-c03ba12.md). Earlier not-deployed notes below are historical; A13 remains pending.
+
 > 2026-11-05 unfinished-task follow-up: eight verified UI/state/reading gaps fixed locally; 150 tests, 27 fallback-language flows, 4 Full + 8 Quick lives, touch/keyboard, axe, lifecycle, URL and Lighthouse gates pass. See [REMAINING-COMPLETION.md](REMAINING-COMPLETION.md). A13 remains unsigned; no deployment.
 
 > 2026-11-05 local ui-v4 revision: reference layout/interaction restoration and local technical acceptance completed. This revision is not deployed. See [DESIGN-PARITY.md](DESIGN-PARITY.md); A13 human acceptance remains pending.
@@ -18,7 +20,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: A13 — use manual-review/README.md (120 seeded starts, 11 locale review rows, blank results) for actual-reader timing, physical Android and native/cultural sign-off. Local follow-up gates pass with 150 tests; ui-v4 and these fixes are not deployed. Historical ORDERS recovery remains separate; Git push/PR/preview remain owner steps.
+Next: A13 — use manual-review/README.md for actual-reader timing, physical Android and native/cultural sign-off. Source c03ba12 ui-v4 and follow-up fixes are now LIVE (RELEASE-c03ba12.md). Historical ORDERS recovery remains separate; Git push/PR remain owner steps.
 
 ## 2. Check output
 
@@ -239,3 +241,8 @@ A13 human timing, physical Android and native/cultural acceptance remains pendin
 ## Unfinished-task follow-up — 2026-11-05
 
 See [REMAINING-COMPLETION.md](REMAINING-COMPLETION.md) for eight concrete fixes, current verification and remaining owner/human work. New reading-volume evidence covers 1,440 actual v5 simulations, not human timing. The supplied 22 design/asset copies remain byte-identical. All changes remain local on rewrite/v2.
+
+
+## Owner-authorized ui-v4 release — 2026-11-05
+
+[RELEASE-c03ba12.md](RELEASE-c03ba12.md) records current 100% production activation, unchanged bindings, fresh 150-test build and owner Chrome smoke. Supersedes earlier local-only status for this candidate. No Git push or database mutation.

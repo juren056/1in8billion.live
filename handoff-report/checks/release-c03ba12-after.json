@@ -1,0 +1,155 @@
+[
+  {
+    "id": "e7d6e81d-e029-458a-a159-0de0b6f6404e",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "b5163c7c-2c04-4af1-a005-e98a46579f91",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-10-28T16:48:27.407708Z"
+  },
+  {
+    "id": "7b3e1859-f269-496c-a705-f310bd4f9c54",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "017695fa-2be3-4aef-bb18-901a989d26fb",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-10-28T16:56:52.732419Z"
+  },
+  {
+    "id": "73dabb49-d480-4960-a151-ecc33336d9db",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "3d1c4e4b-2dcc-4dd8-a373-caf0864c0769",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-10-29T02:47:57.621688Z"
+  },
+  {
+    "id": "98a869ed-1546-4d50-81c4-ac8f79e3f993",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "0f8edad2-8069-46e0-b11a-242428f7cbcb",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-10-29T16:22:58.226101Z"
+  },
+  {
+    "id": "f00b6bc7-22e2-4975-90eb-2f3d5567f593",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "08833e99-22df-478b-b07f-ea720823c0e7",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-10-29T16:51:15.672901Z"
+  },
+  {
+    "id": "06fcc0fb-61cb-4203-a0d1-95b9ae8b5897",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "9a0c3345-1f57-479b-9f22-54c6bb5b2d68",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-10-29T23:39:15.358863Z"
+  },
+  {
+    "id": "6871e7f2-1a6a-416f-a539-2a40f0a7e7db",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "c8461332-f971-4c50-9717-16960a338447",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-10-30T04:31:36.055957Z"
+  },
+  {
+    "id": "f7a559d5-110b-400e-ba13-9d3d517a8a29",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/message": "Enable public-page Auto ads initialization; preserve existing bindings",
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "9ad624c8-e12d-43fe-828d-c3fe5e455861",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-11-02T17:03:59.379491Z"
+  },
+  {
+    "id": "da55359a-f51d-41c8-86e4-17c4628435a8",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/message": "Owner-approved rewrite v2 release; preserve existing bindings",
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "f1772f43-3c73-4319-a72a-324e31fb4056",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-11-04T15:15:32.519604Z"
+  },
+  {
+    "id": "f522d165-8dad-417d-a10c-735849f628ff",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/message": "Owner-approved ui-v4 c03ba12 production release; retain bindings",
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "c0e2e80a-b983-40df-8d2f-f84434f69696",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-11-04T18:07:16.771661Z"
+  }
+]
