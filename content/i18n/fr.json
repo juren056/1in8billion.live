@@ -12,104 +12,104 @@
     "ru": "Русский",
     "th": "ไทย"
   },
-  "skip": "Skip to main content",
-  "navigation": "Main navigation",
-  "language": "Choose language",
-  "music": "Music",
-  "sound": "Sound effects",
-  "soft": "Soft mode: less motion and muted sound",
-  "start": "Start this life",
-  "resume": "Continue your life",
-  "quick": "Quick · about 3 minutes",
-  "full": "Full · about 30 minutes",
-  "mode": "Choose your pace",
-  "poem": "Where will you begin?",
-  "intro": "Be born somewhere else. Make a wish, live seven chapters, and discover what your choices leave behind.",
-  "free": "Free. No sign-up. Your progress stays on this device.",
-  "how": "One life, seven chapters",
+  "skip": "Aller au contenu",
+  "navigation": "Navigation principale",
+  "language": "Choisir la langue",
+  "music": "Musique",
+  "sound": "Effets sonores",
+  "soft": "Mode doux : moins de mouvement, sans son",
+  "start": "Commencer cette vie",
+  "resume": "Reprendre votre vie",
+  "quick": "Rapide · environ 3 minutes",
+  "full": "Complet · environ 30 minutes",
+  "mode": "Choisissez votre rythme",
+  "poem": "Où votre histoire commencera-t-elle ?",
+  "intro": "Naître ailleurs. Faire un vœu, traverser sept chapitres et découvrir ce que vos choix laissent derrière eux.",
+  "free": "Gratuit, sans inscription. Votre progression reste sur cet appareil.",
+  "how": "Une vie, sept chapitres",
   "steps": [
     [
-      "Be born",
-      "Your birthplace is drawn using cited UN birth shares among 30 featured countries. Your fictional character begins without a predetermined ending."
+      "Naître",
+      "Le tirage porte sur 30 pays, avec les chiffres de naissances de l’ONU. Le personnage fictif n’a pas de fin prédéterminée."
     ],
     [
-      "Choose what matters",
-      "Choose a wish. Read the moments between decisions, meet people who remember your actions, and discover how an earlier choice can return."
+      "Choisir ce qui compte",
+      "Faites un vœu, lisez entre les décisions et rencontrez des personnes qui se souviennent de vos actes."
     ],
     [
-      "Carry something forward",
-      "Finish a life to collect its ending and a thread of memory. Your passport keeps the lives you have completed, ready to export to another browser."
+      "Emporter un souvenir",
+      "Terminez une vie pour découvrir une fin et un fil de mémoire. Exportez votre passeport vers un autre navigateur."
     ]
   ],
-  "faqTitle": "Before you begin",
+  "faqTitle": "Avant de commencer",
   "faq": [
     [
-      "Is it free?",
-      "Yes. Playing, collecting endings and exporting your progress are free. You do not need an account or a payment."
+      "Est-ce gratuit ?",
+      "Oui. Jouer, collectionner les fins et exporter la progression est gratuit, sans compte ni paiement."
     ],
     [
-      "How long is one life?",
-      "Quick takes about three minutes. Full is designed for roughly thirty minutes, depending on how long you spend reading. You can pause and return."
+      "Combien dure une vie ?",
+      "Environ trois minutes en mode rapide, trente en mode complet selon votre lecture. Vous pouvez faire une pause et revenir."
     ],
     [
-      "Is the data real?",
-      "Birth odds use UN DESA World Population Prospects 2024 figures for 2023. The life, names and scenes are fiction, not a prediction about you."
+      "Les données sont-elles réelles ?",
+      "Le tirage utilise les chiffres 2023 de l’ONU WPP 2024. Les personnages et scènes sont fictifs, sans valeur prédictive."
     ],
     [
-      "Can I choose my birthplace?",
-      "A country challenge link can preset one of the featured birthplaces. Otherwise, your birthplace is drawn using the featured birth weights."
+      "Puis-je choisir mon lieu de naissance ?",
+      "Un lien de défi peut fixer l’un des pays proposés. Sinon, le tirage utilise les poids des naissances."
     ],
     [
-      "Where is progress saved?",
-      "Only in this browser on this device. Use your passport export code to move it. Clearing website data removes the local record."
+      "Où est enregistrée ma progression ?",
+      "Uniquement dans ce navigateur, sur cet appareil. Exportez le passeport pour la transférer. Effacer les données supprime la copie locale."
     ],
     [
-      "Do I need an account?",
-      "No. There is no login, public profile or game-progress server. Keep an export code if you want a backup."
+      "Faut-il un compte ?",
+      "Non. Aucun identifiant, profil public ou serveur de progression. Conservez votre code de sauvegarde."
     ]
   ],
-  "births": "Where new lives begin",
-  "sources": "Sources and method",
-  "dataIntro": "This version draws among 30 featured countries. Together these countries accounted for {coverage}% of world births in 2023. We normalize their birth counts to draw within this group; these conditional game odds differ from each country’s share of all world births.",
-  "dataMethod": "Birth shares count babies born in a year. Population shares count people alive at a point in time. They answer different questions, and this game uses birth counts rather than population counts.",
-  "fiction": "This is interactive fiction. A country is never a complete description of a person. Family, culture and opportunity vary within every country; a fictional scene is not evidence of the life of a real person.",
-  "independent": "Independent game. Not affiliated with 1in8b.life.",
-  "compare": "Compare the games",
-  "aboutIntro": "A birthplace is one starting point, not a verdict. This game combines a weighted birth draw with authored fictional scenes. Your decisions create a record of one story, and the ending responds to choices you actually made.",
-  "saving": "Read at your own pace",
-  "saveText": "You can stop after a card or chapter. Progress saves to this browser after every decision, provided device storage is available. The Full route offers chapter breaks; Quick runs through seven central moments. Returning to this page offers the current saved life. Keeping a separate passport export protects your progress when changing devices.",
-  "sharing": "Share the starting point",
-  "shareText": "A challenge link includes a short seed. The same valid seed starts the same fictional life; the same choices reproduce its path. Different decisions can produce different endings. The link does not include your personal notes, your passport or your browser history. A share poster is a locally generated image of the completed story.",
-  "fallback": "This story is not yet translated into this language; showing the complete English story.",
-  "codexIntro": "Every completed life adds an ending to your codex. Locked entries remain silhouettes, with hints about the decisions that lead to them. Explore endings, familiar people, threads and birthplaces; a hint is an invitation, not a promise that a real life follows the same path.",
-  "passportIntro": "Your life passport keeps the fictional lives you have completed on this device. Export a backup code or import a code from another browser. Review the preview before choosing whether to merge it with this passport or replace your current progress.",
-  "empty": "No completed lives yet. The first blank page is yours.",
+  "births": "Là où naissent de nouvelles vies",
+  "sources": "Sources et méthode",
+  "dataIntro": "Cette version tire au sort parmi 30 pays représentant environ {coverage}% des naissances mondiales de 2023. Leurs nombres de naissances sont normalisés au sein de ce groupe. Les probabilités du jeu diffèrent donc de la part de chaque pays dans le total mondial.",
+  "dataMethod": "La part des naissances compte les bébés nés dans une année. La part de population compte les personnes vivantes à une date donnée. Le jeu utilise les naissances, pas la population totale.",
+  "fiction": "Il s’agit de fiction interactive. Un pays ne résume jamais une personne. Familles, cultures et possibilités varient aussi au sein des pays. Une scène fictive ne prouve rien sur la vie d’une personne réelle.",
+  "independent": "Jeu indépendant, sans affiliation avec 1in8b.life.",
+  "compare": "Comparer les jeux",
+  "aboutIntro": "Un lieu de naissance est un point de départ, pas une condamnation. Le jeu associe tirage pondéré et scènes originales. Vos décisions composent le souvenir d’une histoire, et sa fin répond à vos choix réels dans le jeu.",
+  "saving": "Lisez à votre rythme",
+  "saveText": "Si le stockage est disponible, chaque décision est enregistrée dans ce navigateur. Le mode complet propose des pauses entre les chapitres ; le mode rapide traverse sept moments essentiels. Vous pouvez quitter la page et retrouver la vie en cours. Avant de changer d’appareil ou d’effacer les données du site, exportez votre passeport. Sans cette sauvegarde, nous ne pouvons pas récupérer un récit conservé uniquement sur votre appareil.",
+  "sharing": "Partager le même départ",
+  "shareText": "Un lien de défi contient une courte graine. La même graine valide lance la même vie fictive ; les mêmes choix reproduisent son parcours. D’autres décisions peuvent mener à une autre fin. Le lien ne contient ni notes privées, ni passeport, ni historique de navigation. L’affiche finale est créée localement à partir de l’histoire terminée.",
+  "fallback": "L’histoire n’est pas encore traduite en français. La version intégrale en anglais est affichée.",
+  "codexIntro": "Chaque vie terminée ajoute une fin à votre collection. Les pages verrouillées conservent des indices sur les décisions possibles. Explorez les fins, les rencontres, les fils de mémoire et les lieux de naissance. Un indice invite à essayer un autre chemin ; il ne prédit pas une vie réelle.",
+  "passportIntro": "Votre passeport conserve les vies fictives terminées sur cet appareil. Exportez un code de sauvegarde ou importez celui d’un autre navigateur. Vérifiez l’aperçu avant de fusionner les données ou de remplacer votre progression actuelle.",
+  "empty": "Aucune vie terminée pour le moment. La première page blanche vous appartient.",
   "privacyText": [
-    "Game progress is stored only in this browser under cisheng.v1. Audio preferences are stored separately under cisheng:audio-v2. We do not create a game account or upload your progress. Export codes contain your fictional game history and should be kept by you. Clearing browser storage deletes the local copy.",
-    "We use Google Analytics 4 (G-NKD2PNDL3P) for website usage and Microsoft Clarity (z10y02dkut) for interaction metrics, heatmaps and session replay. These providers may process cookies, device and network information. Private game text, notes and import/export codes are masked from Clarity recordings. Do not put personal or sensitive information into the game.",
-    "Google AdSense (ca-pub-2031710024449901) may show advertising. We respect existing advertising denials, Global Privacy Control and the regional policy returned by our server. Non-personalized requests do not mean cookie-free advertising. We withhold advertising in regions requiring a certified CMP until that configuration is verified. Legal pages do not load the ad SDK.",
-    "Advertising providers may use IP addresses, device information, cookies and interaction data for delivery, measurement and fraud prevention. You can change the browser advertising preference here. Contact support@1in8billion.live about this site. Google and Microsoft operate under their own privacy policies; browser choices and applicable regional rules also affect collection."
+    "La progression est enregistrée uniquement dans ce navigateur, sous cisheng.v1. Les préférences audio sont séparées, sous cisheng:audio-v2. Nous ne créons pas de compte et n’envoyons pas vos parties sur un serveur. Le code exporté contient votre historique fictif : conservez-le. Effacer le stockage supprime la copie locale.",
+    "Google Analytics 4 (G-NKD2PNDL3P) analyse l’utilisation du site. Microsoft Clarity (z10y02dkut) analyse les interactions, cartes de chaleur et rediffusions de sessions. Ces prestataires peuvent traiter cookies, informations réseau et appareil. Le texte privé, les notes et les codes sont masqués dans Clarity. Ne saisissez aucune information personnelle ou sensible.",
+    "Google AdSense (ca-pub-2031710024449901) peut afficher des publicités. Nous respectons les refus existants, Global Privacy Control et la politique régionale du serveur. Une publicité non personnalisée peut utiliser des cookies. Dans les régions exigeant une CMP certifiée, nous attendons la vérification de sa configuration. Les pages juridiques ne chargent pas le SDK publicitaire.",
+    "Les prestataires peuvent utiliser adresses IP, cookies, données d’appareil et interactions pour la diffusion, la mesure et la lutte contre la fraude. Vous pouvez modifier ici la préférence publicitaire. Contact : support@1in8billion.live. Les politiques de Google et Microsoft, vos réglages et les règles locales s’appliquent aussi."
   ],
   "termsText": [
-    "This One Life is a free fictional browser game. Use it for personal entertainment and reflection. Characters, choices and outcomes do not predict any real person’s health, income, relationships or lifespan. National birth data describe a population-level starting distribution, not a measure of human worth.",
-    "There are no game accounts. You are responsible for keeping your passport export and your browser’s local data. Storage may be unavailable or cleared by your browser. We cannot recover progress that exists only on your device. An imported code should be reviewed before merging or replacing progress.",
-    "Treat the site and other people respectfully. Do not use it to harass others, distribute unlawful material or misrepresent fictional stories as real biographies. The story can include loss, illness and difficult decisions. Soft mode reduces motion and sound. You can stop at any time.",
-    "The software includes MIT-licensed components; the license remains available from the footer. Statistical datasets retain the licenses of their cited providers. External websites have their own terms. Features may change over time. For questions, contact support@1in8billion.live."
+    "This One Life est un jeu fictif gratuit destiné au divertissement et à la réflexion personnelle. Personnages, choix et résultats ne prédisent ni santé, ni revenus, ni relations, ni longévité réelles. Les statistiques décrivent une population, jamais la valeur humaine.",
+    "Il n’y a pas de compte. Vous devez conserver la sauvegarde du passeport et les données du navigateur. Le stockage peut être indisponible ou effacé. Nous ne pouvons pas récupérer une progression présente uniquement sur votre appareil. Vérifiez l’aperçu avant de fusionner ou remplacer les données.",
+    "Respectez le site et les autres personnes. Ne l’utilisez pas pour harceler, diffuser du contenu illégal ou présenter une fiction comme une biographie réelle. L’histoire peut évoquer perte, maladie et décisions difficiles. Le mode doux réduit les mouvements et le son. Vous pouvez arrêter à tout moment.",
+    "Le logiciel comprend des composants sous licence MIT, accessible en pied de page. Les données conservent les licences de leurs fournisseurs. Les sites externes ont leurs propres conditions. Les fonctionnalités peuvent évoluer. Questions : support@1in8billion.live."
   ],
-  "export": "Export passport",
-  "import": "Import passport",
-  "reset": "Reset all progress",
-  "copy": "Copy code",
-  "merge": "Merge",
-  "replace": "Replace",
-  "cancel": "Cancel",
-  "continue": "Continue",
-  "next": "Next chapter",
-  "hold": "Hold to choose",
-  "saved": "Saved on this device",
+  "export": "Exporter le passeport",
+  "import": "Importer un passeport",
+  "reset": "Effacer toute la progression",
+  "copy": "Copier le code",
+  "merge": "Fusionner",
+  "replace": "Remplacer",
+  "cancel": "Annuler",
+  "continue": "Continuer",
+  "next": "Chapitre suivant",
+  "hold": "Maintenez pour choisir",
+  "saved": "Enregistré sur cet appareil",
   "contact": "Contact",
-  "sourceYear": "Source: UN DESA WPP 2024 · births in 2023",
-  "education": "Classroom mode: fictional stories and population-level data. Pause at any time.",
+  "sourceYear": "Source : UN DESA WPP 2024 · naissances de 2023",
+  "education": "Mode classe : histoires fictives et statistiques de population. Faites une pause à tout moment.",
   "nav": {
     "play": "Jouer",
     "codex": "Codex",
@@ -118,5 +118,53 @@
     "privacy": "Confidentialité",
     "terms": "Conditions"
   },
-  "localeStatus": "translation-pending"
+  "localeStatus": "translated-editorial-review-pending",
+  "ui": {
+    "The collection could not load. Please try again later.": "La collection ne peut pas être chargée. Réessayez plus tard.",
+    "A place beside you": "Une place à vos côtés",
+    "Towards the horizon": "Vers l’horizon",
+    "Still learning": "Apprendre encore",
+    "Between two roads": "Entre deux chemins",
+    "completed lives": "vies terminées",
+    "birthplaces": "lieux de naissance",
+    "Recorded": "Enregistré",
+    "key decisions": "décisions importantes",
+    "Replay this starting point": "Rejouer ce départ",
+    "Endings": "Fins",
+    "People": "Personnes",
+    "Threads": "Fils de mémoire",
+    "Birthplaces": "Lieux de naissance",
+    "An unread page": "Une page à découvrir",
+    "Wish": "Vœu",
+    "You have lived this path.": "Vous avez vécu ce chemin.",
+    "Let a wish meet a different pattern of choices.": "Laissez votre vœu rencontrer d’autres choix.",
+    "Your stamp is here": "Votre empreinte est ici",
+    "No completed life here yet": "Aucune vie terminée ici",
+    "Family": "Famille",
+    "A familiar person": "Une personne familière",
+    "They remember decisions you made in that story.": "Ces personnes se souviennent de vos décisions dans cette histoire.",
+    "Carry up to three threads into the next life. A thread adds an optional answer; it never changes birth odds.": "Emportez jusqu’à trois fils dans la prochaine vie. Un fil ajoute une réponse possible sans modifier le tirage de naissance.",
+    "Someone spoke for you": "Quelqu’un a parlé pour vous",
+    "Another way to speak at a turning point.": "Une autre façon de parler à un tournant.",
+    "Carrying": "Emporté",
+    "Carry forward": "Emporter",
+    "Backup code copied. Keep it somewhere safe.": "Code copié. Conservez-le en lieu sûr.",
+    "Backup created. You can copy it manually.": "Sauvegarde créée. Vous pouvez la copier manuellement.",
+    "This record cannot be exported. Keep the current browser data.": "Export impossible. Conservez les données de ce navigateur.",
+    "lives": "vies",
+    "endings": "fins",
+    "Merge keeps your current life; replace uses all progress from the backup.": "Fusionner conserve la vie actuelle ; remplacer utilise toute la sauvegarde.",
+    "Passport imported.": "Passeport importé.",
+    "Storage is unavailable. Your existing record was not replaced.": "Stockage indisponible. Votre ancien enregistrement est conservé.",
+    "The code is damaged, too large or unsupported. Check the complete code and try again.": "Code endommagé, trop volumineux ou incompatible. Vérifiez le code complet.",
+    "Clear all life progress on this device? Export a backup first.": "Effacer toute la progression ? Exportez une sauvegarde avant.",
+    "Progress cleared. Audio preferences are retained.": "Progression effacée. Préférences audio conservées.",
+    "Device storage is unavailable.": "Le stockage est indisponible."
+  },
+  "dataset": "Jeu de données",
+  "advertisement": "Publicité",
+  "alternatives": [
+    "propose une progression annuelle, une pause, un réglage de vitesse et des choix automatiques. Les durées publiées sont d’environ 30, 60 et 90 minutes. Les sources citées comprennent l’ONU, la Banque mondiale et l’OMS.",
+    "présente un simulateur gratuit sans inscription, avec les naissances de 2023 du WPP 2024 de l’ONU. Un souvenir payant est proposé séparément. Consultez sa page pour les tarifs et langues actuels."
+  ]
 }

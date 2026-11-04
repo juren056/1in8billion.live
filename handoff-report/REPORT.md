@@ -9,10 +9,10 @@
 | M2 | done | this commit | 2026-11-04 | Seven-chapter game and sound |
 | M3 | done | this commit | 2026-11-04 | Codex, passport, challenge and export |
 | M4 | done | this commit | 2026-11-04 | Exact cited birth data and computed coverage |
-| M5 | todo | — | — | Eleven locales and content |
+| M5 | done | this commit | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | todo | — | — | Advertising, accessibility, performance, final acceptance |
 
-Next: M5 — translate all remaining interface and page content; validate nested language keys.
+Next: M6 — complete relay and accessibility; run final performance, migration and browser acceptance.
 
 ## 2. Check output
 
@@ -34,6 +34,8 @@ M3: collection tabs now derive only from actual completed runs. Passport uses CS
 
 M4: Full verify passed (123 tests, zero failures). Birth counts and country shares match the supplied UN WPP CSV exactly for all 30 countries. Coverage is computed from cited counts and formatted per locale, rather than embedded as an unexplained constant. The visible sources table lists only the dataset actually used. No uncited income or lifespan figures are displayed.
 
+M5: Full verification passed (123 tests); the additional nested-dictionary regression test passes (124 total at next full run). Missing nested navigation/UI keys, empty fallback notice and truncated FAQ/steps are rejected by build validation. Local gate 1002 checks PASS. Browser QA visited all 85 pages at 390px: zero page exceptions or horizontal overflow. Nine fallback locales each keep the page language, show a localized notice and wrap the complete English game in lang=en; collection tabs use their page language. Comparison copy uses the supplied dated fact sheet; no remote claims were rechecked. Evidence: checks/M5-browser-results.json.
+
 ## 3. Lighthouse and axe
 
 Not yet run. Supplied live baseline: home performance 23, LCP 7.8s, CLS 0.827, TBT 690ms; zh-CN performance 30. Final local measurements are indicative and require preview rechecking by owner.
@@ -48,7 +50,7 @@ Initial home screenshots are available: home-390-en.png, home-1280-en.png, home-
 - Legacy ORDERS database issue is owner-only; preserve all current D1 configuration and vars. No infrastructure workaround or credentials access.
 - Meta-copy CSV draft rows require owner/native-language approval before launch.
 - Old v1 sources remain in repository; excluded from new dist rather than deleted.
-- At M1 only en and zh-CN body copy is authored; nine other locale bodies are explicitly marked translation-pending in source JSON. Do not claim M5 complete or launch this intermediate build.
+- All 11 page/interface dictionaries now contain authored/translated content, including legal disclosures and collection controls. Nine complete stories intentionally fall back to English with a localized notice; native editorial/legal review remains required, especially Traditional Chinese (authored separately, not mechanically converted).
 - Product narrative design explicitly defers daily shared lives and regional packs beyond the 30-country MVP. No fabricated live counters.
 
 ## 6. Owner launch steps

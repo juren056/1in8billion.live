@@ -1,0 +1,432 @@
+{
+  "pages": [
+    {
+      "route": "/",
+      "lang": "en",
+      "overflow": false
+    },
+    {
+      "route": "/play/",
+      "lang": "en",
+      "overflow": false
+    },
+    {
+      "route": "/codex/",
+      "lang": "en",
+      "overflow": false
+    },
+    {
+      "route": "/passport/",
+      "lang": "en",
+      "overflow": false
+    },
+    {
+      "route": "/about/",
+      "lang": "en",
+      "overflow": false
+    },
+    {
+      "route": "/privacy/",
+      "lang": "en",
+      "overflow": false
+    },
+    {
+      "route": "/terms/",
+      "lang": "en",
+      "overflow": false
+    },
+    {
+      "route": "/alternatives/1in8b/",
+      "lang": "en",
+      "overflow": false
+    },
+    {
+      "route": "/zh-cn/",
+      "lang": "zh-CN",
+      "overflow": false
+    },
+    {
+      "route": "/zh-cn/play/",
+      "lang": "zh-CN",
+      "overflow": false
+    },
+    {
+      "route": "/zh-cn/codex/",
+      "lang": "zh-CN",
+      "overflow": false
+    },
+    {
+      "route": "/zh-cn/passport/",
+      "lang": "zh-CN",
+      "overflow": false
+    },
+    {
+      "route": "/zh-cn/about/",
+      "lang": "zh-CN",
+      "overflow": false
+    },
+    {
+      "route": "/zh-cn/privacy/",
+      "lang": "zh-CN",
+      "overflow": false
+    },
+    {
+      "route": "/zh-cn/terms/",
+      "lang": "zh-CN",
+      "overflow": false
+    },
+    {
+      "route": "/zh-cn/alternatives/1in8b/",
+      "lang": "zh-CN",
+      "overflow": false
+    },
+    {
+      "route": "/es/",
+      "lang": "es",
+      "overflow": false
+    },
+    {
+      "route": "/es/play/",
+      "lang": "es",
+      "overflow": false
+    },
+    {
+      "route": "/es/codex/",
+      "lang": "es",
+      "overflow": false
+    },
+    {
+      "route": "/es/passport/",
+      "lang": "es",
+      "overflow": false
+    },
+    {
+      "route": "/es/about/",
+      "lang": "es",
+      "overflow": false
+    },
+    {
+      "route": "/es/privacy/",
+      "lang": "es",
+      "overflow": false
+    },
+    {
+      "route": "/es/terms/",
+      "lang": "es",
+      "overflow": false
+    },
+    {
+      "route": "/es/alternatives/1in8b/",
+      "lang": "es",
+      "overflow": false
+    },
+    {
+      "route": "/pt-br/",
+      "lang": "pt-BR",
+      "overflow": false
+    },
+    {
+      "route": "/pt-br/play/",
+      "lang": "pt-BR",
+      "overflow": false
+    },
+    {
+      "route": "/pt-br/codex/",
+      "lang": "pt-BR",
+      "overflow": false
+    },
+    {
+      "route": "/pt-br/passport/",
+      "lang": "pt-BR",
+      "overflow": false
+    },
+    {
+      "route": "/pt-br/about/",
+      "lang": "pt-BR",
+      "overflow": false
+    },
+    {
+      "route": "/pt-br/privacy/",
+      "lang": "pt-BR",
+      "overflow": false
+    },
+    {
+      "route": "/pt-br/terms/",
+      "lang": "pt-BR",
+      "overflow": false
+    },
+    {
+      "route": "/pt-br/alternatives/1in8b/",
+      "lang": "pt-BR",
+      "overflow": false
+    },
+    {
+      "route": "/fr/",
+      "lang": "fr",
+      "overflow": false
+    },
+    {
+      "route": "/fr/play/",
+      "lang": "fr",
+      "overflow": false
+    },
+    {
+      "route": "/fr/codex/",
+      "lang": "fr",
+      "overflow": false
+    },
+    {
+      "route": "/fr/passport/",
+      "lang": "fr",
+      "overflow": false
+    },
+    {
+      "route": "/fr/about/",
+      "lang": "fr",
+      "overflow": false
+    },
+    {
+      "route": "/fr/privacy/",
+      "lang": "fr",
+      "overflow": false
+    },
+    {
+      "route": "/fr/terms/",
+      "lang": "fr",
+      "overflow": false
+    },
+    {
+      "route": "/fr/alternatives/1in8b/",
+      "lang": "fr",
+      "overflow": false
+    },
+    {
+      "route": "/de/",
+      "lang": "de",
+      "overflow": false
+    },
+    {
+      "route": "/de/play/",
+      "lang": "de",
+      "overflow": false
+    },
+    {
+      "route": "/de/codex/",
+      "lang": "de",
+      "overflow": false
+    },
+    {
+      "route": "/de/passport/",
+      "lang": "de",
+      "overflow": false
+    },
+    {
+      "route": "/de/about/",
+      "lang": "de",
+      "overflow": false
+    },
+    {
+      "route": "/de/privacy/",
+      "lang": "de",
+      "overflow": false
+    },
+    {
+      "route": "/de/terms/",
+      "lang": "de",
+      "overflow": false
+    },
+    {
+      "route": "/de/alternatives/1in8b/",
+      "lang": "de",
+      "overflow": false
+    },
+    {
+      "route": "/ru/",
+      "lang": "ru",
+      "overflow": false
+    },
+    {
+      "route": "/ru/play/",
+      "lang": "ru",
+      "overflow": false
+    },
+    {
+      "route": "/ru/codex/",
+      "lang": "ru",
+      "overflow": false
+    },
+    {
+      "route": "/ru/passport/",
+      "lang": "ru",
+      "overflow": false
+    },
+    {
+      "route": "/ru/about/",
+      "lang": "ru",
+      "overflow": false
+    },
+    {
+      "route": "/ru/privacy/",
+      "lang": "ru",
+      "overflow": false
+    },
+    {
+      "route": "/ru/terms/",
+      "lang": "ru",
+      "overflow": false
+    },
+    {
+      "route": "/ru/alternatives/1in8b/",
+      "lang": "ru",
+      "overflow": false
+    },
+    {
+      "route": "/ja/",
+      "lang": "ja",
+      "overflow": false
+    },
+    {
+      "route": "/ja/play/",
+      "lang": "ja",
+      "overflow": false
+    },
+    {
+      "route": "/ja/codex/",
+      "lang": "ja",
+      "overflow": false
+    },
+    {
+      "route": "/ja/passport/",
+      "lang": "ja",
+      "overflow": false
+    },
+    {
+      "route": "/ja/about/",
+      "lang": "ja",
+      "overflow": false
+    },
+    {
+      "route": "/ja/privacy/",
+      "lang": "ja",
+      "overflow": false
+    },
+    {
+      "route": "/ja/terms/",
+      "lang": "ja",
+      "overflow": false
+    },
+    {
+      "route": "/ja/alternatives/",
+      "lang": "ja",
+      "overflow": false
+    },
+    {
+      "route": "/ko/",
+      "lang": "ko",
+      "overflow": false
+    },
+    {
+      "route": "/ko/play/",
+      "lang": "ko",
+      "overflow": false
+    },
+    {
+      "route": "/ko/codex/",
+      "lang": "ko",
+      "overflow": false
+    },
+    {
+      "route": "/ko/passport/",
+      "lang": "ko",
+      "overflow": false
+    },
+    {
+      "route": "/ko/about/",
+      "lang": "ko",
+      "overflow": false
+    },
+    {
+      "route": "/ko/privacy/",
+      "lang": "ko",
+      "overflow": false
+    },
+    {
+      "route": "/ko/terms/",
+      "lang": "ko",
+      "overflow": false
+    },
+    {
+      "route": "/zh-tw/",
+      "lang": "zh-TW",
+      "overflow": false
+    },
+    {
+      "route": "/zh-tw/play/",
+      "lang": "zh-TW",
+      "overflow": false
+    },
+    {
+      "route": "/zh-tw/codex/",
+      "lang": "zh-TW",
+      "overflow": false
+    },
+    {
+      "route": "/zh-tw/passport/",
+      "lang": "zh-TW",
+      "overflow": false
+    },
+    {
+      "route": "/zh-tw/about/",
+      "lang": "zh-TW",
+      "overflow": false
+    },
+    {
+      "route": "/zh-tw/privacy/",
+      "lang": "zh-TW",
+      "overflow": false
+    },
+    {
+      "route": "/zh-tw/terms/",
+      "lang": "zh-TW",
+      "overflow": false
+    },
+    {
+      "route": "/th/",
+      "lang": "th",
+      "overflow": false
+    },
+    {
+      "route": "/th/play/",
+      "lang": "th",
+      "overflow": false
+    },
+    {
+      "route": "/th/codex/",
+      "lang": "th",
+      "overflow": false
+    },
+    {
+      "route": "/th/passport/",
+      "lang": "th",
+      "overflow": false
+    },
+    {
+      "route": "/th/about/",
+      "lang": "th",
+      "overflow": false
+    },
+    {
+      "route": "/th/privacy/",
+      "lang": "th",
+      "overflow": false
+    },
+    {
+      "route": "/th/terms/",
+      "lang": "th",
+      "overflow": false
+    }
+  ],
+  "fallbackLocales": 9,
+  "pageErrors": [],
+  "overflow": []
+}

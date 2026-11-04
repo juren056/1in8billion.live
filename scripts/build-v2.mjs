@@ -1,3 +1,4 @@
+import {validateCopy} from './validate-i18n.mjs';
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';
 import {esc,origin,languages,routes,meta,clusters,prefix} from './site-utils.mjs';
 import {page} from '../site/templates/page.mjs';import {content} from '../site/templates/content.mjs';
@@ -16,10 +17,10 @@ if(fs.existsSync('content/story/zh-cn/chapters.json'))assets.storyZh=dataAsset('
 const birthData=JSON.parse(fs.readFileSync('content/data/featured-countries.json'));const coverage=100*birthData.countries.reduce((n,c)=>n+c.births.value,0)/birthData.worldBirths.value;
 const sprite=fs.readFileSync('site/icons/sprite.svg','utf8');
 const copies=Object.fromEntries(languages.map(l=>[l.prefix||'en',JSON.parse(fs.readFileSync('content/i18n/'+(l.prefix||'en')+'.json'))]));
-const keys=o=>Object.keys(o).sort().join('|');for(const [lang,c] of Object.entries(copies))if(keys(c)!==keys(copies.en))throw Error('Missing interface keys: '+lang);
+for(const [lang,c] of Object.entries(copies))validateCopy(copies.en,c,lang);
 let lastmod;try{lastmod=execFileSync('git',['log','-1','--format=%cI','--','site','content/i18n','content/data','scripts/build-v2.mjs'],{encoding:'utf8'}).trim();}catch{}lastmod||='2026-11-04';
 for(const route of routes.newPages){const row=meta.get(route);if(!row)throw Error('Missing metadata '+route);const lang=languages.find(l=>l.hreflang===row.lang),c=structuredClone(copies[lang.prefix||'en']);c.dataIntro=c.dataIntro.replace('{coverage}',new Intl.NumberFormat(lang.hreflang,{maximumFractionDigits:1}).format(coverage));let body=content({type:row.page,row,c,lang});
- if(!['privacy','terms'].includes(row.page)){const ad=`<aside class="ad-space" aria-label="Advertisement"><div class="content-ad" style="min-height:280px" data-content-ad data-publisher="ca-pub-2031710024449901" data-slot="9459958473"></div></aside>`;body+=ad+'<script type="module" src="/content-ads-bootstrap.js"></script>';}
+ if(!['privacy','terms'].includes(row.page)){const ad=`<aside class="ad-space" aria-label="${esc(c.advertisement)}"><div class="content-ad" style="min-height:280px" data-content-ad data-publisher="ca-pub-2031710024449901" data-slot="9459958473"></div></aside>`;body+=ad+'<script type="module" src="/content-ads-bootstrap.js"></script>';}
  write(route+'index.html',page({route,row,lang,c,body,assets,sprite}));
 }
 const en=languages.find(l=>l.hreflang==='en');write('/404.html',page({route:'/404.html',row:{title:'Page not found · This One Life | 1in8billion.live',description:'This page does not exist. Return to the game to begin a new life.',page:'error'},lang:en,c:copies.en,body:'<article class="content"><h1>Page not found</h1><p>This address does not exist.</p><a class="cta" href="/play/">Start this life</a></article>',assets,sprite,noindex:true}));

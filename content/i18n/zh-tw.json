@@ -12,104 +12,104 @@
     "ru": "Русский",
     "th": "ไทย"
   },
-  "skip": "Skip to main content",
-  "navigation": "Main navigation",
-  "language": "Choose language",
-  "music": "Music",
-  "sound": "Sound effects",
-  "soft": "Soft mode: less motion and muted sound",
-  "start": "Start this life",
-  "resume": "Continue your life",
-  "quick": "Quick · about 3 minutes",
-  "full": "Full · about 30 minutes",
-  "mode": "Choose your pace",
-  "poem": "Where will you begin?",
-  "intro": "Be born somewhere else. Make a wish, live seven chapters, and discover what your choices leave behind.",
-  "free": "Free. No sign-up. Your progress stays on this device.",
-  "how": "One life, seven chapters",
+  "skip": "跳至主要內容",
+  "navigation": "主要導覽",
+  "language": "選擇語言",
+  "music": "音樂",
+  "sound": "音效",
+  "soft": "柔和模式：減少動態並靜音",
+  "start": "開始這段人生",
+  "resume": "繼續你的人生",
+  "quick": "快速體驗 · 約 3 分鐘",
+  "full": "完整故事 · 約 30 分鐘",
+  "mode": "選擇故事節奏",
+  "poem": "你會在哪裡開始？",
+  "intro": "換一個出生地，許下一個願望，走過七個篇章。看看你的選擇，會為誰留下什麼。",
+  "free": "免費、無須註冊。進度保存在這台裝置。",
+  "how": "一段人生，七個篇章",
   "steps": [
     [
-      "Be born",
-      "Your birthplace is drawn using cited UN birth shares among 30 featured countries. Your fictional character begins without a predetermined ending."
+      "出生",
+      "依據聯合國資料，在 30 個精選出生地間抽選。故事沒有預定好的結局。"
     ],
     [
-      "Choose what matters",
-      "Choose a wish. Read the moments between decisions, meet people who remember your actions, and discover how an earlier choice can return."
+      "選擇重要的事",
+      "許下一個願望，讀一段故事，認識會記住你的人。先前的選擇也許會在未來回響。"
     ],
     [
-      "Carry something forward",
-      "Finish a life to collect its ending and a thread of memory. Your passport keeps the lives you have completed, ready to export to another browser."
+      "帶走一點記憶",
+      "完成故事以收集結局與記憶絲線。人生護照可以匯出，帶到另一個瀏覽器。"
     ]
   ],
-  "faqTitle": "Before you begin",
+  "faqTitle": "開始之前",
   "faq": [
     [
-      "Is it free?",
-      "Yes. Playing, collecting endings and exporting your progress are free. You do not need an account or a payment."
+      "需要付費嗎？",
+      "不需要。遊玩、收集結局及匯出進度都免費，無須註冊或付款。"
     ],
     [
-      "How long is one life?",
-      "Quick takes about three minutes. Full is designed for roughly thirty minutes, depending on how long you spend reading. You can pause and return."
+      "一段人生需要多久？",
+      "快速體驗約三分鐘；完整故事約三十分鐘，依閱讀速度而定。你可以暫停並回來繼續。"
     ],
     [
-      "Is the data real?",
-      "Birth odds use UN DESA World Population Prospects 2024 figures for 2023. The life, names and scenes are fiction, not a prediction about you."
+      "資料是真的嗎？",
+      "出生抽選採用聯合國 WPP 2024 的 2023 年資料。人物與故事都是虛構，並非對你的預測。"
     ],
     [
-      "Can I choose my birthplace?",
-      "A country challenge link can preset one of the featured birthplaces. Otherwise, your birthplace is drawn using the featured birth weights."
+      "可以選擇出生地嗎？",
+      "國家挑戰連結可指定精選出生地之一；其他情況則依出生人數權重抽選。"
     ],
     [
-      "Where is progress saved?",
-      "Only in this browser on this device. Use your passport export code to move it. Clearing website data removes the local record."
+      "進度儲存在哪裡？",
+      "只在這台裝置的這個瀏覽器。用護照備份碼轉移；清除網站資料會刪除本機紀錄。"
     ],
     [
-      "Do I need an account?",
-      "No. There is no login, public profile or game-progress server. Keep an export code if you want a backup."
+      "需要帳號嗎？",
+      "不需要。沒有登入、公開個人頁面或遊戲進度伺服器。請自行保存備份碼。"
     ]
   ],
-  "births": "Where new lives begin",
-  "sources": "Sources and method",
-  "dataIntro": "This version draws among 30 featured countries. Together these countries accounted for {coverage}% of world births in 2023. We normalize their birth counts to draw within this group; these conditional game odds differ from each country’s share of all world births.",
-  "dataMethod": "Birth shares count babies born in a year. Population shares count people alive at a point in time. They answer different questions, and this game uses birth counts rather than population counts.",
-  "fiction": "This is interactive fiction. A country is never a complete description of a person. Family, culture and opportunity vary within every country; a fictional scene is not evidence of the life of a real person.",
-  "independent": "Independent game. Not affiliated with 1in8b.life.",
-  "compare": "Compare the games",
-  "aboutIntro": "A birthplace is one starting point, not a verdict. This game combines a weighted birth draw with authored fictional scenes. Your decisions create a record of one story, and the ending responds to choices you actually made.",
-  "saving": "Read at your own pace",
-  "saveText": "You can stop after a card or chapter. Progress saves to this browser after every decision, provided device storage is available. The Full route offers chapter breaks; Quick runs through seven central moments. Returning to this page offers the current saved life. Keeping a separate passport export protects your progress when changing devices.",
-  "sharing": "Share the starting point",
-  "shareText": "A challenge link includes a short seed. The same valid seed starts the same fictional life; the same choices reproduce its path. Different decisions can produce different endings. The link does not include your personal notes, your passport or your browser history. A share poster is a locally generated image of the completed story.",
-  "fallback": "This story is not yet translated into this language; showing the complete English story.",
-  "codexIntro": "Every completed life adds an ending to your codex. Locked entries remain silhouettes, with hints about the decisions that lead to them. Explore endings, familiar people, threads and birthplaces; a hint is an invitation, not a promise that a real life follows the same path.",
-  "passportIntro": "Your life passport keeps the fictional lives you have completed on this device. Export a backup code or import a code from another browser. Review the preview before choosing whether to merge it with this passport or replace your current progress.",
-  "empty": "No completed lives yet. The first blank page is yours.",
+  "births": "新生命從哪裡開始",
+  "sources": "資料來源與方法",
+  "dataIntro": "這個版本會在 30 個精選國家與地區中抽選出生地，合計占 2023 年全球出生人數約 {coverage}%。抽選時，以這一組的出生人數重新計算權重；遊戲中的條件機率並不等同各地占全球出生人數的比例。",
+  "dataMethod": "出生占比計算一年內出生的嬰兒，人口占比計算某個時間點仍在世的人。兩者回答不同問題；本遊戲採用出生人數，而非人口總數。",
+  "fiction": "這是一部互動小說。一個國家不能概括一個人的生活；家庭、文化與機會在各地內部也有差異。虛構情節不是任何真人經歷的證據。",
+  "independent": "獨立遊戲，與 1in8b.life 無關。",
+  "compare": "比較不同遊戲",
+  "aboutIntro": "出生地是一個起點，不是人生的判決。此生結合有資料依據的抽選與原創虛構故事。你真正做過的選擇會被記住，結局也會回應這些選擇。",
+  "saving": "照自己的步調閱讀",
+  "saveText": "每次決定後，只要瀏覽器儲存空間可用，進度便會自動保存在這個瀏覽器。完整故事提供篇章間的停留；快速體驗則走過七個核心時刻。你可以隨時離開，再回來接續。更換裝置或清除網站資料前，請先從人生護照匯出備份；沒有備份的本機紀錄無法復原。",
+  "sharing": "分享同一個起點",
+  "shareText": "挑戰連結包含一組短種子碼。同樣的有效種子碼會開啟相同的虛構人生；相同選擇可重現路徑，不同決定則可能帶來不同結局。連結不包含私人筆記、護照或瀏覽紀錄。完成後的人生海報在本機製作，不會上傳你的遊戲紀錄。",
+  "fallback": "故事尚未翻譯為繁體中文，目前顯示完整英文故事。",
+  "codexIntro": "每段完成的人生都會為圖鑑添上一種結局。尚未解鎖的頁面會留下提示。探索結局、熟悉的人、記憶絲線與出生地；提示是邀請你嘗試另一種選擇，不是對真實人生的保證。",
+  "passportIntro": "人生護照收錄你在這台裝置完成的虛構故事。你可以匯出備份碼，也可以匯入其他瀏覽器的紀錄。確認預覽後，再決定合併或取代目前進度。",
+  "empty": "還沒有完成的人生。第一頁，留給你書寫。",
   "privacyText": [
-    "Game progress is stored only in this browser under cisheng.v1. Audio preferences are stored separately under cisheng:audio-v2. We do not create a game account or upload your progress. Export codes contain your fictional game history and should be kept by you. Clearing browser storage deletes the local copy.",
-    "We use Google Analytics 4 (G-NKD2PNDL3P) for website usage and Microsoft Clarity (z10y02dkut) for interaction metrics, heatmaps and session replay. These providers may process cookies, device and network information. Private game text, notes and import/export codes are masked from Clarity recordings. Do not put personal or sensitive information into the game.",
-    "Google AdSense (ca-pub-2031710024449901) may show advertising. We respect existing advertising denials, Global Privacy Control and the regional policy returned by our server. Non-personalized requests do not mean cookie-free advertising. We withhold advertising in regions requiring a certified CMP until that configuration is verified. Legal pages do not load the ad SDK.",
-    "Advertising providers may use IP addresses, device information, cookies and interaction data for delivery, measurement and fraud prevention. You can change the browser advertising preference here. Contact support@1in8billion.live about this site. Google and Microsoft operate under their own privacy policies; browser choices and applicable regional rules also affect collection."
+    "遊戲進度只保存在此瀏覽器的 cisheng.v1；音效偏好另存於 cisheng:audio-v2。我們不建立遊戲帳號，也不上傳遊戲進度。匯出碼包含虛構遊戲紀錄，請自行妥善保存。清除瀏覽器資料會刪除本機紀錄。",
+    "網站使用 Google Analytics 4（G-NKD2PNDL3P）分析使用情況，並使用 Microsoft Clarity（z10y02dkut）分析互動、熱圖與工作階段重播。供應商可能處理 Cookie、裝置與網路資訊。私人故事文字、筆記及匯入匯出碼會在 Clarity 中遮罩。請勿輸入個人或敏感資料。",
+    "Google AdSense（ca-pub-2031710024449901）可能顯示廣告。我們尊重既有的拒絕設定、Global Privacy Control 以及伺服器回傳的地區政策。非個人化廣告並不表示無 Cookie。在要求認證 CMP 的地區，完成設定驗證前不投放廣告；法律頁面不載入廣告 SDK。",
+    "廣告供應商可能使用 IP 位址、裝置資訊、Cookie 與互動資料進行投放、衡量及防詐騙。你可以在此調整瀏覽器廣告偏好。問題請寄至 support@1in8billion.live。Google 與 Microsoft 適用其各自的隱私政策；瀏覽器設定及所在地規則也會影響資料處理。"
   ],
   "termsText": [
-    "This One Life is a free fictional browser game. Use it for personal entertainment and reflection. Characters, choices and outcomes do not predict any real person’s health, income, relationships or lifespan. National birth data describe a population-level starting distribution, not a measure of human worth.",
-    "There are no game accounts. You are responsible for keeping your passport export and your browser’s local data. Storage may be unavailable or cleared by your browser. We cannot recover progress that exists only on your device. An imported code should be reviewed before merging or replacing progress.",
-    "Treat the site and other people respectfully. Do not use it to harass others, distribute unlawful material or misrepresent fictional stories as real biographies. The story can include loss, illness and difficult decisions. Soft mode reduces motion and sound. You can stop at any time.",
-    "The software includes MIT-licensed components; the license remains available from the footer. Statistical datasets retain the licenses of their cited providers. External websites have their own terms. Features may change over time. For questions, contact support@1in8billion.live."
+    "此生是免費的虛構瀏覽器遊戲，供個人娛樂與思考。人物、選擇及結局不預測真人的健康、收入、關係或壽命。各國出生資料只描述群體的起點分布，不衡量人的價值。",
+    "網站沒有遊戲帳號。你須自行保存護照備份碼與瀏覽器資料。瀏覽器可能無法儲存或自行清除資料；我們無法復原僅保存在你裝置上的進度。匯入前請確認預覽，再選擇合併或取代。",
+    "請尊重網站與他人。不得用來騷擾、傳播違法內容，或將虛構故事冒充真人傳記。故事可能涉及失落、疾病及困難抉擇。柔和模式會減少動態並靜音；你可隨時停止。",
+    "軟體包含 MIT 授權元件，可從頁尾查閱授權。統計資料適用原供應商授權。外部網站有各自條款；功能可能調整。問題請寄至 support@1in8billion.live。"
   ],
-  "export": "Export passport",
-  "import": "Import passport",
-  "reset": "Reset all progress",
-  "copy": "Copy code",
-  "merge": "Merge",
-  "replace": "Replace",
-  "cancel": "Cancel",
-  "continue": "Continue",
-  "next": "Next chapter",
-  "hold": "Hold to choose",
-  "saved": "Saved on this device",
-  "contact": "Contact",
-  "sourceYear": "Source: UN DESA WPP 2024 · births in 2023",
-  "education": "Classroom mode: fictional stories and population-level data. Pause at any time.",
+  "export": "匯出護照",
+  "import": "匯入護照",
+  "reset": "清除所有進度",
+  "copy": "複製代碼",
+  "merge": "合併",
+  "replace": "取代",
+  "cancel": "取消",
+  "continue": "繼續",
+  "next": "下一章",
+  "hold": "按住以選擇",
+  "saved": "已儲存在這台裝置",
+  "contact": "聯絡我們",
+  "sourceYear": "來源：UN DESA WPP 2024 · 2023 年出生人數",
+  "education": "課堂模式：虛構故事與群體統計資料，可隨時暫停。",
   "nav": {
     "play": "開始人生",
     "codex": "圖鑑",
@@ -118,5 +118,53 @@
     "privacy": "隱私政策",
     "terms": "使用條款"
   },
-  "localeStatus": "translation-pending"
+  "localeStatus": "translated-editorial-review-pending",
+  "ui": {
+    "The collection could not load. Please try again later.": "圖鑑暫時無法載入，請稍後重試。",
+    "A place beside you": "身旁的位置",
+    "Towards the horizon": "走向遠方",
+    "Still learning": "繼續學會的事",
+    "Between two roads": "兩條路之間",
+    "completed lives": "段已完成的人生",
+    "birthplaces": "個出生地",
+    "Recorded": "已記錄",
+    "key decisions": "個關鍵決定",
+    "Replay this starting point": "重走相同起點",
+    "Endings": "結局",
+    "People": "人物",
+    "Threads": "記憶絲線",
+    "Birthplaces": "國家與地區",
+    "An unread page": "尚未走過的一頁",
+    "Wish": "願望",
+    "You have lived this path.": "你已親自走過這條路。",
+    "Let a wish meet a different pattern of choices.": "讓願望遇見不同的選擇。",
+    "Your stamp is here": "這裡已有你的印記",
+    "No completed life here yet": "還沒有在這裡走完一生",
+    "Family": "家人",
+    "A familiar person": "熟悉的人",
+    "They remember decisions you made in that story.": "他們記得你在那段故事裡的決定。",
+    "Carry up to three threads into the next life. A thread adds an optional answer; it never changes birth odds.": "最多攜帶三條記憶絲線。絲線會增加可選回答，不會改變出生機率。",
+    "Someone spoke for you": "有人為你說過話",
+    "Another way to speak at a turning point.": "在關鍵時刻，多一種開口的方式。",
+    "Carrying": "已攜帶",
+    "Carry forward": "帶到下一生",
+    "Backup code copied. Keep it somewhere safe.": "備份碼已複製，請妥善保存。",
+    "Backup created. You can copy it manually.": "備份已建立，可手動複製。",
+    "This record cannot be exported. Keep the current browser data.": "無法匯出，請保留目前瀏覽器資料。",
+    "lives": "段人生",
+    "endings": "種結局",
+    "Merge keeps your current life; replace uses all progress from the backup.": "合併會保留目前人生；取代會使用備份中的全部進度。",
+    "Passport imported.": "護照已匯入。",
+    "Storage is unavailable. Your existing record was not replaced.": "無法寫入儲存空間，原紀錄未被取代。",
+    "The code is damaged, too large or unsupported. Check the complete code and try again.": "代碼損壞、過大或不支援，請檢查完整代碼後重試。",
+    "Clear all life progress on this device? Export a backup first.": "要清除全部人生紀錄嗎？請先匯出備份。",
+    "Progress cleared. Audio preferences are retained.": "進度已清除，音效偏好保留。",
+    "Device storage is unavailable.": "無法使用裝置儲存空間。"
+  },
+  "dataset": "資料集",
+  "advertisement": "廣告",
+  "alternatives": [
+    "提供逐年推進、暫停、速度調整及自動選擇。公開節奏約為30、60、90分鐘，資料來源包括聯合國、世界銀行與世界衛生組織。",
+    "提供無須註冊的免費瀏覽器人生模擬，使用UN WPP 2024的2023年出生資料，另有付費紀念包。最新價格與語言請以對方網站為準。"
+  ]
 }

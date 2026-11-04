@@ -12,104 +12,104 @@
     "ru": "Русский",
     "th": "ไทย"
   },
-  "skip": "Skip to main content",
-  "navigation": "Main navigation",
-  "language": "Choose language",
-  "music": "Music",
-  "sound": "Sound effects",
-  "soft": "Soft mode: less motion and muted sound",
-  "start": "Start this life",
-  "resume": "Continue your life",
-  "quick": "Quick · about 3 minutes",
-  "full": "Full · about 30 minutes",
-  "mode": "Choose your pace",
-  "poem": "Where will you begin?",
-  "intro": "Be born somewhere else. Make a wish, live seven chapters, and discover what your choices leave behind.",
-  "free": "Free. No sign-up. Your progress stays on this device.",
-  "how": "One life, seven chapters",
+  "skip": "본문으로 건너뛰기",
+  "navigation": "주요 메뉴",
+  "language": "언어 선택",
+  "music": "음악",
+  "sound": "효과음",
+  "soft": "편안한 모드: 움직임 줄이기 및 음소거",
+  "start": "이 삶 시작하기",
+  "resume": "내 삶 이어하기",
+  "quick": "빠르게 · 약 3분",
+  "full": "전체 이야기 · 약 30분",
+  "mode": "읽는 속도 선택",
+  "poem": "당신의 이야기는 어디서 시작될까요?",
+  "intro": "다른 곳에서 태어나 소원 하나를 품고 일곱 장을 걸어 보세요. 당신의 선택은 무엇을 남길까요?",
+  "free": "무료이며 가입이 필요 없습니다. 진행 상황은 이 기기에 저장됩니다.",
+  "how": "하나의 삶, 일곱 장",
   "steps": [
     [
-      "Be born",
-      "Your birthplace is drawn using cited UN birth shares among 30 featured countries. Your fictional character begins without a predetermined ending."
+      "태어나기",
+      "UN 출생 통계에 따라 30개 출생지에서 추첨합니다. 허구의 인물에게 정해진 결말은 없습니다."
     ],
     [
-      "Choose what matters",
-      "Choose a wish. Read the moments between decisions, meet people who remember your actions, and discover how an earlier choice can return."
+      "중요한 것 고르기",
+      "소원을 고르고 선택 사이의 순간을 읽으며 당신의 행동을 기억하는 사람을 만납니다."
     ],
     [
-      "Carry something forward",
-      "Finish a life to collect its ending and a thread of memory. Your passport keeps the lives you have completed, ready to export to another browser."
+      "기억 가져가기",
+      "삶을 마치면 결말과 기억의 실이 남습니다. 여권을 다른 브라우저로 옮길 수 있습니다."
     ]
   ],
-  "faqTitle": "Before you begin",
+  "faqTitle": "시작하기 전에",
   "faq": [
     [
-      "Is it free?",
-      "Yes. Playing, collecting endings and exporting your progress are free. You do not need an account or a payment."
+      "무료인가요?",
+      "네. 플레이와 결말 수집, 진행 상황 내보내기는 무료이며 계정이나 결제가 필요 없습니다."
     ],
     [
-      "How long is one life?",
-      "Quick takes about three minutes. Full is designed for roughly thirty minutes, depending on how long you spend reading. You can pause and return."
+      "얼마나 걸리나요?",
+      "빠른 모드는 약 3분, 전체 모드는 읽는 속도에 따라 약 30분입니다. 멈췄다가 이어갈 수 있습니다."
     ],
     [
-      "Is the data real?",
-      "Birth odds use UN DESA World Population Prospects 2024 figures for 2023. The life, names and scenes are fiction, not a prediction about you."
+      "실제 데이터인가요?",
+      "출생 추첨은 UN WPP 2024의 2023년 자료를 사용합니다. 인물과 장면은 허구이며 예측이 아닙니다."
     ],
     [
-      "Can I choose my birthplace?",
-      "A country challenge link can preset one of the featured birthplaces. Otherwise, your birthplace is drawn using the featured birth weights."
+      "출생지를 고를 수 있나요?",
+      "국가 도전 링크로 제공되는 출생지를 지정할 수 있습니다. 다른 경우는 출생 수에 따라 추첨합니다."
     ],
     [
-      "Where is progress saved?",
-      "Only in this browser on this device. Use your passport export code to move it. Clearing website data removes the local record."
+      "어디에 저장되나요?",
+      "이 기기의 이 브라우저에만 저장됩니다. 옮기려면 여권을 내보내세요. 사이트 데이터를 지우면 기록도 사라집니다."
     ],
     [
-      "Do I need an account?",
-      "No. There is no login, public profile or game-progress server. Keep an export code if you want a backup."
+      "계정이 필요한가요?",
+      "로그인이나 공개 프로필, 진행 서버는 없습니다. 백업 코드를 직접 보관하세요."
     ]
   ],
-  "births": "Where new lives begin",
-  "sources": "Sources and method",
-  "dataIntro": "This version draws among 30 featured countries. Together these countries accounted for {coverage}% of world births in 2023. We normalize their birth counts to draw within this group; these conditional game odds differ from each country’s share of all world births.",
-  "dataMethod": "Birth shares count babies born in a year. Population shares count people alive at a point in time. They answer different questions, and this game uses birth counts rather than population counts.",
-  "fiction": "This is interactive fiction. A country is never a complete description of a person. Family, culture and opportunity vary within every country; a fictional scene is not evidence of the life of a real person.",
-  "independent": "Independent game. Not affiliated with 1in8b.life.",
-  "compare": "Compare the games",
-  "aboutIntro": "A birthplace is one starting point, not a verdict. This game combines a weighted birth draw with authored fictional scenes. Your decisions create a record of one story, and the ending responds to choices you actually made.",
-  "saving": "Read at your own pace",
-  "saveText": "You can stop after a card or chapter. Progress saves to this browser after every decision, provided device storage is available. The Full route offers chapter breaks; Quick runs through seven central moments. Returning to this page offers the current saved life. Keeping a separate passport export protects your progress when changing devices.",
-  "sharing": "Share the starting point",
-  "shareText": "A challenge link includes a short seed. The same valid seed starts the same fictional life; the same choices reproduce its path. Different decisions can produce different endings. The link does not include your personal notes, your passport or your browser history. A share poster is a locally generated image of the completed story.",
-  "fallback": "This story is not yet translated into this language; showing the complete English story.",
-  "codexIntro": "Every completed life adds an ending to your codex. Locked entries remain silhouettes, with hints about the decisions that lead to them. Explore endings, familiar people, threads and birthplaces; a hint is an invitation, not a promise that a real life follows the same path.",
-  "passportIntro": "Your life passport keeps the fictional lives you have completed on this device. Export a backup code or import a code from another browser. Review the preview before choosing whether to merge it with this passport or replace your current progress.",
-  "empty": "No completed lives yet. The first blank page is yours.",
+  "births": "새로운 삶이 시작되는 곳",
+  "sources": "출처와 추첨 방식",
+  "dataIntro": "이 버전은 30개 국가 가운데 출생지를 추첨합니다. 이 국가들은 2023년 전 세계 출생의 약 {coverage}%를 차지합니다. 해당 집단 안에서 출생 수를 정규화하므로 게임의 확률은 각 국가의 전 세계 출생 비중과 다릅니다.",
+  "dataMethod": "출생 비중은 한 해에 태어난 아기 수이며, 인구 비중은 특정 시점에 살아 있는 사람 수입니다. 이 게임은 전체 인구가 아닌 출생 수를 사용합니다.",
+  "fiction": "이 게임은 상호작용 소설입니다. 한 국가가 한 사람의 삶 전체를 설명하지는 않습니다. 가족과 문화, 기회는 같은 국가 안에서도 다릅니다. 허구의 장면은 실제 사람의 삶을 보여 주는 증거가 아닙니다.",
+  "independent": "독립 게임이며 1in8b.life와 관련이 없습니다.",
+  "compare": "게임 비교",
+  "aboutIntro": "출생지는 출발점이지 판결이 아닙니다. 통계에 기반한 추첨과 직접 쓴 이야기를 결합했습니다. 실제로 고른 선택이 기록되고 결말은 그 선택에 응답합니다.",
+  "saving": "나만의 속도로 읽기",
+  "saveText": "저장 공간을 사용할 수 있으면 선택할 때마다 이 브라우저에 진행 상황이 저장됩니다. 전체 모드는 장 사이에 쉬어 갈 수 있으며 빠른 모드는 일곱 가지 핵심 순간을 다룹니다. 언제든 나갔다가 저장된 삶을 이어갈 수 있습니다. 기기를 바꾸거나 사이트 데이터를 지우기 전에 삶의 여권에서 백업 코드를 내보내세요. 기기에만 있던 기록은 백업 없이 복구할 수 없습니다.",
+  "sharing": "같은 출발점 공유",
+  "shareText": "도전 링크에는 짧은 시드가 들어 있습니다. 같은 유효한 시드는 같은 허구의 삶을 시작하며, 같은 선택으로 경로를 재현할 수 있습니다. 다른 선택은 다른 결말을 만들 수 있습니다. 링크에는 개인 메모, 여권이나 브라우저 기록이 포함되지 않습니다. 완성한 이야기의 포스터는 기기 안에서 만들어집니다.",
+  "fallback": "이야기는 아직 한국어로 번역되지 않았습니다. 현재 전체 영어 이야기를 표시합니다.",
+  "codexIntro": "삶을 마칠 때마다 도감에 결말이 추가됩니다. 잠긴 항목에는 다른 선택에 대한 힌트가 있습니다. 결말, 익숙한 사람, 기억의 실, 출생지를 찾아보세요. 힌트는 다른 길을 권할 뿐 실제 삶의 결과를 보장하지 않습니다.",
+  "passportIntro": "삶의 여권은 이 기기에서 마친 허구의 삶을 모읍니다. 백업 코드를 내보내거나 다른 브라우저의 코드를 가져올 수 있습니다. 미리보기를 확인한 뒤 현재 기록과 합칠지 바꿀지 선택하세요.",
+  "empty": "아직 마친 삶이 없습니다. 첫 빈 페이지는 당신의 것입니다.",
   "privacyText": [
-    "Game progress is stored only in this browser under cisheng.v1. Audio preferences are stored separately under cisheng:audio-v2. We do not create a game account or upload your progress. Export codes contain your fictional game history and should be kept by you. Clearing browser storage deletes the local copy.",
-    "We use Google Analytics 4 (G-NKD2PNDL3P) for website usage and Microsoft Clarity (z10y02dkut) for interaction metrics, heatmaps and session replay. These providers may process cookies, device and network information. Private game text, notes and import/export codes are masked from Clarity recordings. Do not put personal or sensitive information into the game.",
-    "Google AdSense (ca-pub-2031710024449901) may show advertising. We respect existing advertising denials, Global Privacy Control and the regional policy returned by our server. Non-personalized requests do not mean cookie-free advertising. We withhold advertising in regions requiring a certified CMP until that configuration is verified. Legal pages do not load the ad SDK.",
-    "Advertising providers may use IP addresses, device information, cookies and interaction data for delivery, measurement and fraud prevention. You can change the browser advertising preference here. Contact support@1in8billion.live about this site. Google and Microsoft operate under their own privacy policies; browser choices and applicable regional rules also affect collection."
+    "게임 진행은 이 브라우저의 cisheng.v1에만 저장합니다. 소리 설정은 cisheng:audio-v2에 별도로 저장합니다. 게임 계정을 만들거나 진행을 서버로 보내지 않습니다. 내보낸 코드에는 허구의 게임 기록이 담겨 있으므로 직접 보관하세요. 저장 공간을 비우면 로컬 기록이 삭제됩니다.",
+    "Google Analytics 4(G-NKD2PNDL3P)로 사용 현황을, Microsoft Clarity(z10y02dkut)로 상호작용, 히트맵 및 세션 재생을 분석합니다. 공급자는 쿠키와 기기·네트워크 정보를 처리할 수 있습니다. 개인 게임 문구, 메모, 가져오기·내보내기 코드는 Clarity에서 가립니다. 개인 정보나 민감한 정보를 입력하지 마세요.",
+    "Google AdSense(ca-pub-2031710024449901)가 광고를 표시할 수 있습니다. 기존 거부 설정과 Global Privacy Control, 서버의 지역 정책을 존중합니다. 비개인 맞춤 광고도 쿠키를 사용할 수 있습니다. 인증 CMP가 필요한 지역에서는 설정 확인 전까지 광고를 요청하지 않습니다. 법적 안내 페이지는 광고 SDK를 불러오지 않습니다.",
+    "광고 업체는 송출, 측정 및 사기 방지를 위해 IP 주소, 쿠키, 기기와 상호작용 정보를 사용할 수 있습니다. 여기에서 광고 설정을 바꿀 수 있습니다. 문의: support@1in8billion.live. Google과 Microsoft의 정책, 브라우저 설정 및 지역 규정도 적용됩니다."
   ],
   "termsText": [
-    "This One Life is a free fictional browser game. Use it for personal entertainment and reflection. Characters, choices and outcomes do not predict any real person’s health, income, relationships or lifespan. National birth data describe a population-level starting distribution, not a measure of human worth.",
-    "There are no game accounts. You are responsible for keeping your passport export and your browser’s local data. Storage may be unavailable or cleared by your browser. We cannot recover progress that exists only on your device. An imported code should be reviewed before merging or replacing progress.",
-    "Treat the site and other people respectfully. Do not use it to harass others, distribute unlawful material or misrepresent fictional stories as real biographies. The story can include loss, illness and difficult decisions. Soft mode reduces motion and sound. You can stop at any time.",
-    "The software includes MIT-licensed components; the license remains available from the footer. Statistical datasets retain the licenses of their cited providers. External websites have their own terms. Features may change over time. For questions, contact support@1in8billion.live."
+    "This One Life는 개인의 오락과 성찰을 위한 무료 허구 게임입니다. 인물과 선택, 결과는 실제 사람의 건강, 소득, 관계나 수명을 예측하지 않습니다. 출생 통계는 집단의 분포이지 사람의 가치가 아닙니다.",
+    "게임 계정은 없습니다. 여권 백업과 브라우저 데이터는 직접 보관해야 합니다. 저장 공간을 사용할 수 없거나 브라우저가 데이터를 삭제할 수 있습니다. 기기에만 있는 기록은 복구할 수 없습니다. 가져오기 전 미리보기를 확인하세요.",
+    "사이트와 다른 사람을 존중해 주세요. 괴롭힘, 불법 자료 유포, 허구를 실제 전기로 속이는 용도로 사용하지 마세요. 상실과 질병, 어려운 결정이 등장할 수 있습니다. 편안한 모드는 움직임과 소리를 줄입니다. 언제든 중단할 수 있습니다.",
+    "소프트웨어에는 MIT 라이선스 구성 요소가 포함되며 하단에서 라이선스를 확인할 수 있습니다. 통계에는 제공자의 라이선스가 적용됩니다. 외부 사이트에는 별도의 약관이 있습니다. 기능은 바뀔 수 있습니다. 문의: support@1in8billion.live."
   ],
-  "export": "Export passport",
-  "import": "Import passport",
-  "reset": "Reset all progress",
-  "copy": "Copy code",
-  "merge": "Merge",
-  "replace": "Replace",
-  "cancel": "Cancel",
-  "continue": "Continue",
-  "next": "Next chapter",
-  "hold": "Hold to choose",
-  "saved": "Saved on this device",
-  "contact": "Contact",
-  "sourceYear": "Source: UN DESA WPP 2024 · births in 2023",
-  "education": "Classroom mode: fictional stories and population-level data. Pause at any time.",
+  "export": "여권 내보내기",
+  "import": "여권 가져오기",
+  "reset": "모든 진행 상황 지우기",
+  "copy": "코드 복사",
+  "merge": "합치기",
+  "replace": "바꾸기",
+  "cancel": "취소",
+  "continue": "계속",
+  "next": "다음 장",
+  "hold": "길게 눌러 선택",
+  "saved": "이 기기에 저장됨",
+  "contact": "문의",
+  "sourceYear": "출처: UN DESA WPP 2024 · 2023년 출생 수",
+  "education": "수업 모드: 허구의 이야기와 인구 통계입니다. 언제든 멈출 수 있습니다.",
   "nav": {
     "play": "플레이",
     "codex": "도감",
@@ -118,5 +118,53 @@
     "privacy": "개인정보",
     "terms": "이용약관"
   },
-  "localeStatus": "translation-pending"
+  "localeStatus": "translated-editorial-review-pending",
+  "ui": {
+    "The collection could not load. Please try again later.": "도감을 불러올 수 없습니다. 나중에 다시 시도하세요.",
+    "A place beside you": "곁에 있는 자리",
+    "Towards the horizon": "더 먼 곳으로",
+    "Still learning": "계속 배우는 일",
+    "Between two roads": "두 길 사이",
+    "completed lives": "마친 삶",
+    "birthplaces": "출생지",
+    "Recorded": "기록됨",
+    "key decisions": "핵심 결정",
+    "Replay this starting point": "같은 출발점 다시 걷기",
+    "Endings": "결말",
+    "People": "인물",
+    "Threads": "기억의 실",
+    "Birthplaces": "출생지",
+    "An unread page": "아직 읽지 않은 페이지",
+    "Wish": "소원",
+    "You have lived this path.": "당신이 걸어온 길입니다.",
+    "Let a wish meet a different pattern of choices.": "소원과 다른 선택을 만나게 해 보세요.",
+    "Your stamp is here": "당신의 흔적이 있습니다",
+    "No completed life here yet": "아직 이곳에서 마친 삶이 없습니다",
+    "Family": "가족",
+    "A familiar person": "익숙한 사람",
+    "They remember decisions you made in that story.": "그 이야기에서 당신이 한 결정을 기억합니다.",
+    "Carry up to three threads into the next life. A thread adds an optional answer; it never changes birth odds.": "다음 삶에 실을 세 개까지 가져갈 수 있습니다. 답변 하나를 더할 뿐 출생 확률은 바꾸지 않습니다.",
+    "Someone spoke for you": "누군가 대신 말해 주었다",
+    "Another way to speak at a turning point.": "중요한 순간에 말을 꺼내는 다른 방법.",
+    "Carrying": "가져가는 중",
+    "Carry forward": "다음 삶으로",
+    "Backup code copied. Keep it somewhere safe.": "백업 코드를 복사했습니다. 안전하게 보관하세요.",
+    "Backup created. You can copy it manually.": "백업을 만들었습니다. 직접 복사할 수 있습니다.",
+    "This record cannot be exported. Keep the current browser data.": "내보낼 수 없습니다. 현재 브라우저 데이터를 보관하세요.",
+    "lives": "삶",
+    "endings": "결말",
+    "Merge keeps your current life; replace uses all progress from the backup.": "합치기는 현재 삶을 유지하며 바꾸기는 백업의 전체 진행을 사용합니다.",
+    "Passport imported.": "여권을 가져왔습니다.",
+    "Storage is unavailable. Your existing record was not replaced.": "저장할 수 없습니다. 기존 기록은 바꾸지 않았습니다.",
+    "The code is damaged, too large or unsupported. Check the complete code and try again.": "코드가 손상되었거나 너무 크거나 지원되지 않습니다. 전체 코드를 확인하세요.",
+    "Clear all life progress on this device? Export a backup first.": "이 기기의 모든 기록을 지울까요? 먼저 백업하세요.",
+    "Progress cleared. Audio preferences are retained.": "진행 상황을 지웠습니다. 소리 설정은 유지됩니다.",
+    "Device storage is unavailable.": "기기 저장 공간을 사용할 수 없습니다."
+  },
+  "dataset": "데이터셋",
+  "advertisement": "광고",
+  "alternatives": [
+    "연도별 진행, 일시 정지, 속도 조절 및 자동 선택을 안내합니다. 공개된 소요 시간은 약 30·60·90분이며 출처로 UN, 세계은행, WHO를 제시합니다.",
+    "가입 없는 무료 브라우저 인생 시뮬레이터로, UN WPP 2024의 2023년 출생 데이터를 사용한다고 안내합니다. 별도 유료 기념 패키지가 있습니다. 현재 가격과 언어는 해당 사이트에서 확인하세요."
+  ]
 }

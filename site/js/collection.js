@@ -1,6 +1,6 @@
 import{readProgress,saveProgress,parseSeed}from'./engine.js';import{exportPassport,importPassport,mergePassports,resetProgress}from'./passport.js';
 const escape=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-export async function mountCollection(config){const host=document.querySelector('#collection'),zh=config.locale==='zh-cn',t=(a,b)=>zh?a:b;let progress=readProgress(),data,story;
+export async function mountCollection(config){const host=document.querySelector('#collection'),zh=config.locale==='zh-cn',t=(a,b)=>config.copy.ui[b]??(zh?a:b);let progress=readProgress(),data,story;
  try{const [d,s]=await Promise.all([fetch(config.assets.countries),fetch(zh?config.assets.storyZh:config.assets.storyEn)]);if(!d.ok||!s.ok)throw Error();data=(await d.json()).countries;story=await s.json();}catch{host.innerHTML=`<p role="status">${t('暂时没能读取图鉴资料，请稍后重试。','The collection could not load. Please try again later.')}</p>`;return;}
  const labels={belong:t('身旁的位置','A place beside you'),wander:t('走向远方','Towards the horizon'),learn:t('继续学会的事','Still learning'),balance:t('两条路之间','Between two roads')};
  function nameCountry(slug){const c=data.find(c=>c.slug===slug);return c?new Intl.DisplayNames([config.locale==='zh-cn'?'zh-CN':config.locale==='zh-tw'?'zh-TW':config.locale],{type:'region'}).of(c.iso2):slug;}
