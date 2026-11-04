@@ -15,3 +15,5 @@ document.querySelector('[data-soft]').setAttribute('aria-pressed',String(root.da
 if(root.dataset.page==='play'&&config.assets.game)import(config.assets.game).then(m=>m.mountGame(config));
 if(['passport','codex'].includes(root.dataset.page)&&config.assets.collection)import(config.assets.collection).then(m=>m.mountCollection(config));
 syncAudio();
+
+if(root.dataset.page==='home'){try{const saved=JSON.parse(localStorage.getItem('cisheng.v1')||'null');if(saved?.v===1&&saved.current){const a=document.createElement('a');a.href=config.prefix+'/play/';a.className='pill';a.textContent=config.copy.resume;document.querySelector('#resume-link').append(a);}}catch{}}

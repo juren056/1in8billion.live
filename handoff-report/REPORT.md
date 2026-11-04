@@ -7,12 +7,12 @@
 | M0 | done | this commit | 2026-11-04 | Isolated local worktree; merged supplied packages; baseline recorded |
 | M1 | done | this commit | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
 | M2 | done | this commit | 2026-11-04 | Seven-chapter game and sound |
-| M3 | in progress | — | 2026-11-04 | Codex, passport, challenge and export |
-| M4 | todo | — | — | Cited birth data |
+| M3 | done | this commit | 2026-11-04 | Codex, passport, challenge and export |
+| M4 | in progress | — | 2026-11-04 | Cited birth data |
 | M5 | todo | — | — | Eleven locales and content |
 | M6 | todo | — | — | Advertising, accessibility, performance, final acceptance |
 
-Next: M3 — implement validated passport export/import and real collection unlocks.
+Next: M4 — tighten cited-data presentation and source validation.
 
 ## 2. Check output
 
@@ -29,6 +29,8 @@ The old visual/page tests that asserted removed v1 carousels, 258 routes or paid
 M2: deterministic Full/Quick engine and country-specific fictional cast for 30 featured countries; seven original zh-CN/en chapter readings, three wishes, two choices per Full chapter, three Full key holds / one Quick key hold, actual-choice echoes, time allocation, energy, ending score and stored unlocks. Five new engine tests pass. Local dev full verification passed; worst JS 21810 bytes gzip including deferred sound, CSS 4712 bytes gzip. Full browser runs (four: en/zh-CN by 390/1280) passed, covering 14 decisions, cancelled/committed keyboard long presses, completion once, reload retention, no overflow and no page errors. Screenshot review caught stale scroll positioning; fixed and rerun. Local URL gate 1002 checks PASS; offline PASS; SELFTEST PASS.
 
 Windows preview held directory handles: build now clears output files while retaining directory containers. No old file is copied implicitly; allowlist remains enforced.
+
+M3: collection tabs now derive only from actual completed runs. Passport uses CS1 base64url UTF-8 with an eight-hex SHA-256 integrity checksum, 200KB input cap, schema/country/ending validation, import preview and merge/replace, reset confirmation, and copy fallback. Export/reset/import restores identical progress in four browser runs (en/zh-CN by 390/1280). Corrupt code changes nothing; unlocked entries reflect one real ending; selected threads carry forward. Four unit tests cover integrity, country forgery, merge idempotency, branching a completed life without rewriting it, and one-use thread choices. All 123 tests passed. Local URL gate PASS. A 540 by 960 PNG poster download is saved as screenshots/share-poster-en.png.
 
 ## 3. Lighthouse and axe
 
