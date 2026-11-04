@@ -14,9 +14,11 @@
 | M5 | in progress | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (M6 commit) | 2026-11-04 | Final browser, migration, performance and accessibility acceptance |
 
-Next: M2/M3 — close the confirmed narrative/state and passport consistency gaps listed in requirements-audit.md, then re-accept M1/M5/M6. No deployment is authorized.
+Next: M2 — add stateful storylets and consequences for new lives; then close the remaining requirements-audit.md items. No deployment is authorized.
 
 ## 2. Check output
+
+Follow-up batch 1: shared identity resolver now preserves the actually played relay name in game/passport/poster, including deterministic fallback for old relay records. New seed version 3 marks new narrative rules; old version-2 seeds and stored endings retain old rules. New rare endings use an independent :echo key; old rare records are recognized in the codex without rewriting their export. Fourteen targeted identity/game/passport/relay tests pass, including old-code roundtrip. A05 identity error and A04 ID collision are fixed; deeper genealogy/narrative/ending interpretation remain open.
 
 M0: `npm run verify` failed on the untouched baseline: homepage critical assets 459960 > 459832 bytes (128-byte difference). Build, data and SEO checks before that passed. Full log: checks/M0-baseline.log. The new per-page budgets will replace this v1 baseline comparison without weakening the v2 limits.
 
