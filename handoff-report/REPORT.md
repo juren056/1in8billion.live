@@ -1,18 +1,20 @@
 # Rewrite v2 local handoff report
 
+> 2026-11-04 requirements re-audit: the previous all-complete conclusion is withdrawn. Technical checks passed, but delegated narrative/design requirements and several runtime behaviors remain incomplete. See [requirements-audit.md](requirements-audit.md). Do not treat the checkboxes below as full product sign-off.
+
 ## 1. Progress
 
 | Milestone | Status | Commit | Date (Asia/Shanghai) | Summary |
 |---|---|---|---|---|
 | M0 | done | b9075d0 | 2026-11-04 | Isolated local worktree; merged supplied packages; baseline recorded |
-| M1 | done | 143c863 | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
-| M2 | done | 5c22697 | 2026-11-04 | Seven-chapter game and sound |
-| M3 | done | 1de6d82 | 2026-11-04 | Codex, passport, challenge and export |
+| M1 | in progress | 143c863 | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
+| M2 | in progress | 5c22697 | 2026-11-04 | Seven-chapter game and sound |
+| M3 | in progress | 1de6d82 | 2026-11-04 | Codex, passport, challenge and export |
 | M4 | done | f2b147b | 2026-11-04 | Exact cited birth data and computed coverage |
-| M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
-| M6 | done | HEAD (M6 commit) | 2026-11-04 | Final browser, migration, performance and accessibility acceptance |
+| M5 | in progress | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
+| M6 | in progress | HEAD (M6 commit) | 2026-11-04 | Final browser, migration, performance and accessibility acceptance |
 
-Next: Owner review — native/draft-copy approval, fix D1 and upload preview; no local implementation task remains.
+Next: M2/M3 — close the confirmed narrative/state and passport consistency gaps listed in requirements-audit.md, then re-accept M1/M5/M6. No deployment is authorized.
 
 ## 2. Check output
 
@@ -109,7 +111,7 @@ Title: rewrite/v2: 此生 / This One Life — seven-chapter fiction and frozen 8
 Rebuilds the browser life game as a stardust/paper narrative experience: weighted birth among 30 cited countries, wishes, Full/Quick chapters, actual-choice echoes, deliberate key decisions, remembered threads, relay starts, codex, local passport transfer and share posters. No account or payment UI. The supplied icon set, sound engine, GA4/Clarity/ad privacy integration and API behavior are preserved.
 
 - M0–M5: local isolation; 85-page allowlist build and 843 one-hop redirects; game; passport/codex; cited data; eleven page/interface languages and explicit complete-English-story fallback.
-- M6: final browser, accessibility, performance, budgets and old-worker acceptance. Evidence is in handoff-report/; frozen handoff tools were not weakened.
+- Requirements re-audit: M1/M2/M3/M5/M6 remain in progress. Narrative/state/ending/relay and rendered-language gaps are listed in requirements-audit.md. Existing technical reports remain valid evidence for their narrower tested scope.
 - Gate: 1002 local checks PASS; offline PASS; SELFTEST PASS (all 12 known injected defects detected). Full npm verification: 127 tests, zero failures.
 - Lighthouse tables: §3 above, JSON reports in lighthouse/. Screenshots: 32 combinations plus three local search-snippet previews in screenshots/.
 - Open questions: native/draft-copy review, real preview ad/CMP/third-party verification, missing legacy D1 resource and final external structured-data validation. Local scores are indicative.
@@ -119,10 +121,12 @@ Rebuilds the browser life game as a stardust/paper narrative experience: weighte
 
 ## Acceptance checklist (§13)
 
+These are technical acceptance items only. They do not cover the full referenced narrative/design brief; open product gaps are tracked separately in requirements-audit.md.
+
 - [x] 1. Full local npm verification: 127 passing tests (checks/M6-final-verification.txt).
 - [x] 2. Frozen inventory/redirect gate: 1002 local checks, offline PASS and SELFTEST PASS.
 - [x] 3. All eight Lighthouse reports meet the specified (a)/(b) targets; table above. Production/preview remains owner verification.
-- [x] 4. All 32 screen/size/language screenshots exist and were visually inspected during iteration.
+- [ ] 4. All 32 screenshots exist, but fidelity to the birth/ending/river/gesture design is incomplete (audit A08/A09).
 - [x] 5. Passport export → reset → import restores identical data; corrupt code has no side effects.
 - [x] 6. Nine localized notices and complete English-story containers preserve root page language.
 - [x] 7. Cited CSV values, years and weights validated; no uncited prototype statistics displayed.
@@ -136,4 +140,4 @@ Rebuilds the browser life game as a stardust/paper narrative experience: weighte
 - [x] 15. Sound engine byte equality, first-gesture-only context, 50/80 defaults, retained independent mute/volume, silent soft/reduced mode; no audio downloads.
 - [x] 16. Brand localization passes the frozen gate and HTML checks.
 - [x] 17. Shared V1 OG bytes and head metadata pass the gate.
-- [x] 18. Local SSR intent/content/meta/FAQ/JSON-LD consistency passes gate and SEO checks; three local snippet previews saved. Owner must run the external rich-results tools on preview (no external tool success is claimed).
+- [ ] 18. Local metadata/FAQ/JSON-LD checks and three snippet previews pass, but the frozen footer inventory is incomplete (audit A11). External rich-results verification is still an owner preview step.

@@ -1,0 +1,27 @@
+{
+  "classroom": {
+    "noticeVisible": true,
+    "softMode": "0"
+  },
+  "footerLinks": [
+    "/privacy/",
+    "/terms/",
+    "/about/",
+    "/LICENSE"
+  ],
+  "french": {
+    "rootLanguage": "fr",
+    "skipButton": "Skip animation",
+    "unfoldButton": "Unfold this life",
+    "notice": "L’histoire n’est pas encore traduite en français. La version intégrale en anglais est affichée."
+  },
+  "relayPassport": {
+    "firstLifeName": "Hana",
+    "familyLifeName": "Ren",
+    "passportNamesNewestFirst": [
+      "Hana",
+      "Hana"
+    ],
+    "mismatch": true
+  }
+}

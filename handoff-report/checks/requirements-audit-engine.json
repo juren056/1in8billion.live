@@ -1,0 +1,36 @@
+{
+  "sharedChapterCount": 7,
+  "countryContextCount": 30,
+  "chapterFields": [
+    "id",
+    "title",
+    "stage",
+    "ages",
+    "epigraph",
+    "passages",
+    "question",
+    "options",
+    "hook",
+    "key",
+    "quick"
+  ],
+  "rareEndingIdCollision": {
+    "ordinary": {
+      "id": "bangladesh:2:learn",
+      "path": "learn",
+      "wish": 2,
+      "score": 5,
+      "rare": false,
+      "thread": "learn"
+    },
+    "rare": {
+      "id": "bangladesh:2:learn",
+      "path": "learn",
+      "wish": 2,
+      "score": 5,
+      "rare": true,
+      "thread": "a-voice-for-you"
+    },
+    "sameId": true
+  }
+}
