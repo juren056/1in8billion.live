@@ -13,11 +13,12 @@ function dataAsset(file,name){const s=fs.readFileSync(file);const dest='/assets/
 assets.countries=dataAsset('content/data/featured-countries.json','countries');
 if(fs.existsSync('content/story/en/chapters.json'))assets.storyEn=dataAsset('content/story/en/chapters.json','story-en');
 if(fs.existsSync('content/story/zh-cn/chapters.json'))assets.storyZh=dataAsset('content/story/zh-cn/chapters.json','story-zh-cn');
+const birthData=JSON.parse(fs.readFileSync('content/data/featured-countries.json'));const coverage=100*birthData.countries.reduce((n,c)=>n+c.births.value,0)/birthData.worldBirths.value;
 const sprite=fs.readFileSync('site/icons/sprite.svg','utf8');
 const copies=Object.fromEntries(languages.map(l=>[l.prefix||'en',JSON.parse(fs.readFileSync('content/i18n/'+(l.prefix||'en')+'.json'))]));
 const keys=o=>Object.keys(o).sort().join('|');for(const [lang,c] of Object.entries(copies))if(keys(c)!==keys(copies.en))throw Error('Missing interface keys: '+lang);
 let lastmod;try{lastmod=execFileSync('git',['log','-1','--format=%cI','--','site','content/i18n','content/data','scripts/build-v2.mjs'],{encoding:'utf8'}).trim();}catch{}lastmod||='2026-11-04';
-for(const route of routes.newPages){const row=meta.get(route);if(!row)throw Error('Missing metadata '+route);const lang=languages.find(l=>l.hreflang===row.lang),c=copies[lang.prefix||'en'];let body=content({type:row.page,row,c,lang});
+for(const route of routes.newPages){const row=meta.get(route);if(!row)throw Error('Missing metadata '+route);const lang=languages.find(l=>l.hreflang===row.lang),c=structuredClone(copies[lang.prefix||'en']);c.dataIntro=c.dataIntro.replace('{coverage}',new Intl.NumberFormat(lang.hreflang,{maximumFractionDigits:1}).format(coverage));let body=content({type:row.page,row,c,lang});
  if(!['privacy','terms'].includes(row.page)){const ad=`<aside class="ad-space" aria-label="Advertisement"><div class="content-ad" style="min-height:280px" data-content-ad data-publisher="ca-pub-2031710024449901" data-slot="9459958473"></div></aside>`;body+=ad+'<script type="module" src="/content-ads-bootstrap.js"></script>';}
  write(route+'index.html',page({route,row,lang,c,body,assets,sprite}));
 }

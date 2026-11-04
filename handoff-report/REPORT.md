@@ -8,11 +8,11 @@
 | M1 | done | this commit | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
 | M2 | done | this commit | 2026-11-04 | Seven-chapter game and sound |
 | M3 | done | this commit | 2026-11-04 | Codex, passport, challenge and export |
-| M4 | in progress | — | 2026-11-04 | Cited birth data |
+| M4 | done | this commit | 2026-11-04 | Exact cited birth data and computed coverage |
 | M5 | todo | — | — | Eleven locales and content |
 | M6 | todo | — | — | Advertising, accessibility, performance, final acceptance |
 
-Next: M4 — tighten cited-data presentation and source validation.
+Next: M5 — translate all remaining interface and page content; validate nested language keys.
 
 ## 2. Check output
 
@@ -31,6 +31,8 @@ M2: deterministic Full/Quick engine and country-specific fictional cast for 30 f
 Windows preview held directory handles: build now clears output files while retaining directory containers. No old file is copied implicitly; allowlist remains enforced.
 
 M3: collection tabs now derive only from actual completed runs. Passport uses CS1 base64url UTF-8 with an eight-hex SHA-256 integrity checksum, 200KB input cap, schema/country/ending validation, import preview and merge/replace, reset confirmation, and copy fallback. Export/reset/import restores identical progress in four browser runs (en/zh-CN by 390/1280). Corrupt code changes nothing; unlocked entries reflect one real ending; selected threads carry forward. Four unit tests cover integrity, country forgery, merge idempotency, branching a completed life without rewriting it, and one-use thread choices. All 123 tests passed. Local URL gate PASS. A 540 by 960 PNG poster download is saved as screenshots/share-poster-en.png.
+
+M4: Full verify passed (123 tests, zero failures). Birth counts and country shares match the supplied UN WPP CSV exactly for all 30 countries. Coverage is computed from cited counts and formatted per locale, rather than embedded as an unexplained constant. The visible sources table lists only the dataset actually used. No uncited income or lifespan figures are displayed.
 
 ## 3. Lighthouse and axe
 

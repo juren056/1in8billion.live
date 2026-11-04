@@ -70,7 +70,7 @@
   ],
   "births": "Where new lives begin",
   "sources": "Sources and method",
-  "dataIntro": "This version draws among 30 featured countries. Together these countries accounted for 73.2% of world births in 2023. We normalize their birth counts to draw within this group; these conditional game odds differ from each country’s share of all world births.",
+  "dataIntro": "This version draws among 30 featured countries. Together these countries accounted for {coverage}% of world births in 2023. We normalize their birth counts to draw within this group; these conditional game odds differ from each country’s share of all world births.",
   "dataMethod": "Birth shares count babies born in a year. Population shares count people alive at a point in time. They answer different questions, and this game uses birth counts rather than population counts.",
   "fiction": "This is interactive fiction. A country is never a complete description of a person. Family, culture and opportunity vary within every country; a fictional scene is not evidence of the life of a real person.",
   "independent": "Independent game. Not affiliated with 1in8b.life.",
