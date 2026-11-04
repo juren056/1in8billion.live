@@ -1,0 +1,2174 @@
+{
+  "en": {
+    "unit": "English whitespace-separated words",
+    "scope": "Primary authored prose/questions/options/results/hooks and one key echo; excludes repeated interface text, decision pauses and reading behaviour.",
+    "counts": [
+      {
+        "country": "japan",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3401
+      },
+      {
+        "country": "japan",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3374
+      },
+      {
+        "country": "japan",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3368
+      },
+      {
+        "country": "japan",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 360
+      },
+      {
+        "country": "japan",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 357
+      },
+      {
+        "country": "japan",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 362
+      },
+      {
+        "country": "india",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3412
+      },
+      {
+        "country": "india",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3385
+      },
+      {
+        "country": "india",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3379
+      },
+      {
+        "country": "india",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 371
+      },
+      {
+        "country": "india",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 368
+      },
+      {
+        "country": "india",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 373
+      },
+      {
+        "country": "united-states",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3411
+      },
+      {
+        "country": "united-states",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3384
+      },
+      {
+        "country": "united-states",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3378
+      },
+      {
+        "country": "united-states",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 370
+      },
+      {
+        "country": "united-states",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 367
+      },
+      {
+        "country": "united-states",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 372
+      },
+      {
+        "country": "south-korea",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3409
+      },
+      {
+        "country": "south-korea",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3382
+      },
+      {
+        "country": "south-korea",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3376
+      },
+      {
+        "country": "south-korea",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 368
+      },
+      {
+        "country": "south-korea",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 365
+      },
+      {
+        "country": "south-korea",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 370
+      },
+      {
+        "country": "china",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3409
+      },
+      {
+        "country": "china",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3382
+      },
+      {
+        "country": "china",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3376
+      },
+      {
+        "country": "china",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 368
+      },
+      {
+        "country": "china",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 365
+      },
+      {
+        "country": "china",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 370
+      },
+      {
+        "country": "nigeria",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3407
+      },
+      {
+        "country": "nigeria",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3380
+      },
+      {
+        "country": "nigeria",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3374
+      },
+      {
+        "country": "nigeria",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 366
+      },
+      {
+        "country": "nigeria",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 363
+      },
+      {
+        "country": "nigeria",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 368
+      },
+      {
+        "country": "taiwan",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3414
+      },
+      {
+        "country": "taiwan",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3387
+      },
+      {
+        "country": "taiwan",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3381
+      },
+      {
+        "country": "taiwan",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 373
+      },
+      {
+        "country": "taiwan",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 370
+      },
+      {
+        "country": "taiwan",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 375
+      },
+      {
+        "country": "bangladesh",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3438
+      },
+      {
+        "country": "bangladesh",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3411
+      },
+      {
+        "country": "bangladesh",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3405
+      },
+      {
+        "country": "bangladesh",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 397
+      },
+      {
+        "country": "bangladesh",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 394
+      },
+      {
+        "country": "bangladesh",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 399
+      },
+      {
+        "country": "pakistan",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3413
+      },
+      {
+        "country": "pakistan",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3386
+      },
+      {
+        "country": "pakistan",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3380
+      },
+      {
+        "country": "pakistan",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 372
+      },
+      {
+        "country": "pakistan",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 369
+      },
+      {
+        "country": "pakistan",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 374
+      },
+      {
+        "country": "indonesia",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3419
+      },
+      {
+        "country": "indonesia",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3392
+      },
+      {
+        "country": "indonesia",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3386
+      },
+      {
+        "country": "indonesia",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 378
+      },
+      {
+        "country": "indonesia",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 375
+      },
+      {
+        "country": "indonesia",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 380
+      },
+      {
+        "country": "dr-congo",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3414
+      },
+      {
+        "country": "dr-congo",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3387
+      },
+      {
+        "country": "dr-congo",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3381
+      },
+      {
+        "country": "dr-congo",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 373
+      },
+      {
+        "country": "dr-congo",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 370
+      },
+      {
+        "country": "dr-congo",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 375
+      },
+      {
+        "country": "ethiopia",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3409
+      },
+      {
+        "country": "ethiopia",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3382
+      },
+      {
+        "country": "ethiopia",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3376
+      },
+      {
+        "country": "ethiopia",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 368
+      },
+      {
+        "country": "ethiopia",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 365
+      },
+      {
+        "country": "ethiopia",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 370
+      },
+      {
+        "country": "brazil",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3409
+      },
+      {
+        "country": "brazil",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3382
+      },
+      {
+        "country": "brazil",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3376
+      },
+      {
+        "country": "brazil",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 368
+      },
+      {
+        "country": "brazil",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 365
+      },
+      {
+        "country": "brazil",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 370
+      },
+      {
+        "country": "egypt",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3407
+      },
+      {
+        "country": "egypt",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3380
+      },
+      {
+        "country": "egypt",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3374
+      },
+      {
+        "country": "egypt",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 366
+      },
+      {
+        "country": "egypt",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 363
+      },
+      {
+        "country": "egypt",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 368
+      },
+      {
+        "country": "tanzania",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3402
+      },
+      {
+        "country": "tanzania",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3375
+      },
+      {
+        "country": "tanzania",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3369
+      },
+      {
+        "country": "tanzania",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 361
+      },
+      {
+        "country": "tanzania",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 358
+      },
+      {
+        "country": "tanzania",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 363
+      },
+      {
+        "country": "mexico",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3402
+      },
+      {
+        "country": "mexico",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3375
+      },
+      {
+        "country": "mexico",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3369
+      },
+      {
+        "country": "mexico",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 361
+      },
+      {
+        "country": "mexico",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 358
+      },
+      {
+        "country": "mexico",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 363
+      },
+      {
+        "country": "philippines",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3412
+      },
+      {
+        "country": "philippines",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3385
+      },
+      {
+        "country": "philippines",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3379
+      },
+      {
+        "country": "philippines",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 371
+      },
+      {
+        "country": "philippines",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 368
+      },
+      {
+        "country": "philippines",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 373
+      },
+      {
+        "country": "uganda",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3408
+      },
+      {
+        "country": "uganda",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3381
+      },
+      {
+        "country": "uganda",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3375
+      },
+      {
+        "country": "uganda",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 367
+      },
+      {
+        "country": "uganda",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 364
+      },
+      {
+        "country": "uganda",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 369
+      },
+      {
+        "country": "sudan",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3411
+      },
+      {
+        "country": "sudan",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3384
+      },
+      {
+        "country": "sudan",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3378
+      },
+      {
+        "country": "sudan",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 370
+      },
+      {
+        "country": "sudan",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 367
+      },
+      {
+        "country": "sudan",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 372
+      },
+      {
+        "country": "kenya",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3414
+      },
+      {
+        "country": "kenya",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3387
+      },
+      {
+        "country": "kenya",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3381
+      },
+      {
+        "country": "kenya",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 373
+      },
+      {
+        "country": "kenya",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 370
+      },
+      {
+        "country": "kenya",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 375
+      },
+      {
+        "country": "afghanistan",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3412
+      },
+      {
+        "country": "afghanistan",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3385
+      },
+      {
+        "country": "afghanistan",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3379
+      },
+      {
+        "country": "afghanistan",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 371
+      },
+      {
+        "country": "afghanistan",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 368
+      },
+      {
+        "country": "afghanistan",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 373
+      },
+      {
+        "country": "vietnam",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3405
+      },
+      {
+        "country": "vietnam",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3378
+      },
+      {
+        "country": "vietnam",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3372
+      },
+      {
+        "country": "vietnam",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 364
+      },
+      {
+        "country": "vietnam",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 361
+      },
+      {
+        "country": "vietnam",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 366
+      },
+      {
+        "country": "yemen",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3414
+      },
+      {
+        "country": "yemen",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3387
+      },
+      {
+        "country": "yemen",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3381
+      },
+      {
+        "country": "yemen",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 373
+      },
+      {
+        "country": "yemen",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 370
+      },
+      {
+        "country": "yemen",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 375
+      },
+      {
+        "country": "angola",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3405
+      },
+      {
+        "country": "angola",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3378
+      },
+      {
+        "country": "angola",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3372
+      },
+      {
+        "country": "angola",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 364
+      },
+      {
+        "country": "angola",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 361
+      },
+      {
+        "country": "angola",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 366
+      },
+      {
+        "country": "russia",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3399
+      },
+      {
+        "country": "russia",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3372
+      },
+      {
+        "country": "russia",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3366
+      },
+      {
+        "country": "russia",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 358
+      },
+      {
+        "country": "russia",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 355
+      },
+      {
+        "country": "russia",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 360
+      },
+      {
+        "country": "mozambique",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3406
+      },
+      {
+        "country": "mozambique",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3379
+      },
+      {
+        "country": "mozambique",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3373
+      },
+      {
+        "country": "mozambique",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 365
+      },
+      {
+        "country": "mozambique",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 362
+      },
+      {
+        "country": "mozambique",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 367
+      },
+      {
+        "country": "south-africa",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3404
+      },
+      {
+        "country": "south-africa",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3377
+      },
+      {
+        "country": "south-africa",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3371
+      },
+      {
+        "country": "south-africa",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 363
+      },
+      {
+        "country": "south-africa",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 360
+      },
+      {
+        "country": "south-africa",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 365
+      },
+      {
+        "country": "iran",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3400
+      },
+      {
+        "country": "iran",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3373
+      },
+      {
+        "country": "iran",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3367
+      },
+      {
+        "country": "iran",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 359
+      },
+      {
+        "country": "iran",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 356
+      },
+      {
+        "country": "iran",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 361
+      },
+      {
+        "country": "iraq",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3410
+      },
+      {
+        "country": "iraq",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3383
+      },
+      {
+        "country": "iraq",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3377
+      },
+      {
+        "country": "iraq",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 369
+      },
+      {
+        "country": "iraq",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 366
+      },
+      {
+        "country": "iraq",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 371
+      },
+      {
+        "country": "niger",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 3404
+      },
+      {
+        "country": "niger",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 3377
+      },
+      {
+        "country": "niger",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 3371
+      },
+      {
+        "country": "niger",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 363
+      },
+      {
+        "country": "niger",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 360
+      },
+      {
+        "country": "niger",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 365
+      }
+    ]
+  },
+  "zh-cn": {
+    "unit": "Chinese non-whitespace characters (including punctuation)",
+    "scope": "Primary authored prose/questions/options/results/hooks and one key echo; excludes repeated interface text, decision pauses and reading behaviour.",
+    "counts": [
+      {
+        "country": "japan",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5776
+      },
+      {
+        "country": "japan",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5662
+      },
+      {
+        "country": "japan",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5712
+      },
+      {
+        "country": "japan",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 624
+      },
+      {
+        "country": "japan",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 622
+      },
+      {
+        "country": "japan",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 644
+      },
+      {
+        "country": "india",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5789
+      },
+      {
+        "country": "india",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5675
+      },
+      {
+        "country": "india",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5725
+      },
+      {
+        "country": "india",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 637
+      },
+      {
+        "country": "india",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 635
+      },
+      {
+        "country": "india",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 657
+      },
+      {
+        "country": "united-states",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5797
+      },
+      {
+        "country": "united-states",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5683
+      },
+      {
+        "country": "united-states",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5733
+      },
+      {
+        "country": "united-states",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 645
+      },
+      {
+        "country": "united-states",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 643
+      },
+      {
+        "country": "united-states",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 665
+      },
+      {
+        "country": "south-korea",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5785
+      },
+      {
+        "country": "south-korea",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5671
+      },
+      {
+        "country": "south-korea",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5721
+      },
+      {
+        "country": "south-korea",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 633
+      },
+      {
+        "country": "south-korea",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 631
+      },
+      {
+        "country": "south-korea",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 653
+      },
+      {
+        "country": "china",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5793
+      },
+      {
+        "country": "china",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5679
+      },
+      {
+        "country": "china",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5729
+      },
+      {
+        "country": "china",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 641
+      },
+      {
+        "country": "china",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 639
+      },
+      {
+        "country": "china",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 661
+      },
+      {
+        "country": "nigeria",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5783
+      },
+      {
+        "country": "nigeria",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5669
+      },
+      {
+        "country": "nigeria",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5719
+      },
+      {
+        "country": "nigeria",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 631
+      },
+      {
+        "country": "nigeria",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 629
+      },
+      {
+        "country": "nigeria",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 651
+      },
+      {
+        "country": "taiwan",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5796
+      },
+      {
+        "country": "taiwan",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5682
+      },
+      {
+        "country": "taiwan",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5732
+      },
+      {
+        "country": "taiwan",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 644
+      },
+      {
+        "country": "taiwan",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 642
+      },
+      {
+        "country": "taiwan",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 664
+      },
+      {
+        "country": "bangladesh",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5826
+      },
+      {
+        "country": "bangladesh",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5712
+      },
+      {
+        "country": "bangladesh",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5762
+      },
+      {
+        "country": "bangladesh",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 674
+      },
+      {
+        "country": "bangladesh",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 672
+      },
+      {
+        "country": "bangladesh",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 694
+      },
+      {
+        "country": "pakistan",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5787
+      },
+      {
+        "country": "pakistan",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5673
+      },
+      {
+        "country": "pakistan",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5723
+      },
+      {
+        "country": "pakistan",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 635
+      },
+      {
+        "country": "pakistan",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 633
+      },
+      {
+        "country": "pakistan",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 655
+      },
+      {
+        "country": "indonesia",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5791
+      },
+      {
+        "country": "indonesia",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5677
+      },
+      {
+        "country": "indonesia",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5727
+      },
+      {
+        "country": "indonesia",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 639
+      },
+      {
+        "country": "indonesia",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 637
+      },
+      {
+        "country": "indonesia",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 659
+      },
+      {
+        "country": "dr-congo",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5780
+      },
+      {
+        "country": "dr-congo",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5666
+      },
+      {
+        "country": "dr-congo",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5716
+      },
+      {
+        "country": "dr-congo",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 628
+      },
+      {
+        "country": "dr-congo",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 626
+      },
+      {
+        "country": "dr-congo",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 648
+      },
+      {
+        "country": "ethiopia",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5784
+      },
+      {
+        "country": "ethiopia",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5670
+      },
+      {
+        "country": "ethiopia",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5720
+      },
+      {
+        "country": "ethiopia",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 632
+      },
+      {
+        "country": "ethiopia",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 630
+      },
+      {
+        "country": "ethiopia",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 652
+      },
+      {
+        "country": "brazil",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5776
+      },
+      {
+        "country": "brazil",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5662
+      },
+      {
+        "country": "brazil",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5712
+      },
+      {
+        "country": "brazil",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 624
+      },
+      {
+        "country": "brazil",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 622
+      },
+      {
+        "country": "brazil",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 644
+      },
+      {
+        "country": "egypt",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5779
+      },
+      {
+        "country": "egypt",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5665
+      },
+      {
+        "country": "egypt",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5715
+      },
+      {
+        "country": "egypt",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 627
+      },
+      {
+        "country": "egypt",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 625
+      },
+      {
+        "country": "egypt",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 647
+      },
+      {
+        "country": "tanzania",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5776
+      },
+      {
+        "country": "tanzania",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5662
+      },
+      {
+        "country": "tanzania",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5712
+      },
+      {
+        "country": "tanzania",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 624
+      },
+      {
+        "country": "tanzania",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 622
+      },
+      {
+        "country": "tanzania",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 644
+      },
+      {
+        "country": "mexico",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5768
+      },
+      {
+        "country": "mexico",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5654
+      },
+      {
+        "country": "mexico",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5704
+      },
+      {
+        "country": "mexico",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 616
+      },
+      {
+        "country": "mexico",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 614
+      },
+      {
+        "country": "mexico",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 636
+      },
+      {
+        "country": "philippines",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5793
+      },
+      {
+        "country": "philippines",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5679
+      },
+      {
+        "country": "philippines",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5729
+      },
+      {
+        "country": "philippines",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 641
+      },
+      {
+        "country": "philippines",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 639
+      },
+      {
+        "country": "philippines",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 661
+      },
+      {
+        "country": "uganda",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5781
+      },
+      {
+        "country": "uganda",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5667
+      },
+      {
+        "country": "uganda",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5717
+      },
+      {
+        "country": "uganda",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 629
+      },
+      {
+        "country": "uganda",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 627
+      },
+      {
+        "country": "uganda",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 649
+      },
+      {
+        "country": "sudan",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5800
+      },
+      {
+        "country": "sudan",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5686
+      },
+      {
+        "country": "sudan",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5736
+      },
+      {
+        "country": "sudan",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 648
+      },
+      {
+        "country": "sudan",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 646
+      },
+      {
+        "country": "sudan",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 668
+      },
+      {
+        "country": "kenya",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5780
+      },
+      {
+        "country": "kenya",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5666
+      },
+      {
+        "country": "kenya",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5716
+      },
+      {
+        "country": "kenya",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 628
+      },
+      {
+        "country": "kenya",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 626
+      },
+      {
+        "country": "kenya",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 648
+      },
+      {
+        "country": "afghanistan",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5799
+      },
+      {
+        "country": "afghanistan",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5685
+      },
+      {
+        "country": "afghanistan",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5735
+      },
+      {
+        "country": "afghanistan",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 647
+      },
+      {
+        "country": "afghanistan",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 645
+      },
+      {
+        "country": "afghanistan",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 667
+      },
+      {
+        "country": "vietnam",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5773
+      },
+      {
+        "country": "vietnam",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5659
+      },
+      {
+        "country": "vietnam",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5709
+      },
+      {
+        "country": "vietnam",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 621
+      },
+      {
+        "country": "vietnam",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 619
+      },
+      {
+        "country": "vietnam",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 641
+      },
+      {
+        "country": "yemen",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5777
+      },
+      {
+        "country": "yemen",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5663
+      },
+      {
+        "country": "yemen",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5713
+      },
+      {
+        "country": "yemen",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 625
+      },
+      {
+        "country": "yemen",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 623
+      },
+      {
+        "country": "yemen",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 645
+      },
+      {
+        "country": "angola",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5774
+      },
+      {
+        "country": "angola",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5660
+      },
+      {
+        "country": "angola",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5710
+      },
+      {
+        "country": "angola",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 622
+      },
+      {
+        "country": "angola",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 620
+      },
+      {
+        "country": "angola",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 642
+      },
+      {
+        "country": "russia",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5775
+      },
+      {
+        "country": "russia",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5661
+      },
+      {
+        "country": "russia",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5711
+      },
+      {
+        "country": "russia",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 623
+      },
+      {
+        "country": "russia",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 621
+      },
+      {
+        "country": "russia",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 643
+      },
+      {
+        "country": "mozambique",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5793
+      },
+      {
+        "country": "mozambique",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5679
+      },
+      {
+        "country": "mozambique",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5729
+      },
+      {
+        "country": "mozambique",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 641
+      },
+      {
+        "country": "mozambique",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 639
+      },
+      {
+        "country": "mozambique",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 661
+      },
+      {
+        "country": "south-africa",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5783
+      },
+      {
+        "country": "south-africa",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5669
+      },
+      {
+        "country": "south-africa",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5719
+      },
+      {
+        "country": "south-africa",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 631
+      },
+      {
+        "country": "south-africa",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 629
+      },
+      {
+        "country": "south-africa",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 651
+      },
+      {
+        "country": "iran",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5778
+      },
+      {
+        "country": "iran",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5664
+      },
+      {
+        "country": "iran",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5714
+      },
+      {
+        "country": "iran",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 626
+      },
+      {
+        "country": "iran",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 624
+      },
+      {
+        "country": "iran",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 646
+      },
+      {
+        "country": "iraq",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5777
+      },
+      {
+        "country": "iraq",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5663
+      },
+      {
+        "country": "iraq",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5713
+      },
+      {
+        "country": "iraq",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 625
+      },
+      {
+        "country": "iraq",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 623
+      },
+      {
+        "country": "iraq",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 645
+      },
+      {
+        "country": "niger",
+        "mode": "full",
+        "choice": 0,
+        "readingUnits": 5774
+      },
+      {
+        "country": "niger",
+        "mode": "full",
+        "choice": 1,
+        "readingUnits": 5660
+      },
+      {
+        "country": "niger",
+        "mode": "full",
+        "choice": 2,
+        "readingUnits": 5710
+      },
+      {
+        "country": "niger",
+        "mode": "quick",
+        "choice": 0,
+        "readingUnits": 622
+      },
+      {
+        "country": "niger",
+        "mode": "quick",
+        "choice": 1,
+        "readingUnits": 620
+      },
+      {
+        "country": "niger",
+        "mode": "quick",
+        "choice": 2,
+        "readingUnits": 642
+      }
+    ]
+  }
+}

@@ -1,22 +1,33 @@
 # Rewrite v2 local handoff report
 
-> 2026-11-04 requirements re-audit: the previous all-complete conclusion is withdrawn. Technical checks passed, but delegated narrative/design requirements and several runtime behaviors remain incomplete. See [requirements-audit.md](requirements-audit.md). Do not treat the checkboxes below as full product sign-off.
+> 2026-11-04 follow-up: audit A01–A12 are implemented and locally verified. A13 (real reader timing, physical Android and native/cultural review) remains pending; no claim of complete human/product sign-off. See [requirements-audit.md](requirements-audit.md) and [manual-acceptance.md](manual-acceptance.md). No remote actions performed.
 
 ## 1. Progress
 
 | Milestone | Status | Commit | Date (Asia/Shanghai) | Summary |
 |---|---|---|---|---|
 | M0 | done | b9075d0 | 2026-11-04 | Isolated local worktree; merged supplied packages; baseline recorded |
-| M1 | in progress | 143c863 | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
-| M2 | in progress | 5c22697 | 2026-11-04 | Seven-chapter game and sound |
-| M3 | in progress | 1de6d82 | 2026-11-04 | Codex, passport, challenge and export |
+| M1 | done | 143c863 | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
+| M2 | in progress | HEAD (follow-up commit) | 2026-11-04 | Stateful country storylets complete; A13 reader/editorial acceptance pending |
+| M3 | done | 22cc91d + HEAD | 2026-11-04 | Codex, passport, challenge and export |
 | M4 | done | f2b147b | 2026-11-04 | Exact cited birth data and computed coverage |
-| M5 | in progress | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
-| M6 | in progress | HEAD (M6 commit) | 2026-11-04 | Final browser, migration, performance and accessibility acceptance |
+| M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
+| M6 | in progress | HEAD (follow-up commit) | 2026-11-04 | Final browser, migration, performance and accessibility acceptance |
 
-Next: M2 — add stateful storylets and consequences for new lives; then close the remaining requirements-audit.md items. No deployment is authorized.
+Next: M6 / A13 — obtain real-reader timing, physical Android records and native/cultural review using manual-acceptance.md; local implementation and automated acceptance complete. No deployment is authorized.
 
 ## 2. Check output
+
+### Latest follow-up acceptance (supersedes historical counts below)
+
+Full local startup verification: **141 tests passed, zero failures**. Frozen 85 pages / 843 redirects, source data and allowlist checks pass. URL gate: 1002 checks PASS, offline PASS, SELFTEST PASS (12 defects caught). Last build budgets: total JS 35,600B gzip including deferred sound; CSS 5,683B gzip; initial home JS 9,611B gzip; conservative first load 191,620B. See checks/M6-followup-verification.txt.
+
+New seed version 4 enables stateful effects and country/chapter storylets; old v2/v3 codes and saved history keep their original rules. Country packs contain six distinct fictional family episodes each and conditional care scenes (210 storylets per story language), alongside shared reading structure. Actual school/work/city/relationship choices feed future scenes, memory voice, hooks, fate interrupts and semantic wish/ending evidence. Five carried threads each have a separate eligible choice and callback. Relay persists actual identity, source ID, relationship and chronology, including deterministic replay. Independent rare echo slots coexist with legacy IDs.
+
+Birth camera/door/card/name timeline and ending constellation-to-scroll are skippable and have instant soft alternatives. Causal river/poster use actual recorded nodes, not illustrative percentages. Dedicated swipes and directional key holds preserve 650ms commitment/cancellation. Eleven native UI/control sets, classroom default soft, legacy replay notice, full frozen footer and sensitive reading warnings are implemented. Local saves up to 4M characters remain readable independently of the 200KB passport input cap; denied localStorage access and malformed optional fields fail safely.
+
+Browser acceptance: 85 mobile pages without exceptions/overflow; nine actual fallback-language birth controls localized; four Full and four Quick runs and all 32 screenshots refreshed. Final targeted Full flow confirms six fate interruptions, rare chain, wish evidence, swipe/arrow commitment and actual relay-passport identity. Axe: zero violations in all nine actual game stages and five principal pages. Audio 50/80 defaults, independent retained controls, deferred context, soft silence and exact old-worker one-reload migration pass. Evidence: checks/followup-functional.json, lighthouse/active-story-axe.json, checks/M5-browser-results.json, lighthouse/axe-and-behavior.json.
+
 
 Follow-up batch 1: shared identity resolver now preserves the actually played relay name in game/passport/poster, including deterministic fallback for old relay records. New seed version 3 marks new narrative rules; old version-2 seeds and stored endings retain old rules. New rare endings use an independent :echo key; old rare records are recognized in the codex without rewriting their export. Fourteen targeted identity/game/passport/relay tests pass, including old-code roundtrip. A05 identity error and A04 ID collision are fixed; deeper genealogy/narrative/ending interpretation remain open.
 
@@ -48,14 +59,14 @@ Lighthouse 13.6.0, mobile simulated throttling, Chromium 1243 against local Wran
 
 | Page | Run | Perf | A11y | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| / | a | 96 | 100 | 77 | 100 | 0.77s | 229ms | 0.000 |
-| / | b | 100 | 100 | 100 | 100 | 0.77s | 54ms | 0.000 |
-| /play/ | a | 99 | 100 | 77 | 100 | 0.77s | 106ms | 0.000 |
-| /play/ | b | 99 | 100 | 100 | 100 | 2.03s | 11ms | 0.000 |
-| /codex/ | a | 99 | 100 | 77 | 100 | 0.77s | 118ms | 0.000 |
-| /codex/ | b | 100 | 100 | 100 | 100 | 0.77s | 0ms | 0.000 |
-| /zh-cn/ | a | 96 | 100 | 77 | 100 | 0.77s | 237ms | 0.000 |
-| /zh-cn/ | b | 100 | 100 | 100 | 100 | 0.79s | 54ms | 0.000 |
+| / | a | 89 | 100 | 77 | 100 | 0.77s | 437ms | 0.000 |
+| / | b | 100 | 100 | 100 | 100 | 0.77s | 80ms | 0.000 |
+| /play/ | a | 99 | 100 | 77 | 100 | 1.54s | 122ms | 0.000 |
+| /play/ | b | 99 | 100 | 100 | 100 | 2.03s | 0ms | 0.000 |
+| /codex/ | a | 98 | 100 | 77 | 100 | 0.77s | 174ms | 0.000 |
+| /codex/ | b | 100 | 100 | 100 | 100 | 0.78s | 0ms | 0.000 |
+| /zh-cn/ | a | 87 | 100 | 77 | 100 | 0.83s | 528ms | 0.000 |
+| /zh-cn/ | b | 99 | 100 | 100 | 100 | 0.78s | 136ms | 0.000 |
 
 Supplied production baseline (not remeasured against production): home performance 23 / LCP 7.8s / CLS 0.827 / TBT 690ms; zh-CN performance 30. The local server disables GA on nonproduction hosts and denies ads for unknown regions according to unchanged policy. These results do not predict real ad fill or all production third-party costs. Shipped runs record Best Practices 77 because Chromium flags third-party cookies and associated DevTools issues (Clarity). The blocked runs score 100. We preserved the required integration and did not hide this result by changing ad logic.
 
@@ -85,8 +96,8 @@ Visual QA retained the supplied deep-space/paper/gold direction and decorative g
 - Owner instructed on 2026-11-04 to proceed directly despite the dirty original tree and package not being installed. Work is isolated at E:/GitHub/1in8billion.live-rewrite-v2 on rewrite/v2 from existing origin/codex/playback-ux 7014eaf. Original tree and branch untouched; no stash/reset. Supplied extracted folders were copied, not recreated. No remote commands used.
 - The legacy ORDERS D1 resource is missing from the owner's Cloudflare account. No binding, vars, credentials or infrastructure changed. Owner must fix it before preview upload. This was not worked around with a temporary config.
 - Metadata marked draft in the supplied CSV still needs owner/native-language approval. Text was not silently changed. Other-language legal/UI translations and the separately authored Traditional Chinese text need native editorial/legal review. No claim of certified translation or local-author review is made.
-- Thirty country contexts supply fictional names, relationships, cities and kept objects within a shared seven-chapter arc. These are not thirty independently researched cultural documentaries. Regional packs and daily shared lives remain outside this MVP. Cultural sensitivity review is an owner editorial step.
-- Full reading now contains approximately 2,922 English words / 5,025 Chinese characters, plus decisions, echoes, outcomes and chapter breaks. The advertised duration is an approximate design target dependent on reading/reflection pace, not a forced timer or a measured median. Quick uses separate concise seven-card summaries and one deliberate hold.
+- Thirty country packs now provide original fictional family episodes plus state-dependent callbacks, within a shared seven-chapter reading structure. These are not independently researched cultural documentaries. Regional packs and daily shared lives remain outside this MVP. Cultural sensitivity review remains pending A13.
+- A13 remains pending. Modeled prose volume across 30 countries/three paths: Full 3,366–3,438 English words / 5,654–5,826 Chinese characters; Quick 355–399 words / 614–694 characters. Counts exclude repeated controls, pauses and some conditional fate prose (checks/reading-volume.json). They do not prove a measured 30/3-minute median. Physical Android, actual reading sessions and native/cultural review must be recorded in manual-acceptance.md; no forced timer added.
 - Comparison facts use the dated supplied 2026-11-04 fact sheet; not rechecked remotely. Recheck competitors before publishing future updates. Birth data are the supplied UN WPP 2024 figures for 2023, 30 countries, 73.2% conditional coverage. Unverified GDP, income and lifespan figures are not displayed.
 - Old v1 source remains in the repository but is excluded from the explicit new output allowlist. No legacy progress is overwritten; v2 uses cisheng.v1. No new web fonts or audio downloads ship.
 - Real production ad fill, external rich-result tools, social cache refresh, live indexing and regional consent/CMP account settings require owner preview/production verification. Ad SDK entry, denial/GPC/private-URL/regional checks remain unchanged; no account settings were changed.
@@ -113,8 +124,8 @@ Title: rewrite/v2: 此生 / This One Life — seven-chapter fiction and frozen 8
 Rebuilds the browser life game as a stardust/paper narrative experience: weighted birth among 30 cited countries, wishes, Full/Quick chapters, actual-choice echoes, deliberate key decisions, remembered threads, relay starts, codex, local passport transfer and share posters. No account or payment UI. The supplied icon set, sound engine, GA4/Clarity/ad privacy integration and API behavior are preserved.
 
 - M0–M5: local isolation; 85-page allowlist build and 843 one-hop redirects; game; passport/codex; cited data; eleven page/interface languages and explicit complete-English-story fallback.
-- Requirements re-audit: M1/M2/M3/M5/M6 remain in progress. Narrative/state/ending/relay and rendered-language gaps are listed in requirements-audit.md. Existing technical reports remain valid evidence for their narrower tested scope.
-- Gate: 1002 local checks PASS; offline PASS; SELFTEST PASS (all 12 known injected defects detected). Full npm verification: 127 tests, zero failures.
+- Requirements follow-up: A01–A12 implemented and locally verified; M2/M6 remain pending A13 human timing/device/editorial acceptance. See requirements-audit.md and manual-acceptance.md.
+- Gate: 1002 local checks PASS; offline PASS; SELFTEST PASS (all 12 known injected defects detected). Full npm verification: 141 tests, zero failures.
 - Lighthouse tables: §3 above, JSON reports in lighthouse/. Screenshots: 32 combinations plus three local search-snippet previews in screenshots/.
 - Open questions: native/draft-copy review, real preview ad/CMP/third-party verification, missing legacy D1 resource and final external structured-data validation. Local scores are indicative.
 - Owner launch steps: §6 above. All work is committed only locally on rewrite/v2; nothing was pushed, deployed or opened as a PR.
@@ -125,10 +136,10 @@ Rebuilds the browser life game as a stardust/paper narrative experience: weighte
 
 These are technical acceptance items only. They do not cover the full referenced narrative/design brief; open product gaps are tracked separately in requirements-audit.md.
 
-- [x] 1. Full local npm verification: 127 passing tests (checks/M6-final-verification.txt).
+- [x] 1. Full local npm verification: 141 passing tests (checks/M6-followup-verification.txt).
 - [x] 2. Frozen inventory/redirect gate: 1002 local checks, offline PASS and SELFTEST PASS.
 - [x] 3. All eight Lighthouse reports meet the specified (a)/(b) targets; table above. Production/preview remains owner verification.
-- [ ] 4. All 32 screenshots exist, but fidelity to the birth/ending/river/gesture design is incomplete (audit A08/A09).
+- [x] 4. All 32 screenshots refreshed; birth/ending/river/gesture implementation verified locally. Human visual/device acceptance remains A13.
 - [x] 5. Passport export → reset → import restores identical data; corrupt code has no side effects.
 - [x] 6. Nine localized notices and complete English-story containers preserve root page language.
 - [x] 7. Cited CSV values, years and weights validated; no uncited prototype statistics displayed.
@@ -142,4 +153,5 @@ These are technical acceptance items only. They do not cover the full referenced
 - [x] 15. Sound engine byte equality, first-gesture-only context, 50/80 defaults, retained independent mute/volume, silent soft/reduced mode; no audio downloads.
 - [x] 16. Brand localization passes the frozen gate and HTML checks.
 - [x] 17. Shared V1 OG bytes and head metadata pass the gate.
-- [ ] 18. Local metadata/FAQ/JSON-LD checks and three snippet previews pass, but the frozen footer inventory is incomplete (audit A11). External rich-results verification is still an owner preview step.
+- [x] 18. Local metadata/FAQ/JSON-LD, snippet previews and complete frozen footer inventory pass. External rich-results verification remains an owner preview step.
+- [ ] A13. Actual reader timing, physical Android and native/cultural review remain pending.

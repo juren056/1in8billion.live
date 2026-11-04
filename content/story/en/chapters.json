@@ -368,5 +368,2547 @@
       "city": "Niamey",
       "object": "a little beaded bracelet"
     }
-  }
+  },
+  "countryPacks": {
+    "japan": {
+      "id": "japan-family-v2",
+      "fiction": true,
+      "episodes": [
+        "A neighbourhood library is being packed into boxes. Your mother has kept your first borrowing slip.",
+        "The last reading club clashes with helping sort books before the room closes.",
+        "A visiting bookbinder offers an apprenticeship; your friend wants to apply to a school elsewhere.",
+        "A small print workshop needs someone to take over a difficult order.",
+        "A child asks why the same story has been repaired so many times.",
+        "You leave a repaired book with a note about who first read it aloud."
+      ]
+    },
+    "india": {
+      "id": "india-family-v2",
+      "fiction": true,
+      "episodes": [
+        "A family repair counter shares its small room with a radio that never quite stays tuned.",
+        "The school exhibition opens on the day a box of repaired radios must be delivered.",
+        "A training place opens at a sound workshop, while your family hopes you will keep the counter running.",
+        "A recording job away from home would pay for new tools, but it starts before a promised visit.",
+        "A child wants to join a music class whose rehearsal ends after your shift begins.",
+        "You keep a tape of an ordinary evening at the repair counter."
+      ]
+    },
+    "united-states": {
+      "id": "united-states-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother keeps a tin of postcards from homes you no longer live in.",
+        "A school project asks for a permanent address; another move is being discussed at dinner.",
+        "A youth programme offers a place away from home, just as a relative asks for help after a move.",
+        "A promotion would require another move, and a friend has already painted a chair for your old porch.",
+        "A child asks whether joining a team is worthwhile if you may leave again.",
+        "You arrange the postcards without pretending any one address held the whole life."
+      ]
+    },
+    "south-korea": {
+      "id": "south-korea-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother films short family messages, then stops the recording whenever she starts to laugh.",
+        "A school film screening falls on the afternoon a relative needs help moving equipment.",
+        "Your friend wants to make films elsewhere; your family offers a steady place in their shop.",
+        "An editing contract is longer than expected, and the home video you promised remains unfinished.",
+        "A child wants you at a first screening, on the same day a client asks for another revision.",
+        "You leave in the laughter that you used to cut from family recordings."
+      ]
+    },
+    "china": {
+      "id": "china-family-v2",
+      "fiction": true,
+      "episodes": [
+        "A half-finished wooden model sits beside the family dining bowls.",
+        "Your school group needs its model, while your mother asks whether you can help finish a delivery.",
+        "A teacher recommends further study; a relative has already found an apprenticeship for you.",
+        "A design job in another city arrives while you are repairing the table you grew up beside.",
+        "A child wants to enter a model contest, but neither materials nor a free afternoon arrive by themselves.",
+        "You write the makers' names under the model, including the person who held it steady."
+      ]
+    },
+    "nigeria": {
+      "id": "nigeria-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your family takes photographs against a curtain that your mother straightens before every picture.",
+        "A school portrait session coincides with the first busy afternoon at a relative's camera stall.",
+        "Your friend wants to study photography; your family asks who will keep the old camera safe.",
+        "A portrait commission away from home could fund a studio, but it would delay a reunion.",
+        "A child asks to photograph a school performance rather than be photographed at it.",
+        "You label the photographs with the names of people outside the frame as well."
+      ]
+    },
+    "taiwan": {
+      "id": "taiwan-family-v2",
+      "fiction": true,
+      "episodes": [
+        "A box of fabric scraps travels between your mother's sewing table and your toys.",
+        "A school craft fair opens while the family is trying to finish an overdue alteration.",
+        "A design course becomes possible, but a relative wants you to stay and learn the family trade.",
+        "A small collection is accepted for a sale away from home, just before a family celebration.",
+        "A child wants to use the old sewing machine and asks for time, not a finished gift.",
+        "You leave the pattern with its corrections, so the next person knows learning was part of it."
+      ]
+    },
+    "bangladesh": {
+      "id": "bangladesh-family-v2",
+      "fiction": true,
+      "episodes": [
+        "A small silver anklet rests in a cloth bag while your family listens for the river boat.",
+        "The route to school is under water. Your family needs help at home, and the teacher waits on the far bank.",
+        "A match is being discussed for you. {friend} writes from Dhaka about work, while an elder offers to speak for more school time.",
+        "A letter from {friend} arrives after you have chosen where to live. A workshop needs help, but the person asking is also exhausted.",
+        "A younger family member is asked to leave school. You recognise the folded letter on the table.",
+        "You tell the younger person about the river, and about the elder who once let you answer for yourself."
+      ]
+    },
+    "pakistan": {
+      "id": "pakistan-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother saves the envelopes around letters that your family reads more than once.",
+        "A school writing day falls on the afternoon your family must sort a relative's papers.",
+        "An invitation to a writing course arrives alongside an offer to help in a family workshop.",
+        "A translation job would take you away just as someone at home begins telling a long-kept story.",
+        "A child wants to send an application, but first asks whether it is wrong to want a different future.",
+        "You keep the replies as well as the letters you were proud to send."
+      ]
+    },
+    "indonesia": {
+      "id": "indonesia-family-v2",
+      "fiction": true,
+      "episodes": [
+        "A relative repairs bicycles in the doorway; your mother recognises everyone by the sound of a bell.",
+        "A school outing and a promised afternoon helping at the repair bench compete for the same hours.",
+        "A mechanics course is available elsewhere, while your family hopes you will keep the neighbourhood bench open.",
+        "A delivery business offers a route of your own, but it leaves little time for the people who lent the first tools.",
+        "A child asks to learn the repair rather than be handed another bicycle.",
+        "You leave a tool with instructions that begin by saying whom to ask for help."
+      ]
+    },
+    "dr-congo": {
+      "id": "dr-congo-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your family keeps a seed notebook beside a few pots at the window.",
+        "A school growing project needs care on the afternoon a relative asks you to help move the pots.",
+        "An invitation to learn at a nursery elsewhere conflicts with the promise to keep the home plants alive.",
+        "A plant order grows larger than the space you share, and a friend offers a place further away.",
+        "A child asks why a failed seed is still recorded in the notebook.",
+        "You leave notes about what failed, so someone else can start without pretending to know everything."
+      ]
+    },
+    "ethiopia": {
+      "id": "ethiopia-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother repairs a chair whose paint carries several earlier colours.",
+        "A school drawing session starts while a neighbour brings another broken chair to the doorway.",
+        "A furniture workshop offers training away from home; your family says there is already work waiting here.",
+        "A shared workshop could become your own, but the agreement asks for every evening you had left free.",
+        "A child wants a chair sized for them and asks you to watch while they draw it.",
+        "You leave room at the table for a chair you did not build."
+      ]
+    },
+    "brazil": {
+      "id": "brazil-family-v2",
+      "fiction": true,
+      "episodes": [
+        "A family notebook holds the words of songs that no one sings exactly the same way twice.",
+        "A school rehearsal overlaps with helping a relative prepare a community meal.",
+        "Your friend wants to join a music course away from home; a steady job is offered closer by.",
+        "A performance tour becomes possible just as someone at home asks you to keep an old promise.",
+        "A child asks to write their own verse instead of repeating the family song.",
+        "You leave blank pages after the songs instead of calling the notebook finished."
+      ]
+    },
+    "egypt": {
+      "id": "egypt-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother keeps a chipped bowl because someone once repaired it for her.",
+        "A school visit to a workshop comes on the day the family needs a batch of bowls packed.",
+        "A pottery course opens away from home, while your family offers you a place at the packing table.",
+        "A shop wants more pieces than you can make without asking someone to work late with you.",
+        "A child asks whether an uneven bowl is still worth taking to school.",
+        "You keep one uneven bowl where everyone can use it."
+      ]
+    },
+    "tanzania": {
+      "id": "tanzania-family-v2",
+      "fiction": true,
+      "episodes": [
+        "A family recipe book contains corrections in several hands.",
+        "A school meal project takes place while the family needs help preparing food for a visitor.",
+        "A cooking apprenticeship is offered elsewhere, while your mother asks what you want to learn before leaving.",
+        "An invitation to run a kitchen conflicts with the hours you promised to keep for home.",
+        "A child changes a recipe and waits to see whether you will listen before correcting it.",
+        "You write whose hands taught you, not just the ingredients."
+      ]
+    },
+    "mexico": {
+      "id": "mexico-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother stores paper cuttings flat between books so their edges do not curl.",
+        "A school display and a family decoration order are due on the same day.",
+        "An art course offers a place elsewhere; your family is already counting on your hands for a busy season.",
+        "A commission could make the work visible, but the buyer wants the family names removed.",
+        "A child asks to sign their own part of a shared piece.",
+        "You leave the signatures where they can still be read."
+      ]
+    },
+    "philippines": {
+      "id": "philippines-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your family keeps voice messages from a relative who cannot always call at the right hour.",
+        "A school speaking day overlaps with the one hour a relative can finally join a call.",
+        "A course away from home offers a new start, while a family member asks who will keep the calls connected.",
+        "A job offer changes your hours again, and the shared calendar has almost no empty squares.",
+        "A child asks why the people on the screen never get to see an ordinary breakfast.",
+        "You leave recordings of ordinary mornings, not only special greetings."
+      ]
+    },
+    "uganda": {
+      "id": "uganda-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother keeps a hand-drawn map of the people who once helped the family move.",
+        "A school map project falls on the day a neighbour asks for help carrying their boxes.",
+        "A surveying course is offered elsewhere; your family wonders who will help the next neighbour.",
+        "A route-planning job gives you responsibility, but you begin forgetting the visits marked on your own map.",
+        "A child draws a new route to school and asks you to walk it once together.",
+        "You leave a map with people on it, not only destinations."
+      ]
+    },
+    "sudan": {
+      "id": "sudan-family-v2",
+      "fiction": true,
+      "episodes": [
+        "A family album has empty spaces where photographs were lent and never returned.",
+        "A school history exercise asks for one photograph, while your family is still deciding which memories to lend.",
+        "An archive course offers training elsewhere; your mother asks whether the family album will come with you.",
+        "A chance to organise a collection arrives when someone close asks to have their own story heard first.",
+        "A child wants a place in the album that is not defined by who has left.",
+        "You label the empty spaces honestly, without inventing the missing pictures."
+      ]
+    },
+    "kenya": {
+      "id": "kenya-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother mends a running shoe and asks you to stop growing for just one week.",
+        "A school practice and helping at a relative's small shop compete for the same afternoon.",
+        "A coaching course is offered elsewhere; your family wants to know what returning would look like.",
+        "A team asks for more of your time just as someone at home is learning to ask for less.",
+        "A child wants you to watch an attempt, even if they do not finish first.",
+        "You keep a record of who waited at the finish, not just the finishing time."
+      ]
+    },
+    "afghanistan": {
+      "id": "afghanistan-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother wraps notebooks in cloth so the corners survive being carried from room to room.",
+        "A shared lesson needs a quiet place, while your family asks you to help repair the room.",
+        "A teacher offers more study; a relative offers training that would help the household sooner.",
+        "A chance to teach elsewhere arrives when the person who first taught you needs company.",
+        "A child asks whether their questions can be written in a notebook of their own.",
+        "You leave notebooks with questions still open, and no claim that every family follows this story."
+      ]
+    },
+    "vietnam": {
+      "id": "vietnam-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother saves the first crooked basket you helped weave.",
+        "A school display needs your basket, but a family order must be finished before evening.",
+        "A design course opens elsewhere; a relative is ready to teach you the family pattern at home.",
+        "A larger order offers independence but asks you to give up the afternoon you share with a friend.",
+        "A child invents a different pattern and asks whether keeping a tradition allows changing it.",
+        "You leave the old pattern and the new one side by side."
+      ]
+    },
+    "yemen": {
+      "id": "yemen-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother keeps a repaired lamp near the place where the family tells stories.",
+        "A school reading activity coincides with the afternoon a neighbour asks you to help fix their lamp.",
+        "A repair apprenticeship becomes possible elsewhere, while your family hopes you will keep learning at home.",
+        "A workshop needs a partner who can stay late, and someone at home has stopped asking when you will return.",
+        "A child wants to learn how the lamp works before being told not to touch it.",
+        "You leave a lamp and a careful account of who helped repair it."
+      ]
+    },
+    "angola": {
+      "id": "angola-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother keeps offcuts from a small family carpentry bench.",
+        "A school building project falls on the day a relative needs help finishing a shelf.",
+        "A building course elsewhere offers a place while the home bench needs a second pair of hands.",
+        "A contract would let you hire help, but its deadline uses every day you promised to keep free.",
+        "A child wants a shelf for books you did not choose for them.",
+        "You leave a shelf with room for books that have not yet been written."
+      ]
+    },
+    "russia": {
+      "id": "russia-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother stores letters inside the case of an old musical instrument.",
+        "A school recital is scheduled on the afternoon a family friend needs help moving the instrument.",
+        "A music course is offered elsewhere, while a relative suggests a steadier apprenticeship nearby.",
+        "A touring job becomes possible just as you finally make a home feel settled.",
+        "A child wants to stop practising your favourite piece and begin their own.",
+        "You leave a recording with the mistakes you once wanted to hide."
+      ]
+    },
+    "mozambique": {
+      "id": "mozambique-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother keeps a small boat model that never sits level on the shelf.",
+        "A school model project conflicts with helping a relative mend an actual workbench.",
+        "A technical course opens elsewhere; your family wants to know whether learning means leaving forever.",
+        "A design contract could pay for a workspace, but a friend asks whether you will still make anything together.",
+        "A child asks to rebuild the old model rather than keep it behind glass.",
+        "You leave the model where the next pair of hands can reach it."
+      ]
+    },
+    "south-africa": {
+      "id": "south-africa-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother saves a painted tile from a room your family no longer uses.",
+        "A school mural session overlaps with helping prepare a room for a family visitor.",
+        "An art course is offered elsewhere while a relative offers you work painting signs nearby.",
+        "A public project asks for your time, while a small promise at home goes unnoticed by everyone else.",
+        "A child paints over part of your design and waits for your reaction.",
+        "You leave a wall with more than one person's work still visible."
+      ]
+    },
+    "iran": {
+      "id": "iran-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother keeps a repaired teacup beside a notebook of poems copied by hand.",
+        "A school reading afternoon coincides with a relative asking for help sorting old books.",
+        "A literature course opens elsewhere; a family workshop offers a place close to home.",
+        "An editing project could become your own work, but it would postpone a visit already promised.",
+        "A child writes a poem that does not sound like the ones you copied.",
+        "You leave a notebook with room for a different voice."
+      ]
+    },
+    "iraq": {
+      "id": "iraq-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother keeps a tracing of a doorway someone in the family made by hand.",
+        "A school drawing project starts while a relative needs help fitting a new door.",
+        "A drafting course offers a place elsewhere; a relative wants to teach you the workshop's craft.",
+        "A building commission asks for travel, while someone at home asks for a door that finally closes easily.",
+        "A child draws a room for a future you had never imagined for them.",
+        "You leave the doorway open to a story that is no longer yours to decide."
+      ]
+    },
+    "niger": {
+      "id": "niger-family-v2",
+      "fiction": true,
+      "episodes": [
+        "Your mother keeps a carefully wrapped collection of coloured threads.",
+        "A school craft lesson falls on the afternoon the household needs help sorting an order.",
+        "A tailoring course is available elsewhere, while a relative offers to teach you at the family table.",
+        "A larger order would pay for a machine, but it asks for time you promised to share.",
+        "A child chooses colours that do not match your pattern and asks to finish anyway.",
+        "You leave threads in several colours instead of deciding the next pattern."
+      ]
+    }
+  },
+  "chapterRules": [
+    {
+      "question": "Which memory will you carry?",
+      "options": [
+        "The voice that came back for you",
+        "The boat that left the bank",
+        "The light you learned to mend"
+      ],
+      "results": [
+        "You keep the sound of someone returning. Later, asking for help will have a familiar voice.",
+        "You remember departure as possibility. A future invitation will echo this morning.",
+        "You remember discovering how something works. Later you will be willing to ask another question."
+      ],
+      "hooks": [
+        "Years later, a place at school will ask what this memory means.",
+        "You cannot yet know which departure will be yours.",
+        "The small repair is finished. Someone has noticed your hands."
+      ],
+      "quickResults": [
+        "You keep the sound of someone returning.",
+        "You remember departure as possibility.",
+        "You remember discovering how something works."
+      ]
+    },
+    {
+      "question": "When school and a family obligation collide, what will you try?",
+      "options": [
+        "Take the difficult route to the lesson",
+        "Stay and help the household this time",
+        "Ask a teacher to arrange another way"
+      ],
+      "results": [
+        "You reach the lesson. Your mother is upset that the work waited, but school remains open to you.",
+        "You work beside the family and learn at home for now. Returning to a classroom will require another conversation.",
+        "A teacher helps arrange another lesson. You have learned that asking can change the available route."
+      ],
+      "hooks": [
+        "There is a seat for you. Keeping it will become another decision.",
+        "That night, a form for further study is placed beside the work.",
+        "The teacher asks to speak with your family about next year."
+      ],
+      "quickResults": [
+        "You reach the lesson.",
+        "You work beside the family and learn at home for now.",
+        "A teacher helps arrange another lesson."
+      ]
+    },
+    {
+      "question": "Only one evening remains before the family answers. What will you say?",
+      "options": [
+        "Follow the training your family has arranged",
+        "Leave with your friend for an apprenticeship",
+        "Ask for more time to study"
+      ],
+      "results": [
+        "You begin vocational training near home. A familiar relationship grows warmer, while a further-study form stays folded.",
+        "You leave for an apprenticeship. A different city becomes your home; the friend who helped is part of this new beginning.",
+        "You ask for secondary study. The application moves forward. Whether anyone can speak beside you depends on the earlier school and memory choices."
+      ],
+      "hooks": [
+        "The workshop opens tomorrow. A letter from elsewhere is still unopened.",
+        "The city is unfamiliar. Your friend has written a first address for you.",
+        "A reply arrives. Someone will have to decide what their promise costs."
+      ],
+      "quickResults": [
+        "You begin vocational training near home.",
+        "You leave for an apprenticeship.",
+        "You ask for secondary study."
+      ]
+    },
+    {
+      "question": "Which beginning will you make room for now?",
+      "options": [
+        "Return home and take local work",
+        "Build the career in the other city",
+        "Continue into higher study"
+      ],
+      "results": [
+        "You return to local work. The house is easier to reach again; an opportunity elsewhere remains unfinished.",
+        "You take the work in another city. Your career grows, but the calls with a friend become less frequent.",
+        "You continue into higher study. Campus becomes the setting of your days, and earlier lessons finally have somewhere to lead."
+      ],
+      "hooks": [
+        "A younger person is waiting at the doorway with a question.",
+        "The offer is signed. At home, a school letter has arrived.",
+        "You are asked to help someone else make an application."
+      ],
+      "quickResults": [
+        "You return to local work.",
+        "You take the work in another city.",
+        "You continue into higher study."
+      ]
+    },
+    {
+      "question": "A younger family member needs a decision. Which promise comes first?",
+      "options": [
+        "Reduce work and be there in person",
+        "Accept the promotion away from home",
+        "Protect the younger person’s place in education"
+      ],
+      "results": [
+        "You reduce your hours. The younger person sees you arrive; the work you postponed does not disappear.",
+        "The promotion takes you away again. The younger person’s disappointment is real, even when the money is useful.",
+        "The place in education is protected. If someone once spoke for your own schooling, the old promise has now crossed a generation."
+      ],
+      "hooks": [
+        "The child keeps the programme from the afternoon you attended.",
+        "You write home, then realise there is a call you have not made.",
+        "A letter is folded exactly as an earlier letter was. This time it can be sent."
+      ],
+      "quickResults": [
+        "You reduce your hours.",
+        "The promotion takes you away again.",
+        "The place in education is protected."
+      ]
+    },
+    {
+      "question": "Your mother needs care. What can you actually sustain?",
+      "options": [
+        "Return and share the ordinary days",
+        "Send support while remaining away",
+        "Ask others to share the care"
+      ],
+      "results": [
+        "You return. Ordinary visits become part of your days, and the relationship has room for a less hurried conversation.",
+        "You send support from afar. Some practical needs are met, but a conversation is still missing.",
+        "You ask for shared care. Help is arranged, and care is no longer a promise carried by one exhausted person alone."
+      ],
+      "hooks": [
+        "A familiar object is put in your hands without an explanation.",
+        "A message asks whether you can come just once without a deadline.",
+        "The next visit begins with a story you have never heard completely."
+      ],
+      "quickResults": [
+        "You return.",
+        "You send support from afar.",
+        "You ask for shared care."
+      ]
+    },
+    {
+      "question": "What would you like the next person to inherit?",
+      "options": [
+        "A place and a habit of showing up",
+        "Permission to go further",
+        "The chance to learn and choose"
+      ],
+      "results": [
+        "You leave a record of the people you made room for. The unfinished journeys remain part of the truth.",
+        "You leave permission to depart. You also name the people who bore the cost of your absences.",
+        "You leave room for learning. You remember which doors you opened, and which questions still have no answer."
+      ],
+      "hooks": [
+        "The next person sits down beside what you kept.",
+        "Someone opens the door with a story still unfinished.",
+        "A younger hand turns a page you left blank."
+      ],
+      "quickResults": [
+        "You leave a record of the people you made room for.",
+        "You leave permission to depart.",
+        "You leave room for learning."
+      ]
+    }
+  ],
+  "callbacks": [
+    {
+      "id": "away",
+      "when": {
+        "city": "away"
+      },
+      "text": "You are living in another city because of the departure you chose. Home is now a journey, not the next room."
+    },
+    {
+      "id": "campus",
+      "when": {
+        "city": "campus"
+      },
+      "text": "You are living near a campus after choosing further study. The unfinished application has become part of your ordinary days."
+    },
+    {
+      "id": "higher",
+      "when": {
+        "education": "higher"
+      },
+      "text": "The chance to study did not arrive without an earlier decision. You can now help with the form that once frightened you."
+    },
+    {
+      "id": "distant-mother",
+      "when": {
+        "motherBelow": 2
+      },
+      "text": "Your mother has begun keeping calls short. Practical support has not answered everything left between you."
+    },
+    {
+      "id": "close-mother",
+      "when": {
+        "motherAtLeast": 4
+      },
+      "text": "Your mother no longer prepares a formal greeting before calling. Your earlier visits made room for an ordinary conversation."
+    },
+    {
+      "id": "advocate",
+      "when": {
+        "flag": "advocate"
+      },
+      "text": "An elder once spoke beside you when more school time seemed impossible. That help is a promise you may choose to pass on."
+    },
+    {
+      "id": "school",
+      "when": {
+        "flag": "schoolAccess"
+      },
+      "text": "You remember the seat that remained open after your childhood school decision."
+    },
+    {
+      "id": "shared",
+      "when": {
+        "flag": "sharedCare"
+      },
+      "text": "The shared care you arranged is still working. Asking did not make you absent; it made the promise sustainable."
+    },
+    {
+      "id": "exhaustion",
+      "when": {
+        "flagPrefix": "exhaustion:"
+      },
+      "text": "You are still recovering from the arrangement you had to cancel. Your friend now asks whether this promise leaves room for rest."
+    },
+    {
+      "id": "closure",
+      "when": {
+        "flag": "unexpectedClosure"
+      },
+      "text": "The closure left your work paused. You need a new arrangement rather than another assurance that everything is fine."
+    },
+    {
+      "id": "familySupport",
+      "when": {
+        "flag": "familySupport"
+      },
+      "text": "The family member you asked has taken a turn at care. A later appointment no longer depends on you cancelling everything alone."
+    },
+    {
+      "id": "distantContact",
+      "when": {
+        "flag": "distantContact"
+      },
+      "text": "The friend you contacted has sent a name and a place to ask for work. The move is no longer an address written without anyone to call."
+    },
+    {
+      "id": "mentor",
+      "when": {
+        "flag": "mentor"
+      },
+      "text": "The teacher you asked has agreed to read the next application. You can return with questions, rather than face the form alone."
+    },
+    {
+      "id": "advocate-memory",
+      "when": {
+        "flag": "advocate",
+        "chapterMin": 4
+      },
+      "text": "The elder who once spoke for you has grown quieter. You remember how much a few patient words changed that night."
+    },
+    {
+      "id": "friend-distant",
+      "when": {
+        "friendBelow": 2,
+        "chapterMin": 3
+      },
+      "text": "After the cancelled plans, your friend stopped asking for a definite date. That silence is a consequence you can still choose to answer."
+    },
+    {
+      "id": "friend-close",
+      "when": {
+        "friendAtLeast": 3,
+        "chapterMin": 3
+      },
+      "text": "Your friend remembers that you answered the invitation. They leave room for you when the next opportunity arrives."
+    },
+    {
+      "id": "child-school",
+      "when": {
+        "flag": "childAccess",
+        "chapterMin": 5
+      },
+      "text": "The younger person is still studying because you protected that place. Their new questions are evidence of what your decision changed."
+    }
+  ],
+  "storylets": [
+    {
+      "id": "japan:0",
+      "when": {
+        "country": "japan",
+        "chapter": 0
+      },
+      "text": "A neighbourhood library is being packed into boxes. Your mother has kept your first borrowing slip.",
+      "warning": null
+    },
+    {
+      "id": "japan:1",
+      "when": {
+        "country": "japan",
+        "chapter": 1
+      },
+      "text": "The last reading club clashes with helping sort books before the room closes.",
+      "warning": null
+    },
+    {
+      "id": "japan:2",
+      "when": {
+        "country": "japan",
+        "chapter": 2
+      },
+      "text": "A visiting bookbinder offers an apprenticeship; your friend wants to apply to a school elsewhere.",
+      "warning": "pressure"
+    },
+    {
+      "id": "japan:3",
+      "when": {
+        "country": "japan",
+        "chapter": 3
+      },
+      "text": "A small print workshop needs someone to take over a difficult order.",
+      "warning": null
+    },
+    {
+      "id": "japan:4",
+      "when": {
+        "country": "japan",
+        "chapter": 4
+      },
+      "text": "A child asks why the same story has been repaired so many times.",
+      "warning": null
+    },
+    {
+      "id": "japan:5",
+      "when": {
+        "country": "japan",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "japan:6",
+      "when": {
+        "country": "japan",
+        "chapter": 6
+      },
+      "text": "You leave a repaired book with a note about who first read it aloud.",
+      "warning": null
+    },
+    {
+      "id": "india:0",
+      "when": {
+        "country": "india",
+        "chapter": 0
+      },
+      "text": "A family repair counter shares its small room with a radio that never quite stays tuned.",
+      "warning": null
+    },
+    {
+      "id": "india:1",
+      "when": {
+        "country": "india",
+        "chapter": 1
+      },
+      "text": "The school exhibition opens on the day a box of repaired radios must be delivered.",
+      "warning": null
+    },
+    {
+      "id": "india:2",
+      "when": {
+        "country": "india",
+        "chapter": 2
+      },
+      "text": "A training place opens at a sound workshop, while your family hopes you will keep the counter running.",
+      "warning": "pressure"
+    },
+    {
+      "id": "india:3",
+      "when": {
+        "country": "india",
+        "chapter": 3
+      },
+      "text": "A recording job away from home would pay for new tools, but it starts before a promised visit.",
+      "warning": null
+    },
+    {
+      "id": "india:4",
+      "when": {
+        "country": "india",
+        "chapter": 4
+      },
+      "text": "A child wants to join a music class whose rehearsal ends after your shift begins.",
+      "warning": null
+    },
+    {
+      "id": "india:5",
+      "when": {
+        "country": "india",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "india:6",
+      "when": {
+        "country": "india",
+        "chapter": 6
+      },
+      "text": "You keep a tape of an ordinary evening at the repair counter.",
+      "warning": null
+    },
+    {
+      "id": "united-states:0",
+      "when": {
+        "country": "united-states",
+        "chapter": 0
+      },
+      "text": "Your mother keeps a tin of postcards from homes you no longer live in.",
+      "warning": null
+    },
+    {
+      "id": "united-states:1",
+      "when": {
+        "country": "united-states",
+        "chapter": 1
+      },
+      "text": "A school project asks for a permanent address; another move is being discussed at dinner.",
+      "warning": null
+    },
+    {
+      "id": "united-states:2",
+      "when": {
+        "country": "united-states",
+        "chapter": 2
+      },
+      "text": "A youth programme offers a place away from home, just as a relative asks for help after a move.",
+      "warning": "pressure"
+    },
+    {
+      "id": "united-states:3",
+      "when": {
+        "country": "united-states",
+        "chapter": 3
+      },
+      "text": "A promotion would require another move, and a friend has already painted a chair for your old porch.",
+      "warning": null
+    },
+    {
+      "id": "united-states:4",
+      "when": {
+        "country": "united-states",
+        "chapter": 4
+      },
+      "text": "A child asks whether joining a team is worthwhile if you may leave again.",
+      "warning": null
+    },
+    {
+      "id": "united-states:5",
+      "when": {
+        "country": "united-states",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "united-states:6",
+      "when": {
+        "country": "united-states",
+        "chapter": 6
+      },
+      "text": "You arrange the postcards without pretending any one address held the whole life.",
+      "warning": null
+    },
+    {
+      "id": "south-korea:0",
+      "when": {
+        "country": "south-korea",
+        "chapter": 0
+      },
+      "text": "Your mother films short family messages, then stops the recording whenever she starts to laugh.",
+      "warning": null
+    },
+    {
+      "id": "south-korea:1",
+      "when": {
+        "country": "south-korea",
+        "chapter": 1
+      },
+      "text": "A school film screening falls on the afternoon a relative needs help moving equipment.",
+      "warning": null
+    },
+    {
+      "id": "south-korea:2",
+      "when": {
+        "country": "south-korea",
+        "chapter": 2
+      },
+      "text": "Your friend wants to make films elsewhere; your family offers a steady place in their shop.",
+      "warning": "pressure"
+    },
+    {
+      "id": "south-korea:3",
+      "when": {
+        "country": "south-korea",
+        "chapter": 3
+      },
+      "text": "An editing contract is longer than expected, and the home video you promised remains unfinished.",
+      "warning": null
+    },
+    {
+      "id": "south-korea:4",
+      "when": {
+        "country": "south-korea",
+        "chapter": 4
+      },
+      "text": "A child wants you at a first screening, on the same day a client asks for another revision.",
+      "warning": null
+    },
+    {
+      "id": "south-korea:5",
+      "when": {
+        "country": "south-korea",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "south-korea:6",
+      "when": {
+        "country": "south-korea",
+        "chapter": 6
+      },
+      "text": "You leave in the laughter that you used to cut from family recordings.",
+      "warning": null
+    },
+    {
+      "id": "china:0",
+      "when": {
+        "country": "china",
+        "chapter": 0
+      },
+      "text": "A half-finished wooden model sits beside the family dining bowls.",
+      "warning": null
+    },
+    {
+      "id": "china:1",
+      "when": {
+        "country": "china",
+        "chapter": 1
+      },
+      "text": "Your school group needs its model, while your mother asks whether you can help finish a delivery.",
+      "warning": null
+    },
+    {
+      "id": "china:2",
+      "when": {
+        "country": "china",
+        "chapter": 2
+      },
+      "text": "A teacher recommends further study; a relative has already found an apprenticeship for you.",
+      "warning": "pressure"
+    },
+    {
+      "id": "china:3",
+      "when": {
+        "country": "china",
+        "chapter": 3
+      },
+      "text": "A design job in another city arrives while you are repairing the table you grew up beside.",
+      "warning": null
+    },
+    {
+      "id": "china:4",
+      "when": {
+        "country": "china",
+        "chapter": 4
+      },
+      "text": "A child wants to enter a model contest, but neither materials nor a free afternoon arrive by themselves.",
+      "warning": null
+    },
+    {
+      "id": "china:5",
+      "when": {
+        "country": "china",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "china:6",
+      "when": {
+        "country": "china",
+        "chapter": 6
+      },
+      "text": "You write the makers' names under the model, including the person who held it steady.",
+      "warning": null
+    },
+    {
+      "id": "nigeria:0",
+      "when": {
+        "country": "nigeria",
+        "chapter": 0
+      },
+      "text": "Your family takes photographs against a curtain that your mother straightens before every picture.",
+      "warning": null
+    },
+    {
+      "id": "nigeria:1",
+      "when": {
+        "country": "nigeria",
+        "chapter": 1
+      },
+      "text": "A school portrait session coincides with the first busy afternoon at a relative's camera stall.",
+      "warning": null
+    },
+    {
+      "id": "nigeria:2",
+      "when": {
+        "country": "nigeria",
+        "chapter": 2
+      },
+      "text": "Your friend wants to study photography; your family asks who will keep the old camera safe.",
+      "warning": "pressure"
+    },
+    {
+      "id": "nigeria:3",
+      "when": {
+        "country": "nigeria",
+        "chapter": 3
+      },
+      "text": "A portrait commission away from home could fund a studio, but it would delay a reunion.",
+      "warning": null
+    },
+    {
+      "id": "nigeria:4",
+      "when": {
+        "country": "nigeria",
+        "chapter": 4
+      },
+      "text": "A child asks to photograph a school performance rather than be photographed at it.",
+      "warning": null
+    },
+    {
+      "id": "nigeria:5",
+      "when": {
+        "country": "nigeria",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "nigeria:6",
+      "when": {
+        "country": "nigeria",
+        "chapter": 6
+      },
+      "text": "You label the photographs with the names of people outside the frame as well.",
+      "warning": null
+    },
+    {
+      "id": "taiwan:0",
+      "when": {
+        "country": "taiwan",
+        "chapter": 0
+      },
+      "text": "A box of fabric scraps travels between your mother's sewing table and your toys.",
+      "warning": null
+    },
+    {
+      "id": "taiwan:1",
+      "when": {
+        "country": "taiwan",
+        "chapter": 1
+      },
+      "text": "A school craft fair opens while the family is trying to finish an overdue alteration.",
+      "warning": null
+    },
+    {
+      "id": "taiwan:2",
+      "when": {
+        "country": "taiwan",
+        "chapter": 2
+      },
+      "text": "A design course becomes possible, but a relative wants you to stay and learn the family trade.",
+      "warning": "pressure"
+    },
+    {
+      "id": "taiwan:3",
+      "when": {
+        "country": "taiwan",
+        "chapter": 3
+      },
+      "text": "A small collection is accepted for a sale away from home, just before a family celebration.",
+      "warning": null
+    },
+    {
+      "id": "taiwan:4",
+      "when": {
+        "country": "taiwan",
+        "chapter": 4
+      },
+      "text": "A child wants to use the old sewing machine and asks for time, not a finished gift.",
+      "warning": null
+    },
+    {
+      "id": "taiwan:5",
+      "when": {
+        "country": "taiwan",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "taiwan:6",
+      "when": {
+        "country": "taiwan",
+        "chapter": 6
+      },
+      "text": "You leave the pattern with its corrections, so the next person knows learning was part of it.",
+      "warning": null
+    },
+    {
+      "id": "bangladesh:0",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 0
+      },
+      "text": "A small silver anklet rests in a cloth bag while your family listens for the river boat.",
+      "warning": null
+    },
+    {
+      "id": "bangladesh:1",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 1
+      },
+      "text": "The route to school is under water. Your family needs help at home, and the teacher waits on the far bank.",
+      "warning": null
+    },
+    {
+      "id": "bangladesh:2",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 2
+      },
+      "text": "A match is being discussed for you. {friend} writes from Dhaka about work, while an elder offers to speak for more school time.",
+      "warning": "pressure"
+    },
+    {
+      "id": "bangladesh:3",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 3
+      },
+      "text": "A letter from {friend} arrives after you have chosen where to live. A workshop needs help, but the person asking is also exhausted.",
+      "warning": null
+    },
+    {
+      "id": "bangladesh:4",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 4
+      },
+      "text": "A younger family member is asked to leave school. You recognise the folded letter on the table.",
+      "warning": null
+    },
+    {
+      "id": "bangladesh:5",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "bangladesh:6",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 6
+      },
+      "text": "You tell the younger person about the river, and about the elder who once let you answer for yourself.",
+      "warning": null
+    },
+    {
+      "id": "pakistan:0",
+      "when": {
+        "country": "pakistan",
+        "chapter": 0
+      },
+      "text": "Your mother saves the envelopes around letters that your family reads more than once.",
+      "warning": null
+    },
+    {
+      "id": "pakistan:1",
+      "when": {
+        "country": "pakistan",
+        "chapter": 1
+      },
+      "text": "A school writing day falls on the afternoon your family must sort a relative's papers.",
+      "warning": null
+    },
+    {
+      "id": "pakistan:2",
+      "when": {
+        "country": "pakistan",
+        "chapter": 2
+      },
+      "text": "An invitation to a writing course arrives alongside an offer to help in a family workshop.",
+      "warning": "pressure"
+    },
+    {
+      "id": "pakistan:3",
+      "when": {
+        "country": "pakistan",
+        "chapter": 3
+      },
+      "text": "A translation job would take you away just as someone at home begins telling a long-kept story.",
+      "warning": null
+    },
+    {
+      "id": "pakistan:4",
+      "when": {
+        "country": "pakistan",
+        "chapter": 4
+      },
+      "text": "A child wants to send an application, but first asks whether it is wrong to want a different future.",
+      "warning": null
+    },
+    {
+      "id": "pakistan:5",
+      "when": {
+        "country": "pakistan",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "pakistan:6",
+      "when": {
+        "country": "pakistan",
+        "chapter": 6
+      },
+      "text": "You keep the replies as well as the letters you were proud to send.",
+      "warning": null
+    },
+    {
+      "id": "indonesia:0",
+      "when": {
+        "country": "indonesia",
+        "chapter": 0
+      },
+      "text": "A relative repairs bicycles in the doorway; your mother recognises everyone by the sound of a bell.",
+      "warning": null
+    },
+    {
+      "id": "indonesia:1",
+      "when": {
+        "country": "indonesia",
+        "chapter": 1
+      },
+      "text": "A school outing and a promised afternoon helping at the repair bench compete for the same hours.",
+      "warning": null
+    },
+    {
+      "id": "indonesia:2",
+      "when": {
+        "country": "indonesia",
+        "chapter": 2
+      },
+      "text": "A mechanics course is available elsewhere, while your family hopes you will keep the neighbourhood bench open.",
+      "warning": "pressure"
+    },
+    {
+      "id": "indonesia:3",
+      "when": {
+        "country": "indonesia",
+        "chapter": 3
+      },
+      "text": "A delivery business offers a route of your own, but it leaves little time for the people who lent the first tools.",
+      "warning": null
+    },
+    {
+      "id": "indonesia:4",
+      "when": {
+        "country": "indonesia",
+        "chapter": 4
+      },
+      "text": "A child asks to learn the repair rather than be handed another bicycle.",
+      "warning": null
+    },
+    {
+      "id": "indonesia:5",
+      "when": {
+        "country": "indonesia",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "indonesia:6",
+      "when": {
+        "country": "indonesia",
+        "chapter": 6
+      },
+      "text": "You leave a tool with instructions that begin by saying whom to ask for help.",
+      "warning": null
+    },
+    {
+      "id": "dr-congo:0",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 0
+      },
+      "text": "Your family keeps a seed notebook beside a few pots at the window.",
+      "warning": null
+    },
+    {
+      "id": "dr-congo:1",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 1
+      },
+      "text": "A school growing project needs care on the afternoon a relative asks you to help move the pots.",
+      "warning": null
+    },
+    {
+      "id": "dr-congo:2",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 2
+      },
+      "text": "An invitation to learn at a nursery elsewhere conflicts with the promise to keep the home plants alive.",
+      "warning": "pressure"
+    },
+    {
+      "id": "dr-congo:3",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 3
+      },
+      "text": "A plant order grows larger than the space you share, and a friend offers a place further away.",
+      "warning": null
+    },
+    {
+      "id": "dr-congo:4",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 4
+      },
+      "text": "A child asks why a failed seed is still recorded in the notebook.",
+      "warning": null
+    },
+    {
+      "id": "dr-congo:5",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "dr-congo:6",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 6
+      },
+      "text": "You leave notes about what failed, so someone else can start without pretending to know everything.",
+      "warning": null
+    },
+    {
+      "id": "ethiopia:0",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 0
+      },
+      "text": "Your mother repairs a chair whose paint carries several earlier colours.",
+      "warning": null
+    },
+    {
+      "id": "ethiopia:1",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 1
+      },
+      "text": "A school drawing session starts while a neighbour brings another broken chair to the doorway.",
+      "warning": null
+    },
+    {
+      "id": "ethiopia:2",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 2
+      },
+      "text": "A furniture workshop offers training away from home; your family says there is already work waiting here.",
+      "warning": "pressure"
+    },
+    {
+      "id": "ethiopia:3",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 3
+      },
+      "text": "A shared workshop could become your own, but the agreement asks for every evening you had left free.",
+      "warning": null
+    },
+    {
+      "id": "ethiopia:4",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 4
+      },
+      "text": "A child wants a chair sized for them and asks you to watch while they draw it.",
+      "warning": null
+    },
+    {
+      "id": "ethiopia:5",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "ethiopia:6",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 6
+      },
+      "text": "You leave room at the table for a chair you did not build.",
+      "warning": null
+    },
+    {
+      "id": "brazil:0",
+      "when": {
+        "country": "brazil",
+        "chapter": 0
+      },
+      "text": "A family notebook holds the words of songs that no one sings exactly the same way twice.",
+      "warning": null
+    },
+    {
+      "id": "brazil:1",
+      "when": {
+        "country": "brazil",
+        "chapter": 1
+      },
+      "text": "A school rehearsal overlaps with helping a relative prepare a community meal.",
+      "warning": null
+    },
+    {
+      "id": "brazil:2",
+      "when": {
+        "country": "brazil",
+        "chapter": 2
+      },
+      "text": "Your friend wants to join a music course away from home; a steady job is offered closer by.",
+      "warning": "pressure"
+    },
+    {
+      "id": "brazil:3",
+      "when": {
+        "country": "brazil",
+        "chapter": 3
+      },
+      "text": "A performance tour becomes possible just as someone at home asks you to keep an old promise.",
+      "warning": null
+    },
+    {
+      "id": "brazil:4",
+      "when": {
+        "country": "brazil",
+        "chapter": 4
+      },
+      "text": "A child asks to write their own verse instead of repeating the family song.",
+      "warning": null
+    },
+    {
+      "id": "brazil:5",
+      "when": {
+        "country": "brazil",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "brazil:6",
+      "when": {
+        "country": "brazil",
+        "chapter": 6
+      },
+      "text": "You leave blank pages after the songs instead of calling the notebook finished.",
+      "warning": null
+    },
+    {
+      "id": "egypt:0",
+      "when": {
+        "country": "egypt",
+        "chapter": 0
+      },
+      "text": "Your mother keeps a chipped bowl because someone once repaired it for her.",
+      "warning": null
+    },
+    {
+      "id": "egypt:1",
+      "when": {
+        "country": "egypt",
+        "chapter": 1
+      },
+      "text": "A school visit to a workshop comes on the day the family needs a batch of bowls packed.",
+      "warning": null
+    },
+    {
+      "id": "egypt:2",
+      "when": {
+        "country": "egypt",
+        "chapter": 2
+      },
+      "text": "A pottery course opens away from home, while your family offers you a place at the packing table.",
+      "warning": "pressure"
+    },
+    {
+      "id": "egypt:3",
+      "when": {
+        "country": "egypt",
+        "chapter": 3
+      },
+      "text": "A shop wants more pieces than you can make without asking someone to work late with you.",
+      "warning": null
+    },
+    {
+      "id": "egypt:4",
+      "when": {
+        "country": "egypt",
+        "chapter": 4
+      },
+      "text": "A child asks whether an uneven bowl is still worth taking to school.",
+      "warning": null
+    },
+    {
+      "id": "egypt:5",
+      "when": {
+        "country": "egypt",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "egypt:6",
+      "when": {
+        "country": "egypt",
+        "chapter": 6
+      },
+      "text": "You keep one uneven bowl where everyone can use it.",
+      "warning": null
+    },
+    {
+      "id": "tanzania:0",
+      "when": {
+        "country": "tanzania",
+        "chapter": 0
+      },
+      "text": "A family recipe book contains corrections in several hands.",
+      "warning": null
+    },
+    {
+      "id": "tanzania:1",
+      "when": {
+        "country": "tanzania",
+        "chapter": 1
+      },
+      "text": "A school meal project takes place while the family needs help preparing food for a visitor.",
+      "warning": null
+    },
+    {
+      "id": "tanzania:2",
+      "when": {
+        "country": "tanzania",
+        "chapter": 2
+      },
+      "text": "A cooking apprenticeship is offered elsewhere, while your mother asks what you want to learn before leaving.",
+      "warning": "pressure"
+    },
+    {
+      "id": "tanzania:3",
+      "when": {
+        "country": "tanzania",
+        "chapter": 3
+      },
+      "text": "An invitation to run a kitchen conflicts with the hours you promised to keep for home.",
+      "warning": null
+    },
+    {
+      "id": "tanzania:4",
+      "when": {
+        "country": "tanzania",
+        "chapter": 4
+      },
+      "text": "A child changes a recipe and waits to see whether you will listen before correcting it.",
+      "warning": null
+    },
+    {
+      "id": "tanzania:5",
+      "when": {
+        "country": "tanzania",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "tanzania:6",
+      "when": {
+        "country": "tanzania",
+        "chapter": 6
+      },
+      "text": "You write whose hands taught you, not just the ingredients.",
+      "warning": null
+    },
+    {
+      "id": "mexico:0",
+      "when": {
+        "country": "mexico",
+        "chapter": 0
+      },
+      "text": "Your mother stores paper cuttings flat between books so their edges do not curl.",
+      "warning": null
+    },
+    {
+      "id": "mexico:1",
+      "when": {
+        "country": "mexico",
+        "chapter": 1
+      },
+      "text": "A school display and a family decoration order are due on the same day.",
+      "warning": null
+    },
+    {
+      "id": "mexico:2",
+      "when": {
+        "country": "mexico",
+        "chapter": 2
+      },
+      "text": "An art course offers a place elsewhere; your family is already counting on your hands for a busy season.",
+      "warning": "pressure"
+    },
+    {
+      "id": "mexico:3",
+      "when": {
+        "country": "mexico",
+        "chapter": 3
+      },
+      "text": "A commission could make the work visible, but the buyer wants the family names removed.",
+      "warning": null
+    },
+    {
+      "id": "mexico:4",
+      "when": {
+        "country": "mexico",
+        "chapter": 4
+      },
+      "text": "A child asks to sign their own part of a shared piece.",
+      "warning": null
+    },
+    {
+      "id": "mexico:5",
+      "when": {
+        "country": "mexico",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "mexico:6",
+      "when": {
+        "country": "mexico",
+        "chapter": 6
+      },
+      "text": "You leave the signatures where they can still be read.",
+      "warning": null
+    },
+    {
+      "id": "philippines:0",
+      "when": {
+        "country": "philippines",
+        "chapter": 0
+      },
+      "text": "Your family keeps voice messages from a relative who cannot always call at the right hour.",
+      "warning": null
+    },
+    {
+      "id": "philippines:1",
+      "when": {
+        "country": "philippines",
+        "chapter": 1
+      },
+      "text": "A school speaking day overlaps with the one hour a relative can finally join a call.",
+      "warning": null
+    },
+    {
+      "id": "philippines:2",
+      "when": {
+        "country": "philippines",
+        "chapter": 2
+      },
+      "text": "A course away from home offers a new start, while a family member asks who will keep the calls connected.",
+      "warning": "pressure"
+    },
+    {
+      "id": "philippines:3",
+      "when": {
+        "country": "philippines",
+        "chapter": 3
+      },
+      "text": "A job offer changes your hours again, and the shared calendar has almost no empty squares.",
+      "warning": null
+    },
+    {
+      "id": "philippines:4",
+      "when": {
+        "country": "philippines",
+        "chapter": 4
+      },
+      "text": "A child asks why the people on the screen never get to see an ordinary breakfast.",
+      "warning": null
+    },
+    {
+      "id": "philippines:5",
+      "when": {
+        "country": "philippines",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "philippines:6",
+      "when": {
+        "country": "philippines",
+        "chapter": 6
+      },
+      "text": "You leave recordings of ordinary mornings, not only special greetings.",
+      "warning": null
+    },
+    {
+      "id": "uganda:0",
+      "when": {
+        "country": "uganda",
+        "chapter": 0
+      },
+      "text": "Your mother keeps a hand-drawn map of the people who once helped the family move.",
+      "warning": null
+    },
+    {
+      "id": "uganda:1",
+      "when": {
+        "country": "uganda",
+        "chapter": 1
+      },
+      "text": "A school map project falls on the day a neighbour asks for help carrying their boxes.",
+      "warning": null
+    },
+    {
+      "id": "uganda:2",
+      "when": {
+        "country": "uganda",
+        "chapter": 2
+      },
+      "text": "A surveying course is offered elsewhere; your family wonders who will help the next neighbour.",
+      "warning": "pressure"
+    },
+    {
+      "id": "uganda:3",
+      "when": {
+        "country": "uganda",
+        "chapter": 3
+      },
+      "text": "A route-planning job gives you responsibility, but you begin forgetting the visits marked on your own map.",
+      "warning": null
+    },
+    {
+      "id": "uganda:4",
+      "when": {
+        "country": "uganda",
+        "chapter": 4
+      },
+      "text": "A child draws a new route to school and asks you to walk it once together.",
+      "warning": null
+    },
+    {
+      "id": "uganda:5",
+      "when": {
+        "country": "uganda",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "uganda:6",
+      "when": {
+        "country": "uganda",
+        "chapter": 6
+      },
+      "text": "You leave a map with people on it, not only destinations.",
+      "warning": null
+    },
+    {
+      "id": "sudan:0",
+      "when": {
+        "country": "sudan",
+        "chapter": 0
+      },
+      "text": "A family album has empty spaces where photographs were lent and never returned.",
+      "warning": null
+    },
+    {
+      "id": "sudan:1",
+      "when": {
+        "country": "sudan",
+        "chapter": 1
+      },
+      "text": "A school history exercise asks for one photograph, while your family is still deciding which memories to lend.",
+      "warning": null
+    },
+    {
+      "id": "sudan:2",
+      "when": {
+        "country": "sudan",
+        "chapter": 2
+      },
+      "text": "An archive course offers training elsewhere; your mother asks whether the family album will come with you.",
+      "warning": "pressure"
+    },
+    {
+      "id": "sudan:3",
+      "when": {
+        "country": "sudan",
+        "chapter": 3
+      },
+      "text": "A chance to organise a collection arrives when someone close asks to have their own story heard first.",
+      "warning": null
+    },
+    {
+      "id": "sudan:4",
+      "when": {
+        "country": "sudan",
+        "chapter": 4
+      },
+      "text": "A child wants a place in the album that is not defined by who has left.",
+      "warning": null
+    },
+    {
+      "id": "sudan:5",
+      "when": {
+        "country": "sudan",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "sudan:6",
+      "when": {
+        "country": "sudan",
+        "chapter": 6
+      },
+      "text": "You label the empty spaces honestly, without inventing the missing pictures.",
+      "warning": null
+    },
+    {
+      "id": "kenya:0",
+      "when": {
+        "country": "kenya",
+        "chapter": 0
+      },
+      "text": "Your mother mends a running shoe and asks you to stop growing for just one week.",
+      "warning": null
+    },
+    {
+      "id": "kenya:1",
+      "when": {
+        "country": "kenya",
+        "chapter": 1
+      },
+      "text": "A school practice and helping at a relative's small shop compete for the same afternoon.",
+      "warning": null
+    },
+    {
+      "id": "kenya:2",
+      "when": {
+        "country": "kenya",
+        "chapter": 2
+      },
+      "text": "A coaching course is offered elsewhere; your family wants to know what returning would look like.",
+      "warning": "pressure"
+    },
+    {
+      "id": "kenya:3",
+      "when": {
+        "country": "kenya",
+        "chapter": 3
+      },
+      "text": "A team asks for more of your time just as someone at home is learning to ask for less.",
+      "warning": null
+    },
+    {
+      "id": "kenya:4",
+      "when": {
+        "country": "kenya",
+        "chapter": 4
+      },
+      "text": "A child wants you to watch an attempt, even if they do not finish first.",
+      "warning": null
+    },
+    {
+      "id": "kenya:5",
+      "when": {
+        "country": "kenya",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "kenya:6",
+      "when": {
+        "country": "kenya",
+        "chapter": 6
+      },
+      "text": "You keep a record of who waited at the finish, not just the finishing time.",
+      "warning": null
+    },
+    {
+      "id": "afghanistan:0",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 0
+      },
+      "text": "Your mother wraps notebooks in cloth so the corners survive being carried from room to room.",
+      "warning": null
+    },
+    {
+      "id": "afghanistan:1",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 1
+      },
+      "text": "A shared lesson needs a quiet place, while your family asks you to help repair the room.",
+      "warning": null
+    },
+    {
+      "id": "afghanistan:2",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 2
+      },
+      "text": "A teacher offers more study; a relative offers training that would help the household sooner.",
+      "warning": "pressure"
+    },
+    {
+      "id": "afghanistan:3",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 3
+      },
+      "text": "A chance to teach elsewhere arrives when the person who first taught you needs company.",
+      "warning": null
+    },
+    {
+      "id": "afghanistan:4",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 4
+      },
+      "text": "A child asks whether their questions can be written in a notebook of their own.",
+      "warning": null
+    },
+    {
+      "id": "afghanistan:5",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "afghanistan:6",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 6
+      },
+      "text": "You leave notebooks with questions still open, and no claim that every family follows this story.",
+      "warning": null
+    },
+    {
+      "id": "vietnam:0",
+      "when": {
+        "country": "vietnam",
+        "chapter": 0
+      },
+      "text": "Your mother saves the first crooked basket you helped weave.",
+      "warning": null
+    },
+    {
+      "id": "vietnam:1",
+      "when": {
+        "country": "vietnam",
+        "chapter": 1
+      },
+      "text": "A school display needs your basket, but a family order must be finished before evening.",
+      "warning": null
+    },
+    {
+      "id": "vietnam:2",
+      "when": {
+        "country": "vietnam",
+        "chapter": 2
+      },
+      "text": "A design course opens elsewhere; a relative is ready to teach you the family pattern at home.",
+      "warning": "pressure"
+    },
+    {
+      "id": "vietnam:3",
+      "when": {
+        "country": "vietnam",
+        "chapter": 3
+      },
+      "text": "A larger order offers independence but asks you to give up the afternoon you share with a friend.",
+      "warning": null
+    },
+    {
+      "id": "vietnam:4",
+      "when": {
+        "country": "vietnam",
+        "chapter": 4
+      },
+      "text": "A child invents a different pattern and asks whether keeping a tradition allows changing it.",
+      "warning": null
+    },
+    {
+      "id": "vietnam:5",
+      "when": {
+        "country": "vietnam",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "vietnam:6",
+      "when": {
+        "country": "vietnam",
+        "chapter": 6
+      },
+      "text": "You leave the old pattern and the new one side by side.",
+      "warning": null
+    },
+    {
+      "id": "yemen:0",
+      "when": {
+        "country": "yemen",
+        "chapter": 0
+      },
+      "text": "Your mother keeps a repaired lamp near the place where the family tells stories.",
+      "warning": null
+    },
+    {
+      "id": "yemen:1",
+      "when": {
+        "country": "yemen",
+        "chapter": 1
+      },
+      "text": "A school reading activity coincides with the afternoon a neighbour asks you to help fix their lamp.",
+      "warning": null
+    },
+    {
+      "id": "yemen:2",
+      "when": {
+        "country": "yemen",
+        "chapter": 2
+      },
+      "text": "A repair apprenticeship becomes possible elsewhere, while your family hopes you will keep learning at home.",
+      "warning": "pressure"
+    },
+    {
+      "id": "yemen:3",
+      "when": {
+        "country": "yemen",
+        "chapter": 3
+      },
+      "text": "A workshop needs a partner who can stay late, and someone at home has stopped asking when you will return.",
+      "warning": null
+    },
+    {
+      "id": "yemen:4",
+      "when": {
+        "country": "yemen",
+        "chapter": 4
+      },
+      "text": "A child wants to learn how the lamp works before being told not to touch it.",
+      "warning": null
+    },
+    {
+      "id": "yemen:5",
+      "when": {
+        "country": "yemen",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "yemen:6",
+      "when": {
+        "country": "yemen",
+        "chapter": 6
+      },
+      "text": "You leave a lamp and a careful account of who helped repair it.",
+      "warning": null
+    },
+    {
+      "id": "angola:0",
+      "when": {
+        "country": "angola",
+        "chapter": 0
+      },
+      "text": "Your mother keeps offcuts from a small family carpentry bench.",
+      "warning": null
+    },
+    {
+      "id": "angola:1",
+      "when": {
+        "country": "angola",
+        "chapter": 1
+      },
+      "text": "A school building project falls on the day a relative needs help finishing a shelf.",
+      "warning": null
+    },
+    {
+      "id": "angola:2",
+      "when": {
+        "country": "angola",
+        "chapter": 2
+      },
+      "text": "A building course elsewhere offers a place while the home bench needs a second pair of hands.",
+      "warning": "pressure"
+    },
+    {
+      "id": "angola:3",
+      "when": {
+        "country": "angola",
+        "chapter": 3
+      },
+      "text": "A contract would let you hire help, but its deadline uses every day you promised to keep free.",
+      "warning": null
+    },
+    {
+      "id": "angola:4",
+      "when": {
+        "country": "angola",
+        "chapter": 4
+      },
+      "text": "A child wants a shelf for books you did not choose for them.",
+      "warning": null
+    },
+    {
+      "id": "angola:5",
+      "when": {
+        "country": "angola",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "angola:6",
+      "when": {
+        "country": "angola",
+        "chapter": 6
+      },
+      "text": "You leave a shelf with room for books that have not yet been written.",
+      "warning": null
+    },
+    {
+      "id": "russia:0",
+      "when": {
+        "country": "russia",
+        "chapter": 0
+      },
+      "text": "Your mother stores letters inside the case of an old musical instrument.",
+      "warning": null
+    },
+    {
+      "id": "russia:1",
+      "when": {
+        "country": "russia",
+        "chapter": 1
+      },
+      "text": "A school recital is scheduled on the afternoon a family friend needs help moving the instrument.",
+      "warning": null
+    },
+    {
+      "id": "russia:2",
+      "when": {
+        "country": "russia",
+        "chapter": 2
+      },
+      "text": "A music course is offered elsewhere, while a relative suggests a steadier apprenticeship nearby.",
+      "warning": "pressure"
+    },
+    {
+      "id": "russia:3",
+      "when": {
+        "country": "russia",
+        "chapter": 3
+      },
+      "text": "A touring job becomes possible just as you finally make a home feel settled.",
+      "warning": null
+    },
+    {
+      "id": "russia:4",
+      "when": {
+        "country": "russia",
+        "chapter": 4
+      },
+      "text": "A child wants to stop practising your favourite piece and begin their own.",
+      "warning": null
+    },
+    {
+      "id": "russia:5",
+      "when": {
+        "country": "russia",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "russia:6",
+      "when": {
+        "country": "russia",
+        "chapter": 6
+      },
+      "text": "You leave a recording with the mistakes you once wanted to hide.",
+      "warning": null
+    },
+    {
+      "id": "mozambique:0",
+      "when": {
+        "country": "mozambique",
+        "chapter": 0
+      },
+      "text": "Your mother keeps a small boat model that never sits level on the shelf.",
+      "warning": null
+    },
+    {
+      "id": "mozambique:1",
+      "when": {
+        "country": "mozambique",
+        "chapter": 1
+      },
+      "text": "A school model project conflicts with helping a relative mend an actual workbench.",
+      "warning": null
+    },
+    {
+      "id": "mozambique:2",
+      "when": {
+        "country": "mozambique",
+        "chapter": 2
+      },
+      "text": "A technical course opens elsewhere; your family wants to know whether learning means leaving forever.",
+      "warning": "pressure"
+    },
+    {
+      "id": "mozambique:3",
+      "when": {
+        "country": "mozambique",
+        "chapter": 3
+      },
+      "text": "A design contract could pay for a workspace, but a friend asks whether you will still make anything together.",
+      "warning": null
+    },
+    {
+      "id": "mozambique:4",
+      "when": {
+        "country": "mozambique",
+        "chapter": 4
+      },
+      "text": "A child asks to rebuild the old model rather than keep it behind glass.",
+      "warning": null
+    },
+    {
+      "id": "mozambique:5",
+      "when": {
+        "country": "mozambique",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "mozambique:6",
+      "when": {
+        "country": "mozambique",
+        "chapter": 6
+      },
+      "text": "You leave the model where the next pair of hands can reach it.",
+      "warning": null
+    },
+    {
+      "id": "south-africa:0",
+      "when": {
+        "country": "south-africa",
+        "chapter": 0
+      },
+      "text": "Your mother saves a painted tile from a room your family no longer uses.",
+      "warning": null
+    },
+    {
+      "id": "south-africa:1",
+      "when": {
+        "country": "south-africa",
+        "chapter": 1
+      },
+      "text": "A school mural session overlaps with helping prepare a room for a family visitor.",
+      "warning": null
+    },
+    {
+      "id": "south-africa:2",
+      "when": {
+        "country": "south-africa",
+        "chapter": 2
+      },
+      "text": "An art course is offered elsewhere while a relative offers you work painting signs nearby.",
+      "warning": "pressure"
+    },
+    {
+      "id": "south-africa:3",
+      "when": {
+        "country": "south-africa",
+        "chapter": 3
+      },
+      "text": "A public project asks for your time, while a small promise at home goes unnoticed by everyone else.",
+      "warning": null
+    },
+    {
+      "id": "south-africa:4",
+      "when": {
+        "country": "south-africa",
+        "chapter": 4
+      },
+      "text": "A child paints over part of your design and waits for your reaction.",
+      "warning": null
+    },
+    {
+      "id": "south-africa:5",
+      "when": {
+        "country": "south-africa",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "south-africa:6",
+      "when": {
+        "country": "south-africa",
+        "chapter": 6
+      },
+      "text": "You leave a wall with more than one person's work still visible.",
+      "warning": null
+    },
+    {
+      "id": "iran:0",
+      "when": {
+        "country": "iran",
+        "chapter": 0
+      },
+      "text": "Your mother keeps a repaired teacup beside a notebook of poems copied by hand.",
+      "warning": null
+    },
+    {
+      "id": "iran:1",
+      "when": {
+        "country": "iran",
+        "chapter": 1
+      },
+      "text": "A school reading afternoon coincides with a relative asking for help sorting old books.",
+      "warning": null
+    },
+    {
+      "id": "iran:2",
+      "when": {
+        "country": "iran",
+        "chapter": 2
+      },
+      "text": "A literature course opens elsewhere; a family workshop offers a place close to home.",
+      "warning": "pressure"
+    },
+    {
+      "id": "iran:3",
+      "when": {
+        "country": "iran",
+        "chapter": 3
+      },
+      "text": "An editing project could become your own work, but it would postpone a visit already promised.",
+      "warning": null
+    },
+    {
+      "id": "iran:4",
+      "when": {
+        "country": "iran",
+        "chapter": 4
+      },
+      "text": "A child writes a poem that does not sound like the ones you copied.",
+      "warning": null
+    },
+    {
+      "id": "iran:5",
+      "when": {
+        "country": "iran",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "iran:6",
+      "when": {
+        "country": "iran",
+        "chapter": 6
+      },
+      "text": "You leave a notebook with room for a different voice.",
+      "warning": null
+    },
+    {
+      "id": "iraq:0",
+      "when": {
+        "country": "iraq",
+        "chapter": 0
+      },
+      "text": "Your mother keeps a tracing of a doorway someone in the family made by hand.",
+      "warning": null
+    },
+    {
+      "id": "iraq:1",
+      "when": {
+        "country": "iraq",
+        "chapter": 1
+      },
+      "text": "A school drawing project starts while a relative needs help fitting a new door.",
+      "warning": null
+    },
+    {
+      "id": "iraq:2",
+      "when": {
+        "country": "iraq",
+        "chapter": 2
+      },
+      "text": "A drafting course offers a place elsewhere; a relative wants to teach you the workshop's craft.",
+      "warning": "pressure"
+    },
+    {
+      "id": "iraq:3",
+      "when": {
+        "country": "iraq",
+        "chapter": 3
+      },
+      "text": "A building commission asks for travel, while someone at home asks for a door that finally closes easily.",
+      "warning": null
+    },
+    {
+      "id": "iraq:4",
+      "when": {
+        "country": "iraq",
+        "chapter": 4
+      },
+      "text": "A child draws a room for a future you had never imagined for them.",
+      "warning": null
+    },
+    {
+      "id": "iraq:5",
+      "when": {
+        "country": "iraq",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "iraq:6",
+      "when": {
+        "country": "iraq",
+        "chapter": 6
+      },
+      "text": "You leave the doorway open to a story that is no longer yours to decide.",
+      "warning": null
+    },
+    {
+      "id": "niger:0",
+      "when": {
+        "country": "niger",
+        "chapter": 0
+      },
+      "text": "Your mother keeps a carefully wrapped collection of coloured threads.",
+      "warning": null
+    },
+    {
+      "id": "niger:1",
+      "when": {
+        "country": "niger",
+        "chapter": 1
+      },
+      "text": "A school craft lesson falls on the afternoon the household needs help sorting an order.",
+      "warning": null
+    },
+    {
+      "id": "niger:2",
+      "when": {
+        "country": "niger",
+        "chapter": 2
+      },
+      "text": "A tailoring course is available elsewhere, while a relative offers to teach you at the family table.",
+      "warning": "pressure"
+    },
+    {
+      "id": "niger:3",
+      "when": {
+        "country": "niger",
+        "chapter": 3
+      },
+      "text": "A larger order would pay for a machine, but it asks for time you promised to share.",
+      "warning": null
+    },
+    {
+      "id": "niger:4",
+      "when": {
+        "country": "niger",
+        "chapter": 4
+      },
+      "text": "A child chooses colours that do not match your pattern and asks to finish anyway.",
+      "warning": null
+    },
+    {
+      "id": "niger:5",
+      "when": {
+        "country": "niger",
+        "chapter": 5
+      },
+      "text": "Your mother puts {object} on the table. The care you can offer depends on what your earlier promises left possible.",
+      "warning": "care"
+    },
+    {
+      "id": "niger:6",
+      "when": {
+        "country": "niger",
+        "chapter": 6
+      },
+      "text": "You leave threads in several colours instead of deciding the next pattern.",
+      "warning": null
+    }
+  ]
 }

@@ -368,5 +368,2547 @@
       "city": "Niamey",
       "object": "一只小珠串手环"
     }
-  }
+  },
+  "countryPacks": {
+    "japan": {
+      "id": "japan-family-v2",
+      "fiction": true,
+      "episodes": [
+        "街区图书室在装箱，母亲替你保留了第一张借书单。",
+        "最后一次读书会，和帮忙整理即将搬走的书撞在同一天。",
+        "来访的装订师愿意收学徒，朋友却打算申请外地的学校。",
+        "小印刷作坊缺人接下一笔难做的订单。",
+        "孩子问，为什么同一个故事要被修补这么多次。",
+        "你留下修好的书，写清楚最早为你读它的人。"
+      ]
+    },
+    "india": {
+      "id": "india-family-v2",
+      "fiction": true,
+      "episodes": [
+        "家里的修理柜台和一台总调不准频道的收音机挤在同一个房间。",
+        "学校展览开幕那天，一箱修好的收音机也必须送走。",
+        "音响作坊有个培训名额，家里却希望你把柜台继续开下去。",
+        "外地的录音工作能换来新工具，却要在约好的探望之前启程。",
+        "孩子想上音乐课，排练结束时你的班却已经开始了。",
+        "你留下修理柜台一个普通晚上的录音。"
+      ]
+    },
+    "united-states": {
+      "id": "united-states-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲把那些已经搬离的住处的明信片收在铁盒里。",
+        "学校作业要写一个固定住址，晚饭时家里却又在商量搬家。",
+        "一个外地青年项目有了名额，亲人却刚搬家，需要人搭把手。",
+        "晋升需要再搬一次家，朋友却已经替旧门廊刷好了一把椅子。",
+        "孩子问，如果还可能搬走，加入球队是不是没有意义。",
+        "你把明信片排好，没有假装某一个地址容得下完整的一生。"
+      ]
+    },
+    "south-korea": {
+      "id": "south-korea-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲录短短的家庭留言，每次笑起来就按停录像。",
+        "学校放映短片的下午，亲人正好需要你帮忙搬设备。",
+        "朋友想去外地拍片，家里则在店中替你留了稳定的位置。",
+        "剪辑合同比预计拖得更久，答应家人的录像却还没做完。",
+        "孩子想让你去看第一次放映，客户却在同一天要求再改一版。",
+        "你把过去总会剪掉的家庭笑声留了下来。"
+      ]
+    },
+    "china": {
+      "id": "china-family-v2",
+      "fiction": true,
+      "episodes": [
+        "半成品木模型放在家里的饭碗旁边。",
+        "学校小组在等模型，母亲却问你能不能先帮忙完成一次送货。",
+        "老师建议继续读书，亲人却已经替你找好了学徒位置。",
+        "外地的设计工作传来消息时，你正在修那张陪你长大的桌子。",
+        "孩子想参加模型比赛，材料和空出的下午却都不会自己出现。",
+        "你把参与者的名字写在模型底下，也写上替它扶稳的那个人。"
+      ]
+    },
+    "nigeria": {
+      "id": "nigeria-family-v2",
+      "fiction": true,
+      "episodes": [
+        "家人用一块帘子作拍照背景，母亲每次都先把它拉平。",
+        "学校拍合影的那天，亲人的相机摊也迎来第一次忙碌。",
+        "朋友想学摄影，家人却在问，旧相机该由谁保管。",
+        "外地肖像委托能为工作室添置设备，却会让一次团聚延期。",
+        "孩子想拍学校演出，而不只是站在台上被拍。",
+        "你为照片写下名字，也记下那些站在画面外的人。"
+      ]
+    },
+    "taiwan": {
+      "id": "taiwan-family-v2",
+      "fiction": true,
+      "episodes": [
+        "一盒碎布在母亲的缝纫桌和你的玩具之间来回。",
+        "学校手作市集开幕时，家里也在赶一件延期的改衣订单。",
+        "设计课程有了机会，亲人却希望你留下学家里的手艺。",
+        "一组小作品获邀去外地展售，时间却紧挨着家人的庆祝日。",
+        "孩子想用旧缝纫机，向你要的是时间，而不是做好的礼物。",
+        "你把修改痕迹和纸样一起留下，让后来的人知道，学会也在其中。"
+      ]
+    },
+    "bangladesh": {
+      "id": "bangladesh-family-v2",
+      "fiction": true,
+      "episodes": [
+        "小银脚环放在布袋里，家人侧耳听河上渡船的声音。",
+        "去学校的路被水漫过。家里需要帮忙，老师在对岸等着。",
+        "家里在商量你的婚事。{friend}从达卡写信谈工作，一位长辈愿意替继续读书说情。",
+        "选择住处后，{friend}来信。作坊需要帮忙，开口的人自己也已经很累。",
+        "家中晚辈被问到要不要离开学校。你认出了桌上那封折起来的信。",
+        "你向年轻人讲起那条河，也讲起曾经允许你自己回答的长辈。"
+      ]
+    },
+    "pakistan": {
+      "id": "pakistan-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲把那些家人反复读过的信封收起来。",
+        "学校写作活动那天，家里也要整理一位亲人的旧文件。",
+        "写作课程的邀请，和去家人作坊帮忙的提议一起到来。",
+        "翻译工作需要远行，家中却正有人准备讲一段压了很久的故事。",
+        "孩子想寄申请，寄出前却问，想要不同的将来是不是不对。",
+        "你把回信也留下，而不只保留自己写得漂亮的信。"
+      ]
+    },
+    "indonesia": {
+      "id": "indonesia-family-v2",
+      "fiction": true,
+      "episodes": [
+        "亲人在门口修自行车，母亲能从车铃声认出来的是谁。",
+        "学校出游和答应修车台的帮忙，占了同一个下午。",
+        "外地有维修课程，家里却希望街区的修车台继续开着。",
+        "送货业务愿意让你负责一条线路，却几乎不给最早借你工具的人留下时间。",
+        "孩子想学会修理，而不只是得到另一辆车。",
+        "你留下一件工具，说明书的第一句写着可以向谁求助。"
+      ]
+    },
+    "dr-congo": {
+      "id": "dr-congo-family-v2",
+      "fiction": true,
+      "episodes": [
+        "家人把种子笔记放在窗边的几只盆旁。",
+        "学校种植项目需要照看的下午，亲人也要你帮忙搬盆。",
+        "外地苗圃的学习邀请，撞上替家里照看植物的承诺。",
+        "植物订单超过了共有空间，朋友在更远的地方替你找了一处位置。",
+        "孩子问，为什么没发芽的种子也要记进本子。",
+        "你把失败也记下来，让别人不必假装全懂才开始。"
+      ]
+    },
+    "ethiopia": {
+      "id": "ethiopia-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲修一把椅子，掉漆处露出好几层旧颜色。",
+        "学校绘画课开始时，邻居又把坏椅子送到门口。",
+        "外地家具作坊愿意培训，家人说家里也已经有活在等。",
+        "共有作坊有机会变成你的事业，协议却要求占去原先空着的所有晚上。",
+        "孩子想要适合自己的一把椅子，请你看着画完设计。",
+        "你在桌边替一把不是自己做的椅子留了位置。"
+      ]
+    },
+    "brazil": {
+      "id": "brazil-family-v2",
+      "fiction": true,
+      "episodes": [
+        "家里的本子记着歌，可每个人唱起来都不完全一样。",
+        "学校排练和帮亲人准备社区聚餐撞在一起。",
+        "朋友想去外地上音乐课程，近处则有一份稳定工作。",
+        "巡演有了可能，家里却有人请你守一次旧约定。",
+        "孩子想写自己的那一段，而不是反复唱家里的旧歌。",
+        "你在歌后面留了空白，没有说这本歌册已经写完。"
+      ]
+    },
+    "egypt": {
+      "id": "egypt-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲留着一只缺口的碗，因为有人曾替她修过。",
+        "学校参观作坊那天，家里也有一批碗等着装箱。",
+        "外地陶艺课有了名额，家里则在包装桌旁给你留了位置。",
+        "店里想要的作品，比你不求人加班时做得出的更多。",
+        "孩子问，一只做歪了的碗，还值不值得带去学校。",
+        "你把一只不规整的碗放在每个人都用得到的地方。"
+      ]
+    },
+    "tanzania": {
+      "id": "tanzania-family-v2",
+      "fiction": true,
+      "episodes": [
+        "家里的食谱上有好几个人留下的修改。",
+        "学校餐食项目举行时，家里也需要人帮忙准备待客的饭。",
+        "外地有厨艺学徒位置，母亲问，离开前你最想学会什么。",
+        "负责厨房的邀请，和答应给家里留下的时间发生冲突。",
+        "孩子改了食谱，等着看你会先听理由，还是先纠正。",
+        "你记下是谁教会了你，而不只写原料。"
+      ]
+    },
+    "mexico": {
+      "id": "mexico-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲把剪纸夹在书里，免得边角卷起来。",
+        "学校展板和家里的装饰订单在同一天交件。",
+        "外地艺术课程愿意接收，家里却已把忙季的你算进人手。",
+        "委托能让作品被更多人看见，买方却要去掉家人的名字。",
+        "孩子想在共同作品上签下自己负责的那一部分。",
+        "你把署名留在还看得清楚的地方。"
+      ]
+    },
+    "philippines": {
+      "id": "philippines-family-v2",
+      "fiction": true,
+      "episodes": [
+        "家里保存着亲人的语音，那个人并不总能在合适的时间来电。",
+        "学校演讲活动，撞上亲人终于能参加通话的那一个小时。",
+        "外地课程提供新起点，家人却在问，谁来把通话继续接下去。",
+        "工作机会再次改变作息，共用日历上几乎找不到空格。",
+        "孩子问，为什么屏幕里的人总看不到一顿普通早饭。",
+        "你留下一些普通早晨的录音，而不只是节日问候。"
+      ]
+    },
+    "uganda": {
+      "id": "uganda-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲留着一张手绘图，记下家里搬迁时帮过忙的人。",
+        "学校地图作业那天，邻居也来请你帮忙搬箱子。",
+        "外地有测绘课程，家人却在想，下一次邻居需要时谁来帮忙。",
+        "路线规划工作让你负责更多事，自己图上的探望却开始被遗忘。",
+        "孩子画了新的上学路线，请你陪着走一次。",
+        "你留下的地图上有人，而不只有目的地。"
+      ]
+    },
+    "sudan": {
+      "id": "sudan-family-v2",
+      "fiction": true,
+      "episodes": [
+        "家里的相册有些空位，照片借出去以后一直没有回来。",
+        "学校历史作业需要一张照片，家人却还在商量哪些记忆可以借出去。",
+        "外地档案课程愿意培训，母亲问，那本家中相册会不会跟你一起走。",
+        "整理一批资料的机会来到时，身边有人请你先听完自己的故事。",
+        "孩子想在相册里有一个位置，不由谁离开来定义。",
+        "你如实写下空位，没有替缺失的照片编造内容。"
+      ]
+    },
+    "kenya": {
+      "id": "kenya-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲补着跑鞋，开玩笑请你一周之内先别长高。",
+        "学校练习和帮亲人照看小店，争着占用同一个下午。",
+        "外地有教练课程，家人想知道，你说的回来会是什么样子。",
+        "队伍要求更多时间，家里却正有人学着把需要说得越来越小。",
+        "孩子想让你看一次尝试，即使最后没有拿第一。",
+        "你记下终点有谁等着，而不只记用时。"
+      ]
+    },
+    "afghanistan": {
+      "id": "afghanistan-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲用布包住本子，让书角经得起从一个房间搬到另一个房间。",
+        "共同的课程需要安静地方，家里却在请你先修好那间屋子。",
+        "老师愿意继续教，亲人则提供一种更快帮上家里的培训。",
+        "外地有授课机会，最早教过你的人却正需要陪伴。",
+        "孩子问，自己的问题能不能写进一本属于自己的本子。",
+        "你留下仍有问题的本子，没有把这段家庭故事说成所有人的生活。"
+      ]
+    },
+    "vietnam": {
+      "id": "vietnam-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲留着你参与编的第一只歪篮子。",
+        "学校展览需要篮子，家里的订单却要在傍晚前完成。",
+        "外地有设计课程，亲人也准备在家教你家里的编法。",
+        "更大的订单给你独立的机会，也要求放弃和朋友共有的下午。",
+        "孩子编出不同的花样，问，留下传统能不能也包括改变。",
+        "你把旧编法和新花样并排留下。"
+      ]
+    },
+    "yemen": {
+      "id": "yemen-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲把修好的灯放在家人讲故事的地方。",
+        "学校阅读活动那天，邻居也请你帮忙修灯。",
+        "外地出现维修学徒机会，家里却希望你继续在身边学。",
+        "作坊需要愿意留下加班的搭档，家里却已有人不再问你几点回来。",
+        "孩子想先学会灯为什么亮，而不是只听见别碰。",
+        "你留下一盏灯，也认真记下是谁一起修好了它。"
+      ]
+    },
+    "angola": {
+      "id": "angola-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲替家里的小木工台收着边角料。",
+        "学校搭建活动那天，亲人也需要人帮忙做完架子。",
+        "外地建造课程有了位置，家里的木工台却缺另一双手。",
+        "合同能让你请到帮手，期限却要用掉你答应空出的每一天。",
+        "孩子想要一个书架，放的书却不是你替他们挑的。",
+        "你留下的书架，还容得下没有写出来的书。"
+      ]
+    },
+    "russia": {
+      "id": "russia-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲把信收在旧乐器盒里。",
+        "学校演奏会举行的下午，家里的朋友也需要帮忙搬乐器。",
+        "外地音乐课程愿意接收，亲人却建议选近处更稳的学徒岗位。",
+        "巡演工作出现的时机，恰好是你终于把住处过成家的时候。",
+        "孩子想停下你最爱的曲子，开始练自己的那一首。",
+        "你留下录音，也留下曾经想掩盖的失误。"
+      ]
+    },
+    "mozambique": {
+      "id": "mozambique-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲留着一只在架子上怎么摆都不平的小船模型。",
+        "学校模型作业，和帮亲人修一张真正要用的工作台撞期。",
+        "外地有技术课程，家里想知道，学本事是不是就意味着永远离开。",
+        "设计合同能换来工作空间，朋友却问，以后还会不会一起做点什么。",
+        "孩子想重做旧模型，而不是把它一直关在玻璃后面。",
+        "你把模型留在后来的一双手够得到的位置。"
+      ]
+    },
+    "south-africa": {
+      "id": "south-africa-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲留着一块彩绘砖，来自家里已经不再使用的房间。",
+        "学校壁画活动，和替家中来客整理房间撞在一起。",
+        "外地有艺术课程，亲人也在近处提供画招牌的工作。",
+        "公共项目需要你投入，家中一个小承诺却不会被其他人注意到。",
+        "孩子改画了你设计的一部分，等着看你的反应。",
+        "你留下的墙上，还看得见不止一个人的作品。"
+      ]
+    },
+    "iran": {
+      "id": "iran-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲把修好的茶杯放在手抄诗句的本子旁。",
+        "学校阅读活动那天下午，亲人也请你整理旧书。",
+        "外地文学课程有了机会，家中作坊则在近处留了位置。",
+        "编辑项目可能成为自己的事业，却会推迟一次答应过的探望。",
+        "孩子写了一首诗，和你曾经抄下来的那些都不一样。",
+        "你留下的本子，还给另一种声音留着地方。"
+      ]
+    },
+    "iraq": {
+      "id": "iraq-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲留着一张门框拓样，那是家人亲手做的。",
+        "学校绘画项目开始时，亲人也需要帮忙装一扇门。",
+        "外地制图课程愿意接收，亲人却想把作坊手艺教给你。",
+        "建造委托需要出行，家里却有人只想要一扇终于好关的门。",
+        "孩子画了一间房，属于你从未替他们设想过的将来。",
+        "你把门留给一个不再由你决定的故事。"
+      ]
+    },
+    "niger": {
+      "id": "niger-family-v2",
+      "fiction": true,
+      "episodes": [
+        "母亲仔细包好一束束彩线。",
+        "学校手作课的下午，家里也需要人帮忙整理订单。",
+        "外地有裁缝课程，亲人也愿意在家里的桌边教你。",
+        "更大的订单能换来一台机器，也要用掉答应与人共有的时间。",
+        "孩子挑了不符合旧样式的颜色，仍然想把作品做完。",
+        "你留下不同颜色的线，没有替下一件作品决定花样。"
+      ]
+    }
+  },
+  "chapterRules": [
+    {
+      "question": "你想把哪一段记忆带走？",
+      "options": [
+        "那次回来找你的声音",
+        "离开岸边的小船",
+        "你学会修亮的灯"
+      ],
+      "results": [
+        "你留下有人回来时的声音。以后求助时，它会有一个熟悉的语气。",
+        "你记住离开也可能是一种开始。未来的邀请，会让这个早晨重新响起。",
+        "你记住弄明白一件事的感觉。以后，你会愿意再问一个问题。"
+      ],
+      "hooks": [
+        "很多年后，学校的一个位置会问你，这段记忆意味着什么。",
+        "你还不知道，未来哪一次离开会属于自己。",
+        "小小的修理完成了。有人注意到了你的手。"
+      ],
+      "quickResults": [
+        "你留下有人回来时的声音。",
+        "你记住离开也可能是一种开始。",
+        "你记住弄明白一件事的感觉。"
+      ]
+    },
+    {
+      "question": "学校和家里的需要撞在一起，你准备怎么试？",
+      "options": [
+        "走难走的路去上课",
+        "这次先留下帮家里",
+        "请老师一起找另一种办法"
+      ],
+      "results": [
+        "你到了课堂。母亲对被耽搁的工作有些生气，但学校仍为你留着门。",
+        "你在家人身边做事，暂时在家学习。回到课堂，需要日后再开一次口。",
+        "老师帮忙另安排了一次课。你发现，求助也能改变眼前可走的路。"
+      ],
+      "hooks": [
+        "座位有了。能不能继续坐下去，还会成为一次选择。",
+        "那天晚上，继续读书的表格被放在工作旁边。",
+        "老师想和家里谈谈明年的事。"
+      ],
+      "quickResults": [
+        "你到了课堂。",
+        "你在家人身边做事，暂时在家学习。",
+        "老师帮忙另安排了一次课。"
+      ]
+    },
+    {
+      "question": "家里明天就要答复，你只有一个晚上。你怎么说？",
+      "options": [
+        "按家里安排留下学手艺",
+        "跟朋友去外地做学徒",
+        "请求再给自己一点读书的时间"
+      ],
+      "results": [
+        "你开始在家附近接受职业训练。熟悉的关系更近了，继续读书的表格却还折着。",
+        "你出发做学徒。另一座城成了住处，帮你找到位置的朋友也走进这段新开始。",
+        "你提出继续中学学习，申请向前走了一步。有没有人站在你身旁说情，要看以前的上学和记忆选择。"
+      ],
+      "hooks": [
+        "作坊明天开门。远处来的一封信还没有拆。",
+        "新城市很陌生。朋友替你写下了第一个地址。",
+        "答复来了。有人得决定，一句承诺要付出什么。"
+      ],
+      "quickResults": [
+        "你开始在家附近接受职业训练。",
+        "你出发做学徒。",
+        "你提出继续中学学习，申请向前走了一步。"
+      ]
+    },
+    {
+      "question": "现在，你想给哪一种开始留位置？",
+      "options": [
+        "回家，做一份本地工作",
+        "在另一座城建立事业",
+        "继续接受更高阶段的教育"
+      ],
+      "results": [
+        "你回去做本地工作，家又变得容易抵达。外地的机会仍然没有完成。",
+        "你接受另一座城的工作。事业向前走了，和朋友的通话却渐渐变少。",
+        "你继续求学，校园成了每天的生活场景。以前学到的东西，终于有了接着走的地方。"
+      ],
+      "hooks": [
+        "一个年轻人在门口等着，有个问题想问你。",
+        "工作签好了。家里却来了一封学校的信。",
+        "有人请你帮另一个人完成申请。"
+      ],
+      "quickResults": [
+        "你回去做本地工作，家又变得容易抵达。",
+        "你接受另一座城的工作。",
+        "你继续求学，校园成了每天的生活场景。"
+      ]
+    },
+    {
+      "question": "家中晚辈需要一个决定，你先守哪句承诺？",
+      "options": [
+        "减少工作，亲自到场",
+        "接受外地的晋升机会",
+        "保住晚辈继续受教育的位置"
+      ],
+      "results": [
+        "你减少工时，晚辈看见你如约出现。被推迟的工作，并没有自动消失。",
+        "晋升让你再次离开。钱确实有用，晚辈的失望也确实存在。",
+        "继续学习的位置保住了。如果曾有人替你的求学开过口，那句旧承诺现在跨过了一代人。"
+      ],
+      "hooks": [
+        "孩子把你到场那天下午的节目单收起来了。",
+        "你写了信，才发现还有一通电话没有打。",
+        "信被折成了和从前一样的形状。这一次，它能够寄出去。"
+      ],
+      "quickResults": [
+        "你减少工时，晚辈看见你如约出现。",
+        "晋升让你再次离开。",
+        "继续学习的位置保住了。"
+      ]
+    },
+    {
+      "question": "母亲需要照顾，哪种安排是你能真正维持的？",
+      "options": [
+        "回来，一起过普通的日子",
+        "留在远处寄回支持",
+        "开口请人一起分担照顾"
+      ],
+      "results": [
+        "你回来，让探望进入普通的日子。你们的关系终于有机会容下一场不赶时间的谈话。",
+        "你从远处提供支持，一些实际需要得到照顾，但还有一场谈话没有发生。",
+        "你请人共同安排照护。帮助落实了，照顾不再只是一个疲惫的人独自背着的承诺。"
+      ],
+      "hooks": [
+        "一件熟悉的物件被放进你手里，没有解释。",
+        "消息问你，能不能有一次回来时不带截止时间。",
+        "下一次探望，从一个你从没完整听过的故事开始。"
+      ],
+      "quickResults": [
+        "你回来，让探望进入普通的日子。",
+        "你从远处提供支持，一些实际需要得到照顾，但还有一场谈话没有发生。",
+        "你请人共同安排照护。"
+      ]
+    },
+    {
+      "question": "你希望下一位得到什么？",
+      "options": [
+        "一个位置，和认真到场的习惯",
+        "走得更远的允许",
+        "继续学习和选择的机会"
+      ],
+      "results": [
+        "你记下曾为谁留过位置。没有完成的远行，也仍是真相的一部分。",
+        "你留下可以出发的允许，也写清楚是谁承担了自己缺席的代价。",
+        "你给学习留下位置，记得开过哪些门，也承认哪些问题还没有答案。"
+      ],
+      "hooks": [
+        "后来的人在你留下的东西旁边坐下。",
+        "有人推开门，故事仍没有结束。",
+        "年轻的手翻到你留白的那一页。"
+      ],
+      "quickResults": [
+        "你记下曾为谁留过位置。",
+        "你留下可以出发的允许，也写清楚是谁承担了自己缺席的代价。",
+        "你给学习留下位置，记得开过哪些门，也承认哪些问题还没有答案。"
+      ]
+    }
+  ],
+  "callbacks": [
+    {
+      "id": "away",
+      "when": {
+        "city": "away"
+      },
+      "text": "你住在另一座城，是因为曾经选择出发。家现在需要一段路才能抵达，不再只隔着一间屋。"
+    },
+    {
+      "id": "campus",
+      "when": {
+        "city": "campus"
+      },
+      "text": "选择继续读书后，你住进校园附近。那份曾经没填完的申请，已经成了日常的一部分。"
+    },
+    {
+      "id": "higher",
+      "when": {
+        "education": "higher"
+      },
+      "text": "求学机会不是凭空出现的。现在，你能帮别人填写那张也曾让自己害怕的表。"
+    },
+    {
+      "id": "distant-mother",
+      "when": {
+        "motherBelow": 2
+      },
+      "text": "母亲开始把电话讲得很短。实际的支持，没有回答你们之间所有没说完的话。"
+    },
+    {
+      "id": "close-mother",
+      "when": {
+        "motherAtLeast": 4
+      },
+      "text": "母亲打来电话时，不再先准备客套话。以前认真去过的探望，替普通谈话留出了位置。"
+    },
+    {
+      "id": "advocate",
+      "when": {
+        "flag": "advocate"
+      },
+      "text": "曾有长辈站在你身旁，为看似不可能的求学时间说过话。那份帮助，成了一句可以传下去的承诺。"
+    },
+    {
+      "id": "school",
+      "when": {
+        "flag": "schoolAccess"
+      },
+      "text": "你记得童年那次上学选择之后，仍然空着等你的座位。"
+    },
+    {
+      "id": "shared",
+      "when": {
+        "flag": "sharedCare"
+      },
+      "text": "共同安排的照护还在继续。开口没有让你缺席，而是让承诺终于能够维持。"
+    },
+    {
+      "id": "exhaustion",
+      "when": {
+        "flagPrefix": "exhaustion:"
+      },
+      "text": "你仍在从被迫取消的安排中恢复。朋友现在会问，这次承诺有没有给休息留位置。"
+    },
+    {
+      "id": "closure",
+      "when": {
+        "flag": "unexpectedClosure"
+      },
+      "text": "临时停业让工作暂停了。现在需要的是新的安排，而不只是再保证一次没事。"
+    },
+    {
+      "id": "familySupport",
+      "when": {
+        "flag": "familySupport"
+      },
+      "text": "你请来的家人接过了一次照顾。后来的安排，不再只能靠你独自取消所有事情来维持。"
+    },
+    {
+      "id": "distantContact",
+      "when": {
+        "flag": "distantContact"
+      },
+      "text": "你联系的远行朋友发来一个名字和一个可以问工作的地方。这次迁移，不再只有一张没有人可打电话的地址。"
+    },
+    {
+      "id": "mentor",
+      "when": {
+        "flag": "mentor"
+      },
+      "text": "你请来的老师答应帮忙看下一份申请。以后有问题，你可以回来问，不必独自对着表格。"
+    },
+    {
+      "id": "advocate-memory",
+      "when": {
+        "flag": "advocate",
+        "chapterMin": 4
+      },
+      "text": "当年替你说情的长辈，话已经渐渐少了。你还记得，那一晚几句耐心的话改变过什么。"
+    },
+    {
+      "id": "friend-distant",
+      "when": {
+        "friendBelow": 2,
+        "chapterMin": 3
+      },
+      "text": "约定取消之后，朋友不再追问确切的日子。这份安静也是一种后果，你仍可以选择回应。"
+    },
+    {
+      "id": "friend-close",
+      "when": {
+        "friendAtLeast": 3,
+        "chapterMin": 3
+      },
+      "text": "朋友记得你回应过那次邀请。下一个机会到来时，也替你留着位置。"
+    },
+    {
+      "id": "child-school",
+      "when": {
+        "flag": "childAccess",
+        "chapterMin": 5
+      },
+      "text": "晚辈还在继续读书，因为你保住过那个位置。后来新提出的问题，正是那次选择改变了什么的证据。"
+    }
+  ],
+  "storylets": [
+    {
+      "id": "japan:0",
+      "when": {
+        "country": "japan",
+        "chapter": 0
+      },
+      "text": "街区图书室在装箱，母亲替你保留了第一张借书单。",
+      "warning": null
+    },
+    {
+      "id": "japan:1",
+      "when": {
+        "country": "japan",
+        "chapter": 1
+      },
+      "text": "最后一次读书会，和帮忙整理即将搬走的书撞在同一天。",
+      "warning": null
+    },
+    {
+      "id": "japan:2",
+      "when": {
+        "country": "japan",
+        "chapter": 2
+      },
+      "text": "来访的装订师愿意收学徒，朋友却打算申请外地的学校。",
+      "warning": "pressure"
+    },
+    {
+      "id": "japan:3",
+      "when": {
+        "country": "japan",
+        "chapter": 3
+      },
+      "text": "小印刷作坊缺人接下一笔难做的订单。",
+      "warning": null
+    },
+    {
+      "id": "japan:4",
+      "when": {
+        "country": "japan",
+        "chapter": 4
+      },
+      "text": "孩子问，为什么同一个故事要被修补这么多次。",
+      "warning": null
+    },
+    {
+      "id": "japan:5",
+      "when": {
+        "country": "japan",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "japan:6",
+      "when": {
+        "country": "japan",
+        "chapter": 6
+      },
+      "text": "你留下修好的书，写清楚最早为你读它的人。",
+      "warning": null
+    },
+    {
+      "id": "india:0",
+      "when": {
+        "country": "india",
+        "chapter": 0
+      },
+      "text": "家里的修理柜台和一台总调不准频道的收音机挤在同一个房间。",
+      "warning": null
+    },
+    {
+      "id": "india:1",
+      "when": {
+        "country": "india",
+        "chapter": 1
+      },
+      "text": "学校展览开幕那天，一箱修好的收音机也必须送走。",
+      "warning": null
+    },
+    {
+      "id": "india:2",
+      "when": {
+        "country": "india",
+        "chapter": 2
+      },
+      "text": "音响作坊有个培训名额，家里却希望你把柜台继续开下去。",
+      "warning": "pressure"
+    },
+    {
+      "id": "india:3",
+      "when": {
+        "country": "india",
+        "chapter": 3
+      },
+      "text": "外地的录音工作能换来新工具，却要在约好的探望之前启程。",
+      "warning": null
+    },
+    {
+      "id": "india:4",
+      "when": {
+        "country": "india",
+        "chapter": 4
+      },
+      "text": "孩子想上音乐课，排练结束时你的班却已经开始了。",
+      "warning": null
+    },
+    {
+      "id": "india:5",
+      "when": {
+        "country": "india",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "india:6",
+      "when": {
+        "country": "india",
+        "chapter": 6
+      },
+      "text": "你留下修理柜台一个普通晚上的录音。",
+      "warning": null
+    },
+    {
+      "id": "united-states:0",
+      "when": {
+        "country": "united-states",
+        "chapter": 0
+      },
+      "text": "母亲把那些已经搬离的住处的明信片收在铁盒里。",
+      "warning": null
+    },
+    {
+      "id": "united-states:1",
+      "when": {
+        "country": "united-states",
+        "chapter": 1
+      },
+      "text": "学校作业要写一个固定住址，晚饭时家里却又在商量搬家。",
+      "warning": null
+    },
+    {
+      "id": "united-states:2",
+      "when": {
+        "country": "united-states",
+        "chapter": 2
+      },
+      "text": "一个外地青年项目有了名额，亲人却刚搬家，需要人搭把手。",
+      "warning": "pressure"
+    },
+    {
+      "id": "united-states:3",
+      "when": {
+        "country": "united-states",
+        "chapter": 3
+      },
+      "text": "晋升需要再搬一次家，朋友却已经替旧门廊刷好了一把椅子。",
+      "warning": null
+    },
+    {
+      "id": "united-states:4",
+      "when": {
+        "country": "united-states",
+        "chapter": 4
+      },
+      "text": "孩子问，如果还可能搬走，加入球队是不是没有意义。",
+      "warning": null
+    },
+    {
+      "id": "united-states:5",
+      "when": {
+        "country": "united-states",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "united-states:6",
+      "when": {
+        "country": "united-states",
+        "chapter": 6
+      },
+      "text": "你把明信片排好，没有假装某一个地址容得下完整的一生。",
+      "warning": null
+    },
+    {
+      "id": "south-korea:0",
+      "when": {
+        "country": "south-korea",
+        "chapter": 0
+      },
+      "text": "母亲录短短的家庭留言，每次笑起来就按停录像。",
+      "warning": null
+    },
+    {
+      "id": "south-korea:1",
+      "when": {
+        "country": "south-korea",
+        "chapter": 1
+      },
+      "text": "学校放映短片的下午，亲人正好需要你帮忙搬设备。",
+      "warning": null
+    },
+    {
+      "id": "south-korea:2",
+      "when": {
+        "country": "south-korea",
+        "chapter": 2
+      },
+      "text": "朋友想去外地拍片，家里则在店中替你留了稳定的位置。",
+      "warning": "pressure"
+    },
+    {
+      "id": "south-korea:3",
+      "when": {
+        "country": "south-korea",
+        "chapter": 3
+      },
+      "text": "剪辑合同比预计拖得更久，答应家人的录像却还没做完。",
+      "warning": null
+    },
+    {
+      "id": "south-korea:4",
+      "when": {
+        "country": "south-korea",
+        "chapter": 4
+      },
+      "text": "孩子想让你去看第一次放映，客户却在同一天要求再改一版。",
+      "warning": null
+    },
+    {
+      "id": "south-korea:5",
+      "when": {
+        "country": "south-korea",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "south-korea:6",
+      "when": {
+        "country": "south-korea",
+        "chapter": 6
+      },
+      "text": "你把过去总会剪掉的家庭笑声留了下来。",
+      "warning": null
+    },
+    {
+      "id": "china:0",
+      "when": {
+        "country": "china",
+        "chapter": 0
+      },
+      "text": "半成品木模型放在家里的饭碗旁边。",
+      "warning": null
+    },
+    {
+      "id": "china:1",
+      "when": {
+        "country": "china",
+        "chapter": 1
+      },
+      "text": "学校小组在等模型，母亲却问你能不能先帮忙完成一次送货。",
+      "warning": null
+    },
+    {
+      "id": "china:2",
+      "when": {
+        "country": "china",
+        "chapter": 2
+      },
+      "text": "老师建议继续读书，亲人却已经替你找好了学徒位置。",
+      "warning": "pressure"
+    },
+    {
+      "id": "china:3",
+      "when": {
+        "country": "china",
+        "chapter": 3
+      },
+      "text": "外地的设计工作传来消息时，你正在修那张陪你长大的桌子。",
+      "warning": null
+    },
+    {
+      "id": "china:4",
+      "when": {
+        "country": "china",
+        "chapter": 4
+      },
+      "text": "孩子想参加模型比赛，材料和空出的下午却都不会自己出现。",
+      "warning": null
+    },
+    {
+      "id": "china:5",
+      "when": {
+        "country": "china",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "china:6",
+      "when": {
+        "country": "china",
+        "chapter": 6
+      },
+      "text": "你把参与者的名字写在模型底下，也写上替它扶稳的那个人。",
+      "warning": null
+    },
+    {
+      "id": "nigeria:0",
+      "when": {
+        "country": "nigeria",
+        "chapter": 0
+      },
+      "text": "家人用一块帘子作拍照背景，母亲每次都先把它拉平。",
+      "warning": null
+    },
+    {
+      "id": "nigeria:1",
+      "when": {
+        "country": "nigeria",
+        "chapter": 1
+      },
+      "text": "学校拍合影的那天，亲人的相机摊也迎来第一次忙碌。",
+      "warning": null
+    },
+    {
+      "id": "nigeria:2",
+      "when": {
+        "country": "nigeria",
+        "chapter": 2
+      },
+      "text": "朋友想学摄影，家人却在问，旧相机该由谁保管。",
+      "warning": "pressure"
+    },
+    {
+      "id": "nigeria:3",
+      "when": {
+        "country": "nigeria",
+        "chapter": 3
+      },
+      "text": "外地肖像委托能为工作室添置设备，却会让一次团聚延期。",
+      "warning": null
+    },
+    {
+      "id": "nigeria:4",
+      "when": {
+        "country": "nigeria",
+        "chapter": 4
+      },
+      "text": "孩子想拍学校演出，而不只是站在台上被拍。",
+      "warning": null
+    },
+    {
+      "id": "nigeria:5",
+      "when": {
+        "country": "nigeria",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "nigeria:6",
+      "when": {
+        "country": "nigeria",
+        "chapter": 6
+      },
+      "text": "你为照片写下名字，也记下那些站在画面外的人。",
+      "warning": null
+    },
+    {
+      "id": "taiwan:0",
+      "when": {
+        "country": "taiwan",
+        "chapter": 0
+      },
+      "text": "一盒碎布在母亲的缝纫桌和你的玩具之间来回。",
+      "warning": null
+    },
+    {
+      "id": "taiwan:1",
+      "when": {
+        "country": "taiwan",
+        "chapter": 1
+      },
+      "text": "学校手作市集开幕时，家里也在赶一件延期的改衣订单。",
+      "warning": null
+    },
+    {
+      "id": "taiwan:2",
+      "when": {
+        "country": "taiwan",
+        "chapter": 2
+      },
+      "text": "设计课程有了机会，亲人却希望你留下学家里的手艺。",
+      "warning": "pressure"
+    },
+    {
+      "id": "taiwan:3",
+      "when": {
+        "country": "taiwan",
+        "chapter": 3
+      },
+      "text": "一组小作品获邀去外地展售，时间却紧挨着家人的庆祝日。",
+      "warning": null
+    },
+    {
+      "id": "taiwan:4",
+      "when": {
+        "country": "taiwan",
+        "chapter": 4
+      },
+      "text": "孩子想用旧缝纫机，向你要的是时间，而不是做好的礼物。",
+      "warning": null
+    },
+    {
+      "id": "taiwan:5",
+      "when": {
+        "country": "taiwan",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "taiwan:6",
+      "when": {
+        "country": "taiwan",
+        "chapter": 6
+      },
+      "text": "你把修改痕迹和纸样一起留下，让后来的人知道，学会也在其中。",
+      "warning": null
+    },
+    {
+      "id": "bangladesh:0",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 0
+      },
+      "text": "小银脚环放在布袋里，家人侧耳听河上渡船的声音。",
+      "warning": null
+    },
+    {
+      "id": "bangladesh:1",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 1
+      },
+      "text": "去学校的路被水漫过。家里需要帮忙，老师在对岸等着。",
+      "warning": null
+    },
+    {
+      "id": "bangladesh:2",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 2
+      },
+      "text": "家里在商量你的婚事。{friend}从达卡写信谈工作，一位长辈愿意替继续读书说情。",
+      "warning": "pressure"
+    },
+    {
+      "id": "bangladesh:3",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 3
+      },
+      "text": "选择住处后，{friend}来信。作坊需要帮忙，开口的人自己也已经很累。",
+      "warning": null
+    },
+    {
+      "id": "bangladesh:4",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 4
+      },
+      "text": "家中晚辈被问到要不要离开学校。你认出了桌上那封折起来的信。",
+      "warning": null
+    },
+    {
+      "id": "bangladesh:5",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "bangladesh:6",
+      "when": {
+        "country": "bangladesh",
+        "chapter": 6
+      },
+      "text": "你向年轻人讲起那条河，也讲起曾经允许你自己回答的长辈。",
+      "warning": null
+    },
+    {
+      "id": "pakistan:0",
+      "when": {
+        "country": "pakistan",
+        "chapter": 0
+      },
+      "text": "母亲把那些家人反复读过的信封收起来。",
+      "warning": null
+    },
+    {
+      "id": "pakistan:1",
+      "when": {
+        "country": "pakistan",
+        "chapter": 1
+      },
+      "text": "学校写作活动那天，家里也要整理一位亲人的旧文件。",
+      "warning": null
+    },
+    {
+      "id": "pakistan:2",
+      "when": {
+        "country": "pakistan",
+        "chapter": 2
+      },
+      "text": "写作课程的邀请，和去家人作坊帮忙的提议一起到来。",
+      "warning": "pressure"
+    },
+    {
+      "id": "pakistan:3",
+      "when": {
+        "country": "pakistan",
+        "chapter": 3
+      },
+      "text": "翻译工作需要远行，家中却正有人准备讲一段压了很久的故事。",
+      "warning": null
+    },
+    {
+      "id": "pakistan:4",
+      "when": {
+        "country": "pakistan",
+        "chapter": 4
+      },
+      "text": "孩子想寄申请，寄出前却问，想要不同的将来是不是不对。",
+      "warning": null
+    },
+    {
+      "id": "pakistan:5",
+      "when": {
+        "country": "pakistan",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "pakistan:6",
+      "when": {
+        "country": "pakistan",
+        "chapter": 6
+      },
+      "text": "你把回信也留下，而不只保留自己写得漂亮的信。",
+      "warning": null
+    },
+    {
+      "id": "indonesia:0",
+      "when": {
+        "country": "indonesia",
+        "chapter": 0
+      },
+      "text": "亲人在门口修自行车，母亲能从车铃声认出来的是谁。",
+      "warning": null
+    },
+    {
+      "id": "indonesia:1",
+      "when": {
+        "country": "indonesia",
+        "chapter": 1
+      },
+      "text": "学校出游和答应修车台的帮忙，占了同一个下午。",
+      "warning": null
+    },
+    {
+      "id": "indonesia:2",
+      "when": {
+        "country": "indonesia",
+        "chapter": 2
+      },
+      "text": "外地有维修课程，家里却希望街区的修车台继续开着。",
+      "warning": "pressure"
+    },
+    {
+      "id": "indonesia:3",
+      "when": {
+        "country": "indonesia",
+        "chapter": 3
+      },
+      "text": "送货业务愿意让你负责一条线路，却几乎不给最早借你工具的人留下时间。",
+      "warning": null
+    },
+    {
+      "id": "indonesia:4",
+      "when": {
+        "country": "indonesia",
+        "chapter": 4
+      },
+      "text": "孩子想学会修理，而不只是得到另一辆车。",
+      "warning": null
+    },
+    {
+      "id": "indonesia:5",
+      "when": {
+        "country": "indonesia",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "indonesia:6",
+      "when": {
+        "country": "indonesia",
+        "chapter": 6
+      },
+      "text": "你留下一件工具，说明书的第一句写着可以向谁求助。",
+      "warning": null
+    },
+    {
+      "id": "dr-congo:0",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 0
+      },
+      "text": "家人把种子笔记放在窗边的几只盆旁。",
+      "warning": null
+    },
+    {
+      "id": "dr-congo:1",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 1
+      },
+      "text": "学校种植项目需要照看的下午，亲人也要你帮忙搬盆。",
+      "warning": null
+    },
+    {
+      "id": "dr-congo:2",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 2
+      },
+      "text": "外地苗圃的学习邀请，撞上替家里照看植物的承诺。",
+      "warning": "pressure"
+    },
+    {
+      "id": "dr-congo:3",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 3
+      },
+      "text": "植物订单超过了共有空间，朋友在更远的地方替你找了一处位置。",
+      "warning": null
+    },
+    {
+      "id": "dr-congo:4",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 4
+      },
+      "text": "孩子问，为什么没发芽的种子也要记进本子。",
+      "warning": null
+    },
+    {
+      "id": "dr-congo:5",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "dr-congo:6",
+      "when": {
+        "country": "dr-congo",
+        "chapter": 6
+      },
+      "text": "你把失败也记下来，让别人不必假装全懂才开始。",
+      "warning": null
+    },
+    {
+      "id": "ethiopia:0",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 0
+      },
+      "text": "母亲修一把椅子，掉漆处露出好几层旧颜色。",
+      "warning": null
+    },
+    {
+      "id": "ethiopia:1",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 1
+      },
+      "text": "学校绘画课开始时，邻居又把坏椅子送到门口。",
+      "warning": null
+    },
+    {
+      "id": "ethiopia:2",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 2
+      },
+      "text": "外地家具作坊愿意培训，家人说家里也已经有活在等。",
+      "warning": "pressure"
+    },
+    {
+      "id": "ethiopia:3",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 3
+      },
+      "text": "共有作坊有机会变成你的事业，协议却要求占去原先空着的所有晚上。",
+      "warning": null
+    },
+    {
+      "id": "ethiopia:4",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 4
+      },
+      "text": "孩子想要适合自己的一把椅子，请你看着画完设计。",
+      "warning": null
+    },
+    {
+      "id": "ethiopia:5",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "ethiopia:6",
+      "when": {
+        "country": "ethiopia",
+        "chapter": 6
+      },
+      "text": "你在桌边替一把不是自己做的椅子留了位置。",
+      "warning": null
+    },
+    {
+      "id": "brazil:0",
+      "when": {
+        "country": "brazil",
+        "chapter": 0
+      },
+      "text": "家里的本子记着歌，可每个人唱起来都不完全一样。",
+      "warning": null
+    },
+    {
+      "id": "brazil:1",
+      "when": {
+        "country": "brazil",
+        "chapter": 1
+      },
+      "text": "学校排练和帮亲人准备社区聚餐撞在一起。",
+      "warning": null
+    },
+    {
+      "id": "brazil:2",
+      "when": {
+        "country": "brazil",
+        "chapter": 2
+      },
+      "text": "朋友想去外地上音乐课程，近处则有一份稳定工作。",
+      "warning": "pressure"
+    },
+    {
+      "id": "brazil:3",
+      "when": {
+        "country": "brazil",
+        "chapter": 3
+      },
+      "text": "巡演有了可能，家里却有人请你守一次旧约定。",
+      "warning": null
+    },
+    {
+      "id": "brazil:4",
+      "when": {
+        "country": "brazil",
+        "chapter": 4
+      },
+      "text": "孩子想写自己的那一段，而不是反复唱家里的旧歌。",
+      "warning": null
+    },
+    {
+      "id": "brazil:5",
+      "when": {
+        "country": "brazil",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "brazil:6",
+      "when": {
+        "country": "brazil",
+        "chapter": 6
+      },
+      "text": "你在歌后面留了空白，没有说这本歌册已经写完。",
+      "warning": null
+    },
+    {
+      "id": "egypt:0",
+      "when": {
+        "country": "egypt",
+        "chapter": 0
+      },
+      "text": "母亲留着一只缺口的碗，因为有人曾替她修过。",
+      "warning": null
+    },
+    {
+      "id": "egypt:1",
+      "when": {
+        "country": "egypt",
+        "chapter": 1
+      },
+      "text": "学校参观作坊那天，家里也有一批碗等着装箱。",
+      "warning": null
+    },
+    {
+      "id": "egypt:2",
+      "when": {
+        "country": "egypt",
+        "chapter": 2
+      },
+      "text": "外地陶艺课有了名额，家里则在包装桌旁给你留了位置。",
+      "warning": "pressure"
+    },
+    {
+      "id": "egypt:3",
+      "when": {
+        "country": "egypt",
+        "chapter": 3
+      },
+      "text": "店里想要的作品，比你不求人加班时做得出的更多。",
+      "warning": null
+    },
+    {
+      "id": "egypt:4",
+      "when": {
+        "country": "egypt",
+        "chapter": 4
+      },
+      "text": "孩子问，一只做歪了的碗，还值不值得带去学校。",
+      "warning": null
+    },
+    {
+      "id": "egypt:5",
+      "when": {
+        "country": "egypt",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "egypt:6",
+      "when": {
+        "country": "egypt",
+        "chapter": 6
+      },
+      "text": "你把一只不规整的碗放在每个人都用得到的地方。",
+      "warning": null
+    },
+    {
+      "id": "tanzania:0",
+      "when": {
+        "country": "tanzania",
+        "chapter": 0
+      },
+      "text": "家里的食谱上有好几个人留下的修改。",
+      "warning": null
+    },
+    {
+      "id": "tanzania:1",
+      "when": {
+        "country": "tanzania",
+        "chapter": 1
+      },
+      "text": "学校餐食项目举行时，家里也需要人帮忙准备待客的饭。",
+      "warning": null
+    },
+    {
+      "id": "tanzania:2",
+      "when": {
+        "country": "tanzania",
+        "chapter": 2
+      },
+      "text": "外地有厨艺学徒位置，母亲问，离开前你最想学会什么。",
+      "warning": "pressure"
+    },
+    {
+      "id": "tanzania:3",
+      "when": {
+        "country": "tanzania",
+        "chapter": 3
+      },
+      "text": "负责厨房的邀请，和答应给家里留下的时间发生冲突。",
+      "warning": null
+    },
+    {
+      "id": "tanzania:4",
+      "when": {
+        "country": "tanzania",
+        "chapter": 4
+      },
+      "text": "孩子改了食谱，等着看你会先听理由，还是先纠正。",
+      "warning": null
+    },
+    {
+      "id": "tanzania:5",
+      "when": {
+        "country": "tanzania",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "tanzania:6",
+      "when": {
+        "country": "tanzania",
+        "chapter": 6
+      },
+      "text": "你记下是谁教会了你，而不只写原料。",
+      "warning": null
+    },
+    {
+      "id": "mexico:0",
+      "when": {
+        "country": "mexico",
+        "chapter": 0
+      },
+      "text": "母亲把剪纸夹在书里，免得边角卷起来。",
+      "warning": null
+    },
+    {
+      "id": "mexico:1",
+      "when": {
+        "country": "mexico",
+        "chapter": 1
+      },
+      "text": "学校展板和家里的装饰订单在同一天交件。",
+      "warning": null
+    },
+    {
+      "id": "mexico:2",
+      "when": {
+        "country": "mexico",
+        "chapter": 2
+      },
+      "text": "外地艺术课程愿意接收，家里却已把忙季的你算进人手。",
+      "warning": "pressure"
+    },
+    {
+      "id": "mexico:3",
+      "when": {
+        "country": "mexico",
+        "chapter": 3
+      },
+      "text": "委托能让作品被更多人看见，买方却要去掉家人的名字。",
+      "warning": null
+    },
+    {
+      "id": "mexico:4",
+      "when": {
+        "country": "mexico",
+        "chapter": 4
+      },
+      "text": "孩子想在共同作品上签下自己负责的那一部分。",
+      "warning": null
+    },
+    {
+      "id": "mexico:5",
+      "when": {
+        "country": "mexico",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "mexico:6",
+      "when": {
+        "country": "mexico",
+        "chapter": 6
+      },
+      "text": "你把署名留在还看得清楚的地方。",
+      "warning": null
+    },
+    {
+      "id": "philippines:0",
+      "when": {
+        "country": "philippines",
+        "chapter": 0
+      },
+      "text": "家里保存着亲人的语音，那个人并不总能在合适的时间来电。",
+      "warning": null
+    },
+    {
+      "id": "philippines:1",
+      "when": {
+        "country": "philippines",
+        "chapter": 1
+      },
+      "text": "学校演讲活动，撞上亲人终于能参加通话的那一个小时。",
+      "warning": null
+    },
+    {
+      "id": "philippines:2",
+      "when": {
+        "country": "philippines",
+        "chapter": 2
+      },
+      "text": "外地课程提供新起点，家人却在问，谁来把通话继续接下去。",
+      "warning": "pressure"
+    },
+    {
+      "id": "philippines:3",
+      "when": {
+        "country": "philippines",
+        "chapter": 3
+      },
+      "text": "工作机会再次改变作息，共用日历上几乎找不到空格。",
+      "warning": null
+    },
+    {
+      "id": "philippines:4",
+      "when": {
+        "country": "philippines",
+        "chapter": 4
+      },
+      "text": "孩子问，为什么屏幕里的人总看不到一顿普通早饭。",
+      "warning": null
+    },
+    {
+      "id": "philippines:5",
+      "when": {
+        "country": "philippines",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "philippines:6",
+      "when": {
+        "country": "philippines",
+        "chapter": 6
+      },
+      "text": "你留下一些普通早晨的录音，而不只是节日问候。",
+      "warning": null
+    },
+    {
+      "id": "uganda:0",
+      "when": {
+        "country": "uganda",
+        "chapter": 0
+      },
+      "text": "母亲留着一张手绘图，记下家里搬迁时帮过忙的人。",
+      "warning": null
+    },
+    {
+      "id": "uganda:1",
+      "when": {
+        "country": "uganda",
+        "chapter": 1
+      },
+      "text": "学校地图作业那天，邻居也来请你帮忙搬箱子。",
+      "warning": null
+    },
+    {
+      "id": "uganda:2",
+      "when": {
+        "country": "uganda",
+        "chapter": 2
+      },
+      "text": "外地有测绘课程，家人却在想，下一次邻居需要时谁来帮忙。",
+      "warning": "pressure"
+    },
+    {
+      "id": "uganda:3",
+      "when": {
+        "country": "uganda",
+        "chapter": 3
+      },
+      "text": "路线规划工作让你负责更多事，自己图上的探望却开始被遗忘。",
+      "warning": null
+    },
+    {
+      "id": "uganda:4",
+      "when": {
+        "country": "uganda",
+        "chapter": 4
+      },
+      "text": "孩子画了新的上学路线，请你陪着走一次。",
+      "warning": null
+    },
+    {
+      "id": "uganda:5",
+      "when": {
+        "country": "uganda",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "uganda:6",
+      "when": {
+        "country": "uganda",
+        "chapter": 6
+      },
+      "text": "你留下的地图上有人，而不只有目的地。",
+      "warning": null
+    },
+    {
+      "id": "sudan:0",
+      "when": {
+        "country": "sudan",
+        "chapter": 0
+      },
+      "text": "家里的相册有些空位，照片借出去以后一直没有回来。",
+      "warning": null
+    },
+    {
+      "id": "sudan:1",
+      "when": {
+        "country": "sudan",
+        "chapter": 1
+      },
+      "text": "学校历史作业需要一张照片，家人却还在商量哪些记忆可以借出去。",
+      "warning": null
+    },
+    {
+      "id": "sudan:2",
+      "when": {
+        "country": "sudan",
+        "chapter": 2
+      },
+      "text": "外地档案课程愿意培训，母亲问，那本家中相册会不会跟你一起走。",
+      "warning": "pressure"
+    },
+    {
+      "id": "sudan:3",
+      "when": {
+        "country": "sudan",
+        "chapter": 3
+      },
+      "text": "整理一批资料的机会来到时，身边有人请你先听完自己的故事。",
+      "warning": null
+    },
+    {
+      "id": "sudan:4",
+      "when": {
+        "country": "sudan",
+        "chapter": 4
+      },
+      "text": "孩子想在相册里有一个位置，不由谁离开来定义。",
+      "warning": null
+    },
+    {
+      "id": "sudan:5",
+      "when": {
+        "country": "sudan",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "sudan:6",
+      "when": {
+        "country": "sudan",
+        "chapter": 6
+      },
+      "text": "你如实写下空位，没有替缺失的照片编造内容。",
+      "warning": null
+    },
+    {
+      "id": "kenya:0",
+      "when": {
+        "country": "kenya",
+        "chapter": 0
+      },
+      "text": "母亲补着跑鞋，开玩笑请你一周之内先别长高。",
+      "warning": null
+    },
+    {
+      "id": "kenya:1",
+      "when": {
+        "country": "kenya",
+        "chapter": 1
+      },
+      "text": "学校练习和帮亲人照看小店，争着占用同一个下午。",
+      "warning": null
+    },
+    {
+      "id": "kenya:2",
+      "when": {
+        "country": "kenya",
+        "chapter": 2
+      },
+      "text": "外地有教练课程，家人想知道，你说的回来会是什么样子。",
+      "warning": "pressure"
+    },
+    {
+      "id": "kenya:3",
+      "when": {
+        "country": "kenya",
+        "chapter": 3
+      },
+      "text": "队伍要求更多时间，家里却正有人学着把需要说得越来越小。",
+      "warning": null
+    },
+    {
+      "id": "kenya:4",
+      "when": {
+        "country": "kenya",
+        "chapter": 4
+      },
+      "text": "孩子想让你看一次尝试，即使最后没有拿第一。",
+      "warning": null
+    },
+    {
+      "id": "kenya:5",
+      "when": {
+        "country": "kenya",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "kenya:6",
+      "when": {
+        "country": "kenya",
+        "chapter": 6
+      },
+      "text": "你记下终点有谁等着，而不只记用时。",
+      "warning": null
+    },
+    {
+      "id": "afghanistan:0",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 0
+      },
+      "text": "母亲用布包住本子，让书角经得起从一个房间搬到另一个房间。",
+      "warning": null
+    },
+    {
+      "id": "afghanistan:1",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 1
+      },
+      "text": "共同的课程需要安静地方，家里却在请你先修好那间屋子。",
+      "warning": null
+    },
+    {
+      "id": "afghanistan:2",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 2
+      },
+      "text": "老师愿意继续教，亲人则提供一种更快帮上家里的培训。",
+      "warning": "pressure"
+    },
+    {
+      "id": "afghanistan:3",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 3
+      },
+      "text": "外地有授课机会，最早教过你的人却正需要陪伴。",
+      "warning": null
+    },
+    {
+      "id": "afghanistan:4",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 4
+      },
+      "text": "孩子问，自己的问题能不能写进一本属于自己的本子。",
+      "warning": null
+    },
+    {
+      "id": "afghanistan:5",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "afghanistan:6",
+      "when": {
+        "country": "afghanistan",
+        "chapter": 6
+      },
+      "text": "你留下仍有问题的本子，没有把这段家庭故事说成所有人的生活。",
+      "warning": null
+    },
+    {
+      "id": "vietnam:0",
+      "when": {
+        "country": "vietnam",
+        "chapter": 0
+      },
+      "text": "母亲留着你参与编的第一只歪篮子。",
+      "warning": null
+    },
+    {
+      "id": "vietnam:1",
+      "when": {
+        "country": "vietnam",
+        "chapter": 1
+      },
+      "text": "学校展览需要篮子，家里的订单却要在傍晚前完成。",
+      "warning": null
+    },
+    {
+      "id": "vietnam:2",
+      "when": {
+        "country": "vietnam",
+        "chapter": 2
+      },
+      "text": "外地有设计课程，亲人也准备在家教你家里的编法。",
+      "warning": "pressure"
+    },
+    {
+      "id": "vietnam:3",
+      "when": {
+        "country": "vietnam",
+        "chapter": 3
+      },
+      "text": "更大的订单给你独立的机会，也要求放弃和朋友共有的下午。",
+      "warning": null
+    },
+    {
+      "id": "vietnam:4",
+      "when": {
+        "country": "vietnam",
+        "chapter": 4
+      },
+      "text": "孩子编出不同的花样，问，留下传统能不能也包括改变。",
+      "warning": null
+    },
+    {
+      "id": "vietnam:5",
+      "when": {
+        "country": "vietnam",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "vietnam:6",
+      "when": {
+        "country": "vietnam",
+        "chapter": 6
+      },
+      "text": "你把旧编法和新花样并排留下。",
+      "warning": null
+    },
+    {
+      "id": "yemen:0",
+      "when": {
+        "country": "yemen",
+        "chapter": 0
+      },
+      "text": "母亲把修好的灯放在家人讲故事的地方。",
+      "warning": null
+    },
+    {
+      "id": "yemen:1",
+      "when": {
+        "country": "yemen",
+        "chapter": 1
+      },
+      "text": "学校阅读活动那天，邻居也请你帮忙修灯。",
+      "warning": null
+    },
+    {
+      "id": "yemen:2",
+      "when": {
+        "country": "yemen",
+        "chapter": 2
+      },
+      "text": "外地出现维修学徒机会，家里却希望你继续在身边学。",
+      "warning": "pressure"
+    },
+    {
+      "id": "yemen:3",
+      "when": {
+        "country": "yemen",
+        "chapter": 3
+      },
+      "text": "作坊需要愿意留下加班的搭档，家里却已有人不再问你几点回来。",
+      "warning": null
+    },
+    {
+      "id": "yemen:4",
+      "when": {
+        "country": "yemen",
+        "chapter": 4
+      },
+      "text": "孩子想先学会灯为什么亮，而不是只听见别碰。",
+      "warning": null
+    },
+    {
+      "id": "yemen:5",
+      "when": {
+        "country": "yemen",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "yemen:6",
+      "when": {
+        "country": "yemen",
+        "chapter": 6
+      },
+      "text": "你留下一盏灯，也认真记下是谁一起修好了它。",
+      "warning": null
+    },
+    {
+      "id": "angola:0",
+      "when": {
+        "country": "angola",
+        "chapter": 0
+      },
+      "text": "母亲替家里的小木工台收着边角料。",
+      "warning": null
+    },
+    {
+      "id": "angola:1",
+      "when": {
+        "country": "angola",
+        "chapter": 1
+      },
+      "text": "学校搭建活动那天，亲人也需要人帮忙做完架子。",
+      "warning": null
+    },
+    {
+      "id": "angola:2",
+      "when": {
+        "country": "angola",
+        "chapter": 2
+      },
+      "text": "外地建造课程有了位置，家里的木工台却缺另一双手。",
+      "warning": "pressure"
+    },
+    {
+      "id": "angola:3",
+      "when": {
+        "country": "angola",
+        "chapter": 3
+      },
+      "text": "合同能让你请到帮手，期限却要用掉你答应空出的每一天。",
+      "warning": null
+    },
+    {
+      "id": "angola:4",
+      "when": {
+        "country": "angola",
+        "chapter": 4
+      },
+      "text": "孩子想要一个书架，放的书却不是你替他们挑的。",
+      "warning": null
+    },
+    {
+      "id": "angola:5",
+      "when": {
+        "country": "angola",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "angola:6",
+      "when": {
+        "country": "angola",
+        "chapter": 6
+      },
+      "text": "你留下的书架，还容得下没有写出来的书。",
+      "warning": null
+    },
+    {
+      "id": "russia:0",
+      "when": {
+        "country": "russia",
+        "chapter": 0
+      },
+      "text": "母亲把信收在旧乐器盒里。",
+      "warning": null
+    },
+    {
+      "id": "russia:1",
+      "when": {
+        "country": "russia",
+        "chapter": 1
+      },
+      "text": "学校演奏会举行的下午，家里的朋友也需要帮忙搬乐器。",
+      "warning": null
+    },
+    {
+      "id": "russia:2",
+      "when": {
+        "country": "russia",
+        "chapter": 2
+      },
+      "text": "外地音乐课程愿意接收，亲人却建议选近处更稳的学徒岗位。",
+      "warning": "pressure"
+    },
+    {
+      "id": "russia:3",
+      "when": {
+        "country": "russia",
+        "chapter": 3
+      },
+      "text": "巡演工作出现的时机，恰好是你终于把住处过成家的时候。",
+      "warning": null
+    },
+    {
+      "id": "russia:4",
+      "when": {
+        "country": "russia",
+        "chapter": 4
+      },
+      "text": "孩子想停下你最爱的曲子，开始练自己的那一首。",
+      "warning": null
+    },
+    {
+      "id": "russia:5",
+      "when": {
+        "country": "russia",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "russia:6",
+      "when": {
+        "country": "russia",
+        "chapter": 6
+      },
+      "text": "你留下录音，也留下曾经想掩盖的失误。",
+      "warning": null
+    },
+    {
+      "id": "mozambique:0",
+      "when": {
+        "country": "mozambique",
+        "chapter": 0
+      },
+      "text": "母亲留着一只在架子上怎么摆都不平的小船模型。",
+      "warning": null
+    },
+    {
+      "id": "mozambique:1",
+      "when": {
+        "country": "mozambique",
+        "chapter": 1
+      },
+      "text": "学校模型作业，和帮亲人修一张真正要用的工作台撞期。",
+      "warning": null
+    },
+    {
+      "id": "mozambique:2",
+      "when": {
+        "country": "mozambique",
+        "chapter": 2
+      },
+      "text": "外地有技术课程，家里想知道，学本事是不是就意味着永远离开。",
+      "warning": "pressure"
+    },
+    {
+      "id": "mozambique:3",
+      "when": {
+        "country": "mozambique",
+        "chapter": 3
+      },
+      "text": "设计合同能换来工作空间，朋友却问，以后还会不会一起做点什么。",
+      "warning": null
+    },
+    {
+      "id": "mozambique:4",
+      "when": {
+        "country": "mozambique",
+        "chapter": 4
+      },
+      "text": "孩子想重做旧模型，而不是把它一直关在玻璃后面。",
+      "warning": null
+    },
+    {
+      "id": "mozambique:5",
+      "when": {
+        "country": "mozambique",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "mozambique:6",
+      "when": {
+        "country": "mozambique",
+        "chapter": 6
+      },
+      "text": "你把模型留在后来的一双手够得到的位置。",
+      "warning": null
+    },
+    {
+      "id": "south-africa:0",
+      "when": {
+        "country": "south-africa",
+        "chapter": 0
+      },
+      "text": "母亲留着一块彩绘砖，来自家里已经不再使用的房间。",
+      "warning": null
+    },
+    {
+      "id": "south-africa:1",
+      "when": {
+        "country": "south-africa",
+        "chapter": 1
+      },
+      "text": "学校壁画活动，和替家中来客整理房间撞在一起。",
+      "warning": null
+    },
+    {
+      "id": "south-africa:2",
+      "when": {
+        "country": "south-africa",
+        "chapter": 2
+      },
+      "text": "外地有艺术课程，亲人也在近处提供画招牌的工作。",
+      "warning": "pressure"
+    },
+    {
+      "id": "south-africa:3",
+      "when": {
+        "country": "south-africa",
+        "chapter": 3
+      },
+      "text": "公共项目需要你投入，家中一个小承诺却不会被其他人注意到。",
+      "warning": null
+    },
+    {
+      "id": "south-africa:4",
+      "when": {
+        "country": "south-africa",
+        "chapter": 4
+      },
+      "text": "孩子改画了你设计的一部分，等着看你的反应。",
+      "warning": null
+    },
+    {
+      "id": "south-africa:5",
+      "when": {
+        "country": "south-africa",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "south-africa:6",
+      "when": {
+        "country": "south-africa",
+        "chapter": 6
+      },
+      "text": "你留下的墙上，还看得见不止一个人的作品。",
+      "warning": null
+    },
+    {
+      "id": "iran:0",
+      "when": {
+        "country": "iran",
+        "chapter": 0
+      },
+      "text": "母亲把修好的茶杯放在手抄诗句的本子旁。",
+      "warning": null
+    },
+    {
+      "id": "iran:1",
+      "when": {
+        "country": "iran",
+        "chapter": 1
+      },
+      "text": "学校阅读活动那天下午，亲人也请你整理旧书。",
+      "warning": null
+    },
+    {
+      "id": "iran:2",
+      "when": {
+        "country": "iran",
+        "chapter": 2
+      },
+      "text": "外地文学课程有了机会，家中作坊则在近处留了位置。",
+      "warning": "pressure"
+    },
+    {
+      "id": "iran:3",
+      "when": {
+        "country": "iran",
+        "chapter": 3
+      },
+      "text": "编辑项目可能成为自己的事业，却会推迟一次答应过的探望。",
+      "warning": null
+    },
+    {
+      "id": "iran:4",
+      "when": {
+        "country": "iran",
+        "chapter": 4
+      },
+      "text": "孩子写了一首诗，和你曾经抄下来的那些都不一样。",
+      "warning": null
+    },
+    {
+      "id": "iran:5",
+      "when": {
+        "country": "iran",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "iran:6",
+      "when": {
+        "country": "iran",
+        "chapter": 6
+      },
+      "text": "你留下的本子，还给另一种声音留着地方。",
+      "warning": null
+    },
+    {
+      "id": "iraq:0",
+      "when": {
+        "country": "iraq",
+        "chapter": 0
+      },
+      "text": "母亲留着一张门框拓样，那是家人亲手做的。",
+      "warning": null
+    },
+    {
+      "id": "iraq:1",
+      "when": {
+        "country": "iraq",
+        "chapter": 1
+      },
+      "text": "学校绘画项目开始时，亲人也需要帮忙装一扇门。",
+      "warning": null
+    },
+    {
+      "id": "iraq:2",
+      "when": {
+        "country": "iraq",
+        "chapter": 2
+      },
+      "text": "外地制图课程愿意接收，亲人却想把作坊手艺教给你。",
+      "warning": "pressure"
+    },
+    {
+      "id": "iraq:3",
+      "when": {
+        "country": "iraq",
+        "chapter": 3
+      },
+      "text": "建造委托需要出行，家里却有人只想要一扇终于好关的门。",
+      "warning": null
+    },
+    {
+      "id": "iraq:4",
+      "when": {
+        "country": "iraq",
+        "chapter": 4
+      },
+      "text": "孩子画了一间房，属于你从未替他们设想过的将来。",
+      "warning": null
+    },
+    {
+      "id": "iraq:5",
+      "when": {
+        "country": "iraq",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "iraq:6",
+      "when": {
+        "country": "iraq",
+        "chapter": 6
+      },
+      "text": "你把门留给一个不再由你决定的故事。",
+      "warning": null
+    },
+    {
+      "id": "niger:0",
+      "when": {
+        "country": "niger",
+        "chapter": 0
+      },
+      "text": "母亲仔细包好一束束彩线。",
+      "warning": null
+    },
+    {
+      "id": "niger:1",
+      "when": {
+        "country": "niger",
+        "chapter": 1
+      },
+      "text": "学校手作课的下午，家里也需要人帮忙整理订单。",
+      "warning": null
+    },
+    {
+      "id": "niger:2",
+      "when": {
+        "country": "niger",
+        "chapter": 2
+      },
+      "text": "外地有裁缝课程，亲人也愿意在家里的桌边教你。",
+      "warning": "pressure"
+    },
+    {
+      "id": "niger:3",
+      "when": {
+        "country": "niger",
+        "chapter": 3
+      },
+      "text": "更大的订单能换来一台机器，也要用掉答应与人共有的时间。",
+      "warning": null
+    },
+    {
+      "id": "niger:4",
+      "when": {
+        "country": "niger",
+        "chapter": 4
+      },
+      "text": "孩子挑了不符合旧样式的颜色，仍然想把作品做完。",
+      "warning": null
+    },
+    {
+      "id": "niger:5",
+      "when": {
+        "country": "niger",
+        "chapter": 5
+      },
+      "text": "母亲把{object}放在桌上。以前的承诺留下什么余地，决定了现在能够怎样照顾。",
+      "warning": "care"
+    },
+    {
+      "id": "niger:6",
+      "when": {
+        "country": "niger",
+        "chapter": 6
+      },
+      "text": "你留下不同颜色的线，没有替下一件作品决定花样。",
+      "warning": null
+    }
+  ]
 }

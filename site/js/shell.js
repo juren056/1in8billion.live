@@ -1,7 +1,9 @@
+import {isLegacyReplay} from './seed.js';
 import {readProgress,saveProgress} from './engine.js';
 const config=JSON.parse(document.querySelector('#page-config').textContent),root=document.documentElement;
-let settings=readProgress().settings;const reduced=matchMedia('(prefers-reduced-motion:reduce)');root.dataset.soft=settings.soft||reduced.matches?'1':'0';
+let settings=readProgress().settings;const reduced=matchMedia('(prefers-reduced-motion:reduce)');const classroom=new URLSearchParams(location.search).get('edu')==='1';root.dataset.soft=classroom||settings.soft||reduced.matches?'1':'0';
 function setSetting(key,value){const p=readProgress();p.settings[key]=value;saveProgress(p);}
+if(isLegacyReplay(location.hash))document.querySelector('[data-legacy-replay]')?.removeAttribute('hidden');
 const q=new URLSearchParams(location.search);if(q.get('edu')==='1')document.querySelector('[data-classroom]')?.removeAttribute('hidden');
 let mode=settings.mode==='quick'?'quick':'full';
 function syncMode(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-checked',b.dataset.mode===mode?'true':'false'));}

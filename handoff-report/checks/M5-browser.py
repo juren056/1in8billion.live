@@ -24,6 +24,8 @@ with sync_playwright() as p:
   notice=page.locator('[data-fallback]');assert notice.is_visible(),lang
   assert page.locator('html').get_attribute('data-locale')==lang
   page.locator('[data-action=start]').click();page.wait_for_selector('[data-stage=birth]');assert page.locator('#game').get_attribute('lang')=='en',lang
+  assert page.locator('[data-action=skip]').inner_text()!='Skip animation',lang
+  page.locator('[data-action=skip]').click();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lang
   page.goto('http://127.0.0.1:8787/'+lang+'/codex/',wait_until='networkidle')
   assert page.locator('[data-collection-tab=endings]').inner_text()!='Endings',lang
  assert not errors,errors

@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "birth",
+    "violations": []
+  },
+  {
+    "stage": "wish",
+    "violations": []
+  },
+  {
+    "stage": "title",
+    "violations": []
+  },
+  {
+    "stage": "reader",
+    "violations": []
+  },
+  {
+    "stage": "choice",
+    "violations": []
+  },
+  {
+    "stage": "result",
+    "violations": []
+  },
+  {
+    "stage": "hook",
+    "violations": []
+  },
+  {
+    "stage": "fate",
+    "violations": []
+  },
+  {
+    "stage": "ending",
+    "violations": []
+  }
+]

@@ -13,7 +13,7 @@ with sync_playwright() as p:
   ctx.route(pattern,lambda r:r.abort())
  page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
  page.add_init_script("""window.__audioStarts=0;const Orig=window.AudioContext;if(Orig)window.AudioContext=new Proxy(Orig,{construct(t,args){window.__audioStarts++;return Reflect.construct(t,args);}});""")
- page.goto(base+'/?edu=1',wait_until='networkidle');assert page.locator('[data-classroom]').is_visible()
+ page.goto(base+'/',wait_until='networkidle')
  assert page.evaluate('window.__audioStarts')==0
  page.locator('.hero h1').click();page.wait_for_function('window.Snd?.state.unlocked');assert page.evaluate('window.__audioStarts')==1
  s=page.evaluate('window.Snd.state');assert s['music']==.5 and s['sfx']==.8 and s['musicOn'] and s['sfxOn'],s

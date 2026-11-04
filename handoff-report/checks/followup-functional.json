@@ -1,0 +1,16 @@
+{
+  "classroomDefaultSoft": true,
+  "legacyReplayNotice": true,
+  "localizedBirthAndSkippableRitual": true,
+  "swipePreviewAndCommit": true,
+  "headerTouchTargets48": true,
+  "relayPassportNameCorrect": true,
+  "statefulFullFlow": {
+    "fateEvents": 6,
+    "rareChain": true,
+    "keyboardDirectionalHold": true,
+    "wishEvidence": true,
+    "stableFamilyIdentity": true
+  },
+  "pageErrors": []
+}

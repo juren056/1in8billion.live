@@ -7,3 +7,7 @@
 h2[tabindex="-1"]:focus{outline:none}.hero .mode{display:grid;grid-template-columns:1fr 1fr}.hero .mode button{padding-inline:10px}@media(max-width:600px){.bar{column-gap:8px}.brand{font-size:18px}.tools{gap:2px}.tools button,.volume-tools summary{min-width:40px}.languages summary{padding-inline:8px}.volume-tools summary{padding-inline:0}.hero .mode button{font-size:13px}}
 
 html[data-soft="1"] *,html[data-soft="1"] *::before,html[data-soft="1"] *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+
+.bar .brand,.languages a,footer a,.codex-item>a{display:inline-flex;align-items:center;min-height:48px}.languages a{display:flex}.country-list a{display:inline-flex;align-items:center;min-height:48px}
+
+.volume-tools input{min-height:48px}
