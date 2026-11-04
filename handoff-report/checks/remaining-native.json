@@ -1,0 +1,194 @@
+{
+  "cases": [
+    {
+      "locale": "zh-tw",
+      "width": 320,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "ja",
+      "width": 320,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "ko",
+      "width": 320,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "es",
+      "width": 320,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "pt-br",
+      "width": 320,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "fr",
+      "width": 320,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "de",
+      "width": 320,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "ru",
+      "width": 320,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "th",
+      "width": 320,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "zh-tw",
+      "width": 390,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "ja",
+      "width": 390,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "ko",
+      "width": 390,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "es",
+      "width": 390,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "pt-br",
+      "width": 390,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "fr",
+      "width": 390,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "de",
+      "width": 390,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "ru",
+      "width": 390,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "th",
+      "width": 390,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "zh-tw",
+      "width": 1280,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "ja",
+      "width": 1280,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "ko",
+      "width": 1280,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "es",
+      "width": 1280,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "pt-br",
+      "width": 1280,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "fr",
+      "width": 1280,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "de",
+      "width": 1280,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "ru",
+      "width": 1280,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    },
+    {
+      "locale": "th",
+      "width": 1280,
+      "notice_visible": true,
+      "native_control_language": true,
+      "ending_goals_native": true
+    }
+  ],
+  "errors": []
+}

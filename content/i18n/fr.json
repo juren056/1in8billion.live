@@ -306,6 +306,12 @@
     "birth": "Naissance",
     "stamps": "tampons",
     "seal": "Scellé",
-    "books": "passeports"
+    "books": "passeports",
+    "goalLabels": [
+      "Présence et entraide",
+      "Départ et exploration",
+      "Apprentissage et possibilités"
+    ],
+    "recordedNote": "Ces proportions décrivent les événements enregistrés, sans prédire une vie."
   }
 }

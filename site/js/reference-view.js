@@ -5,12 +5,17 @@ import {lifeYear} from './identity.js';
 import {AGES} from './narrative-state.js';
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const node=(tag,cls,html='')=>{const n=document.createElement(tag);n.className=cls;n.innerHTML=html;return n;};
+let resizeBound=false;
+function fitSwipe(card){const scrollable=card.scrollHeight>card.clientHeight+2;card.dataset.scrollable=String(scrollable);card.style.touchAction=scrollable?'pan-y':'none';}
 export function referenceView(host,{life,ch,context,config,nodes,state,readCount,isKey,memories=[],country}){
+ if(!resizeBound){window.addEventListener('resize',()=>{const card=document.querySelector('#game .choice-card');if(card)fitSwipe(card);});resizeBound=true;}
  const zh=config.locale==='zh-cn',label=(a,b)=>config.copy.gameUI[b]??config.copy.ui[b]??(zh?a:b),stage=life.stage;
  document.body.dataset.scene=stage;
  const status=host.querySelector('[data-save]');status?.classList.add('visually-hidden');
  const wrap=node('section','screen on');wrap.id=['reader','choice','result','fate'].includes(stage)?'s-play':'s-'+stage;
  while(host.firstChild)wrap.append(host.firstChild);host.append(wrap);
+ const uiLang=document.documentElement.lang;
+ wrap.querySelectorAll('[data-save],.hold-note,.echo>b,.end-h,.epi,.wish-review,.ending-code,.thread,.relay>h3,.relay>p').forEach(n=>n.lang=uiLang);
  if(stage==='birth'){
   wrap.prepend(node('div','crib on','<div></div>'));wrap.querySelector('.crib').setAttribute('aria-hidden','true');
   const deck=wrap.querySelector('.fate-deck');
@@ -24,7 +29,7 @@ export function referenceView(host,{life,ch,context,config,nodes,state,readCount
  if(stage==='wish'){
   const options=wrap.querySelector('.wish-options');options.className='wishes';const heading=wrap.querySelector('h2');heading.className='wish-h';const sub=heading.nextElementSibling;sub.className='wish-sub';
   options.setAttribute('role','radiogroup');options.setAttribute('aria-label',heading.textContent);
-  const confirm=node('button','cta',esc(config.copy.continue));confirm.disabled=true;confirm.dataset.wishConfirm='';
+  const confirm=node('button','cta',esc(config.copy.continue));confirm.lang=uiLang;confirm.disabled=true;confirm.dataset.wishConfirm='';heading.lang=uiLang;sub.lang=uiLang;
   [...options.children].forEach((b,i)=>{const title=b.textContent;b.className='wish';b.removeAttribute('data-action');b.dataset.wishIndex=i;b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.innerHTML=`<span class="w-k">0${i+1}</span><span class="w-t">${esc(title)}</span><span class="w-d">${esc(config.copy.endingHints[['belong','wander','learn'][i]])}</span>`;b.onclick=()=>{[...options.children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',String(x===b));});confirm.disabled=false;confirm.dataset.action='wish-'+i;};});
   const content=node('div','wish-wrap');[...wrap.children].filter(n=>n!==status).forEach(n=>content.append(n));wrap.prepend(content);const dock=node('div','dock wish-dock');dock.append(confirm);wrap.append(dock);return;
  }
@@ -49,7 +54,7 @@ export function referenceView(host,{life,ch,context,config,nodes,state,readCount
  if(!['reader','choice','result','fate'].includes(stage))return;
  const top=wrap.querySelector('.chapter-track'),facts=wrap.querySelector('.life-facts');top?.remove();facts?.remove();wrap.querySelector('.causal-river')?.remove();wrap.querySelector('.story-progress')?.remove();
  const counts={origin:0,luck:0,choice:0};nodes.forEach(n=>counts[n.cause]++);const total=Math.max(1,nodes.length),colors={origin:'#3CC8B0',luck:'#9B8CFF',choice:'#F4B942'};
- const cause=node('div','cause',`<div class="cause-bar">${Object.entries(counts).map(([k,v])=>`<i style="width:${v/total*100}%;background:${colors[k]}"></i>`).join('')}</div><div class="cause-lg">${Object.entries(counts).map(([k,v])=>`<span style="color:${colors[k]}">${esc(config.copy.causeLabels[k])} <b>${Math.round(v/total*100)}</b>%</span>`).join('')}</div>`);cause.setAttribute('role','img');cause.setAttribute('aria-label',label('已记录事件的因果比例','Recorded causes'));
+ const cause=node('div','cause',`<div class="cause-bar">${Object.entries(counts).map(([k,v])=>`<i style="width:${v/total*100}%;background:${colors[k]}"></i>`).join('')}</div><div class="cause-lg">${Object.entries(counts).map(([k,v])=>`<span style="color:${colors[k]}">${esc(config.copy.causeLabels[k])} <b>${Math.round(v/total*100)}</b>%</span>`).join('')}</div>`);cause.lang=uiLang;cause.setAttribute('role','img');cause.setAttribute('aria-label',Object.values(config.copy.causeLabels).join(' / '));
  const line=node('div','chapline',`<span>${esc(ch.stage)} · ${esc(ch.ages)}</span><span class="dots" role="img" aria-label="${life.chapter+1} / 7">${Array.from({length:7},(_,i)=>`<i class="${i<=life.chapter?'on':''}"></i>`).join('')}</span>`);
  // Same year-based river as the prototype. The faint unfilled continuation is
  // a chapter guide; coloured marks belong exclusively to recorded events.
@@ -61,8 +66,9 @@ export function referenceView(host,{life,ch,context,config,nodes,state,readCount
    const buttons=article.querySelector('.choice-options');buttons.className='choice-options thumbs';[...buttons.children].forEach((b,i)=>{b.classList.add('th');b.querySelector('.choice-n').textContent=['←','↑','→'][i];b.querySelector('.choice-n').className='ar';b.querySelector('span:not(.ar)').className='lb';});
    const hint=article.querySelector('.hold-note');hint.classList.add('hint');const stack=node('div','stack'),space=node('div','stage');article.className='choice-card card';article.dataset.swipe='';let drag;
    article.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,summary'))return;drag={x:e.clientX,y:e.clientY};});
-   article.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;article.style.transform=`translate(${dx}px,${Math.min(20,dy)}px) rotate(${dx/22}deg)`;});
-   for(const event of ['pointerup','pointercancel'])article.addEventListener(event,()=>{drag=null;article.style.transform='';});
+   article.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(article.dataset.scrollable==='true'&&Math.abs(dy)>Math.abs(dx))return;article.style.transform=`translate(${dx}px,${Math.min(20,dy)}px) rotate(${dx/22}deg)`;});
+   for(const event of ['pointerup','pointercancel','lostpointercapture'])article.addEventListener(event,()=>{drag=null;article.style.transform='';});
+   article.addEventListener('toggle',()=>fitSwipe(article),true);requestAnimationFrame(()=>{if(article.isConnected)fitSwipe(article);});
    stack.append(node('div','card b2'),node('div','card b1'),article);space.append(stack);story.append(space,buttons,hint);
   }else{
    article.className+=' reader';article.classList.remove('paper');const page=node('div','rd-page');[...article.children].forEach(n=>page.append(n));article.append(page);page.querySelector('h2')?.classList.add('rd-h');page.querySelector('.kicker')?.classList.add('rd-k');page.querySelectorAll(':scope > p:not(.kicker)').forEach(n=>n.classList.add('rd-p','in'));page.querySelectorAll('.echo').forEach(n=>n.classList.add('rd-echo'));page.querySelectorAll('button').forEach(n=>n.className='rd-next in');story.append(article);
@@ -73,7 +79,9 @@ export function referenceView(host,{life,ch,context,config,nodes,state,readCount
  }
  const people=node('div','tabpane reference-facts',`<h4>${esc(config.copy.ui.People||label('人物','People'))}</h4>${[[context.mother,label('母亲','Mother')],[context.friend,label('熟悉的人','A familiar person')]].map(([name,role])=>`<div class="person"><span class="av" aria-hidden="true">${esc([...name][0])}</span><div><b>${esc(name)}</b><p>${esc(role)}</p></div></div>`).join('')}`);people.id='tp-people';
  const mem=node('div','tabpane reference-facts',`<h4>${esc(config.copy.reference.memories)}</h4><p>${esc(context.object)}</p>${memories.map((m,i)=>`<div class="memrow"><span class="y">${[2,9,14,24,42,55,72][i]}</span><span class="dt" style="background:var(--c-choice)"></span><p>${esc(m)}</p></div>`).join('')}`);mem.id='tp-mem';
- const data=node('div','tabpane reference-facts');data.id='tp-data';if(facts)data.append(facts);if(country)data.append(node('div','datarow',`${esc(config.copy.causeLabels.origin)} · ${country.worldShare.value}%<small>UN DESA · WPP 2024 · ${country.worldShare.year}</small>`));data.append(node('p','',label('比例来自已记录事件，不是人生预测。','Proportions describe recorded events, not a life forecast.')));
+ const data=node('div','tabpane reference-facts');data.id='tp-data';data.lang=uiLang;if(facts)data.append(facts);if(country)data.append(node('div','datarow',`${esc(config.copy.causeLabels.origin)} · ${country.worldShare.value}%<small>UN DESA · WPP 2024 · ${country.worldShare.year}</small>`));data.append(node('p','',esc(config.copy.reference.recordedNote)));
  const tabs=node('nav','tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label',config.copy.navigation);const names=[config.copy.reference.story,config.copy.ui.People,config.copy.reference.memories,config.copy.reference.data];[story,people,mem,data].forEach((p,i)=>{p.hidden=i!==0;const b=node('button','',esc(names[i]||config.copy.nav.about));b.id='tab-'+p.id;b.setAttribute('role','tab');b.setAttribute('aria-controls',p.id);b.setAttribute('aria-selected',String(i===0));b.tabIndex=i===0?0:-1;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);b.onclick=()=>{[story,people,mem,data].forEach((x,j)=>x.hidden=j!==i);[...tabs.children].forEach((x,j)=>{x.setAttribute('aria-selected',String(j===i));x.tabIndex=j===i?0:-1;});};b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const list=[...tabs.children],next=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4;list[next].click();list[next].focus();};tabs.append(b);panel.append(p);});
  wrap.prepend(cause,river,line,panel,tabs);
+ tabs.lang=uiLang;people.lang=uiLang;mem.querySelector('h4').lang=uiLang;
+ wrap.querySelectorAll('.hint,.thumb .ar').forEach(n=>n.lang=uiLang);
 }

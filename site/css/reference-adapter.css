@@ -51,3 +51,36 @@ body[data-scene=title] .bar,body[data-scene=hook] .bar{display:none}
 @media(min-width:900px){.reference-collection .pp-unit{width:340px}}
 
 #s-play .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#s-birth .nm{font-weight:400}.birth-complete #s-birth .birth-caption{visibility:hidden}#s-birth .birth-dock .cta:disabled{opacity:0}
+
+/* Required native fallback disclosure: visible above the English story, with
+   reserved space. The en/zh-CN reference layouts are unaffected. */
+.fallback-status{position:fixed;z-index:21;top:56px;left:20px;right:20px;margin:0;padding:6px 10px;background:var(--c-space);border:1px solid var(--c-line);border-radius:10px;color:var(--c-mut);font:12px/1.4 var(--f-body)}
+html[data-story-fallback="1"]{--fallback-h:46px}
+html[data-game-active="1"][data-story-fallback="1"] #s-play.on{padding-top:calc(56px + var(--fallback-h))}
+html[data-story-fallback="1"] #s-wish{padding-top:calc(76px + var(--fallback-h))}
+html[data-story-fallback="1"] #s-birth .birth-caption{top:calc(80px + var(--fallback-h))}
+html[data-story-fallback="1"] #s-ending .end-wrap{padding-top:calc(64px + var(--fallback-h))}
+body[data-scene=title] .fallback-status,body[data-scene=hook] .fallback-status{visibility:hidden}
+@media(max-width:899px){html[data-story-fallback="1"] #s-play .river{top:calc(120px + var(--fallback-h))}}
+@media(min-width:900px){.fallback-status{top:64px;left:40px;right:40px}html[data-game-active="1"][data-story-fallback="1"] #s-play.on{padding-top:calc(64px + var(--fallback-h))}html[data-story-fallback="1"] #s-play .panel{height:calc(100dvh - 150px - var(--fallback-h))}html[data-story-fallback="1"] #s-play .river{height:calc(100dvh - 190px - var(--fallback-h))}html[data-story-fallback="1"] #s-wish{padding-top:calc(110px + var(--fallback-h))}html[data-story-fallback="1"] #s-ending .end-wrap{padding-top:calc(96px + var(--fallback-h))}}
+
+html[data-story-fallback="1"]:not([data-game-active="1"]) .play-heading{padding-top:calc(80px + var(--fallback-h))}
+
+/* Long native labels must never collapse into a vertical, overlapping header.
+   Compact controls use the supplied V1 symbols and retain their native names. */
+.bar-r>.pill>.icon,.bar-r>button>.icon,.bar-r>.volume-tools>summary>.icon{display:none}
+.bar-r .codex-top{white-space:nowrap;overflow-wrap:normal;flex-shrink:0}
+@media(max-width:600px){
+ html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar .brand{font-size:16px;letter-spacing:.04em}
+ html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r .passport-label{max-width:48px}
+ html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r .codex-top{min-width:42px;width:42px;max-width:42px;padding:0;flex-shrink:0}
+ html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r .codex-top>.icon{display:block;width:18px;height:18px}
+ html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r .codex-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(max-width:360px){
+ html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar{padding-inline:12px}
+ html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar .brand{font-size:15px}
+ html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r>.pill,html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r>button,html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r>.volume-tools>summary{min-width:42px;width:42px;max-width:42px;padding:0;flex-shrink:0;gap:2px}
+ html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r>.pill>.icon,html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r>button>.icon,html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r>.volume-tools>summary>.icon{display:block;width:18px;height:18px}
+ html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r .passport-label,html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r>.pill .codex-label,html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r .tool-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}

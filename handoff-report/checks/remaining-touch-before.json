@@ -1,0 +1,14 @@
+{
+  "reader_touch_scroll": true,
+  "long_card": {
+    "sizes": {
+      "client": 400,
+      "scroll": 630
+    },
+    "scrollTop": 0,
+    "history_before": 4,
+    "history_after": 4
+  },
+  "long_card_touch_scroll": false,
+  "errors": []
+}

@@ -1,0 +1,15 @@
+{
+  "mode_survives_reload": true,
+  "birth_focus_continues": true,
+  "fallback_notice_has_visible_box": true,
+  "native_tab_lang": "fr",
+  "duplicate_reading_echoes": 0,
+  "card_scroll": {
+    "height": 400,
+    "scrollHeight": 400,
+    "touchAction": "none"
+  },
+  "soft_survives_choice": true,
+  "soft_survives_reload": true,
+  "errors": []
+}

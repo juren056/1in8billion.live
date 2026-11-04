@@ -1,0 +1,13 @@
+{
+  "mode_survives_reload": false,
+  "birth_focus_continues": false,
+  "fallback_notice_has_visible_box": false,
+  "native_tab_lang": "en",
+  "duplicate_reading_echoes": 0,
+  "card_scroll": {
+    "height": 400,
+    "scrollHeight": 400,
+    "touchAction": "none"
+  },
+  "errors": []
+}

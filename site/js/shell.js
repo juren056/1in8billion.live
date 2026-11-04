@@ -26,5 +26,10 @@ if(root.dataset.page==='home'){try{const saved=JSON.parse(localStorage.getItem('
 
 document.addEventListener('keydown',e=>{if(e.target.getAttribute('role')!=='radio'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const group=[...e.target.closest('[role=radiogroup]').querySelectorAll('[role=radio]')],i=group.indexOf(e.target),next=e.key==='Home'?0:e.key==='End'?group.length-1:(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+group.length)%group.length;group[next].focus();group[next].click();});
 
-document.querySelectorAll('[data-passport-count]').forEach(n=>n.textContent=readProgress().lives.length);
+document.querySelectorAll('[data-passport-count]').forEach(n=>{const count=readProgress().lives.length;n.textContent=count;n.parentElement.setAttribute('aria-label',config.copy.nav.passport+' '+count);});
 const slot=document.querySelector('[data-city-slot]');if(slot){let index=0;const tick=()=>{if(document.hidden||root.dataset.soft==='1')return;index=(index+1)%slot.children.length;slot.style.transform=`translateY(${-index*1.25}em)`;};setInterval(tick,1800);}
+
+// Keep the localized fallback notice outside the clipped SEO heading and make
+// room for its real wrapped height without changing the two authored locales.
+const fallback=document.querySelector('.fallback-status:not([hidden])');
+if(fallback){const size=()=>root.style.setProperty('--fallback-h',fallback.getBoundingClientRect().height+'px');new ResizeObserver(size).observe(fallback);size();}

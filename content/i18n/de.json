@@ -306,6 +306,12 @@
     "birth": "Geboren",
     "stamps": "Stempel",
     "seal": "Siegel",
-    "books": "Pässe"
+    "books": "Pässe",
+    "goalLabels": [
+      "Nähe und Fürsorge",
+      "Aufbruch und Entdeckung",
+      "Lernen und Möglichkeiten"
+    ],
+    "recordedNote": "Die Anteile beschreiben aufgezeichnete Ereignisse, keine Lebensprognose."
   }
 }

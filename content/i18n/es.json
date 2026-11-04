@@ -306,6 +306,12 @@
     "birth": "Nacimiento",
     "stamps": "sellos",
     "seal": "Sello",
-    "books": "pasaportes"
+    "books": "pasaportes",
+    "goalLabels": [
+      "Compañía y cuidados",
+      "Partida y exploración",
+      "Aprendizaje y oportunidades"
+    ],
+    "recordedNote": "Las proporciones describen los sucesos registrados, no predicen una vida."
   }
 }

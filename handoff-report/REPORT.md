@@ -1,5 +1,7 @@
 # Rewrite v2 local handoff report
 
+> 2026-11-05 unfinished-task follow-up: eight verified UI/state/reading gaps fixed locally; 150 tests, 27 fallback-language flows, 4 Full + 8 Quick lives, touch/keyboard, axe, lifecycle, URL and Lighthouse gates pass. See [REMAINING-COMPLETION.md](REMAINING-COMPLETION.md). A13 remains unsigned; no deployment.
+
 > 2026-11-05 local ui-v4 revision: reference layout/interaction restoration and local technical acceptance completed. This revision is not deployed. See [DESIGN-PARITY.md](DESIGN-PARITY.md); A13 human acceptance remains pending.
 
 > 2026-11-04 production release: owner explicitly authorized deployment and ORDERS binding inheritance. Version 2.0.0, source 4e96399 (application 33f0302), Cloudflare f1772f43-3c73-4319-a72a-324e31fb4056 is active at 100%. Production Chrome smoke passed for the inspected scope. No database was created/replaced; original missing D1 data is not restored. A13 human acceptance remains pending.
@@ -16,7 +18,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: A13 — owner real-reader timing, physical Android and native/cultural review of the local ui-v4 revision. Local technical acceptance passed; this revision is not deployed. Original ORDERS recovery remains separate; Git push/PR remain owner steps.
+Next: A13 — use manual-review/README.md (120 seeded starts, 11 locale review rows, blank results) for actual-reader timing, physical Android and native/cultural sign-off. Local follow-up gates pass with 150 tests; ui-v4 and these fixes are not deployed. Historical ORDERS recovery remains separate; Git push/PR/preview remain owner steps.
 
 ## 2. Check output
 
@@ -232,3 +234,8 @@ Latest verification: 148 tests pass; offline/live/selftest pass (1002 local URL 
 | b | /zh-cn/ | 100 | 100 | 100 | 100 | 915 | 40 | 0.0000 |
 
 A13 human timing, physical Android and native/cultural acceptance remains pending. This local visual revision is not deployed.
+
+
+## Unfinished-task follow-up — 2026-11-05
+
+See [REMAINING-COMPLETION.md](REMAINING-COMPLETION.md) for eight concrete fixes, current verification and remaining owner/human work. New reading-volume evidence covers 1,440 actual v5 simulations, not human timing. The supplied 22 design/asset copies remain byte-identical. All changes remain local on rewrite/v2.

@@ -16,7 +16,7 @@ export function passportView(host,{progress,story,config,data}){
   card.append(grid);const mrz=document.createElement('div');mrz.className='mrz';mrz.textContent=('P<'+code+'<'+cast.name.toUpperCase().replace(/[^A-Z]/g,'<')).padEnd(36,'<')+'\n'+life.seed.toUpperCase().padEnd(36,'<');card.append(mrz);if(i===0){const seal=document.createElement('span');seal.className='seal';seal.setAttribute('aria-hidden','true');seal.textContent=config.copy.reference.seal;card.append(seal);}const unit=document.createElement('div');unit.className='pp-unit';unit.append(card,info);shelf.append(unit);
  });if(cards.length)host.append(shelf);
  const bottom=document.createElement('div');bottom.className='dock pp-dock';bottom.innerHTML=`<a class="cta" href="${config.prefix}/play/?start=1">${esc(config.copy.start)}</a><a class="ghost" href="${config.prefix}/codex/">${esc(config.copy.nav.codex)}</a>`;host.append(bottom);
- document.querySelectorAll('[data-passport-count]').forEach(n=>n.textContent=progress.lives.length);
+ document.querySelectorAll('[data-passport-count]').forEach(n=>{n.textContent=progress.lives.length;n.parentElement.setAttribute('aria-label',config.copy.nav.passport+' '+progress.lives.length);});
 }
 export function codexView(host,{progress,data,config,onCountries}){
  const article=host.closest('article');article.classList.add('cx');document.body.classList.add('cx-body');

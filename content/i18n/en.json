@@ -306,6 +306,12 @@
     "birth": "Born",
     "stamps": "stamps",
     "seal": "Sealed",
-    "books": "passports"
+    "books": "passports",
+    "goalLabels": [
+      "Company and care",
+      "Departure and exploration",
+      "Learning and opportunity"
+    ],
+    "recordedNote": "Proportions describe recorded events, not a life forecast."
   }
 }
