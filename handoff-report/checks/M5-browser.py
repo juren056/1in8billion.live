@@ -10,7 +10,7 @@ with sync_playwright() as p:
  ctx=b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce')
  for pattern in ['**/*clarity.ms/**','**/*googlesyndication.com/**','**/*googletagmanager.com/**','**/*doubleclick.net/**']:
   ctx.route(pattern,lambda r:r.abort())
- page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+ page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:errors.append('console: '+m.text) if m.type=='error' and m.location.get('url','').startswith('http://127.0.0.1:8787') else None)
  urls=json.loads(Path('dist/routes.json').read_text(encoding='utf8'))
  for route in urls:
   response=page.goto('http://127.0.0.1:8787'+route,wait_until='networkidle')

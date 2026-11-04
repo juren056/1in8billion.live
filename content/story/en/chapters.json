@@ -10,9 +10,9 @@
       "epigraph": "The room is larger than the world you know.",
       "passages": [
         "Before you know the name of the city, you know the sound of someone coming back. A door opens. A bag is put down. The voice that says your name is tired, but it always changes when it reaches you. Outside, the day keeps its own pace. Inside, one familiar hand makes a small place feel large enough.",
-        "Your mother, {mother}, keeps {object} on a shelf you cannot reach. When you ask why it matters, she does not give a grand explanation. She sits beside you and begins with a person you have never met. The story stops when dinner needs attention. For weeks, you ask for the missing ending.",
+        "Your mother, {mother}, keeps {object} on a shelf you cannot reach. When you ask why it matters, she does not give a grand explanation. She sits beside you and begins with a person you have never met. The story stops when dinner needs attention. For weeks, you ask for the missing ending. One afternoon the room grows quiet in a way you have not heard before. No one has gone far; you can hear a spoon against a cup on the other side of the wall. Still, you begin to cry. When {mother} returns, she does not tell you there was nothing to fear. She sits where you can see her until the shape of the room becomes familiar again. Much later, someone will ask why you find it difficult to leave without saying goodbye. You will not remember this afternoon clearly enough to offer it as an answer. You will only know that a small, ordinary sound can make a place feel inhabited.",
         "One afternoon you break a toy and hide the pieces. {friend}, a child from nearby, finds you arranging them behind a chair. Neither of you knows how to repair it. There is a long silence, then laughter. It is the first time a mistake feels less frightening because someone else has seen it.",
-        "Years later you will not remember what was served that evening. You may remember a voice, a window, the relief of being allowed to try again. Memories do not arrive labelled as important. They wait in ordinary rooms until another day gives them a meaning."
+        "Years later you will not remember what was served that evening. You may remember a voice, a window, the relief of being allowed to try again. Memories do not arrive labelled as important. They wait in ordinary rooms until another day gives them a meaning. At night you reach for {object}. It is not valuable in any way that a shop could measure. Someone has washed it, repaired it, or moved it out of the rain. You know it by touch before you could describe its shape. There are stories that begin with a journey, and stories that begin with somebody making sure you have enough to eat. Yours begins before you can understand the difference. A memory is forming without asking what use you might have for it."
       ],
       "question": "Which memory will you carry?",
       "options": [
@@ -21,7 +21,8 @@
         "Trying again together"
       ],
       "hook": "At the back of the shelf, you notice an envelope with your name on it.",
-      "key": false
+      "key": false,
+      "quick": "Before you know the name of the city, you know the sound of someone coming back. A door opens. A bag is put down. The voice that says your name is tired, but it always changes when it reaches you. Outside, the day keeps its own pace. Inside, one familiar hand makes a small place feel large enough."
     },
     {
       "id": "chapter-2",
@@ -31,9 +32,9 @@
       "epigraph": "There is always more to learn than the lesson on the board.",
       "passages": [
         "A school exercise asks you to draw the place where you feel safe. You draw the table at home. {friend} draws a road. You spend the walk back explaining your pictures to each other, each convinced that the other has missed the question. Neither teacher nor parent is there to settle it.",
-        "Your mother has started returning later. There is nothing dramatic to tell your classmates: no single terrible day, just a succession of small things that need doing. You learn where the clean cups are kept, which bag belongs by the door, how to notice when somebody would rather rest than talk.",
+        "Your mother has started returning later. There is nothing dramatic to tell your classmates: no single terrible day, just a succession of small things that need doing. You learn where the clean cups are kept, which bag belongs by the door, how to notice when somebody would rather rest than talk. The teacher puts your two drawings next to each other rather than choosing a better one. You had expected a verdict. Instead, she asks where the road might go after it leaves the edge of the paper. {friend} turns the sheet over and draws another stretch on the back. You laugh, partly because it is clever and partly because you had never thought a question could have more paper behind it. On the walk home, neither of you admits to changing your mind. You take a longer route anyway.",
         "An invitation arrives for an activity you have wanted to try. The same afternoon, someone at home needs company. You keep reading the invitation as if a different answer might be hidden between its lines. For the first time, doing one good thing means leaving another good thing undone.",
-        "You think of the memory you chose to keep. It does not solve the afternoon for you. It makes one possibility easier to imagine. You are still a child, allowed to ask for help. The adults do not know everything either; when you finally say what you want, one of them admits they had not understood."
+        "You think of the memory you chose to keep. It does not solve the afternoon for you. It makes one possibility easier to imagine. You are still a child, allowed to ask for help. The adults do not know everything either; when you finally say what you want, one of them admits they had not understood. At home there is an empty chair at the table. Nobody is missing; somebody is simply late. You spread your drawing across their place and begin correcting a window that had looked wrong all afternoon. A familiar voice asks you to put the pencils away before supper. For a moment, being needed feels inconvenient. Years later, you may wish you could return to a day whose greatest demand was that you move a drawing from somebody else’s chair. But the child at this table does not owe the future that knowledge. You are allowed to be impatient, to be curious, and to have an afternoon that has not yet become a lesson."
       ],
       "question": "Where will this afternoon go?",
       "options": [
@@ -42,7 +43,8 @@
         "Try the new activity"
       ],
       "hook": "On the way home, {friend} tells you about a plan they have not told anyone else.",
-      "key": false
+      "key": false,
+      "quick": "A school exercise asks you to draw the place where you feel safe. You draw the table at home. {friend} draws a road. You spend the walk back explaining your pictures to each other, each convinced that the other has missed the question. Neither teacher nor parent is there to settle it."
     },
     {
       "id": "chapter-3",
@@ -52,9 +54,9 @@
       "epigraph": "A future can begin as a sentence you are afraid to say.",
       "passages": [
         "{friend} has been accepted for an opportunity away from {city}. You are pleased for them, and annoyed with yourself for wishing they would stay. They ask what you want to do next. The answer you give is sensible, practiced, easy for someone else to repeat. It is not the answer that kept you awake.",
-        "At home, you begin a conversation three times. Each time it turns into talk about something useful: an errand, a form, a bill that must be remembered. Your mother sees the unfinished sentence. Later she finds a reason to sit beside you without bringing another task.",
+        "At home, you begin a conversation three times. Each time it turns into talk about something useful: an errand, a form, a bill that must be remembered. Your mother sees the unfinished sentence. Later she finds a reason to sit beside you without bringing another task. The application form is shorter than you expected. A few boxes, a date, room for a signature. There is no box for how your voice changes when someone asks what you intend to become. There is no place to write that you love the people who want you to stay, and still sometimes imagine leaving. You fold the instructions along a line that has already been folded many times. Across the room, someone talks about practical arrangements. You listen. Practical things are real, too; they are simply not the only real things in the room.",
         "You show her the application. She reads it slowly. She does not promise that the money, the distance or the uncertainty will be easy. Instead, she asks which part you would regret never trying. You have expected an argument for so long that being asked a real question leaves you quiet.",
-        "The envelope you noticed as a child is still on the shelf. There is no hidden fortune inside it, only a few notes written when you were too young to understand them. One says that you should have someone to call when a plan goes wrong. You look at your phone. The person you want to call is waiting for your answer."
+        "The envelope you noticed as a child is still on the shelf. There is no hidden fortune inside it, only a few notes written when you were too young to understand them. One says that you should have someone to call when a plan goes wrong. You look at your phone. The person you want to call is waiting for your answer. {friend} asks whether you would like advice or company. It is the first useful question anyone has asked that evening. You almost say advice, because advice sounds like progress. Then you notice how tired you are of preparing arguments for a conversation that has not happened. Outside, {city} is carrying on without knowing that this night might become one you return to for years. The person you will be is not standing somewhere ahead, holding the correct answer. You have to speak before you can meet them. Whatever you choose, the unfinished form will still need your name."
       ],
       "question": "What will you say about your future?",
       "options": [
@@ -63,7 +65,8 @@
         "Ask for time to learn"
       ],
       "hook": "The message arrives before dawn: “There is something I did not tell you.”",
-      "key": true
+      "key": true,
+      "quick": "{friend} has been accepted for an opportunity away from {city}. You are pleased for them, and annoyed with yourself for wishing they would stay. They ask what you want to do next. The answer you give is sensible, practiced, easy for someone else to repeat. It is not the answer that kept you awake."
     },
     {
       "id": "chapter-4",
@@ -73,9 +76,9 @@
       "epigraph": "Being independent is not the same as being alone.",
       "passages": [
         "Your days have become a collection of unfamiliar keys and familiar alarms. Some weeks you feel that you have finally begun. Other weeks, you are certain everyone else received instructions that never reached you. {friend} sends a photograph of an untidy room. You are grateful they did not wait until it looked impressive.",
-        "The first work you are proud of is not the work anyone notices. You finish a difficult task, explain something patiently, admit a mistake before it becomes somebody else’s problem. You carry the small satisfaction home. It disappears when you compare yourself with a person whose life you know only in pictures.",
+        "The first work you are proud of is not the work anyone notices. You finish a difficult task, explain something patiently, admit a mistake before it becomes somebody else’s problem. You carry the small satisfaction home. It disappears when you compare yourself with a person whose life you know only in pictures. In the room you rent, one light switch does nothing you can discover. You try it every few days, as if becoming an adult might eventually reveal its purpose. The first meal you make there is neither a triumph nor a disaster. You eat standing up because the chair is underneath a box. Later, when someone asks how things are going, you say, “Fine.” It is true, and it leaves out almost everything. You think of the photograph {friend} sent and take one of your own before tidying the counter.",
         "Your mother calls while you are busy. You let it ring, planning to call back when you have a better story to tell. Later, the silence of the room feels different. You begin to understand that people who love you do not always need proof that the move, the course or the job was worth it. Sometimes they simply want to hear your voice.",
-        "There is a chance to spend a little time on something that belongs only to you. It will not look efficient on a schedule. You remember the future you spoke about as a teenager, and wonder whether you have quietly replaced it with the expectation of appearing to do well. Tonight, there is enough time to choose one small thing honestly."
+        "There is a chance to spend a little time on something that belongs only to you. It will not look efficient on a schedule. You remember the future you spoke about as a teenager, and wonder whether you have quietly replaced it with the expectation of appearing to do well. Tonight, there is enough time to choose one small thing honestly. A message arrives when you are already reaching for work you could finish tomorrow. It is not urgent. Nobody has announced a crisis. That makes the choice harder to explain: a free evening rarely looks important while it is still available. You could call home, walk without a destination, or make a little more progress on the task whose end keeps moving. The room waits without judging any of these. Somewhere under the boxes is {object}, carried here for a reason you have not had time to name. You begin to understand that independence is partly the freedom to choose your days, and partly the work of noticing that you are already choosing them."
       ],
       "question": "What deserves your unclaimed evening?",
       "options": [
@@ -84,7 +87,8 @@
         "Rest without an excuse"
       ],
       "hook": "A familiar name appears on a message you have almost deleted.",
-      "key": false
+      "key": false,
+      "quick": "Your days have become a collection of unfamiliar keys and familiar alarms. Some weeks you feel that you have finally begun. Other weeks, you are certain everyone else received instructions that never reached you. {friend} sends a photograph of an untidy room. You are grateful they did not wait until it looked impressive."
     },
     {
       "id": "chapter-5",
@@ -94,9 +98,9 @@
       "epigraph": "A promise becomes real when keeping it costs something.",
       "passages": [
         "Someone you care about asks whether you are listening. You have heard every word, but your mind is still counting the tasks left before morning. You repeat the last sentence back. They smile sadly; accuracy was not what they asked for. The conversation stays with you through an otherwise ordinary day.",
-        "An opportunity would make one part of life easier and another part harder. There is no villain forcing you to decide, no perfect option hidden behind the others. A longer journey could mean less time at home. Staying could mean watching a possibility pass. You find yourself wishing another person would tell you which regret is smaller.",
+        "An opportunity would make one part of life easier and another part harder. There is no villain forcing you to decide, no perfect option hidden behind the others. A longer journey could mean less time at home. Staying could mean watching a possibility pass. You find yourself wishing another person would tell you which regret is smaller. You find the note where you left it, underneath something you considered more urgent. The handwriting is your own, but the person who wrote it seems to have expected a quieter week. It says to call, to ask, to remember a date. None of these things can be marked complete by worrying about them. You move the note to the centre of the table. This is a small action, and you know how often small actions have been mistaken for change. Still, you leave it where you will have to see it.",
         "You call {friend}. They remember what you chose when you were younger, including the part you prefer to leave out of the story. They do not accuse you of becoming somebody different. They ask whether your old reason still feels true. For once you let the silence last long enough to answer.",
-        "Your mother sends you {object}, carefully wrapped. There is a note saying that she thinks you are old enough to decide what should be kept. You put it on a shelf at your own height. The gesture changes nothing on tomorrow’s schedule, yet something in the room has shifted. You are no longer waiting to be given permission."
+        "Your mother sends you {object}, carefully wrapped. There is a note saying that she thinks you are old enough to decide what should be kept. You put it on a shelf at your own height. The gesture changes nothing on tomorrow’s schedule, yet something in the room has shifted. You are no longer waiting to be given permission. When the conversation finally happens, there is no perfect opening. The other person is tired; so are you. A sentence comes out sharper than you intended. You can spend the next minute explaining the intention, or listening to the hurt that arrived instead. Your work will not vanish because you turn towards someone. Nor will a promise become simple because it is made sincerely. What you have is a particular evening, a limited amount of energy, and a person who has not yet stopped asking whether you are there. The decision is smaller than a speech about the rest of your life. It may also be the thing that makes such a speech believable."
       ],
       "question": "Which promise will guide the decision?",
       "options": [
@@ -105,7 +109,8 @@
         "Make a plan with them"
       ],
       "hook": "The next voice message begins with a pause longer than the words that follow.",
-      "key": true
+      "key": true,
+      "quick": "Someone you care about asks whether you are listening. You have heard every word, but your mind is still counting the tasks left before morning. You repeat the last sentence back. They smile sadly; accuracy was not what they asked for. The conversation stays with you through an otherwise ordinary day."
     },
     {
       "id": "chapter-6",
@@ -115,9 +120,9 @@
       "epigraph": "Some forms of love have no audience.",
       "passages": [
         "Your mother repeats a story you have heard many times. You know the next turn, the small joke, where she will pause to make sure you are listening. Once you would have hurried her towards the ending. Today you notice that she changes a detail you had always thought was certain.",
-        "You ask a question about the person she was before you were born. She laughs as if you have finally noticed someone who has been in the room all along. The answer is longer than you expect. There are names you do not know, a chance she never took, and a journey she remembers by the weather rather than the destination.",
+        "You ask a question about the person she was before you were born. She laughs as if you have finally noticed someone who has been in the room all along. The answer is longer than you expect. There are names you do not know, a chance she never took, and a journey she remembers by the weather rather than the destination. The cup is not where it used to be. You search the familiar shelf before noticing it beside the kettle, nearer to the place where {mother} now likes to sit. Someone has been quietly rearranging the house around what is easier to reach. No announcement was made. You wonder how many changes you have failed to notice because every visit began with saying that everything looked the same. For once, you put your bag down without checking the time.",
         "Later, {friend} suggests meeting. You almost send the usual reply about being busy. Instead, you name a day and a place. Both of you look older than the last photograph you kept, and neither of you knows how to begin. Within minutes, a familiar joke has done the work that a carefully prepared explanation could not.",
-        "Not everything can be repaired by one visit. Some absences have a history, and not every invitation receives an answer. Yet when you leave, you do not measure the afternoon by what it fixed. You think about the hour you actually spent there, and the difference between meaning to return and returning."
+        "Not everything can be repaired by one visit. Some absences have a history, and not every invitation receives an answer. Yet when you leave, you do not measure the afternoon by what it fixed. You think about the hour you actually spent there, and the difference between meaning to return and returning. She tells the story again. This time you ask about the person who appears only briefly in the middle, the one you had always treated as a detail. The answer takes you somewhere unexpected: another room, a younger voice, a choice made before you were old enough to know it was a choice. You do not suddenly understand everything. There are questions neither of you is ready to ask, and memories that refuse to agree. But the visit stops being a task you have completed and becomes time you are sharing. When you leave, you cannot remember whether the story reached its usual ending. You remember the cup, and that she did not have to reach for it."
       ],
       "question": "What will you make room for?",
       "options": [
@@ -126,7 +131,8 @@
         "Make the next visit a date"
       ],
       "hook": "A younger person asks you the question you once avoided.",
-      "key": false
+      "key": false,
+      "quick": "Your mother repeats a story you have heard many times. You know the next turn, the small joke, where she will pause to make sure you are listening. Once you would have hurried her towards the ending. Today you notice that she changes a detail you had always thought was certain."
     },
     {
       "id": "chapter-7",
@@ -136,9 +142,9 @@
       "epigraph": "You do not need a perfect life to have something to give.",
       "passages": [
         "You find a box of things that were once too important to throw away. Some no longer tell you anything. Others bring back a whole room: the direction of the light, somebody laughing in the next room, a worry that once felt permanent and has since lost its name.",
-        "A younger person asks which decision changed your life. You are tempted to choose the grandest one. Instead you remember an ordinary evening: a call answered, an invitation accepted, a sentence finally spoken. The consequence did not arrive all at once. It became visible through the years that followed.",
+        "A younger person asks which decision changed your life. You are tempted to choose the grandest one. Instead you remember an ordinary evening: a call answered, an invitation accepted, a sentence finally spoken. The consequence did not arrive all at once. It became visible through the years that followed. A younger person asks which decision mattered most. You would like to give them a clear answer, perhaps one that would spare them some uncertainty. Instead you think of the time you nearly answered a message, the afternoon you did answer, the conversation you postponed until it could no longer happen in quite the same way. A life does not arrive as a single lesson. Some of its most important things seemed unremarkable while you were doing them. You tell them one story, then admit that it is not the whole answer.",
         "You do not tell them that every choice works out. Some things you hoped for remained out of reach. Some people cannot be brought back by understanding them better now. You tell them about the help you received, and about the times pride kept you from asking. You let the story contain both gratitude and regret.",
-        "When they leave, you place {object} beside the box. It is no longer a promise of a different life. It belongs to this one, with its unfinished edges. There is still someone who may hear from you today. Before you close the box, you decide what you want to pass on."
+        "When they leave, you place {object} beside the box. It is no longer a promise of a different life. It belongs to this one, with its unfinished edges. There is still someone who may hear from you today. Before you close the box, you decide what you want to pass on. At the bottom of the box lies {object}. It has survived several explanations of why you should no longer need it. You could keep it, give it away, or tell someone why it stayed. None of these choices can preserve every person who has passed through the rooms of your life. They can preserve a way of paying attention. You notice that the younger person is waiting without hurrying you. Perhaps you learned to offer that space from someone else; perhaps you had to learn it late. There is still time to decide how to answer. What remains will not be everything you intended. It will include things you chose, things you could not choose, and a few ordinary moments that another person will carry without knowing how to name them."
       ],
       "question": "How would you like this life remembered?",
       "options": [
@@ -147,7 +153,8 @@
         "I learned to ask, and to give"
       ],
       "hook": "One story closes. A small part of it is ready to travel.",
-      "key": true
+      "key": true,
+      "quick": "You find a box of things that were once too important to throw away. Some no longer tell you anything. Others bring back a whole room: the direction of the light, somebody laughing in the next room, a worry that once felt permanent and has since lost its name."
     }
   ],
   "countries": {

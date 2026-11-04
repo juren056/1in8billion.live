@@ -20,7 +20,7 @@ const copies=Object.fromEntries(languages.map(l=>[l.prefix||'en',JSON.parse(fs.r
 for(const [lang,c] of Object.entries(copies))validateCopy(copies.en,c,lang);
 let lastmod;try{lastmod=execFileSync('git',['log','-1','--format=%cI','--','site','content/i18n','content/data','scripts/build-v2.mjs'],{encoding:'utf8'}).trim();}catch{}lastmod||='2026-11-04';
 for(const route of routes.newPages){const row=meta.get(route);if(!row)throw Error('Missing metadata '+route);const lang=languages.find(l=>l.hreflang===row.lang),c=structuredClone(copies[lang.prefix||'en']);c.dataIntro=c.dataIntro.replace('{coverage}',new Intl.NumberFormat(lang.hreflang,{maximumFractionDigits:1}).format(coverage));let body=content({type:row.page,row,c,lang});
- if(!['privacy','terms'].includes(row.page)){const ad=`<aside class="ad-space" aria-label="${esc(c.advertisement)}"><div class="content-ad" style="min-height:280px" data-content-ad data-publisher="ca-pub-2031710024449901" data-slot="9459958473"></div></aside>`;body+=ad+'<script type="module" src="/content-ads-bootstrap.js"></script>';}
+ if(!['privacy','terms'].includes(row.page)){const ad=`<aside class="ad-space" aria-label="${esc(c.advertisement)}"><div class="content-ad" role="group" style="min-height:280px" data-content-ad data-publisher="ca-pub-2031710024449901" data-slot="9459958473"></div></aside>`;body+=ad+'<script type="module" src="/content-ads-bootstrap.js"></script>';}
  write(route+'index.html',page({route,row,lang,c,body,assets,sprite}));
 }
 const en=languages.find(l=>l.hreflang==='en');write('/404.html',page({route:'/404.html',row:{title:'Page not found · This One Life | 1in8billion.live',description:'This page does not exist. Return to the game to begin a new life.',page:'error'},lang:en,c:copies.en,body:'<article class="content"><h1>Page not found</h1><p>This address does not exist.</p><a class="cta" href="/play/">Start this life</a></article>',assets,sprite,noindex:true}));
@@ -32,7 +32,8 @@ write('/_headers','/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: str
 fs.cpSync('public-assets',out+'/public-assets',{recursive:true});
 for(const file of ['manifest.json','yandex_5a1d54042883dd6c.html','LICENSE','advertising-privacy.js','content-ads-bootstrap.js','content-ads.js','content-ads-copy.js','content-ads.css','play-ads-layout.js','analytics-url.js'])cp(file);
 cp('public-assets/favicon.ico','/favicon.ico');
-write('/sw.js',"self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('1in8billion')||k.startsWith('born-somewhere')).map(k=>caches.delete(k)))).then(()=>self.registration.unregister()).then(()=>self.clients.claim())));\n");
+write('/sw.js',"self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil((async()=>{const old=()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('1in8billion')||k.startsWith('born-somewhere')).map(k=>caches.delete(k))));await old();await self.clients.claim();await old();await self.registration.unregister();})()));\n");
+const indexKey=fs.readFileSync('content/data/indexnow-key.txt','utf8').trim();if(!/^[a-f0-9]{32}$/.test(indexKey))throw Error('Invalid IndexNow key');write('/'+indexKey+'.txt',indexKey);
 write('/ads.txt','google.com, pub-2031710024449901, DIRECT, f08c47fec0942fa0\n');
 cp('content/data/featured-countries.json','/data/countries.json');write('/routes.json',JSON.stringify(routes.newPages,null,2));
 let revision='local';try{revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();}catch{}

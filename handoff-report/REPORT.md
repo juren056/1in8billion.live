@@ -4,15 +4,15 @@
 
 | Milestone | Status | Commit | Date (Asia/Shanghai) | Summary |
 |---|---|---|---|---|
-| M0 | done | this commit | 2026-11-04 | Isolated local worktree; merged supplied packages; baseline recorded |
-| M1 | done | this commit | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
-| M2 | done | this commit | 2026-11-04 | Seven-chapter game and sound |
-| M3 | done | this commit | 2026-11-04 | Codex, passport, challenge and export |
-| M4 | done | this commit | 2026-11-04 | Exact cited birth data and computed coverage |
-| M5 | done | this commit | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
-| M6 | todo | — | — | Advertising, accessibility, performance, final acceptance |
+| M0 | done | b9075d0 | 2026-11-04 | Isolated local worktree; merged supplied packages; baseline recorded |
+| M1 | done | 143c863 | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
+| M2 | done | 5c22697 | 2026-11-04 | Seven-chapter game and sound |
+| M3 | done | 1de6d82 | 2026-11-04 | Codex, passport, challenge and export |
+| M4 | done | f2b147b | 2026-11-04 | Exact cited birth data and computed coverage |
+| M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
+| M6 | done | HEAD (M6 commit) | 2026-11-04 | Final browser, migration, performance and accessibility acceptance |
 
-Next: M6 — complete relay and accessibility; run final performance, migration and browser acceptance.
+Next: Owner review — native/draft-copy approval, fix D1 and upload preview; no local implementation task remains.
 
 ## 2. Check output
 
@@ -36,38 +36,104 @@ M4: Full verify passed (123 tests, zero failures). Birth counts and country shar
 
 M5: Full verification passed (123 tests); the additional nested-dictionary regression test passes (124 total at next full run). Missing nested navigation/UI keys, empty fallback notice and truncated FAQ/steps are rejected by build validation. Local gate 1002 checks PASS. Browser QA visited all 85 pages at 390px: zero page exceptions or horizontal overflow. Nine fallback locales each keep the page language, show a localized notice and wrap the complete English game in lang=en; collection tabs use their page language. Comparison copy uses the supplied dated fact sheet; no remote claims were rechecked. Evidence: checks/M5-browser-results.json.
 
+M6: Final Wrangler startup executed the full npm verification: 127 tests, zero failures. Cited data, frozen SEO, no leaked source paths and asset budgets passed. Worst total JS 25,364 bytes gzip (includes deferred sound); CSS 5,162 bytes gzip; initial home JS 6,456 bytes gzip; conservative first load 146,394 bytes. Evidence: checks/M6-final-verification.txt. Local gate: 1002 checks PASS; offline PASS; SELFTEST PASS. Byte comparison: supplied icons/manifest/OG, sound engine and redirect JSON match exactly (checks/M6-byte-equality.txt). All 85 pages were revisited at 390px without horizontal overflow or page exceptions. Four Full and four Quick browser runs passed; passport roundtrip, corrupt-code rejection, actual unlocks, three relay variants and their deterministic seeds, keyboard hold cancellation/commit, audio state and exact old-worker migration passed. IndexNow public key/script are committed but no POST was sent. API/config diff remains limited to the authorized additive Yandex route; vars and D1 are unchanged.
+
 ## 3. Lighthouse and axe
 
-Not yet run. Supplied live baseline: home performance 23, LCP 7.8s, CLS 0.827, TBT 690ms; zh-CN performance 30. Final local measurements are indicative and require preview rechecking by owner.
+Lighthouse 13.6.0, mobile simulated throttling, Chromium 1243 against local Wrangler at 127.0.0.1:8787. Run (a) is shipped code with third parties enabled; run (b) blocks googlesyndication.com, doubleclick.net, fundingchoicesmessages.google.com, googletagmanager.com and clarity.ms. Local results are indicative; owner must repeat on preview. Reports: lighthouse/{home,play,codex,zh-cn}-{a,b}.json.
+
+| Page | Run | Perf | A11y | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| / | a | 96 | 100 | 77 | 100 | 0.77s | 229ms | 0.000 |
+| / | b | 100 | 100 | 100 | 100 | 0.77s | 54ms | 0.000 |
+| /play/ | a | 99 | 100 | 77 | 100 | 0.77s | 106ms | 0.000 |
+| /play/ | b | 99 | 100 | 100 | 100 | 2.03s | 11ms | 0.000 |
+| /codex/ | a | 99 | 100 | 77 | 100 | 0.77s | 118ms | 0.000 |
+| /codex/ | b | 100 | 100 | 100 | 100 | 0.77s | 0ms | 0.000 |
+| /zh-cn/ | a | 96 | 100 | 77 | 100 | 0.77s | 237ms | 0.000 |
+| /zh-cn/ | b | 100 | 100 | 100 | 100 | 0.79s | 54ms | 0.000 |
+
+Supplied production baseline (not remeasured against production): home performance 23 / LCP 7.8s / CLS 0.827 / TBT 690ms; zh-CN performance 30. The local server disables GA on nonproduction hosts and denies ads for unknown regions according to unchanged policy. These results do not predict real ad fill or all production third-party costs. Shipped runs record Best Practices 77 because Chromium flags third-party cookies and associated DevTools issues (Clarity). The blocked runs score 100. We preserved the required integration and did not hide this result by changing ad logic.
+
+Axe browser checks: zero violations on /, /play/, /codex/, /passport/ and /zh-cn/. Completed-passport state is included (the stamp contrast defect was fixed). Browser result file: lighthouse/axe-and-behavior.json.
 
 ## 4. Screenshots
 
-Initial home screenshots are available: home-390-en.png, home-1280-en.png, home-390-zh-cn.png and home-1280-zh-cn.png. Other screens pending. Targets are the supplied handoff/images/key-screens/ files, at 390×844 and 1280×800 in English and Simplified Chinese.
+All 32 required screen/size/language combinations are present. Each screen below has four files: {screen}-390-en.png, {screen}-1280-en.png, {screen}-390-zh-cn.png and {screen}-1280-zh-cn.png in screenshots/.
+
+| Screen | Supplied design reference | Local filename stem |
+|---|---|---|
+| Home | 01-home-mobile.png / 01-home-desktop.png | home |
+| Birth reveal | 02-birth-reveal-mobile.png / 02-birth-reveal-desktop.png | birth |
+| Chapter title | 03-chapter-title-mobile.png / 03-chapter-title-desktop.png | chapter-title |
+| Reader | 04-chapter-reader-mobile.png / 04-chapter-reader-desktop.png | chapter-reader |
+| Hook | 05-chapter-hook-mobile.png / 05-chapter-hook-desktop.png | chapter-hook |
+| Ending | 06-ending-mobile.png / 06-ending-desktop.png | ending |
+| Codex | 07-codex-mobile.png / 07-codex-desktop.png | codex |
+| Passport | 08-passport-mobile.png / 08-passport-desktop.png | passport |
+
+Additional files: share-poster-en.png (540×960), search-snippet-en.png, search-snippet-zh-cn.png and search-snippet-ja.png. The last three are **local snippet previews, not real search results**. See checks/M6-serp.py.
+
+Visual QA retained the supplied deep-space/paper/gold direction and decorative geographic stardust. Frozen SEO copy, the four-item navigation and real-data sourcing replace the prototype’s shorter hero and fictional counters. No live-user counter is fabricated. The globe is an illustration; actual birthplace sampling uses cited birth counts independently.
 
 ## 5. Open questions
 
-- Owner instructed on 2026-11-04 to proceed directly despite the dirty original tree and package not being installed. Work is isolated at E:/GitHub/1in8billion.live-rewrite-v2 on rewrite/v2 from existing origin/codex/playback-ux 7014eaf. Original tree and branch untouched, no stash/reset. Both supplied extracted folders were copied, not recreated. No remote commands used.
-- Legacy ORDERS database issue is owner-only; preserve all current D1 configuration and vars. No infrastructure workaround or credentials access.
-- Meta-copy CSV draft rows require owner/native-language approval before launch.
-- Old v1 sources remain in repository; excluded from new dist rather than deleted.
-- All 11 page/interface dictionaries now contain authored/translated content, including legal disclosures and collection controls. Nine complete stories intentionally fall back to English with a localized notice; native editorial/legal review remains required, especially Traditional Chinese (authored separately, not mechanically converted).
-- Product narrative design explicitly defers daily shared lives and regional packs beyond the 30-country MVP. No fabricated live counters.
+- Owner instructed on 2026-11-04 to proceed directly despite the dirty original tree and package not being installed. Work is isolated at E:/GitHub/1in8billion.live-rewrite-v2 on rewrite/v2 from existing origin/codex/playback-ux 7014eaf. Original tree and branch untouched; no stash/reset. Supplied extracted folders were copied, not recreated. No remote commands used.
+- The legacy ORDERS D1 resource is missing from the owner's Cloudflare account. No binding, vars, credentials or infrastructure changed. Owner must fix it before preview upload. This was not worked around with a temporary config.
+- Metadata marked draft in the supplied CSV still needs owner/native-language approval. Text was not silently changed. Other-language legal/UI translations and the separately authored Traditional Chinese text need native editorial/legal review. No claim of certified translation or local-author review is made.
+- Thirty country contexts supply fictional names, relationships, cities and kept objects within a shared seven-chapter arc. These are not thirty independently researched cultural documentaries. Regional packs and daily shared lives remain outside this MVP. Cultural sensitivity review is an owner editorial step.
+- Full reading now contains approximately 2,922 English words / 5,025 Chinese characters, plus decisions, echoes, outcomes and chapter breaks. The advertised duration is an approximate design target dependent on reading/reflection pace, not a forced timer or a measured median. Quick uses separate concise seven-card summaries and one deliberate hold.
+- Comparison facts use the dated supplied 2026-11-04 fact sheet; not rechecked remotely. Recheck competitors before publishing future updates. Birth data are the supplied UN WPP 2024 figures for 2023, 30 countries, 73.2% conditional coverage. Unverified GDP, income and lifespan figures are not displayed.
+- Old v1 source remains in the repository but is excluded from the explicit new output allowlist. No legacy progress is overwritten; v2 uses cisheng.v1. No new web fonts or audio downloads ship.
+- Real production ad fill, external rich-result tools, social cache refresh, live indexing and regional consent/CMP account settings require owner preview/production verification. Ad SDK entry, denial/GPC/private-URL/regional checks remain unchanged; no account settings were changed.
+- The supplied sound engine is byte-identical. Its public unlock name is also used by an SFX cue; the deferred integration notifies the engine’s internal gesture listener after a real initial gesture. Browser tests confirm no AudioContext before interaction, 50% music / 80% SFX defaults, separate retained mute/volume, and silent soft mode.
+- The old-worker migration fixture supplies the exact original worker with a distinct test ETag, then performs a normal reload against the new worker. Mutating a static file without restarting local Wrangler can retain a stale manifest ETag; fixture interception avoids that dev-server artifact. No production cache header workaround was added.
 
 ## 6. Owner launch steps
 
-1. Review local commits and this report, then push rewrite/v2 yourself.
-2. Open a draft PR from rewrite/v2 to codex/playback-ux.
+1. Review local commits and this report; push rewrite/v2 yourself.
+2. Open a **draft** PR from rewrite/v2 to codex/playback-ux (not main).
 3. Fix the missing legacy D1 resource, then upload the preview yourself: `npx wrangler versions upload --preview-alias rewrite-v2`.
-4. Run `node handoff/tools/check-urls.mjs --base <preview URL>`.
-5. Re-run Lighthouse against preview; approve the actual mobile game and export/import.
-6. After approval merge and switch the same Worker version; keep DNS. Submit sitemaps to GSC/Yandex/Bing, run scripts/indexnow.mjs, refresh Facebook/LinkedIn previews, verify origin 301s and monitor GSC for four weeks. Rollback is v1.38.0. None of these remote actions are performed by Codex.
+4. Run `node handoff/tools/check-urls.mjs --base <preview URL>`; repeat passport transfer, sound, old-worker migration and region-sensitive ad policy on the actual preview.
+5. Repeat Lighthouse (a)/(b), validate structured data with Rich Results Test / validator.schema.org, review the 32 screenshots and approve native copy/draft metadata. **Do not merge before the preview is approved.**
+6. After approval, merge and switch the same Worker version; keep DNS. Recheck HTTPS/apex one-hop origin redirects with the full origin gate. Resubmit sitemaps to Google Search Console and Yandex, request indexing of home/play pages, and import GSC into Bing Webmaster Tools.
+7. Run `node scripts/indexnow.mjs --submit` after launch (without --submit it is a dry run). The committed public key file is generated into the root automatically. Codex has not executed this script or sent an IndexNow request.
+8. Refresh Facebook Sharing Debugger and LinkedIn Post Inspector for the eleven home URLs; check X card preview. Monitor GSC Pages weekly for four weeks for soft 404, crawled-not-indexed and redirect errors. Rollback is owner reactivation of v1.38.0.
+
+None of these GitHub/Cloudflare/account/production actions were performed by Codex.
 
 ## 7. PR text, ready to paste
 
-Title: rewrite/v2: 此生 / This One Life — novel life game and frozen 85-page SEO layout
+Title: rewrite/v2: 此生 / This One Life — seven-chapter fiction and frozen 85-page SEO layout
 
-Draft only. Implementation in progress. Milestone checklist, complete local acceptance results, performance tables and screenshot inventory will be completed before requesting review. Do not merge before the preview is approved.
+Rebuilds the browser life game as a stardust/paper narrative experience: weighted birth among 30 cited countries, wishes, Full/Quick chapters, actual-choice echoes, deliberate key decisions, remembered threads, relay starts, codex, local passport transfer and share posters. No account or payment UI. The supplied icon set, sound engine, GA4/Clarity/ad privacy integration and API behavior are preserved.
+
+- M0–M5: local isolation; 85-page allowlist build and 843 one-hop redirects; game; passport/codex; cited data; eleven page/interface languages and explicit complete-English-story fallback.
+- M6: final browser, accessibility, performance, budgets and old-worker acceptance. Evidence is in handoff-report/; frozen handoff tools were not weakened.
+- Gate: 1002 local checks PASS; offline PASS; SELFTEST PASS (all 12 known injected defects detected). Full npm verification: 127 tests, zero failures.
+- Lighthouse tables: §3 above, JSON reports in lighthouse/. Screenshots: 32 combinations plus three local search-snippet previews in screenshots/.
+- Open questions: native/draft-copy review, real preview ad/CMP/third-party verification, missing legacy D1 resource and final external structured-data validation. Local scores are indicative.
+- Owner launch steps: §6 above. All work is committed only locally on rewrite/v2; nothing was pushed, deployed or opened as a PR.
+
+**Do not merge before the preview is approved.**
 
 ## Acceptance checklist (§13)
 
-All 18 requirements remain pending final local acceptance. They cover verify; full URL gate; Lighthouse a/b; 32 reference screenshots; passport integrity; story-language fallback; cited data; unchanged APIs/config; asset budgets; console/axe; parameters/classroom; old SW update; V1 icon bytes; sprite accessibility; sound gestures/mutes; localized brand; V1 OG bytes; server-rendered SEO content/structured data/snippets. No unchecked requirement is claimed complete.
+- [x] 1. Full local npm verification: 127 passing tests (checks/M6-final-verification.txt).
+- [x] 2. Frozen inventory/redirect gate: 1002 local checks, offline PASS and SELFTEST PASS.
+- [x] 3. All eight Lighthouse reports meet the specified (a)/(b) targets; table above. Production/preview remains owner verification.
+- [x] 4. All 32 screen/size/language screenshots exist and were visually inspected during iteration.
+- [x] 5. Passport export → reset → import restores identical data; corrupt code has no side effects.
+- [x] 6. Nine localized notices and complete English-story containers preserve root page language.
+- [x] 7. Cited CSV values, years and weights validated; no uncited prototype statistics displayed.
+- [x] 8. API behavior unchanged, only authorized Yandex route added; vars/D1 block unchanged.
+- [x] 9. JS/CSS/HTML/first-load budgets enforced and passed.
+- [x] 10. All 85 pages have no page exceptions/overflow; axe reports zero violations on five main pages, including a completed passport.
+- [x] 11. Classroom notice, all featured country parameters and deterministic challenge/relay seeds work; query-free canonicals pass gate.
+- [x] 12. Exact old v1 worker fixture → one ordinary reload clears only legacy caches and unregisters the old controller.
+- [x] 13. V1 icon/manifest byte equality and all original public paths pass.
+- [x] 14. V1 inline sprite, localized icon labels, no UI emoji; keyboard radios/tabs/holds work.
+- [x] 15. Sound engine byte equality, first-gesture-only context, 50/80 defaults, retained independent mute/volume, silent soft/reduced mode; no audio downloads.
+- [x] 16. Brand localization passes the frozen gate and HTML checks.
+- [x] 17. Shared V1 OG bytes and head metadata pass the gate.
+- [x] 18. Local SSR intent/content/meta/FAQ/JSON-LD consistency passes gate and SEO checks; three local snippet previews saved. Owner must run the external rich-results tools on preview (no external tool success is claimed).

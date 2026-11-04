@@ -1,0 +1,7 @@
+Built 85 frozen v2 pages; 843 explicit 301s; allowlisted assets only.
+Data passed: 30 unique cited birth countries, exact supplied WPP values, 73.2% world-birth coverage.
+Asset budgets passed for 85 pages: worst JS 25364B gzip (includes deferred sound), CSS 5162B gzip; home initial JS 6456B gzip; conservative first load 146394B.
+ℹ tests 127
+ℹ pass 127
+ℹ fail 0
+ℹ duration_ms 34299.8429

@@ -1,0 +1,1 @@
+PASS: supplied V1 icon files, manifest, OG image, sound engine and redirect JSON are byte-identical.

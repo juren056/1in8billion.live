@@ -1,0 +1,39 @@
+{
+  "audio": {
+    "noContextBeforeGesture": true,
+    "defaults50and80": true,
+    "separateMuteRetained": true,
+    "volumeRetained": true,
+    "softRetainedInSingleProgressKey": true
+  },
+  "relay": {
+    "threeTypes": true,
+    "completedLifeRetained": true,
+    "challengeKeepsSourceObject": true
+  },
+  "axe": [
+    {
+      "route": "/",
+      "violations": []
+    },
+    {
+      "route": "/play/",
+      "violations": []
+    },
+    {
+      "route": "/codex/",
+      "violations": []
+    },
+    {
+      "route": "/passport/",
+      "violations": []
+    },
+    {
+      "route": "/zh-cn/",
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "workerUpdate": "one normal reload",
+  "oldCacheCleared": true
+}
