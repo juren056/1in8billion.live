@@ -1,0 +1,179 @@
+{
+  "stayHome": {
+    "chapter": 3,
+    "state": {
+      "city": "home",
+      "education": "vocational",
+      "work": "family",
+      "memory": "voice",
+      "household": "precarious",
+      "relationships": {
+        "mother": 2,
+        "friend": 2,
+        "child": 0
+      },
+      "flags": [
+        "schoolAccess"
+      ],
+      "goals": {
+        "care": 2,
+        "explore": 0,
+        "learn": 1
+      },
+      "energy": 3,
+      "events": [],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 0
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 0
+        },
+        {
+          "chapter": 2,
+          "age": 14,
+          "cause": "choice",
+          "id": "choice:2",
+          "choice": 0
+        }
+      ]
+    },
+    "passages": [
+      "小印刷作坊缺人接下一笔难做的订单。 你记得童年那次上学选择之后，仍然空着等你的座位。",
+      "第一次让你骄傲的工作，并不是最容易被人看见的那一件。你耐心解释了一件事，完成了一个难点，在错误变成别人的麻烦之前承认了它。那一点满足被你带回家，却差点在和一张别人精挑细选的照片比较时，消失掉。 租来的房间里有一个开关，你一直不知道它控制什么。隔几天还会试一次，仿佛长大之后总该明白。第一顿自己做的饭谈不上成功，也不算失败。椅子压在箱子下面，你站着吃完了。后来有人问过得怎么样，你说“挺好”。这是真的，也省略了几乎所有事情。想起{friend}发来的那张凌乱房间的照片，你决定在收拾桌面之前，也拍一张。",
+      "母亲来电的时候，你正忙着。你没有接，想着等有个更像样的好消息再回。晚些时候，房间里的安静变得不同。你逐渐明白，爱你的人并不总需要证据，证明当初那次离开值得。有时他们只是想听听你的声音。",
+      "今天还有一小段没有被安排的时间。你可以做一件只属于自己的事，它未必会让日程表看起来更有效率。你想起少年时说过的未来，不知道有没有在不知不觉间，把它换成了“看起来过得不错”。今晚，至少还来得及诚实地选一件小事。 一条消息在你准备继续工作时亮起。并不紧急，也没有人宣布发生了危机。所以这个选择反而很难解释：一个自由的晚上，在还没有失去的时候，很少显得重要。你可以打电话回家，可以没有目的地走一走，也可以再完成一点明天仍然做得完的任务。房间不会替任何选项鼓掌。{object}就在某只箱子底下，当初带来它的理由，你还没空说清楚。独立的一部分是能安排自己的日子，另一部分是终于发现，你早就在安排了。"
+    ]
+  },
+  "thread": {
+    "label": "联系曾经远行的朋友",
+    "before": {
+      "city": "home",
+      "education": "primary",
+      "work": "none",
+      "memory": "voice",
+      "household": "precarious",
+      "relationships": {
+        "mother": 1,
+        "friend": 2,
+        "child": 0
+      },
+      "flags": [
+        "schoolAccess"
+      ],
+      "goals": {
+        "care": 1,
+        "explore": 0,
+        "learn": 1
+      },
+      "energy": 3,
+      "events": [],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 0
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 0
+        }
+      ]
+    },
+    "after": {
+      "city": "home",
+      "education": "secondary",
+      "work": "none",
+      "memory": "voice",
+      "household": "precarious",
+      "relationships": {
+        "mother": 1,
+        "friend": 3,
+        "child": 0
+      },
+      "flags": [
+        "schoolAccess",
+        "advocate",
+        "distantContact"
+      ],
+      "goals": {
+        "care": 1,
+        "explore": 0,
+        "learn": 3
+      },
+      "energy": 3,
+      "events": [],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 0
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 0
+        },
+        {
+          "chapter": 2,
+          "age": 14,
+          "cause": "choice",
+          "id": "choice:2",
+          "choice": 2,
+          "thread": "wander"
+        }
+      ]
+    },
+    "shownResult": "你提出继续中学学习，申请向前走了一步。有没有人站在你身旁说情，要看以前的上学和记忆选择。"
+  },
+  "exhaustion": {
+    "chapters": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "infant": {
+    "chapter": 0,
+    "scene": 1,
+    "stage": "choice"
+  },
+  "memoryInJapan": "河从来没问过谁要不要涨。可人可以问。"
+}

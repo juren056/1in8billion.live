@@ -1,6 +1,6 @@
 # Rewrite v2 local handoff report
 
-> 2026-11-04 follow-up: audit A01–A12 are implemented and locally verified. A13 (real reader timing, physical Android and native/cultural review) remains pending; no claim of complete human/product sign-off. See [requirements-audit.md](requirements-audit.md) and [manual-acceptance.md](manual-acceptance.md). No remote actions performed.
+> 2026-11-04 independent acceptance of 4bd2a29: **product acceptance NOT passed**. Seven findings R01–R07 include thread side effects, branch-prose contradictions, infant work choices, repeated fatigue, touch targets and editorial issues. See [acceptance-review/REVIEW.md](acceptance-review/REVIEW.md). The prior A01–A12 implementation claim was too broad; technical passes remain scoped evidence. A13 physical-device/reader/native review is still pending. No remote actions performed.
 
 ## 1. Progress
 
@@ -14,11 +14,11 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (follow-up commit) | 2026-11-04 | Final browser, migration, performance and accessibility acceptance |
 
-Next: M6 / A13 — obtain real-reader timing, physical Android records and native/cultural review using manual-acceptance.md; local implementation and automated acceptance complete. No deployment is authorized.
+Next: M2 — fix acceptance R01–R03 (independent thread effects, branch-consistent prose, age-appropriate time allocation), then R04–R07 and A13. This turn is review only; no deployment authorized.
 
 ## 2. Check output
 
-### Latest follow-up acceptance (supersedes historical counts below)
+### Follow-up technical acceptance at 4bd2a29 (superseded product conclusion; see independent review)
 
 Full local startup verification: **141 tests passed, zero failures**. Frozen 85 pages / 843 redirects, source data and allowlist checks pass. URL gate: 1002 checks PASS, offline PASS, SELFTEST PASS (12 defects caught). Last build budgets: total JS 35,600B gzip including deferred sound; CSS 5,683B gzip; initial home JS 9,611B gzip; conservative first load 191,620B. See checks/M6-followup-verification.txt.
 
@@ -124,7 +124,7 @@ Title: rewrite/v2: 此生 / This One Life — seven-chapter fiction and frozen 8
 Rebuilds the browser life game as a stardust/paper narrative experience: weighted birth among 30 cited countries, wishes, Full/Quick chapters, actual-choice echoes, deliberate key decisions, remembered threads, relay starts, codex, local passport transfer and share posters. No account or payment UI. The supplied icon set, sound engine, GA4/Clarity/ad privacy integration and API behavior are preserved.
 
 - M0–M5: local isolation; 85-page allowlist build and 843 one-hop redirects; game; passport/codex; cited data; eleven page/interface languages and explicit complete-English-story fallback.
-- Requirements follow-up: A01–A12 implemented and locally verified; M2/M6 remain pending A13 human timing/device/editorial acceptance. See requirements-audit.md and manual-acceptance.md.
+- Independent acceptance: R01–R07 remain open (acceptance-review/REVIEW.md); M2/M6 are not signed off. A13 reader/device/native acceptance remains pending. Do not describe this candidate as fully accepted.
 - Gate: 1002 local checks PASS; offline PASS; SELFTEST PASS (all 12 known injected defects detected). Full npm verification: 141 tests, zero failures.
 - Lighthouse tables: §3 above, JSON reports in lighthouse/. Screenshots: 32 combinations plus three local search-snippet previews in screenshots/.
 - Open questions: native/draft-copy review, real preview ad/CMP/third-party verification, missing legacy D1 resource and final external structured-data validation. Local scores are indicative.
@@ -155,3 +155,8 @@ These are technical acceptance items only. They do not cover the full referenced
 - [x] 17. Shared V1 OG bytes and head metadata pass the gate.
 - [x] 18. Local metadata/FAQ/JSON-LD, snippet previews and complete frozen footer inventory pass. External rich-results verification remains an owner preview step.
 - [ ] A13. Actual reader timing, physical Android and native/cultural review remain pending.
+
+
+## Independent acceptance follow-up
+
+User requested review first. The review-only commit adds acceptance-review/REVIEW.md, two reproducible scripts, raw narrative/browser evidence and 15 fresh screenshots. No application code, frozen brief, gates or remote resources changed. Review finds product acceptance failures R01–R07; previous broad completion language is corrected. Source revision under review: 4bd2a29.
