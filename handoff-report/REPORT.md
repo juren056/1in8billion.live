@@ -1,6 +1,6 @@
 # Rewrite v2 local handoff report
 
-> 2026-11-04 acceptance repair: R01–R07 are repaired and locally reverified; see [acceptance-repair/FIXES.md](acceptance-repair/FIXES.md). New starts use deterministic seed version 5; existing 2/3/4 lives retain their original rules. A13 real-reader timing, physical Android and native/cultural review remain pending. Technical acceptance is not full human sign-off. No remote actions performed.
+> 2026-11-04 production release: owner explicitly authorized deployment and ORDERS binding inheritance. Version 2.0.0, source 4e96399 (application 33f0302), Cloudflare f1772f43-3c73-4319-a72a-324e31fb4056 is active at 100%. Production Chrome smoke passed for the inspected scope. No database was created/replaced; original missing D1 data is not restored. A13 human acceptance remains pending.
 
 ## 1. Progress
 
@@ -14,7 +14,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (follow-up commit) | 2026-11-04 | Final browser, migration, performance and accessibility acceptance |
 
-Next: release blocked by missing ORDERS database (Cloudflare 10181); await owner decision on binding-inheritance exception versus original-database recovery. A13 remains pending.
+Next: A13 real-reader/device/native review and separate recovery of the original ORDERS database. Production release complete; Git push/PR remain owner steps.
 
 ## 2. Check output
 
@@ -115,7 +115,7 @@ Visual QA retained the supplied deep-space/paper/gold direction and decorative g
 7. Run `node scripts/indexnow.mjs --submit` after launch (without --submit it is a dry run). The committed public key file is generated into the root automatically. Codex has not executed this script or sent an IndexNow request.
 8. Refresh Facebook Sharing Debugger and LinkedIn Post Inspector for the eleven home URLs; check X card preview. Monitor GSC Pages weekly for four weeks for soft 404, crawled-not-indexed and redirect errors. Rollback is owner reactivation of v1.38.0.
 
-None of these GitHub/Cloudflare/account/production actions were performed by Codex.
+Historical local-only phase: none of these actions had been performed. The owner later authorized the production release and binding inheritance explicitly; that release is recorded below. Git push, PR, DNS and search/account settings were not changed.
 
 ## 7. PR text, ready to paste
 
@@ -178,3 +178,20 @@ Executed original configuration: `npx wrangler deploy --keep-vars --strict --tag
 Before/after deployment listings confirm active deployment f7a559d5-110b-400e-ba13-9d3d517a8a29 is unchanged: version 9ad624c8-e12d-43fe-828d-c3fe5e455861 at 100%. Sanitized metadata: checks/deploy-before.json and checks/deploy-after.json. Command log: checks/production-deploy.log (local ignored log). No bindings, DNS, vars, secrets or database resources changed. Direct public HTTP checks returned 403 in this tool environment; no claim of new production UI acceptance is made.
 
 Pending explicit owner exception: preserve the existing ORDERS binding through Cloudflare inheritance for this upload, leaving wrangler.jsonc unchanged and without creating/rebinding a database. The existing handoff §4 prohibits a temporary/ignored configuration workaround, so this exception was requested rather than assumed. Inheritance is not data restoration. Alternative is owner restoration of the original database before a normal deployment. Do not retry with a workaround until the owner answers.
+
+
+## Successful production release after explicit binding-inheritance approval
+
+Owner response: “授权沿用现网绑定，继续发布”. This specifically overrides the original §4 temporary-config prohibition for this release. A temporary root config copied wrangler.jsonc, omitted its D1 declaration and supplied unsafe.bindings [{name: ORDERS, type: inherit}]. Original wrangler.jsonc was unchanged. The temporary file was removed after release. No database creation, data migration, rebinding, secret read/change, DNS change or Git push occurred.
+
+- Published source: 4e96399c3e6fa3d7ec2ef0f38e52c6c35f89f307; application implementation 33f0302a4c218386b50f82a49ee121f22433d8c6. The extra commit records the first failed deployment; it does not change application code.
+- Build: full verify 148 pass / 0 fail before upload. release.json reports 2.0.0 and exact source 4e96399.
+- Uploaded Cloudflare version: f1772f43-3c73-4319-a72a-324e31fb4056, then inspected before rollout. Evidence checks/release-binding-comparison.json confirms same ORDERS D1 ID 4a38f0a0-81ca-4c68-8c9e-fec415638941, same five configured public vars and same three secret binding names. Secret values were not read.
+- Activation: `wrangler versions deploy f1772f43-3c73-4319-a72a-324e31fb4056@100` with owner-approved temporary config, explicit message and yes. Active deployment da55359a-f51d-41c8-86e4-17c4628435a8, created 2026-11-04 15:15:32 UTC / 23:15:32 Asia/Shanghai, 100%. Evidence checks/deploy-production.json.
+- Rollback target remains the actual previous version 9ad624c8-e12d-43fe-828d-c3fe5e455861, same bindings. No rollback was required or executed.
+
+Production browser acceptance on the owner's real Chrome (not HTTP tool estimates): release.json changed from 1.38.0 to 2.0.0; Chinese home renders the new stardust design; click through start, birth reveal, wish, first chapter, full-page reading and first decision succeeds. The next infant choice shows exploring/play, family and rest, and local-save status is visible. /how-it-works/ resolves to /about/. robots.txt permits crawling and points to the sitemap; sitemap index and the missing-page body render. /api/keepsake/health returns preview=true, checkout=false, free=true, amount=0, currency=usd, mode=free, matching the retained behavior. Evidence checks/production-smoke.json and checks/production-public-browser.json; screenshots/production-home-zh-cn.jpg and production-play-zh-cn.jpg.
+
+Scope/limits: direct terminal HTTP returned 403, while the actual owner Chrome succeeds; full production gate/load test was not run. Browser navigation establishes the legacy redirect destination and missing-page body, not independent raw 301/404 status measurement. Preview workers.dev was blocked by the browser client; no claim of preview UI acceptance. Browser extension errors were visible, so no claim of an entirely clean owner-browser console. No ads were clicked, no real payment was performed, no ad-fill guarantee or database restoration is asserted. This deployment retains the existing missing-database condition; A13 reader timing, physical Android and native/cultural review are still open.
+
+The prior local-only and failed-attempt sections are historical records. Production is now released; they must not be read as the current deployment state. Git remains local on rewrite/v2 for owner review/push.

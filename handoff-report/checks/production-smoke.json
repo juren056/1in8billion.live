@@ -1,0 +1,51 @@
+{
+  "release": {
+    "version": "2.0.0",
+    "revision": "4e96399c3e6fa3d7ec2ef0f38e52c6c35f89f307",
+    "applicationCommit": "33f0302a4c218386b50f82a49ee121f22433d8c6"
+  },
+  "active": {
+    "id": "da55359a-f51d-41c8-86e4-17c4628435a8",
+    "versions": [
+      {
+        "version_id": "f1772f43-3c73-4319-a72a-324e31fb4056",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-11-04T15:15:32.519604Z"
+  },
+  "browser": "owner Chrome, real production origin",
+  "checks": {
+    "homeZh": true,
+    "birthReveal": true,
+    "wish": true,
+    "firstChapterReader": true,
+    "firstDecision": true,
+    "infantActivities": [
+      "explore/play",
+      "family",
+      "rest"
+    ],
+    "localSaveStatusVisible": true,
+    "legacyHowItWorksResolvedToAbout": true,
+    "health": {
+      "preview": true,
+      "checkout": false,
+      "free": true,
+      "amount": 0,
+      "currency": "usd",
+      "mode": "free"
+    },
+    "robotsReadable": true,
+    "sitemapIndexReadable": true,
+    "missingPageBody": true
+  },
+  "limits": [
+    "Direct CLI HTTP was 403; no production 1002-request gate or load testing run.",
+    "Preview workers.dev URL blocked by browser client; no claim preview smoke passed.",
+    "Unknown-page browser body verified; raw production HTTP 404 status not independently measured.",
+    "Chrome extension errors were observed; no claim of an entirely error-free browser console.",
+    "No real ad fill, payments or restored D1 data verified.",
+    "Physical Android, reading timing and native/cultural review remain pending."
+  ]
+}
