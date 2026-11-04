@@ -17,3 +17,5 @@
 .birth-preparing [data-birth-place]{opacity:0;transition:opacity 480ms}.birth-preparing [data-birth-place].revealed{opacity:1}
 
 .birth-complete .birth-door{opacity:.45}.birth-complete .birth-camera canvas{opacity:.3}
+
+.choice-context{margin:8px 0 12px;border-block:1px solid #6e604d44}.choice-context summary{min-height:48px;align-content:center;cursor:pointer}.choice-context .echo{margin-block:12px}#game[data-stage="choice"] .causal-river svg{display:none}#game[data-stage="choice"] .causal-river{margin-bottom:8px}#game[data-stage="choice"] .life-facts{margin-bottom:8px}#game[data-stage="choice"] .story-progress{margin-bottom:16px}@media(max-width:600px){#game[data-stage="choice"]{padding-top:16px}.choice-card h2{font-size:28px}.choice-card .hold-note{margin-block:8px}.choice-card .swipe-zone{padding:8px 12px;min-height:48px}.choice-card .choice-options{gap:10px}.choice-card .choice{min-height:64px}}

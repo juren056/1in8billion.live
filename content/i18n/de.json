@@ -274,5 +274,22 @@
     "learn": "Eine Lehrkraft um Hilfe bitten",
     "balance": "Fürsorge gemeinsam organisieren",
     "a-voice-for-you": "Einen älteren Menschen um Fürsprache bitten"
+  },
+  "activityDays": {
+    "early": [
+      "Mehr entdecken und spielen",
+      "Mehr Zeit mit der Familie",
+      "Mehr Zeit zum Ausruhen"
+    ],
+    "study": [
+      "Mehr Zeit für Lernen und Üben",
+      "Mehr Zeit mit der Familie",
+      "Mehr Zeit zum Ausruhen"
+    ],
+    "retired": [
+      "An einem eigenen Projekt arbeiten",
+      "Mehr Zeit mit der Familie",
+      "Mehr Zeit zum Ausruhen"
+    ]
   }
 }

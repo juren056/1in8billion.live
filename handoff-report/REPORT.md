@@ -1,6 +1,6 @@
 # Rewrite v2 local handoff report
 
-> 2026-11-04 independent acceptance of 4bd2a29: **product acceptance NOT passed**. Seven findings R01–R07 include thread side effects, branch-prose contradictions, infant work choices, repeated fatigue, touch targets and editorial issues. See [acceptance-review/REVIEW.md](acceptance-review/REVIEW.md). The prior A01–A12 implementation claim was too broad; technical passes remain scoped evidence. A13 physical-device/reader/native review is still pending. No remote actions performed.
+> 2026-11-04 acceptance repair: R01–R07 are repaired and locally reverified; see [acceptance-repair/FIXES.md](acceptance-repair/FIXES.md). New starts use deterministic seed version 5; existing 2/3/4 lives retain their original rules. A13 real-reader timing, physical Android and native/cultural review remain pending. Technical acceptance is not full human sign-off. No remote actions performed.
 
 ## 1. Progress
 
@@ -8,17 +8,17 @@
 |---|---|---|---|---|
 | M0 | done | b9075d0 | 2026-11-04 | Isolated local worktree; merged supplied packages; baseline recorded |
 | M1 | done | 143c863 | 2026-11-04 | 85-page build, fixed SEO inventory and asset foundation |
-| M2 | in progress | HEAD (follow-up commit) | 2026-11-04 | Stateful country storylets complete; A13 reader/editorial acceptance pending |
+| M2 | in progress | HEAD (acceptance repairs) | 2026-11-04 | R01–R07 repaired; A13 reader/editorial acceptance pending |
 | M3 | done | 22cc91d + HEAD | 2026-11-04 | Codex, passport, challenge and export |
 | M4 | done | f2b147b | 2026-11-04 | Exact cited birth data and computed coverage |
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (follow-up commit) | 2026-11-04 | Final browser, migration, performance and accessibility acceptance |
 
-Next: M2 — fix acceptance R01–R03 (independent thread effects, branch-consistent prose, age-appropriate time allocation), then R04–R07 and A13. This turn is review only; no deployment authorized.
+Next: M6 / A13 — obtain real-reader timing, physical Android records and native/cultural review; local R01–R07 repairs and automated acceptance complete. No deployment authorized.
 
 ## 2. Check output
 
-### Follow-up technical acceptance at 4bd2a29 (superseded product conclusion; see independent review)
+### Follow-up technical acceptance at 4bd2a29 (historical; current repair acceptance below)
 
 Full local startup verification: **141 tests passed, zero failures**. Frozen 85 pages / 843 redirects, source data and allowlist checks pass. URL gate: 1002 checks PASS, offline PASS, SELFTEST PASS (12 defects caught). Last build budgets: total JS 35,600B gzip including deferred sound; CSS 5,683B gzip; initial home JS 9,611B gzip; conservative first load 191,620B. See checks/M6-followup-verification.txt.
 
@@ -59,14 +59,14 @@ Lighthouse 13.6.0, mobile simulated throttling, Chromium 1243 against local Wran
 
 | Page | Run | Perf | A11y | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| / | a | 89 | 100 | 77 | 100 | 0.77s | 437ms | 0.000 |
-| / | b | 100 | 100 | 100 | 100 | 0.77s | 80ms | 0.000 |
-| /play/ | a | 99 | 100 | 77 | 100 | 1.54s | 122ms | 0.000 |
-| /play/ | b | 99 | 100 | 100 | 100 | 2.03s | 0ms | 0.000 |
-| /codex/ | a | 98 | 100 | 77 | 100 | 0.77s | 174ms | 0.000 |
-| /codex/ | b | 100 | 100 | 100 | 100 | 0.78s | 0ms | 0.000 |
-| /zh-cn/ | a | 87 | 100 | 77 | 100 | 0.83s | 528ms | 0.000 |
-| /zh-cn/ | b | 99 | 100 | 100 | 100 | 0.78s | 136ms | 0.000 |
+| / | a | 83 | 100 | 77 | 100 | 0.77s | 685ms | 0.000 |
+| / | b | 100 | 100 | 100 | 100 | 0.77s | 6ms | 0.000 |
+| /play/ | a | 99 | 100 | 77 | 100 | 0.77s | 144ms | 0.000 |
+| /play/ | b | 100 | 100 | 100 | 100 | 0.78s | 0ms | 0.000 |
+| /codex/ | a | 97 | 100 | 77 | 100 | 0.77s | 208ms | 0.000 |
+| /codex/ | b | 100 | 100 | 100 | 100 | 0.79s | 0ms | 0.000 |
+| /zh-cn/ | a | 92 | 100 | 77 | 100 | 0.80s | 342ms | 0.000 |
+| /zh-cn/ | b | 100 | 100 | 100 | 100 | 0.78s | 58ms | 0.000 |
 
 Supplied production baseline (not remeasured against production): home performance 23 / LCP 7.8s / CLS 0.827 / TBT 690ms; zh-CN performance 30. The local server disables GA on nonproduction hosts and denies ads for unknown regions according to unchanged policy. These results do not predict real ad fill or all production third-party costs. Shipped runs record Best Practices 77 because Chromium flags third-party cookies and associated DevTools issues (Clarity). The blocked runs score 100. We preserved the required integration and did not hide this result by changing ad logic.
 
@@ -97,7 +97,7 @@ Visual QA retained the supplied deep-space/paper/gold direction and decorative g
 - The legacy ORDERS D1 resource is missing from the owner's Cloudflare account. No binding, vars, credentials or infrastructure changed. Owner must fix it before preview upload. This was not worked around with a temporary config.
 - Metadata marked draft in the supplied CSV still needs owner/native-language approval. Text was not silently changed. Other-language legal/UI translations and the separately authored Traditional Chinese text need native editorial/legal review. No claim of certified translation or local-author review is made.
 - Thirty country packs now provide original fictional family episodes plus state-dependent callbacks, within a shared seven-chapter reading structure. These are not independently researched cultural documentaries. Regional packs and daily shared lives remain outside this MVP. Cultural sensitivity review remains pending A13.
-- A13 remains pending. Modeled prose volume across 30 countries/three paths: Full 3,366–3,438 English words / 5,654–5,826 Chinese characters; Quick 355–399 words / 614–694 characters. Counts exclude repeated controls, pauses and some conditional fate prose (checks/reading-volume.json). They do not prove a measured 30/3-minute median. Physical Android, actual reading sessions and native/cultural review must be recorded in manual-acceptance.md; no forced timer added.
+- A13 remains pending. checks/reading-volume.json is a historical version-4 text-volume estimate, not a version-5 reading-time measurement. Revised prose and choice pauses do not prove a 30/3-minute median. Physical Android, actual reading sessions and native/cultural review must be recorded in manual-acceptance.md; no forced timer added.
 - Comparison facts use the dated supplied 2026-11-04 fact sheet; not rechecked remotely. Recheck competitors before publishing future updates. Birth data are the supplied UN WPP 2024 figures for 2023, 30 countries, 73.2% conditional coverage. Unverified GDP, income and lifespan figures are not displayed.
 - Old v1 source remains in the repository but is excluded from the explicit new output allowlist. No legacy progress is overwritten; v2 uses cisheng.v1. No new web fonts or audio downloads ship.
 - Real production ad fill, external rich-result tools, social cache refresh, live indexing and regional consent/CMP account settings require owner preview/production verification. Ad SDK entry, denial/GPC/private-URL/regional checks remain unchanged; no account settings were changed.
@@ -124,8 +124,8 @@ Title: rewrite/v2: 此生 / This One Life — seven-chapter fiction and frozen 8
 Rebuilds the browser life game as a stardust/paper narrative experience: weighted birth among 30 cited countries, wishes, Full/Quick chapters, actual-choice echoes, deliberate key decisions, remembered threads, relay starts, codex, local passport transfer and share posters. No account or payment UI. The supplied icon set, sound engine, GA4/Clarity/ad privacy integration and API behavior are preserved.
 
 - M0–M5: local isolation; 85-page allowlist build and 843 one-hop redirects; game; passport/codex; cited data; eleven page/interface languages and explicit complete-English-story fallback.
-- Independent acceptance: R01–R07 remain open (acceptance-review/REVIEW.md); M2/M6 are not signed off. A13 reader/device/native acceptance remains pending. Do not describe this candidate as fully accepted.
-- Gate: 1002 local checks PASS; offline PASS; SELFTEST PASS (all 12 known injected defects detected). Full npm verification: 141 tests, zero failures.
+- Independent acceptance repairs: R01–R07 locally reverified (acceptance-repair/FIXES.md); A13 reader/device/native acceptance remains pending. Do not describe this candidate as having full human sign-off.
+- Gate: 1002 local checks PASS; offline PASS; SELFTEST PASS (all 12 known injected defects detected). Full npm verification: 148 tests, zero failures.
 - Lighthouse tables: §3 above, JSON reports in lighthouse/. Screenshots: 32 combinations plus three local search-snippet previews in screenshots/.
 - Open questions: native/draft-copy review, real preview ad/CMP/third-party verification, missing legacy D1 resource and final external structured-data validation. Local scores are indicative.
 - Owner launch steps: §6 above. All work is committed only locally on rewrite/v2; nothing was pushed, deployed or opened as a PR.
@@ -136,7 +136,7 @@ Rebuilds the browser life game as a stardust/paper narrative experience: weighte
 
 These are technical acceptance items only. They do not cover the full referenced narrative/design brief; open product gaps are tracked separately in requirements-audit.md.
 
-- [x] 1. Full local npm verification: 141 passing tests (checks/M6-followup-verification.txt).
+- [x] 1. Full local npm verification: 148 passing tests (checks/M6-repair-verification.txt).
 - [x] 2. Frozen inventory/redirect gate: 1002 local checks, offline PASS and SELFTEST PASS.
 - [x] 3. All eight Lighthouse reports meet the specified (a)/(b) targets; table above. Production/preview remains owner verification.
 - [x] 4. All 32 screenshots refreshed; birth/ending/river/gesture implementation verified locally. Human visual/device acceptance remains A13.
@@ -160,3 +160,10 @@ These are technical acceptance items only. They do not cover the full referenced
 ## Independent acceptance follow-up
 
 User requested review first. The review-only commit adds acceptance-review/REVIEW.md, two reproducible scripts, raw narrative/browser evidence and 15 fresh screenshots. No application code, frozen brief, gates or remote resources changed. Review finds product acceptance failures R01–R07; previous broad completion language is corrected. Source revision under review: 4bd2a29.
+
+
+## Acceptance repairs after independent review
+
+R01–R07 repaired and locally reverified; source/editorial scope, new seed 5 compatibility and before/after evidence are in acceptance-repair/FIXES.md. New regression suite: 7 semantic tests; full final verification 148 pass / 0 fail. Browser scope: five viewport sizes, four Full/four Quick, actual carried-thread result, all 85 pages and native fallback controls, nine active-stage axe checks. A13 remains open.
+
+Latest budgets: total JS 36,710B gzip including deferred sound; CSS 5,914B gzip; initial home JS 10,080B gzip; conservative first load 199,793B. All below frozen limits.

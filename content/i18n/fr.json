@@ -274,5 +274,22 @@
     "learn": "Demander le soutien d’un professeur",
     "balance": "Organiser des soins partagés",
     "a-voice-for-you": "Demander à un aîné de parler à vos côtés"
+  },
+  "activityDays": {
+    "early": [
+      "Explorer et jouer davantage",
+      "Passer plus de temps en famille",
+      "Garder du temps pour se reposer"
+    ],
+    "study": [
+      "Consacrer du temps aux études",
+      "Passer plus de temps en famille",
+      "Garder du temps pour se reposer"
+    ],
+    "retired": [
+      "Avancer un projet personnel",
+      "Passer plus de temps en famille",
+      "Garder du temps pour se reposer"
+    ]
   }
 }

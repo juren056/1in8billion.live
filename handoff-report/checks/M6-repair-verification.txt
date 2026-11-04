@@ -1,0 +1,254 @@
+Final local startup verification after acceptance repairs
+
+ ⛅️ wrangler 4.157.0
+────────────────────
+[custom build] Running: npm run verify
+[custom build] 
+[custom build] > verify
+[custom build] > npm run build && npm run validate-data && npm run check:seo && npm run check:assets && npm test
+[custom build] 
+[custom build] 
+[custom build] 
+[custom build] > build
+[custom build] > node scripts/build.mjs
+[custom build] 
+[custom build] 
+[custom build] warning: unable to find all commit-graph files
+[custom build] 
+[custom build] Built 85 frozen v2 pages; 843 explicit 301s; allowlisted assets only.
+[custom build] 
+[custom build] 
+[custom build] > validate-data
+[custom build] > node scripts/validate-data.mjs
+[custom build] 
+[custom build] 
+[custom build] Data passed: 30 unique cited birth countries, exact supplied WPP values, 73.2% world-birth coverage.
+[custom build] 
+[custom build] 
+[custom build] > check:seo
+[custom build] > node scripts/check-seo.mjs
+[custom build] 
+[custom build] 
+[custom build] SEO passed: 85 frozen pages, exact supplied meta, reciprocal hreflang, 843 redirects and no repo-only files.
+[custom build] 
+[custom build] 
+[custom build] > check:assets
+[custom build] > node scripts/asset-budget.mjs
+[custom build] 
+[custom build] 
+[custom build] Asset budgets passed for 85 pages: worst JS 36710B gzip (includes deferred sound), CSS 5914B gzip; home initial JS 10080B gzip; conservative first load 199793B.
+[custom build] 
+[custom build] 
+[custom build] > test
+[custom build] > node --test tests/*.test.mjs
+[custom build] 
+[custom build] 
+[custom build] ✔ AdSense ownership setup does not enable ads and adds accurate privacy disclosure (19.1617ms)
+[custom build] 
+[custom build] ✔ only safe campaign labels survive analytics URLs (5.2062ms)
+[custom build] 
+[custom build] ✔ support amounts are exact cents; invalid, fractional, below-minimum and oversized inputs never reach Stripe (2.9546ms)
+[custom build] ✔ custom coffee checkout is one-time, idempotent, fixed to creator product and isolated from keepsake claims (86.2813ms)
+[custom build] ✔ creator support rejects foreign requests, bad amounts, rate limit, stopped checkout and test/live mismatch (4.7438ms)
+[custom build] ✔ signed coffee webhook is acknowledged without granting a keepsake entitlement (20.9475ms)
+[custom build] 
+[custom build] ✔ v2 batch23: sources (24.1779ms)
+[custom build] ✔ v2 batch23: checksums (3.8506ms)
+[custom build] ✔ every reveal has ordered world, arrival, person and confirmation stages, including reduced motion (2.1388ms)
+[custom build] ✔ a pending birth preparation rejects repeated activation, and failure restores controls for retry (7.2437ms)
+[custom build] ✔ v2 calendar: dates (9.2894ms)
+[custom build] 
+[custom build] ✔ all 172 countries have explicit illustration candidates of both sexes without demographic claims (11.4632ms)
+[custom build] ✔ new identity selection never consumes a simulation random value and remains stable through age and exports (54.591ms)
+[custom build] ✔ unversioned saves and existing paid snapshot identities keep the original selection (1.3435ms)
+[custom build] ✔ new-birth markers resolve regional identity before optional reveal code runs without mutating the input (1.4068ms)
+[custom build] 
+[custom build] ✔ checkout readiness works without downloading fonts, images or rendering a PDF (78.1485ms)
+[custom build] 
+[custom build] ✔ fast checkout still rejects incomplete records and unsupported output settings (3.6768ms)
+[custom build] ✔ checkout text coverage stays tied to the actual export font and blocks missing glyphs (53.9461ms)
+[custom build] ✔ real checkout client reaches provider without export assets, reuses retry key and saves claim before returning (441.8217ms)
+[custom build] ✔ all 48 shipped sample records pass fast readiness, including Korean zero-width word breaks (2877.4222ms)
+[custom build] 
+[custom build] ✔ v2 chinese-guidance: crawlable (87.6553ms)
+[custom build] ✔ Clarity adds one asynchronous loader without changing GA4 globals, events or consent (13.8819ms)
+[custom build] ✔ v2 Clarity: all routes and private game content (74.8753ms)
+[custom build] ✔ content advertising excludes personal workflows, utility pages and index lists (101.6613ms)
+[custom build] ✔ home pages provide four home placements and one outside the simulator; long articles are capped at two (31.9553ms)
+[custom build] ✔ edge ad eligibility fails closed for unknown location, protected regions, GPC and disabled deployment (92.6466ms)
+[custom build] ✔ v2 ad inventory preserves legal exclusions, slot and startup (62.3816ms)
+[custom build] ✔ v2 expansion: inventory (5.0699ms)
+[custom build] ✔ v2 expansion: languageKeys (8.2803ms)
+[custom build] ✔ v2 favicon-search: icons (88.7381ms)
+[custom build] ✔ public keepsake checkout is retired even with old enabled configuration; health requires no Stripe or database (90.6818ms)
+[custom build] ✔ all supported locales expose free keepsakes without a price or purchase claim (1.4213ms)
+[custom build] ✔ story focus includes family narratives even when the engine milestone pointer is empty (2.5132ms)
+[custom build] ✔ v2 growth: crawlable (77.5917ms)
+[custom build] ✔ v2 growth: redirects (248.9254ms)
+[custom build] ✔ v2 home-entry-layout: home (19.4552ms)
+[custom build] ✔ v2 home-photography: assets (175.966ms)
+[custom build] ✔ v2 home-photography: home (9.6436ms)
+[custom build] ✔ v2 home-seo-meta: metadata (86.8085ms)
+[custom build] ✔ v2 home-seo-meta: redirects (211.7797ms)
+[custom build] ✔ v2 keepsake-templates: noPayments (71.3142ms)
+[custom build] ✔ browser language recommendation covers all public locales without treating language as country (2.8016ms)
+[custom build] ✔ language recommendation stays away from replay and payment-return flows (0.9532ms)
+[custom build] ✔ language recommendation treats only the active game view as in progress (2.7315ms)
+[custom build] ✔ language recommendation is a responsive bottom-right notice (1.5745ms)
+[custom build] ✔ new-rule yearly stories never interpret wh as a conflict probability (2949.4626ms)
+[custom build] ✔ old-rule yearly unrest remains reproducible for existing playback (2.761ms)
+[custom build] ✔ only fresh births receive new rules; explicit old seeds retain legacy rules (4.1532ms)
+[custom build] ✔ birth confirmation starts the clock rather than imposing another reading pause (0.6777ms)
+[custom build] ✔ v3 replays carry new rules while legacy links retain their original shape (2.0179ms)
+[custom build] ✔ default disclosure preserves smallest asset delta and model debt floor (8.6242ms)
+[custom build] ✔ disclosures and childhood model wording are authored for all nine locales (2.6417ms)
+[custom build] ✔ release preserves inherited data text across Git platform line endings (24.8668ms)
+[custom build] ✔ four playback languages provide the same complete operational vocabulary (5.3546ms)
+[custom build] ✔ keepsake overview distinguishes repeated templates while retaining every original dated event (142.4693ms)
+[custom build] ✔ editorial grouping never merges different wording, categories or event kinds and orders true endpoints (1.0172ms)
+[custom build] ✔ all nine keepsake languages label grouped records without inventing missing milestones or months (54.3663ms)
+[custom build] ✔ poster milestone selection retains one actual earliest entry per exact template (1.5905ms)
+[custom build] ✔ checkout presents site brand and one-time delivery without mutating merchant account (149.5983ms)
+[custom build] ✔ payment mock: fail closed, serverprice, verifiedpaid, idempotency, claimbinding, refunds and separate stop-new switch (82.2829ms)
+[custom build] ✔ payment mock: forged/oversized/livemode/unknown requests and API cache protections (9.0537ms)
+[custom build] ✔ payment mock: mismatched provider amount/price, failed/expired async, dispute, request rate limits (87.9045ms)
+[custom build] ✔ live-ready mock: inline USD price, environment separation, verified delivery, signed refunds and stop switch (39.1032ms)
+[custom build] ✔ live-ready mock: switching credentials does not reuse a sandbox session or turn its receipt live (24.3273ms)
+[custom build] ✔ new payments are paused when delivery is disabled (3.8796ms)
+[custom build] ✔ v2 premium: noPayments (64.956ms)
+[custom build] ✔ v2 presentation: brand (73.4525ms)
+[custom build] ✔ v2 presentation: languageKeys (11.0244ms)
+[custom build] ✔ birth estimates reconcile all covered countries with global count without modifying model data (12.3815ms)
+[custom build] ✔ nine languages cover every distribution and reveal state (1.1971ms)
+[custom build] ✔ scene and actor selection is stable across age progression and independent of random streams (1.5066ms)
+[custom build] ✔ all 48 scenes and 112 age sprites exist as production files (29.9861ms)
+[custom build] ✔ new keepsakes carry presentation-only identity while old snapshots remain valid (14.2152ms)
+[custom build] ✔ replay settings roundtrip without character text; unsupported or injected settings rejected (8.5518ms)
+[custom build] ✔ seeded streams repeat and stay in range, independent from other streams (9.2359ms)
+[custom build] ✔ presentation stages and memories never invent unrecorded life milestones (5.1502ms)
+[custom build] ✔ trajectory preserves recorded asset index once, with no synthetic yearly or happiness samples (0.7962ms)
+[custom build] ✔ daily invitations use a fixed UTC cohort without personal data or engine RNG (6.3335ms)
+[custom build] ✔ retention controls have matching four-language coverage (0.7329ms)
+[custom build] ✔ v2 seo-remediation: breadcrumbs (81.6597ms)
+[custom build] ✔ v2 seo-remediation: sitemap (11.8284ms)
+[custom build] ✔ v2 seo-remediation: home (12.6392ms)
+[custom build] ✔ new illustration age policy survives keepsakes without changing older paid identities (9.5129ms)
+[custom build] 
+[custom build] ✔ all 160 narratives and 12 decisions have complete ten-language copy and mapped scene contracts (20.7324ms)
+[custom build] 
+[custom build] ✔ new stories enforce age, employment, living people, cooldown and deterministic independent selection (8564.3885ms)
+[custom build] ✔ choices clamp actual changes, resolve once, preserve default replay and store real followups (1.6323ms)
+[custom build] 
+[custom build] ✔ scheduled relatives remain alive until actual year and old records are never rewritten (0.5731ms)
+[custom build] 
+[custom build] ✔ an infant death in the birth year follows the birth and is recorded only once in new rules (19.8071ms)
+[custom build] ✔ all 38184 mortality inputs remain bounded and identical to the legacy source contract (1793.4627ms)
+[custom build] ✔ all recorded parental occupations have nine-language display labels without rewriting unknown values (3.4211ms)
+[custom build] ✔ new careers follow actual milestones and never invent a salary or rewrite legacy progression (4.049ms)
+[custom build] ✔ new keepsake selections prioritize only explicitly kept recorded events and preserve signed old data (23.0577ms)
+[custom build] 
+[custom build] ✔ v4 catalog supplies 160 distinct situations and 12 complete three-branch chapters (2.7988ms)
+[custom build] 
+[custom build] ✔ full lives are deterministic, cooldown bounded, age guarded and contain no unresolved placeholders (11555.825ms)
+[custom build] ✔ three prototype chains require actual prior facts and retain branch-specific results and later outcomes (8.4708ms)
+[custom build] ✔ death, refresh and repeated callbacks never invent or double-settle a later meeting (0.7512ms)
+[custom build] ✔ version router preserves legacy engine and does not silently upgrade saved lives (0.4202ms)
+[custom build] ✔ all 36 branches retain an actual prelude, unique settlement and traceable later outcome (473.1579ms)
+[custom build] 
+[custom build] ✔ an actor who has died cannot participate in a later visit; the earlier choice is retained (0.9784ms)
+[custom build] ✔ v4 paid snapshot, six-template data and book chapters use the same actual choice and followup (58.4985ms)
+[custom build] 
+[custom build] ✔ v5 has six distinct ten-scene packs, 18 local adaptations, and complete two-echo prototypes (58.5148ms)
+[custom build] 
+[custom build] ✔ country matching is exclusive, real history is required, other countries retain the shared fallback (5.9676ms)
+[custom build] ✔ six countries and shared fallback remain deterministic, guarded, and cover every local scene and branch (24911.1712ms)
+[custom build] ✔ refresh, duplicate callbacks, deceased actors and the end of life cannot invent or double-settle later contact (3.8822ms)
+[custom build] ✔ v5 snapshots and books retain both actual echoes; old snapshots remain unchanged (96.0807ms)
+[custom build] 
+[custom build] ✔ v6 has ten distinct ten-scene packs, 30 local adaptations, and complete two-echo prototypes (95.1786ms)
+[custom build] 
+[custom build] ✔ country matching is exclusive, real history is required, other countries retain the shared fallback (6.4793ms)
+[custom build] ✔ ten countries and shared fallback remain deterministic, guarded, and cover every local scene and branch (39019.3313ms)
+[custom build] ✔ refresh, duplicate callbacks, deceased actors and the end of life cannot invent or double-settle later contact (3.2651ms)
+[custom build] ✔ v6 snapshots and books retain both actual echoes; old snapshots remain unchanged (65.8779ms)
+[custom build] 
+[custom build] ✔ numeric columns align decimal, money, units and missing values together (5.3603ms)
+[custom build] ✔ v2 task-acceptance: inventory (8.1409ms)
+[custom build] ✔ v2 task-acceptance: isolation (3.7711ms)
+[custom build] ✔ each thread executes only its named effect, without ordinary option 2 education, city or child effects (8.4486ms)
+[custom build] ✔ all 30 countries and both story languages get branch-consistent full adult passages (43.3473ms)
+[custom build] ✔ age-appropriate activities do not settle preschool, study or late-life days as paid work (10.068ms)
+[custom build] ✔ continuous depletion triggers one episode; a recovered life may later relapse (4.3766ms)
+[custom build] ✔ memory, object and old-age prose use established anchors without duplicate questions (1.5015ms)
+[custom build] ✔ old v4 full lives preserve exact derived state, ending and passport validation (12.5812ms)
+[custom build] ✔ a study-only route does not invent a workplace closure (1.1107ms)
+[custom build] Local game progress could not be read. A clean in-memory session is available; the original storage is retained.
+[custom build] Local game progress could not be read. A clean in-memory session is available; the original storage is retained.
+[custom build] ✔ v2 both modes settle once, complete seven chapters and honor actual decisions (9.9112ms)
+[custom build] ✔ v2 challenge seed binds mode and featured birthplace and rejects malformed codes (1.0191ms)
+[custom build] ✔ v2 deterministic endings acknowledge different paths and the three-step echo chain (7.1937ms)
+[custom build] ✔ v2 progress survives reload and corrupt or denied storage cannot crash a game (4.773ms)
+[custom build] ✔ v2 30 countries have country-matched fictional cast and complete two-language chapters (4.864ms)
+[custom build] ✔ Quick cards remain concise when the Full reading scenes grow (4.4644ms)
+[custom build] ✔ a valid large local passport does not become unreadable at the separate 200KB import limit (136.299ms)
+[custom build] ✔ blocked localStorage property access cannot prevent the game from mounting (0.9531ms)
+[custom build] ✔ frozen footer has all six core destinations and the local comparison where provided, across all 85 pages (74.1336ms)
+[custom build] ✔ rendered game control dictionaries contain native key actions independently of whole-story fallback (13.8627ms)
+[custom build] ✔ all eleven interface dictionaries are complete; nested missing keys, empty strings and shortened FAQ fail (48.4713ms)
+[custom build] ✔ relay identity remains the played character in saved passport and old records (43.5741ms)
+[custom build] ✔ new rare ending is independently collectible, while old ending IDs and old seeded rules stay valid (9.2719ms)
+[custom build] ✔ family chronology, predecessor identity and replay seeds survive two generations (2.4474ms)
+[custom build] ✔ school, departure and care decisions change later locations, education, people and selected callbacks (5.3546ms)
+[custom build] ✔ all 30 countries have seven authored storylets and distinct school scenes in both whole-story languages (18.3658ms)
+[custom build] ✔ exhaustion creates an actual interrupt with acknowledgement and is preserved when replaying later chapters (2.3808ms)
+[custom build] ✔ rare ending requires a real school/advocacy/education chain, not just three arbitrary button positions (5.9739ms)
+[custom build] ✔ carried threads have independent eligible moments, and do not consume normal options (2.8885ms)
+[custom build] ✔ old playback formats are recognised without accepting arbitrary private hashes (2.618ms)
+[custom build] ✔ malformed optional narrative and acknowledgement fields are rejected before a saved scene mounts (2.539ms)
+[custom build] ✔ passport Unicode roundtrip is identical; checksum detects edits before any import side effect (40.6863ms)
+[custom build] ✔ passport merge deduplicates records and reconstructs unlocks; replace can retain exact saved current game (9.0257ms)
+[custom build] ✔ rewinding a key night preserves earlier choices and leaves the original completed passport unchanged (2.3709ms)
+[custom build] ✔ an inherited thread adds one key-chapter answer and cannot be spent twice or at an unrelated age (1.1714ms)
+[custom build] ✔ all relay relationships survive seed replay, including foreign objects, within the frozen 16-character cap (4.7838ms)
+[custom build] ✔ passport rejects fabricated stamps, inconsistent relay metadata and forged remembered-thread choices (9.4929ms)
+[custom build] ✔ actual sampler selects correct interval in both modes and handles empty data (34.1115ms)
+[custom build] ℹ tests 148
+[custom build] ℹ suites 0
+[custom build] ℹ pass 148
+[custom build] ℹ fail 0
+[custom build] ℹ cancelled 0
+[custom build] ℹ skipped 0
+[custom build] ℹ todo 0
+[custom build] ℹ duration_ms 40628.8268
+[custom build] 
+Your Worker has access to the following bindings:
+Binding                                                         Resource                  Mode
+env.ORDERS (1in8billion-keepsake-test)                          D1 Database               local
+env.ASSETS                                                      Assets                    local
+env.CONTENT_ADS_ENABLED ("true")                                Environment Variable      local
+env.AUTHOR_SUPPORT_ENABLED ("true")                             Environment Variable      local
+env.PUBLIC_ORIGIN ("https://1in8billion.live")                  Environment Variable      local
+env.KEEPSAKE_PREVIEW_ENABLED ("true")                           Environment Variable      local
+env.KEEPSAKE_CHECKOUT_ENABLED ("false")                         Environment Variable      local
+
+Wrangler detected this dev session is running in an AI agent.
+The Local Explorer API is available at http://127.0.0.1:8787/cdn-cgi/local/explorer/api
+Useful routes:
+  GET http://127.0.0.1:8787/cdn-cgi/local/explorer/api/local/workers - local Workers and bindings
+  POST http://127.0.0.1:8787/cdn-cgi/local/explorer/api/local/scheduled?worker=<name> - invoke a Worker's scheduled handler; cron is required (see the OpenAPI schema for the full request)
+  GET http://127.0.0.1:8787/cdn-cgi/local/explorer/api/storage/kv/namespaces - KV namespaces
+  GET http://127.0.0.1:8787/cdn-cgi/local/explorer/api/d1/database - D1 databases
+  GET http://127.0.0.1:8787/cdn-cgi/local/explorer/api/r2/buckets - R2 buckets
+  GET http://127.0.0.1:8787/cdn-cgi/local/explorer/api/workers/durable_objects/namespaces - Durable Object namespaces
+  GET http://127.0.0.1:8787/cdn-cgi/local/explorer/api/workflows - Workflows
+  POST http://127.0.0.1:8787/cdn-cgi/local/explorer/api/local/observability/query - run a read-only SQL query (SELECT/WITH only) over captured request traces and console logs. Tables: spans, logs (read attributes via json(attributes)). Example:
+    curl -X POST http://127.0.0.1:8787/cdn-cgi/local/explorer/api/local/observability/query -H 'Content-Type: application/json' -d '{"sql":"SELECT service, name, outcome, duration_ms FROM spans WHERE parent_id IS NULL LIMIT 20"}'
+  POST http://127.0.0.1:8787/cdn-cgi/local/explorer/api/local/observability/clear - clear all captured traces and logs
+If the routes above don't cover what you need, fetch the full OpenAPI schema (large - use only as a last resort):
+  GET http://127.0.0.1:8787/cdn-cgi/local/explorer/api - OpenAPI schema
+⎔ Starting local server...
+[wrangler:info] ✨ Parsed 843 valid redirect rules.
+[wrangler:info] ✨ Parsed 9 valid header rules.
+
+Additional gates: offline PASS; local URL 1002 PASS; SELFTEST PASS. Browser: acceptance-repair/browser-evidence.json five widths zero small topbar controls/overflow/errors; actual thread UI no education side effect; followup-functional.json all pass; M1/M2/M3/M5/M6 browser checks pass. Byte equality checked against supplied files.
+Eight refreshed mobile Lighthouse reports pass the specified a/b thresholds; all CLS zero, all accessibility/SEO 100. Blocked-third-party runs performance/best-practices 100. Shipped home performance 83 and best-practices 77 are recorded, not hidden; integrations preserved.

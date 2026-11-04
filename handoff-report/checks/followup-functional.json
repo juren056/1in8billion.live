@@ -6,7 +6,7 @@
   "headerTouchTargets48": true,
   "relayPassportNameCorrect": true,
   "statefulFullFlow": {
-    "fateEvents": 6,
+    "fateEvents": 1,
     "rareChain": true,
     "keyboardDirectionalHold": true,
     "wishEvidence": true,

@@ -43,7 +43,7 @@ with sync_playwright() as p:
  assert guard<130 and fates>0
  saved=page.evaluate("JSON.parse(localStorage.getItem('cisheng.v1'))");assert saved['current']['ending']['rare'];assert saved['current']['state']['city'] in ['home','away','campus'];assert page.locator('.wish-review').is_visible();assert page.locator('.causal-river svg').count()==1
  first=page.locator('.ending-copy .epigraph').inner_text();page.locator('[data-action=relay-family]').click();page.wait_for_selector('[data-stage=birth]');next_name=page.locator('#game h2').inner_text();assert next_name!=first
- current=page.evaluate("JSON.parse(localStorage.getItem('cisheng.v1')).current");assert current['lineage']['sourceLifeId']==saved['current']['id'];assert current['seed'].startswith('4') and len(current['seed'])<=16
+ current=page.evaluate("JSON.parse(localStorage.getItem('cisheng.v1')).current");assert current['lineage']['sourceLifeId']==saved['current']['id'];assert current['seed'].startswith('5') and len(current['seed'])<=16
  # Resume a sensitive Full reader in soft mode: acknowledge once, then the entire page is present.
  page.locator('[data-action=advance]').click();page.locator('[data-action=wish-0]').click()
  for _ in range(120):

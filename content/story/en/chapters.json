@@ -2910,5 +2910,61 @@
       "text": "You leave threads in several colours instead of deciding the next pattern.",
       "warning": null
     }
-  ]
+  ],
+  "revised": {
+    "adult": {
+      "home": [
+        "You begin taking on patient work close to home. Familiar doorways do not make it effortless: people who have known you since childhood must learn to trust your work, too. Once, you explain a mistake before it becomes someone else’s problem. You walk back along the same street, carrying a satisfaction you earned yourself. Staying has not kept everything the same.",
+        "Your mother is nearby. You see each other often, but some meetings contain only questions about keys and dinner. Being close is not quite the same as listening. One afternoon she begins a small story. You are about to finish a task first, then put it down and ask what happened next. There is no journey to organise, only the harder task of giving an ordinary moment your attention.",
+        "{object} is still beside the familiar table; you do not have to unpack it from a moving box. Staying was a choice, even if its costs were not printed on a ticket. You still hesitate when someone mentions an opportunity elsewhere. “They need me here” cannot answer every question forever. There is a little time left tonight. You are trying to decide whom, or what, to give it to."
+      ],
+      "away": [
+        "You move into another city and begin recognising unfamiliar keys and alarms as daily life. Once, you explain a mistake at work before it becomes someone else’s problem. You bring that small satisfaction back to the room you rent. The chair is still under a box, so you eat standing up. You send {friend} a photograph before making the room look presentable.",
+        "Your mother calls while you are busy. You plan to wait until you have better news, then hesitate over the screen. She may not need proof that leaving was worth it; she may simply want to know whether you ate. The city has offered you possibilities. It has also made an ordinary visit something that needs planning, money and time.",
+        "You take {object} from the box you brought from home and find it a place within reach. Tonight’s tasks are unfinished, and nobody has announced that you may rest. You could call home, walk a street that does not lead to work, or carry on with the task. Leaving gave you a chance to arrange your days. It cannot tell you what deserves a place in them."
+      ],
+      "campus": [
+        "You live near campus, learning the rhythms of timetables, notes and not knowing the answer. One small breakthrough never reaches a report card: explaining a difficult question to a classmate, you realise halfway through that you finally understand it. You put your books away before the dining hall closes and agree to talk again.",
+        "Your mother asks whether the course is difficult. You start with a reassuring answer, then admit that sometimes you struggle to keep up. She cannot solve the question, but asks what you need. Studying has given you time to keep asking. It also needs practical arrangements. Writing down next week’s tasks, you notice that you have left no space for a call home.",
+        "{object} sits beside your books. It has no academic purpose, but makes this temporary room familiar. Tonight could hold another page of exercises, a walk with a classmate or a call home. Choosing study did not cancel your other attachments. Part of what you are learning is how to admit that one day cannot contain everything you want to do."
+      ]
+    },
+    "objectMemory": "You put {object} beside the table. As a child, you did not understand why your mother kept an ordinary thing so carefully. Now it recalls someone willing to sit and hear the end of your sentence. {friend} asks whether you want advice or company. You have prepared a long argument, but ask for company first. The form is unfinished. No future version of you is standing ahead with the right answer. You must speak before you can plan the next step together.",
+    "careObject": "You pick up {object} again and remember the hands that kept it for you. It may have stayed at home or travelled with you; what matters now is whom you are willing to make room for. The conversation has no perfect beginning. A sentence comes out sharper than intended. You can explain what you meant, or first hear what the other person heard. Turning towards someone does not make your other responsibilities disappear. You have an evening, limited energy and a person still waiting for an answer.",
+    "olderQuestion": "A younger person asks which decision changed your life. You reach for the grandest one, then remember an ordinary evening: a call, a sentence finally spoken, or a visit you did not postpone again. Its consequences arrived slowly. You do not want to remove every uncertainty from someone else’s life. You tell one story, then admit that it is not the whole answer.",
+    "memory": [
+      "Someone came back to find you when you were little. You remember the voice, and not having to find perfect words straight away.",
+      "You remember watching a little boat with an adult. Leaving the bank was a small movement, but it was movement.",
+      "You remember helping an adult mend a lamp. You did not know how at first; someone stayed while you tried."
+    ],
+    "fatigue": [
+      "Lessons and practice have filled the days. In the morning you stare at a page without taking in the next line. You tell someone close that you need to slow down. One planned activity will have to wait.",
+      "One task has followed another until you cannot get up on time. You message the person waiting and cancel an arrangement. They do not blame you, but ask whether the next plan could leave room for rest as well.",
+      "You meant to finish everything as usual, but your body asks for a pause. You put the task down and ask someone to help change the day’s arrangements. The day is not empty; it now holds a conversation you do not have to hurry."
+    ],
+    "recovered": "You have made room for rest again. Before accepting the next invitation, you look at the time you can actually offer.",
+    "ongoing": "The cancelled arrangement has not been made again. You begin considering what someone could share, and what you could do less of.",
+    "dayResult": [
+      "You leave more time for exploring and trying things. Discoveries are exciting, and you still need a pause when you tire.",
+      "You leave more time for family and keep the other arrangements lighter.",
+      "You put rest back into the day. Some things wait, and you have a little more energy."
+    ],
+    "elderDay": "You leave more time for things you still want to finish, without asking yourself to finish everything at once.",
+    "workDay": "You leave more time for work. Some tasks move forward, while room for rest becomes tighter.",
+    "studyDay": "You leave more time for lessons and practice. You understand a little more, and spend some energy doing it.",
+    "dayQuestion": "How would you like to divide your time?",
+    "childChoice": [
+      "The voice of someone coming back for you",
+      "Watching a little boat with an adult",
+      "Helping an adult mend a lamp"
+    ],
+    "threadResults": {
+      "belong": "You ask family to share the care arrangements. Someone takes a stretch of time, and you no longer have to cancel everything alone.",
+      "wander": "You call the friend who travelled. They leave a way to stay in touch; the conversation does not decide where you will go or what you will study.",
+      "learn": "A teacher agrees to explore learning opportunities with you. You list questions to ask. There are still applications and conversations ahead, rather than a place already granted.",
+      "balance": "You explain the time you can offer and ask others to share the care. There is now an arrangement you can keep discussing.",
+      "a-voice-for-you": "You ask an elder to sit beside you and begin the sentence you found difficult. Someone is willing to listen; the practical path still needs to be discussed."
+    },
+    "olderClose": "The younger person does not hurry you. You put {object} where you can both see it and explain why it stayed. No way of keeping things can preserve everyone who passed through your life. You can still pass on a story. They ask about a detail you were going to leave out. You pause, then decide to continue from there."
+  }
 }

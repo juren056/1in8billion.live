@@ -1,0 +1,175 @@
+{
+  "stayHome": {
+    "chapter": 3,
+    "state": {
+      "city": "home",
+      "education": "vocational",
+      "work": "family",
+      "memory": "voice",
+      "household": "precarious",
+      "relationships": {
+        "mother": 2,
+        "friend": 2,
+        "child": 0
+      },
+      "flags": [
+        "schoolAccess"
+      ],
+      "goals": {
+        "care": 2,
+        "explore": 0,
+        "learn": 1
+      },
+      "energy": 3,
+      "events": [],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 0
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 0
+        },
+        {
+          "chapter": 2,
+          "age": 14,
+          "cause": "choice",
+          "id": "choice:2",
+          "choice": 0
+        }
+      ],
+      "fatigueActive": false
+    },
+    "passages": [
+      "小印刷作坊缺人接下一笔难做的订单。 你记得童年那次上学选择之后，仍然空着等你的座位。",
+      "你开始接手家附近那些需要耐心的事。熟悉的门牌没有让工作变得容易；认识你从小到大的人，也要重新认识一个能够承担责任的你。有一次，你没有把失误藏起来，而是在它变成别人的麻烦之前说明白。回家的路还是那条路，你却第一次觉得，这点满足是自己挣来的。",
+      "母亲就在不远处。你们常常碰面，有时却只来得及交代钥匙放在哪里、晚饭要不要留。你渐渐发现，住得近不等于已经认真听过。那天她想讲一件小事，你本来准备先把手里的任务做完，后来把东西放下，问了一句：然后呢。",
+      "晚上，你在熟悉的桌旁整理东西。{object}还在那里，不必从搬家的箱底翻出来。留在这里不是没有选择过，只是选择的代价没有写在车票上。有人问起外地的机会，你仍然会停顿；你也开始知道，回答不能永远只靠一句“家里需要我”。今晚还有一小段时间，你想把它留给谁，或者留给什么？"
+    ]
+  },
+  "thread": {
+    "label": "联系曾经远行的朋友",
+    "before": {
+      "city": "home",
+      "education": "primary",
+      "work": "none",
+      "memory": "voice",
+      "household": "precarious",
+      "relationships": {
+        "mother": 1,
+        "friend": 2,
+        "child": 0
+      },
+      "flags": [
+        "schoolAccess"
+      ],
+      "goals": {
+        "care": 1,
+        "explore": 0,
+        "learn": 1
+      },
+      "energy": 3,
+      "events": [],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 0
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 0
+        }
+      ]
+    },
+    "after": {
+      "city": "home",
+      "education": "primary",
+      "work": "none",
+      "memory": "voice",
+      "household": "precarious",
+      "relationships": {
+        "mother": 1,
+        "friend": 3,
+        "child": 0
+      },
+      "flags": [
+        "schoolAccess",
+        "distantContact"
+      ],
+      "goals": {
+        "care": 1,
+        "explore": 0,
+        "learn": 1
+      },
+      "energy": 3,
+      "events": [],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 0
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 0
+        },
+        {
+          "chapter": 2,
+          "age": 14,
+          "cause": "choice",
+          "id": "thread:wander",
+          "choice": 2,
+          "thread": "wander"
+        }
+      ]
+    },
+    "shownResult": "你给远行的朋友打了电话。对方留下一个愿意听你说话的联系方式；这通电话没有替你决定去哪里或读什么。"
+  },
+  "exhaustion": {
+    "chapters": [
+      2
+    ]
+  },
+  "infant": {
+    "chapter": 0,
+    "scene": 1,
+    "stage": "choice"
+  },
+  "memoryInJapan": "小时候，有人回来找你。你记得那个声音，也记得自己不必立刻把话说好。"
+}

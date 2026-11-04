@@ -11,3 +11,6 @@ html[data-soft="1"] *,html[data-soft="1"] *::before,html[data-soft="1"] *::after
 .bar .brand,.languages a,footer a,.codex-item>a{display:inline-flex;align-items:center;min-height:48px}.languages a{display:flex}.country-list a{display:inline-flex;align-items:center;min-height:48px}
 
 .volume-tools input{min-height:48px}
+
+/* All pointer surfaces, including tablet breakpoints. */
+.bar nav a,.bar .tools button,.bar .languages summary{min-width:48px;min-height:48px}.bar nav a{justify-content:center}.play-heading{padding-bottom:0}.play-heading>p:not([data-fallback]){margin-bottom:0}html[data-game-active="1"] .play-heading{padding-block:8px}html[data-game-active="1"] .play-heading h1{font-size:18px;margin:0}html[data-game-active="1"] .play-heading>p:not([data-fallback]){display:none}

@@ -274,5 +274,22 @@
     "learn": "Ask a teacher for support",
     "balance": "Arrange shared care",
     "a-voice-for-you": "Ask an elder to speak beside you"
+  },
+  "activityDays": {
+    "early": [
+      "Explore and play more",
+      "Spend more time with family",
+      "Leave more room for rest"
+    ],
+    "study": [
+      "Spend more time on lessons",
+      "Spend more time with family",
+      "Leave more room for rest"
+    ],
+    "retired": [
+      "Spend time on a personal project",
+      "Spend more time with family",
+      "Leave more room for rest"
+    ]
   }
 }

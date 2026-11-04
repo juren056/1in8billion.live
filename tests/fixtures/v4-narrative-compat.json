@@ -1,0 +1,1587 @@
+[
+  {
+    "v": 1,
+    "narrativeVersion": 2,
+    "id": "4f00000016-mw28cpkl",
+    "seed": "4f00000016",
+    "country": "japan",
+    "mode": "full",
+    "stage": "ending",
+    "chapter": 6,
+    "scene": 1,
+    "wish": 0,
+    "history": [
+      {
+        "chapter": 0,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 0,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 1,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 1,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 2,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 2,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 3,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 3,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 4,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 4,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 5,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 5,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 6,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 6,
+        "scene": 1,
+        "choice": 0
+      }
+    ],
+    "days": [
+      {
+        "chapter": 0,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 1,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 2,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 3,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 4,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 5,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 6,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      }
+    ],
+    "energy": 0,
+    "carry": [],
+    "completed": true,
+    "state": {
+      "city": "campus",
+      "education": "higher",
+      "work": "recovering",
+      "memory": "light",
+      "household": "precarious",
+      "relationships": {
+        "mother": 2,
+        "friend": 0,
+        "child": 1
+      },
+      "flags": [
+        "schoolAccess",
+        "communitySupport",
+        "exhaustion:2",
+        "exhaustion:3",
+        "childAccess",
+        "exhaustion:4",
+        "sharedCare",
+        "exhaustion:5",
+        "exhaustion:6"
+      ],
+      "goals": {
+        "care": 1,
+        "explore": 0,
+        "learn": 11
+      },
+      "energy": 0,
+      "events": [
+        {
+          "chapter": 2,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 3,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 4,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 5,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 6,
+          "id": "exhaustion",
+          "cause": "choice"
+        }
+      ],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 2
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 2
+        },
+        {
+          "chapter": 2,
+          "age": 14,
+          "cause": "choice",
+          "id": "choice:2",
+          "choice": 2
+        },
+        {
+          "chapter": 3,
+          "age": 24,
+          "cause": "choice",
+          "id": "choice:3",
+          "choice": 2
+        },
+        {
+          "chapter": 4,
+          "age": 42,
+          "cause": "choice",
+          "id": "choice:4",
+          "choice": 2
+        },
+        {
+          "chapter": 5,
+          "age": 55,
+          "cause": "choice",
+          "id": "choice:5",
+          "choice": 2
+        },
+        {
+          "chapter": 6,
+          "age": 72,
+          "cause": "choice",
+          "id": "choice:6",
+          "choice": 2
+        }
+      ],
+      "epitaph": "learn"
+    },
+    "seenEvents": [
+      "2:exhaustion",
+      "3:exhaustion",
+      "4:exhaustion",
+      "5:exhaustion",
+      "6:exhaustion"
+    ],
+    "ending": {
+      "id": "japan:0:learn",
+      "path": "learn",
+      "wish": 0,
+      "score": 1,
+      "rare": false,
+      "thread": "learn"
+    }
+  },
+  {
+    "v": 1,
+    "narrativeVersion": 2,
+    "id": "4f00000016-mw28cpkm",
+    "seed": "4f00000016",
+    "country": "japan",
+    "mode": "full",
+    "stage": "ending",
+    "chapter": 6,
+    "scene": 1,
+    "wish": 0,
+    "history": [
+      {
+        "chapter": 0,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 0,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 1,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 1,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 2,
+        "scene": 0,
+        "choice": 2,
+        "thread": "wander"
+      },
+      {
+        "chapter": 2,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 3,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 3,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 4,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 4,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 5,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 5,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 6,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 6,
+        "scene": 1,
+        "choice": 0
+      }
+    ],
+    "days": [
+      {
+        "chapter": 0,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 1,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 2,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 3,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 4,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 5,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 6,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      }
+    ],
+    "energy": 0,
+    "carry": [
+      "wander"
+    ],
+    "completed": true,
+    "state": {
+      "city": "campus",
+      "education": "higher",
+      "work": "recovering",
+      "memory": "light",
+      "household": "precarious",
+      "relationships": {
+        "mother": 2,
+        "friend": 0,
+        "child": 1
+      },
+      "flags": [
+        "schoolAccess",
+        "communitySupport",
+        "distantContact",
+        "exhaustion:2",
+        "exhaustion:3",
+        "childAccess",
+        "exhaustion:4",
+        "sharedCare",
+        "exhaustion:5",
+        "exhaustion:6"
+      ],
+      "goals": {
+        "care": 1,
+        "explore": 0,
+        "learn": 11
+      },
+      "energy": 0,
+      "events": [
+        {
+          "chapter": 2,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 3,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 4,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 5,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 6,
+          "id": "exhaustion",
+          "cause": "choice"
+        }
+      ],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 2
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 2
+        },
+        {
+          "chapter": 2,
+          "age": 14,
+          "cause": "choice",
+          "id": "choice:2",
+          "choice": 2,
+          "thread": "wander"
+        },
+        {
+          "chapter": 3,
+          "age": 24,
+          "cause": "choice",
+          "id": "choice:3",
+          "choice": 2
+        },
+        {
+          "chapter": 4,
+          "age": 42,
+          "cause": "choice",
+          "id": "choice:4",
+          "choice": 2
+        },
+        {
+          "chapter": 5,
+          "age": 55,
+          "cause": "choice",
+          "id": "choice:5",
+          "choice": 2
+        },
+        {
+          "chapter": 6,
+          "age": 72,
+          "cause": "choice",
+          "id": "choice:6",
+          "choice": 2
+        }
+      ],
+      "epitaph": "learn"
+    },
+    "seenEvents": [
+      "2:exhaustion",
+      "3:exhaustion",
+      "4:exhaustion",
+      "5:exhaustion",
+      "6:exhaustion"
+    ],
+    "ending": {
+      "id": "japan:0:learn",
+      "path": "learn",
+      "wish": 0,
+      "score": 1,
+      "rare": false,
+      "thread": "learn"
+    }
+  },
+  {
+    "v": 1,
+    "narrativeVersion": 2,
+    "id": "4f00000016-mw28cpkn",
+    "seed": "4f00000016",
+    "country": "japan",
+    "mode": "full",
+    "stage": "ending",
+    "chapter": 6,
+    "scene": 1,
+    "wish": 0,
+    "history": [
+      {
+        "chapter": 0,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 0,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 1,
+        "scene": 0,
+        "choice": 2,
+        "thread": "belong"
+      },
+      {
+        "chapter": 1,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 2,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 2,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 3,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 3,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 4,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 4,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 5,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 5,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 6,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 6,
+        "scene": 1,
+        "choice": 0
+      }
+    ],
+    "days": [
+      {
+        "chapter": 0,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 1,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 2,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 3,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 4,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 5,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 6,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      }
+    ],
+    "energy": 0,
+    "carry": [
+      "belong"
+    ],
+    "completed": true,
+    "state": {
+      "city": "campus",
+      "education": "higher",
+      "work": "recovering",
+      "memory": "light",
+      "household": "precarious",
+      "relationships": {
+        "mother": 3,
+        "friend": 0,
+        "child": 1
+      },
+      "flags": [
+        "schoolAccess",
+        "communitySupport",
+        "familySupport",
+        "exhaustion:2",
+        "exhaustion:3",
+        "childAccess",
+        "exhaustion:4",
+        "sharedCare",
+        "exhaustion:5",
+        "exhaustion:6"
+      ],
+      "goals": {
+        "care": 1,
+        "explore": 0,
+        "learn": 11
+      },
+      "energy": 0,
+      "events": [
+        {
+          "chapter": 2,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 3,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 4,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 5,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 6,
+          "id": "exhaustion",
+          "cause": "choice"
+        }
+      ],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 2
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 2,
+          "thread": "belong"
+        },
+        {
+          "chapter": 2,
+          "age": 14,
+          "cause": "choice",
+          "id": "choice:2",
+          "choice": 2
+        },
+        {
+          "chapter": 3,
+          "age": 24,
+          "cause": "choice",
+          "id": "choice:3",
+          "choice": 2
+        },
+        {
+          "chapter": 4,
+          "age": 42,
+          "cause": "choice",
+          "id": "choice:4",
+          "choice": 2
+        },
+        {
+          "chapter": 5,
+          "age": 55,
+          "cause": "choice",
+          "id": "choice:5",
+          "choice": 2
+        },
+        {
+          "chapter": 6,
+          "age": 72,
+          "cause": "choice",
+          "id": "choice:6",
+          "choice": 2
+        }
+      ],
+      "epitaph": "learn"
+    },
+    "seenEvents": [
+      "2:exhaustion",
+      "3:exhaustion",
+      "4:exhaustion",
+      "5:exhaustion",
+      "6:exhaustion"
+    ],
+    "ending": {
+      "id": "japan:0:learn",
+      "path": "learn",
+      "wish": 0,
+      "score": 1,
+      "rare": false,
+      "thread": "learn"
+    }
+  },
+  {
+    "v": 1,
+    "narrativeVersion": 2,
+    "id": "4f00000016-mw28cpkn",
+    "seed": "4f00000016",
+    "country": "japan",
+    "mode": "full",
+    "stage": "ending",
+    "chapter": 6,
+    "scene": 1,
+    "wish": 0,
+    "history": [
+      {
+        "chapter": 0,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 0,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 1,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 1,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 2,
+        "scene": 0,
+        "choice": 2,
+        "thread": "learn"
+      },
+      {
+        "chapter": 2,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 3,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 3,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 4,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 4,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 5,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 5,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 6,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 6,
+        "scene": 1,
+        "choice": 0
+      }
+    ],
+    "days": [
+      {
+        "chapter": 0,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 1,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 2,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 3,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 4,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 5,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 6,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      }
+    ],
+    "energy": 0,
+    "carry": [
+      "learn"
+    ],
+    "completed": true,
+    "state": {
+      "city": "campus",
+      "education": "higher",
+      "work": "recovering",
+      "memory": "light",
+      "household": "precarious",
+      "relationships": {
+        "mother": 2,
+        "friend": 0,
+        "child": 1
+      },
+      "flags": [
+        "schoolAccess",
+        "communitySupport",
+        "mentor",
+        "exhaustion:2",
+        "exhaustion:3",
+        "childAccess",
+        "exhaustion:4",
+        "sharedCare",
+        "exhaustion:5",
+        "exhaustion:6"
+      ],
+      "goals": {
+        "care": 1,
+        "explore": 0,
+        "learn": 12
+      },
+      "energy": 0,
+      "events": [
+        {
+          "chapter": 2,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 3,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 4,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 5,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 6,
+          "id": "exhaustion",
+          "cause": "choice"
+        }
+      ],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 2
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 2
+        },
+        {
+          "chapter": 2,
+          "age": 14,
+          "cause": "choice",
+          "id": "choice:2",
+          "choice": 2,
+          "thread": "learn"
+        },
+        {
+          "chapter": 3,
+          "age": 24,
+          "cause": "choice",
+          "id": "choice:3",
+          "choice": 2
+        },
+        {
+          "chapter": 4,
+          "age": 42,
+          "cause": "choice",
+          "id": "choice:4",
+          "choice": 2
+        },
+        {
+          "chapter": 5,
+          "age": 55,
+          "cause": "choice",
+          "id": "choice:5",
+          "choice": 2
+        },
+        {
+          "chapter": 6,
+          "age": 72,
+          "cause": "choice",
+          "id": "choice:6",
+          "choice": 2
+        }
+      ],
+      "epitaph": "learn"
+    },
+    "seenEvents": [
+      "2:exhaustion",
+      "3:exhaustion",
+      "4:exhaustion",
+      "5:exhaustion",
+      "6:exhaustion"
+    ],
+    "ending": {
+      "id": "japan:0:learn",
+      "path": "learn",
+      "wish": 0,
+      "score": 1,
+      "rare": false,
+      "thread": "learn"
+    }
+  },
+  {
+    "v": 1,
+    "narrativeVersion": 2,
+    "id": "4f00000016-mw28cpkn",
+    "seed": "4f00000016",
+    "country": "japan",
+    "mode": "full",
+    "stage": "ending",
+    "chapter": 6,
+    "scene": 1,
+    "wish": 0,
+    "history": [
+      {
+        "chapter": 0,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 0,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 1,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 1,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 2,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 2,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 3,
+        "scene": 0,
+        "choice": 2,
+        "thread": "balance"
+      },
+      {
+        "chapter": 3,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 4,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 4,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 5,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 5,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 6,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 6,
+        "scene": 1,
+        "choice": 0
+      }
+    ],
+    "days": [
+      {
+        "chapter": 0,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 1,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 2,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 3,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 4,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 5,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 6,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      }
+    ],
+    "energy": 0,
+    "carry": [
+      "balance"
+    ],
+    "completed": true,
+    "state": {
+      "city": "campus",
+      "education": "higher",
+      "work": "recovering",
+      "memory": "light",
+      "household": "precarious",
+      "relationships": {
+        "mother": 2,
+        "friend": 0,
+        "child": 1
+      },
+      "flags": [
+        "schoolAccess",
+        "communitySupport",
+        "exhaustion:2",
+        "sharedCare",
+        "exhaustion:3",
+        "childAccess",
+        "exhaustion:4",
+        "exhaustion:5",
+        "exhaustion:6"
+      ],
+      "goals": {
+        "care": 2,
+        "explore": 0,
+        "learn": 11
+      },
+      "energy": 0,
+      "events": [
+        {
+          "chapter": 2,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 3,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 4,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 5,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 6,
+          "id": "exhaustion",
+          "cause": "choice"
+        }
+      ],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 2
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 2
+        },
+        {
+          "chapter": 2,
+          "age": 14,
+          "cause": "choice",
+          "id": "choice:2",
+          "choice": 2
+        },
+        {
+          "chapter": 3,
+          "age": 24,
+          "cause": "choice",
+          "id": "choice:3",
+          "choice": 2,
+          "thread": "balance"
+        },
+        {
+          "chapter": 4,
+          "age": 42,
+          "cause": "choice",
+          "id": "choice:4",
+          "choice": 2
+        },
+        {
+          "chapter": 5,
+          "age": 55,
+          "cause": "choice",
+          "id": "choice:5",
+          "choice": 2
+        },
+        {
+          "chapter": 6,
+          "age": 72,
+          "cause": "choice",
+          "id": "choice:6",
+          "choice": 2
+        }
+      ],
+      "epitaph": "learn"
+    },
+    "seenEvents": [
+      "2:exhaustion",
+      "3:exhaustion",
+      "4:exhaustion",
+      "5:exhaustion",
+      "6:exhaustion"
+    ],
+    "ending": {
+      "id": "japan:0:learn",
+      "path": "learn",
+      "wish": 0,
+      "score": 1,
+      "rare": false,
+      "thread": "learn"
+    }
+  },
+  {
+    "v": 1,
+    "narrativeVersion": 2,
+    "id": "4f00000016-mw28cpko",
+    "seed": "4f00000016",
+    "country": "japan",
+    "mode": "full",
+    "stage": "ending",
+    "chapter": 6,
+    "scene": 1,
+    "wish": 0,
+    "history": [
+      {
+        "chapter": 0,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 0,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 1,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 1,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 2,
+        "scene": 0,
+        "choice": 2,
+        "thread": "a-voice-for-you"
+      },
+      {
+        "chapter": 2,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 3,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 3,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 4,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 4,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 5,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 5,
+        "scene": 1,
+        "choice": 0
+      },
+      {
+        "chapter": 6,
+        "scene": 0,
+        "choice": 2
+      },
+      {
+        "chapter": 6,
+        "scene": 1,
+        "choice": 0
+      }
+    ],
+    "days": [
+      {
+        "chapter": 0,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 1,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 2,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 3,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 4,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 5,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      },
+      {
+        "chapter": 6,
+        "work": 2,
+        "family": 0,
+        "self": 1
+      }
+    ],
+    "energy": 0,
+    "carry": [
+      "a-voice-for-you"
+    ],
+    "completed": true,
+    "state": {
+      "city": "campus",
+      "education": "higher",
+      "work": "recovering",
+      "memory": "light",
+      "household": "precarious",
+      "relationships": {
+        "mother": 3,
+        "friend": 0,
+        "child": 1
+      },
+      "flags": [
+        "schoolAccess",
+        "communitySupport",
+        "advocate",
+        "exhaustion:2",
+        "exhaustion:3",
+        "childAccess",
+        "echoChain",
+        "exhaustion:4",
+        "sharedCare",
+        "exhaustion:5",
+        "exhaustion:6"
+      ],
+      "goals": {
+        "care": 1,
+        "explore": 0,
+        "learn": 11
+      },
+      "energy": 0,
+      "events": [
+        {
+          "chapter": 2,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 3,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 4,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 5,
+          "id": "exhaustion",
+          "cause": "choice"
+        },
+        {
+          "chapter": 6,
+          "id": "exhaustion",
+          "cause": "choice"
+        }
+      ],
+      "timeline": [
+        {
+          "chapter": 0,
+          "age": 0,
+          "cause": "origin",
+          "id": "birth"
+        },
+        {
+          "chapter": 0,
+          "age": 2,
+          "cause": "choice",
+          "id": "choice:0",
+          "choice": 2
+        },
+        {
+          "chapter": 1,
+          "age": 9,
+          "cause": "choice",
+          "id": "choice:1",
+          "choice": 2
+        },
+        {
+          "chapter": 2,
+          "age": 14,
+          "cause": "choice",
+          "id": "choice:2",
+          "choice": 2,
+          "thread": "a-voice-for-you"
+        },
+        {
+          "chapter": 3,
+          "age": 24,
+          "cause": "choice",
+          "id": "choice:3",
+          "choice": 2
+        },
+        {
+          "chapter": 4,
+          "age": 42,
+          "cause": "choice",
+          "id": "choice:4",
+          "choice": 2
+        },
+        {
+          "chapter": 5,
+          "age": 55,
+          "cause": "choice",
+          "id": "choice:5",
+          "choice": 2
+        },
+        {
+          "chapter": 6,
+          "age": 72,
+          "cause": "choice",
+          "id": "choice:6",
+          "choice": 2
+        }
+      ],
+      "epitaph": "learn"
+    },
+    "seenEvents": [
+      "2:exhaustion",
+      "3:exhaustion",
+      "4:exhaustion",
+      "5:exhaustion",
+      "6:exhaustion"
+    ],
+    "ending": {
+      "id": "japan:0:echo",
+      "path": "learn",
+      "wish": 0,
+      "score": 1,
+      "rare": true,
+      "thread": "a-voice-for-you"
+    }
+  }
+]

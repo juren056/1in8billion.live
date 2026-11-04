@@ -1,0 +1,2 @@
+export function activityKind(life){if(life.chapter===0)return'early';if(life.chapter<3)return'study';if(life.chapter===6)return'retired';return'work';}
+export function dayAllocation(life,choice){const work=choice===0?2:choice===1?1:0,family=choice===1?2:choice===0?0:1,self=choice===2?2:1;return life.seed[0]==='5'?{chapter:life.chapter,activity:activityKind(life),effort:work,work:activityKind(life)==='work'?work:0,family,self}:{chapter:life.chapter,work,family,self};}

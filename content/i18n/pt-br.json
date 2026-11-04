@@ -274,5 +274,22 @@
     "learn": "Pedir apoio ao professor",
     "balance": "Organizar cuidados compartilhados",
     "a-voice-for-you": "Pedir a uma pessoa mais velha que fale ao seu lado"
+  },
+  "activityDays": {
+    "early": [
+      "Explorar e brincar mais",
+      "Passar mais tempo com a família",
+      "Reservar mais tempo para descansar"
+    ],
+    "study": [
+      "Dedicar mais tempo aos estudos",
+      "Passar mais tempo com a família",
+      "Reservar mais tempo para descansar"
+    ],
+    "retired": [
+      "Cuidar de um projeto pessoal",
+      "Passar mais tempo com a família",
+      "Reservar mais tempo para descansar"
+    ]
   }
 }
