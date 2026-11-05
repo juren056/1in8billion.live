@@ -313,5 +313,9 @@
       "Apprentissage et possibilités"
     ],
     "recordedNote": "Ces proportions décrivent les événements enregistrés, sans prédire une vie."
+  },
+  "collectionTitles": {
+    "codex": "Codex des fins",
+    "passport": "Passeport de vies"
   }
 }

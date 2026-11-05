@@ -20,6 +20,7 @@ const base = (args[args.indexOf('--base') + 1] || '').replace(/\/$/, '');
 if (!offline && !/^https?:\/\//.test(base)) { console.error('Pass --base <origin> or --offline'); process.exit(2); }
 const ORIGINS_301 = args.includes('--origins-301') ? (args[args.indexOf('--origins-301') + 1] || '').split(',').map(o => o.trim().replace(/\/$/, '')).filter(Boolean) : [];
 
+const hashedAssets=new Set();
 const GA4 = 'G-NKD2PNDL3P', CLARITY = 'z10y02dkut', PUB = 'ca-pub-2031710024449901';
 const ADS_TXT = 'google.com, pub-2031710024449901, DIRECT, f08c47fec0942fa0';
 const ROBOTS = 'User-agent: *\nAllow: /\nSitemap: https://1in8billion.live/sitemap.xml';
@@ -32,7 +33,7 @@ const WIDE = /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef
 const width = (t) => [...t].reduce((n, c) => n + (WIDE.test(c) ? 2 : 1), 0);
 const decode = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n));
 const textOf = (h) => decode(h.replace(/<(script|style|noscript|template|svg)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
-const PLACEHOLDER = /\b(undefined|null|None|NaN|TODO|lorem)\b|\{\{|\}\}/;
+const PLACEHOLDER = /\b(undefined|null|None|NaN|TODO|lorem)\b|\{\{|\}\}|^\s*—(?:\s|\/|$)/;
 const seen = { title: new Map(), desc: new Map() };
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([a-z:-]+)\s*=\s*"([^"]*)"/gi)].map(a => [a[1].toLowerCase(), a[2]]));
 const canonOf = (html) => [...html.matchAll(/<link\b[^>]*>/gi)].map(m => attrs(m[0])).find(l => (l.rel || '').toLowerCase() === 'canonical')?.href;
@@ -165,6 +166,7 @@ if (offline) done();
 async function get(p) {
   const res = await fetch(base + p, { redirect: 'manual', headers: { 'user-agent': 'rewrite-url-gate/1.0' } });
   const body = res.status === 200 ? await res.text() : (await res.arrayBuffer(), '');
+  const cache=res.headers.get('cache-control')||'';if((cache.match(/max-age\s*=/gi)||[]).length>1)fail(`${p}: conflicting Cache-Control max-age values`);
   return { status: res.status, loc: res.headers.get('location'), body, headers: res.headers };
 }
 const rel = (loc) => { const u = new URL(loc, base + '/'); return u.pathname + u.search; };
@@ -213,6 +215,7 @@ function checkPage(p, html) {
   if (cp && title !== cp.title) fail(`${p}: <title> "${title}" differs from seo/meta-copy.csv "${cp.title}" (change the CSV first, then the page — §10.1)`);
   if (cp && desc !== cp.description) fail(`${p}: meta description differs from seo/meta-copy.csv (§10.1)`);
   for (const [k, v] of [['title', title], ['desc', desc]]) { if (seen[k].has(v)) fail(`${p}: duplicate ${k} (same as ${seen[k].get(v)})`); else seen[k].set(v, p); }
+  for(const m of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g))hashedAssets.add(m[1]);
   const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => textOf(m[1]));
   if (h1s.length !== 1) fail(`${p}: ${h1s.length} <h1>, expected exactly 1 (§10.2)`);
   for (const [k, v] of [['title', title], ['description', desc], ['h1', h1s[0] || '']]) if (PLACEHOLDER.test(v)) fail(`${p}: ${k} contains placeholder text: "${v}"`);
@@ -361,6 +364,7 @@ for (const o of ORIGINS_301) for (const p of [...NEW, ...pages.map(r => r.old_pa
 
 let i = 0; await Promise.all(Array.from({ length: 8 }, async () => { while (i < jobs.length) { const j = jobs[i++]; try { await j(); } catch (e) { fail(String(e)); } } }));
 console.log(`live: ${jobs.length} checks against ${base}${ORIGINS_301.length ? ' + 301 origins ' + ORIGINS_301.join(' ') : ''}`);
+await Promise.all([...hashedAssets].map(async p=>{try{const r=await get(p),cache=r.headers.get('cache-control')||'';if(r.status!==200||cache!=='public, max-age=31536000, immutable')fail(`${p}: hashed asset Cache-Control must be public, max-age=31536000, immutable (got ${cache})`);}catch(e){fail(String(e));}}));
 done();
 
 function done() {

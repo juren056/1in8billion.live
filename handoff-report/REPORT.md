@@ -20,7 +20,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: A13 — use manual-review/README.md for actual-reader timing, physical Android and native/cultural sign-off. Source c03ba12 ui-v4 and follow-up fixes are now LIVE (RELEASE-c03ba12.md). Historical ORDERS recovery remains separate; Git push/PR remain owner steps.
+Next: audit follow-up — finish localized city/collection/comparison/layout recommendations from AUDIT-20261105-INPUT.md, then local browser/header gates. Critical H1/cache fixes passed build, 152 tests, offline gate and selftest. Local only; no push/deploy.
 
 ## 2. Check output
 
@@ -246,3 +246,8 @@ See [REMAINING-COMPLETION.md](REMAINING-COMPLETION.md) for eight concrete fixes,
 ## Owner-authorized ui-v4 release — 2026-11-05
 
 [RELEASE-c03ba12.md](RELEASE-c03ba12.md) records current 100% production activation, unchanged bindings, fresh 150-test build and owner Chrome smoke. Supersedes earlier local-only status for this candidate. No Git push or database mutation.
+
+
+## Audit repair batch 1 — 2026-11-05
+
+Owner supplied [AUDIT-20261105-INPUT.md](AUDIT-20261105-INPUT.md). Fixed 22 SSR collection H1s with native descriptive titles and separate counts; preserved all frozen metadata/URLs. HTML cache policy now matches only slash-terminated HTML routes, so hashed assets and OG receive one Cache-Control. Extended gate to reject dash placeholders/duplicate max-age and enforce immutable referenced assets. Build + 152 tests pass; offline and selftest pass. No remote action. Follow-up recommendations remain in progress.

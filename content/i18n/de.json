@@ -313,5 +313,9 @@
       "Lernen und Möglichkeiten"
     ],
     "recordedNote": "Die Anteile beschreiben aufgezeichnete Ereignisse, keine Lebensprognose."
+  },
+  "collectionTitles": {
+    "codex": "Enden-Kodex",
+    "passport": "Lebenspass"
   }
 }
