@@ -1,0 +1,27 @@
+{
+  "revision": "bd203f9a94a52badc119496b40012c18cfa29fca",
+  "browser": "owner Chrome",
+  "codex": {
+    "route": "/zh-cn/codex/",
+    "countLines": [
+      "1 / 30 · 精选出生地"
+    ],
+    "duplicateCount": 0,
+    "soundLabel": "声音: 音乐 / 音效",
+    "localeLabel": "zh-CN · 选择语言"
+  },
+  "passport": {
+    "route": "/de/passport/",
+    "ctaHeight": 56,
+    "footerOverlaps": [],
+    "existingPassport": "1 pass, 9 stamps; retained"
+  },
+  "error": {
+    "route": "/404.html",
+    "canonicalCount": 0,
+    "hreflangCount": 0,
+    "robots": "noindex",
+    "urlRemains": "/404.html"
+  },
+  "limitations": "Raw production HTTP requests returned 403; production status/cache gate not claimed. No save reset, import or story choice."
+}

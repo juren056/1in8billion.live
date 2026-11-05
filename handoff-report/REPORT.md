@@ -292,3 +292,8 @@ lastmod 的 85 页日期及 11 个子 sitemap 最大值均与真实 Git 依赖�
 只在本地 rewrite/v2 工作；N1 在本地配置开启 Worker-first，其余 vars/D1/支付/广告设置不变。未 push、未开 PR、未部署、未提交 GSC/IndexNow。最近有记录的生产发布源仍为 6b7db85。可选三项未做，A13 人工阅读计时、安卓真机、母语与文化人工审核仍待完成。
 
 Next：按修复指令停止。站长自行审核、push/PR/合并/部署，再运行生产 gate 并提交 GSC/IndexNow；安全头由站长决定。
+
+
+## Owner-authorized audit round 2 release — 2026-11-05
+
+[RELEASE-bd203f9.md](RELEASE-bd203f9.md) records the owner-requested production release of bd203f9, new Worker version 06ca0fd0-1619-4bf6-9f61-110a9def6940 at 100%, unchanged existing bindings/public vars, fresh 169-test verify and actual Chrome version/codex/passport/error-page smoke. This supersedes prior local-only status for the round-two application changes. Raw production HTTP checks returned 403 and are not claimed passed. No Git push, infrastructure/database change, search submission or repeated deployment for this report.

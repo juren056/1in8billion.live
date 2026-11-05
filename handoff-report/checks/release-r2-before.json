@@ -1,0 +1,17 @@
+{
+  "id": "3608bd4d-055a-4b30-a68e-78484b353a8c",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "marcushuang4595@gmail.com",
+  "annotations": {
+    "workers/message": "Owner-approved audit fixes 6b7db85 production release; retain bindings",
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "d2e6e603-cebd-4d0d-b597-a2047f35ba62",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-11-05T01:30:47.486911Z"
+}
