@@ -1,3 +1,4 @@
+import {wholePercentages} from './percentages.js';
 // Presentation from the supplied ui-v4 prototype. The engine remains the source
 // of truth: this module moves existing controls without replacing their actions.
 import {ART,backArt,objectArt} from './reference-art.js';
@@ -48,6 +49,7 @@ export function referenceView(host,{life,ch,context,config,nodes,state,readCount
   layout.querySelector('.poster-col').prepend(node('p','kicker center',esc(years)));layout.querySelector('.poster-col').append(node('div','fmt',`<button type="button" data-poster-format="portrait" aria-pressed="true">9:16</button><button type="button" data-poster-format="square" aria-pressed="false">1:1</button><span>PNG</span>`));
   const wish=node('div','wishr'),review=copy.querySelector('.wish-review');const score=copy.querySelector('.wish-score'),wishTitle=copy.querySelector('.epi').nextElementSibling;wishTitle.className='wr-t';score.className='wr-s';wish.append(wishTitle,score);if(review)wish.append(review);copy.querySelector('.epi').after(wish);
   const challenge=node('a','poster-challenge',esc(config.copy.sharing)+' →');challenge.href=config.prefix+'/play/?seed='+encodeURIComponent(life.seed);layout.querySelector('.poster-col').append(challenge);
+  const endCounts={origin:0,luck:0,choice:0};nodes.forEach(n=>endCounts[n.cause]++);const endPercent=wholePercentages(endCounts),summary=node('p','cause-summary',Object.entries(endPercent).map(([key,value])=>`<span>${esc(config.copy.causeLabels[key])} <b>${value}</b>%</span>`).join(''));summary.lang=uiLang;layout.querySelector('.poster-col').append(summary);
   const thread=copy.querySelector('p.echo');if(thread){const unlock=node('div','unlock');const code=node('div','ending-code',`<p class="ch-k">${esc(config.copy.ui.Endings||config.copy.nav.codex)}</p><b>${esc(ending)}</b>`);thread.className='thread';unlock.append(code,thread);wish.after(unlock);}
   const actions=copy.querySelector('.end-actions'),rewind=actions.querySelector('[data-action=rewind]'),whatif=node('div','whatif');rewind.className='wi-btn';whatif.append(rewind);copy.querySelector('.relay').before(whatif);
   const dock=node('div','dock end-dock');dock.append(actions.querySelector('[data-action=poster]'),actions.querySelector('a[href$="/passport/"]'));dock.lastChild.className='ghost';wrap.append(dock);copy.querySelector('.relay').classList.add('nextlife');
@@ -55,8 +57,8 @@ export function referenceView(host,{life,ch,context,config,nodes,state,readCount
  }
  if(!['reader','choice','result','fate'].includes(stage))return;
  const top=wrap.querySelector('.chapter-track'),facts=wrap.querySelector('.life-facts');top?.remove();facts?.remove();wrap.querySelector('.causal-river')?.remove();wrap.querySelector('.story-progress')?.remove();
- const counts={origin:0,luck:0,choice:0};nodes.forEach(n=>counts[n.cause]++);const total=Math.max(1,nodes.length),colors={origin:'#3CC8B0',luck:'#9B8CFF',choice:'#F4B942'};
- const cause=node('div','cause',`<div class="cause-bar">${Object.entries(counts).map(([k,v])=>`<i style="width:${v/total*100}%;background:${colors[k]}"></i>`).join('')}</div><div class="cause-lg">${Object.entries(counts).map(([k,v])=>`<span style="color:${colors[k]}">${esc(config.copy.causeLabels[k])} <b>${Math.round(v/total*100)}</b>%</span>`).join('')}</div>`);cause.lang=uiLang;cause.setAttribute('role','img');cause.setAttribute('aria-label',Object.values(config.copy.causeLabels).join(' / '));
+ const counts={origin:0,luck:0,choice:0};nodes.forEach(n=>counts[n.cause]++);const percentages=wholePercentages(counts),total=Math.max(1,nodes.length),colors={origin:'#3CC8B0',luck:'#9B8CFF',choice:'#F4B942'};
+ const cause=node('div','cause',`<div class="cause-bar">${Object.entries(counts).map(([k,v])=>`<i style="width:${percentages[k]}%;background:${colors[k]}"></i>`).join('')}</div><div class="cause-lg">${Object.entries(counts).map(([k,v])=>`<span style="color:${colors[k]}">${esc(config.copy.causeLabels[k])} <b>${percentages[k]}</b>%</span>`).join('')}</div>`);cause.lang=uiLang;cause.setAttribute('role','img');cause.setAttribute('aria-label',Object.values(config.copy.causeLabels).join(' / '));
  const line=node('div','chapline',`<span>${esc(ch.stage)} · ${esc(ch.ages)}</span><span class="dots" role="img" aria-label="${life.chapter+1} / 7">${Array.from({length:7},(_,i)=>`<i class="${i<=life.chapter?'on':''}"></i>`).join('')}</span>`);
  // Same year-based river as the prototype. The faint unfilled continuation is
  // a chapter guide; coloured marks belong exclusively to recorded events.
