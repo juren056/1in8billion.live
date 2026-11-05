@@ -307,3 +307,8 @@ Next：按修复指令停止。站长自行审核、push/PR/合并/部署，再�
 ## Three birth openings — owner-authorized implementation and release
 
 [BIRTH-EFFECTS-ACCEPTANCE.md](BIRTH-EFFECTS-ACCEPTANCE.md) records stars/cards/moments, presentation-only no-repeat shuffle and same-life resume, 171 passing tests, 17 dedicated birth browser cases, 33 control cases, five existing Playwright regressions and 1008 local URL checks. Sound-v2, icons, life RNG/probabilities and saved game rules unchanged. Owner explicitly requests automatic production release after tests; deployment evidence follows separately.
+
+
+## Owner-authorized three-opening release — 2026-11-05
+
+[RELEASE-86f16b9.md](RELEASE-86f16b9.md) records 100% production activation of Worker 61951925-f736-4a12-8d6e-0c3aefeb54ff from 86f16b9, fresh171-test verify, unchanged bindings and owner Chrome version/control/game-entry smoke. Prior local-only status for sound controls is superseded. No owner life overwritten for testing, no Git push/database/DNS change. All three natural animations have local isolated-browser evidence; production full-animation replay is not claimed.

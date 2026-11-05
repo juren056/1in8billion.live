@@ -1,0 +1,26 @@
+{
+  "revision": "86f16b9d8dad504edc3d0146d8c00651d3b502a7",
+  "browser": "owner Chrome",
+  "controls": [
+    {
+      "label": "音乐: 关",
+      "state": "off",
+      "pressed": false
+    },
+    {
+      "label": "音效: 开",
+      "state": "on",
+      "pressed": true
+    }
+  ],
+  "soft": "关",
+  "sound": "开",
+  "gameEntry": {
+    "hasResume": true,
+    "modeCount": 2,
+    "startEnabled": true
+  },
+  "preservedUserProgress": true,
+  "productionNaturalAnimationTest": false,
+  "note": "All three natural openings verified locally in isolated contexts; no owner life was overwritten for smoke."
+}
