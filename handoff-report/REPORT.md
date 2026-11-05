@@ -24,7 +24,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: Audit round 2 — source lastmod verification, then N6/N8/N7; final language/dock/browser gates pending. Local only.
+Next: Audit round 2 — N6 exact percentage totals, then N8/N7; final language/dock/browser gates pending. Local only.
 
 ## 2. Check output
 
@@ -282,3 +282,5 @@ Input: AUDIT-ROUND2-INPUT.md and AUDIT-ROUND2-INSTRUCTIONS.md. Confirmed clean r
 | N4 | implemented | This commit: Sound and language accessible names begin with visible labels in all eleven locales; native summary-name unit test passes. Lighthouse confirmation pending final build. |
 
 | N5 | implemented; geometry gate pending | This commit: measured dock height reserves footer space; desktop CTA is nowrap/auto width with mobile fit rules. Final Playwright checks will assert footer/dock nonintersection and CTA height ≤60px for en/de desktop and zh-cn mobile. |
+
+| lastmod (#4) | verified / refined | This commit removes CSS-only dependencies and proves every page date against its exact template/i18n/content paths and source commit, plus child-sitemap maxima. Existing code already used Git dates; identical dates can be valid shared-template commits, not build time. See checks/r2-lastmod-provenance.json. |
