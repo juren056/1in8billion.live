@@ -84,3 +84,24 @@ html[data-story-fallback="1"]:not([data-game-active="1"]) .play-heading{padding-
  html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r>.pill>.icon,html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r>button>.icon,html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r>.volume-tools>summary>.icon{display:block;width:18px;height:18px}
  html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r .passport-label,html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r>.pill .codex-label,html:not([data-locale=zh-cn]):not([data-locale=zh-tw]) .bar-r .tool-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+
+/* Audit corrections retain the supplied ui-v4 palette and component grammar. */
+.cx-count,.pp-count{color:var(--c-mut);font:14px/1.5 var(--f-mono);margin:12px 0}.reference-collection .pp-head .kicker{text-align:center}.reference-collection .pp-codex{display:inline-flex;align-items:center;justify-content:center;width:auto;padding:10px 18px;border:1px solid var(--c-line);border-radius:var(--r-pill)}html[data-page=passport] main{padding-bottom:148px}.reference-collection .pp-grid small{font-size:10px;max-width:100%;overflow-wrap:anywhere}.reference-collection .cty small{display:block;font:11px var(--f-mono)}.tab-count{font:11px var(--f-mono);color:var(--c-mut);white-space:nowrap}.reference-collection .cx-world{padding:18px}.reference-collection .regions{margin:18px 0 0;padding:0;grid-template-columns:repeat(3,minmax(0,1fr))}.reference-collection .regions li{min-width:0}.reference-collection .regions b{margin-top:4px;font-size:17px}.reference-collection .regions small{font-size:11px}.reference-collection .tiers{line-height:1.6}.screen-shell:not(.game-active)>.mode{justify-content:center;margin-inline:auto}.bar .age{color:var(--c-choice);font:12px var(--f-mono);white-space:nowrap}.bar .primary-nav{display:flex;align-items:center;gap:14px}.primary-nav a{font-size:12px;text-decoration:none;min-height:48px;display:inline-flex;align-items:center;gap:4px}.primary-nav .icon{display:none}.site-menu{display:none}.site-menu nav{display:grid;grid-template-columns:1fr 1fr}.site-menu nav a{font-size:13px;gap:6px}.site-menu .menu-languages{border-top:1px solid var(--c-line);display:grid;grid-template-columns:1fr 1fr}.bar .locale-switch summary{font-size:11px;gap:4px}.bar .locale-switch summary .icon{width:16px;height:16px}
+@media(max-width:1100px){.bar .primary-nav,.bar .locale-switch{display:none}.bar .site-menu{display:block}.bar .site-menu summary{min-width:42px;min-height:42px;padding:0}.bar-r>a.pill{display:none}.bar .site-menu>div{width:min(340px,calc(100vw - 32px));top:48px}.reference-collection .cx-head h1{font-size:32px}}
+
+.comparison-table{min-width:760px}.comparison-table caption{text-align:left;padding-bottom:16px;color:var(--c-mut)}.comparison-table thead th{color:var(--c-choice)}
+
+#s-ending .poster.square{aspect-ratio:1}#s-ending .fmt{display:flex;justify-content:center;gap:12px}#s-ending .fmt button{min-width:48px;min-height:48px;border:1px solid var(--c-line);background:var(--c-ink);color:var(--c-mut);border-radius:var(--r-pill)}#s-ending .fmt button[aria-pressed=true]{color:var(--c-choice);border-color:var(--c-choice)}.poster-challenge{display:inline-flex;align-items:center;min-height:48px;color:var(--c-choice);font-size:12px}
+
+/* An independent language window is available at every viewport width. */
+.language-window>p{font-size:14px;margin:4px 10px 10px;color:var(--c-text)}.language-window a[aria-current=true]{color:var(--c-choice);background:var(--c-choice-a)}
+@media(max-width:1100px){.bar .locale-switch{display:block}.bar .locale-switch summary{min-width:42px;width:42px;min-height:42px;padding:0}.bar .locale-switch .locale-code{display:none}.bar .age{position:absolute;left:16px;top:35px;font-size:10px}.bar .language-window{top:48px;right:-48px;width:min(280px,calc(100vw - 32px))}}
+@media(max-width:360px){.bar .brand{font-size:13px!important}.bar .age{left:12px}}
+
+.collection-tabs [aria-selected=true] .tab-count{color:inherit}
+
+.reference-collection .pp-head>p{margin-inline:auto;text-align:center}
+
+.reference-collection .pp-head>.kicker{max-width:none;margin-inline:auto}
+
+.reference-collection .cx-count,.reference-collection .pp-count{min-height:42px}.reference-collection .cx-world>p,.reference-collection .pp-prog{min-height:34px}.reference-collection .regions b{min-height:21px}

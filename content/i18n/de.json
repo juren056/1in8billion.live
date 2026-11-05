@@ -73,7 +73,7 @@
   "dataIntro": "Diese Version lost unter 30 Ländern aus. Zusammen entfielen auf sie etwa {coverage}% der weltweiten Geburten von 2023. Für die Auslosung werden ihre Geburtenzahlen innerhalb dieser Gruppe normiert. Die Spielwahrscheinlichkeit unterscheidet sich deshalb vom jeweiligen Anteil an allen weltweiten Geburten.",
   "dataMethod": "Der Geburtenanteil zählt Kinder, die innerhalb eines Jahres geboren werden. Der Bevölkerungsanteil zählt lebende Menschen zu einem Zeitpunkt. Das Spiel nutzt Geburtenzahlen, nicht die Gesamtbevölkerung.",
   "fiction": "Dies ist interaktive Fiktion. Ein Land beschreibt niemals einen ganzen Menschen. Familien, Kulturen und Möglichkeiten unterscheiden sich auch innerhalb jedes Landes. Eine erfundene Szene belegt nichts über ein wirkliches Leben.",
-  "independent": "Unabhängiges Spiel. Keine Verbindung zu 1in8b.life.",
+  "independent": "Unabhängig, ohne Verbindung zu den beiden anderen Websites · 1in8b.life / 1in8b.app.",
   "compare": "Spiele vergleichen",
   "aboutIntro": "Ein Geburtsort ist ein Ausgangspunkt, kein Urteil. Das Spiel verbindet eine gewichtete Auslosung mit eigens geschriebenen Szenen. Deine wirklichen Entscheidungen im Spiel bleiben in der Geschichte erhalten und prägen ihr Ende.",
   "saving": "Lies in deinem Tempo",
@@ -317,5 +317,70 @@
   "collectionTitles": {
     "codex": "Enden-Kodex",
     "passport": "Lebenspass"
+  },
+  "countForms": {
+    "books": {
+      "one": "Pass",
+      "other": "Pässe",
+      "few": "Pässe",
+      "many": "Pässe"
+    },
+    "stamps": {
+      "one": "Stempel",
+      "other": "Stempel",
+      "few": "Stempel",
+      "many": "Stempel"
+    },
+    "places": {
+      "one": "Geburtsort",
+      "other": "Geburtsorte",
+      "few": "Geburtsorte",
+      "many": "Geburtsorte"
+    }
+  },
+  "auditUI": {
+    "uncommon": "Ungewöhnlich",
+    "legendary": "Legendär",
+    "whereQuestion": "Wo kann ich spielen?",
+    "whereAnswer": "Öffne das Spiel im Browser. Kein Download und kein Konto nötig.",
+    "menu": "Menü",
+    "places": "Geburtsorte",
+    "language": "Sprache wählen"
+  },
+  "comparison": {
+    "labels": [
+      "Tempo",
+      "Geburtsauswahl",
+      "Genannte Daten",
+      "Preis / Konto",
+      "UI-Sprachen",
+      "Alter / Inhalt",
+      "Verbindung"
+    ],
+    "lifePace": "Etwa 30 / 60 / 90 Minuten; Pause, Tempo und Auto",
+    "appPace": "Etwa 60 Minuten; 30 / 90 wählbar, bis zu 16×",
+    "lifeBirth": "Jährliche Geburten oder Bevölkerung, frei wählbar",
+    "appBirth": "Weltweite Geburten 2023; 194 Orte",
+    "ourBirth": "30 Orte; Geburtsgewichte von 2023",
+    "lifePrice": "Keine Anmeldesperre auf der geprüften Startseite gesehen",
+    "appPrice": "Leben kostenlos, ohne Konto; optionales Andenken US$3.99 (geprüft 2026-11-04)",
+    "ourPrice": "Kostenlos, ohne Konto oder Bezahloberfläche; lokale Spielstände",
+    "theirAge": "15+ laut Website",
+    "ourAge": "Fiktive Geschichten; Inhaltshinweis beachten",
+    "relation": "Unabhängig, ohne Verbindung zu den beiden anderen Websites",
+    "snapshot": "Laut den verlinkten Websites, geprüft am 2026-11-04. Preise und Funktionen können sich ändern.",
+    "lifeRelation": "Die Infoseite nennt diese Website als unabhängig",
+    "appRelation": "Unabhängig, nicht mit 1in8b.life verbunden"
+  },
+  "regionNames": {
+    "030": "Ostasien",
+    "034": "Südasien",
+    "021": "Nordamerika",
+    "202": "Subsahara-Afrika",
+    "035": "Südostasien",
+    "419": "Lateinamerika und Karibik",
+    "015": "Nordafrika",
+    "145": "Westasien",
+    "150": "Europa"
   }
 }

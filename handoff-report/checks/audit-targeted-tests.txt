@@ -1,0 +1,16 @@
+✔ all 22 collection pages SSR a descriptive localized H1 and separate dynamic counts (14.0026ms)
+✔ matching header rules have one max-age for HTML, hashed assets and OG; no-cache branding stays unambiguous (1.731ms)
+✔ lastmod follows selected source history and is omitted when history is unavailable (0.4075ms)
+✔ 30 cities have all eleven native labels and cited coordinates without modifying birth weights (1.0324ms)
+✔ codex counts use actual unique endings, region totals and real rarity rules (1.3661ms)
+✔ native count words select singular and plural including Russian few/many (17.8655ms)
+✔ comparison rows and visible FAQ match native schema on every frozen comparison page (3.7164ms)
+✔ main navigation and language selection are separate from the Sound-only menu (0.5007ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.4136

@@ -73,7 +73,7 @@
   "dataIntro": "Cette version tire au sort parmi 30 pays représentant environ {coverage}% des naissances mondiales de 2023. Leurs nombres de naissances sont normalisés au sein de ce groupe. Les probabilités du jeu diffèrent donc de la part de chaque pays dans le total mondial.",
   "dataMethod": "La part des naissances compte les bébés nés dans une année. La part de population compte les personnes vivantes à une date donnée. Le jeu utilise les naissances, pas la population totale.",
   "fiction": "Il s’agit de fiction interactive. Un pays ne résume jamais une personne. Familles, cultures et possibilités varient aussi au sein des pays. Une scène fictive ne prouve rien sur la vie d’une personne réelle.",
-  "independent": "Jeu indépendant, sans affiliation avec 1in8b.life.",
+  "independent": "Indépendant, sans lien avec les deux autres sites · 1in8b.life / 1in8b.app.",
   "compare": "Comparer les jeux",
   "aboutIntro": "Un lieu de naissance est un point de départ, pas une condamnation. Le jeu associe tirage pondéré et scènes originales. Vos décisions composent le souvenir d’une histoire, et sa fin répond à vos choix réels dans le jeu.",
   "saving": "Lisez à votre rythme",
@@ -317,5 +317,70 @@
   "collectionTitles": {
     "codex": "Codex des fins",
     "passport": "Passeport de vies"
+  },
+  "countForms": {
+    "books": {
+      "one": "passeport",
+      "other": "passeports",
+      "few": "passeports",
+      "many": "passeports"
+    },
+    "stamps": {
+      "one": "tampon",
+      "other": "tampons",
+      "few": "tampons",
+      "many": "tampons"
+    },
+    "places": {
+      "one": "lieu de naissance",
+      "other": "lieux de naissance",
+      "few": "lieux de naissance",
+      "many": "lieux de naissance"
+    }
+  },
+  "auditUI": {
+    "uncommon": "Peu commun",
+    "legendary": "Légendaire",
+    "whereQuestion": "Où puis-je jouer ?",
+    "whereAnswer": "Ouvrez le jeu dans votre navigateur, sans téléchargement ni compte.",
+    "menu": "Menu",
+    "places": "Lieux de naissance",
+    "language": "Choisir la langue"
+  },
+  "comparison": {
+    "labels": [
+      "Rythme",
+      "Tirage de naissance",
+      "Données citées",
+      "Prix / compte",
+      "Langues de l’interface",
+      "Âge / contenu",
+      "Relation"
+    ],
+    "lifePace": "Environ 30 / 60 / 90 minutes ; pause, vitesse et Auto",
+    "appPace": "Environ 60 minutes ; options 30 / 90, jusqu’à 16×",
+    "lifeBirth": "Naissances annuelles ou population, au choix du joueur",
+    "appBirth": "Naissances mondiales de 2023 ; 194 lieux",
+    "ourBirth": "30 lieux ; pondération par les naissances de 2023",
+    "lifePrice": "Aucun accès par connexion observé sur la page vérifiée",
+    "appPrice": "Vies gratuites, sans compte ; souvenir facultatif US$3.99 (vérifié le 2026-11-04)",
+    "ourPrice": "Gratuit, sans compte ni paiement ; sauvegarde locale",
+    "theirAge": "15+ selon le site",
+    "ourAge": "Histoires fictives ; voir l’avertissement de contenu",
+    "relation": "Indépendant, sans lien avec les deux autres sites",
+    "snapshot": "Selon les sites liés, vérifiés le 2026-11-04. Les prix et fonctions peuvent changer.",
+    "lifeRelation": "Sa page de présentation indique ne pas être liée à ce site",
+    "appRelation": "Indépendant, sans affiliation avec 1in8b.life"
+  },
+  "regionNames": {
+    "030": "Asie orientale",
+    "034": "Asie du Sud",
+    "021": "Amérique du Nord",
+    "202": "Afrique subsaharienne",
+    "035": "Asie du Sud-Est",
+    "419": "Amérique latine et Caraïbes",
+    "015": "Afrique du Nord",
+    "145": "Asie occidentale",
+    "150": "Europe"
   }
 }

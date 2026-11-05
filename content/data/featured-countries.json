@@ -24,7 +24,26 @@
         "value": 0.776,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "京都",
+          "zh-tw": "京都",
+          "ja": "京都",
+          "ko": "교토",
+          "ru": "Киото",
+          "th": "เกียวโต",
+          "en": "Kyoto",
+          "es": "Kioto",
+          "pt-br": "Quioto",
+          "fr": "Kyoto",
+          "de": "Kyōto"
+        },
+        "lat": 35.02107,
+        "lon": 135.75385,
+        "source": "https://www.geonames.org/1857910/"
+      },
+      "region": "030"
     },
     {
       "iso2": "IN",
@@ -45,7 +64,26 @@
         "value": 24.022,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "浦那",
+          "zh-tw": "浦那",
+          "ja": "プネー",
+          "ko": "푸네",
+          "ru": "Пуна",
+          "th": "ปูเน่",
+          "en": "Pune",
+          "es": "Pune",
+          "pt-br": "Pune",
+          "fr": "Pune",
+          "de": "Pune"
+        },
+        "lat": 18.51957,
+        "lon": 73.85535,
+        "source": "https://www.geonames.org/1259229/"
+      },
+      "region": "034"
     },
     {
       "iso2": "US",
@@ -66,7 +104,26 @@
         "value": 3.784,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "芝加哥",
+          "zh-tw": "芝加哥",
+          "ja": "シカゴ",
+          "ko": "시카고",
+          "ru": "Чикаго",
+          "th": "ชิคาโก",
+          "en": "Chicago",
+          "es": "Chicago",
+          "pt-br": "Chicago",
+          "fr": "Chicago",
+          "de": "Chicago"
+        },
+        "lat": 41.85003,
+        "lon": -87.65005,
+        "source": "https://www.geonames.org/4887398/"
+      },
+      "region": "021"
     },
     {
       "iso2": "KR",
@@ -87,7 +144,26 @@
         "value": 0.245,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "釜山",
+          "zh-tw": "釜山",
+          "ja": "釜山",
+          "ko": "부산",
+          "ru": "Пусан",
+          "th": "ปูซาน",
+          "en": "Busan",
+          "es": "Busán",
+          "pt-br": "Busan",
+          "fr": "Busan",
+          "de": "Busan"
+        },
+        "lat": 35.10168,
+        "lon": 129.03004,
+        "source": "https://www.geonames.org/1838524/"
+      },
+      "region": "030"
     },
     {
       "iso2": "CN",
@@ -108,7 +184,26 @@
         "value": 9.207,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "杭州",
+          "zh-tw": "杭州",
+          "ja": "杭州",
+          "ko": "항저우",
+          "ru": "Ханчжоу",
+          "th": "หางโจว",
+          "en": "Hangzhou",
+          "es": "Hangzhou",
+          "pt-br": "Hangzhou",
+          "fr": "Hangzhou",
+          "de": "Hangzhou"
+        },
+        "lat": 30.29365,
+        "lon": 120.16142,
+        "source": "https://www.geonames.org/1808926/"
+      },
+      "region": "030"
     },
     {
       "iso2": "NG",
@@ -129,7 +224,26 @@
         "value": 7.769,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "埃努古",
+          "zh-tw": "埃努古",
+          "ja": "エヌグ",
+          "ko": "에누구",
+          "ru": "Энугу",
+          "th": "เอนูกู",
+          "en": "Enugu",
+          "es": "Enugu",
+          "pt-br": "Enugu",
+          "fr": "Enugu",
+          "de": "Enugu"
+        },
+        "lat": 6.44132,
+        "lon": 7.49883,
+        "source": "https://www.geonames.org/2343279/"
+      },
+      "region": "202"
     },
     {
       "iso2": "TW",
@@ -150,7 +264,26 @@
         "value": 0.137,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "台中",
+          "zh-tw": "臺中",
+          "ja": "台中",
+          "ko": "타이중",
+          "ru": "Тайчжун",
+          "th": "ไถจง",
+          "en": "Taichung",
+          "es": "Taichung",
+          "pt-br": "Taichung",
+          "fr": "Taichung",
+          "de": "Taichung"
+        },
+        "lat": 24.1469,
+        "lon": 120.6839,
+        "source": "https://www.geonames.org/1668399/"
+      },
+      "region": "030"
     },
     {
       "iso2": "BD",
@@ -171,7 +304,26 @@
         "value": 3.611,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "库尔纳",
+          "zh-tw": "庫爾納",
+          "ja": "クルナ",
+          "ko": "쿨나",
+          "ru": "Кхулна",
+          "th": "คุลนา",
+          "en": "Khulna",
+          "es": "Khulna",
+          "pt-br": "Khulna",
+          "fr": "Khulna",
+          "de": "Khulna"
+        },
+        "lat": 22.80979,
+        "lon": 89.56439,
+        "source": "https://www.geonames.org/1336135/"
+      },
+      "region": "034"
     },
     {
       "iso2": "PK",
@@ -192,7 +344,26 @@
         "value": 7.12,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "拉合尔",
+          "zh-tw": "拉合爾",
+          "ja": "ラホール",
+          "ko": "라호르",
+          "ru": "Лахор",
+          "th": "ลาฮอร์",
+          "en": "Lahore",
+          "es": "Lahore",
+          "pt-br": "Lahore",
+          "fr": "Lahore",
+          "de": "Lahore"
+        },
+        "lat": 31.558,
+        "lon": 74.35071,
+        "source": "https://www.geonames.org/1172451/"
+      },
+      "region": "034"
     },
     {
       "iso2": "ID",
@@ -213,7 +384,26 @@
         "value": 4.637,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "日惹",
+          "zh-tw": "日惹",
+          "ja": "ジョグジャカルタ",
+          "ko": "욕야카르타",
+          "ru": "Джокьякарта",
+          "th": "ยอกยาการ์ตา",
+          "en": "Yogyakarta",
+          "es": "Yogyakarta",
+          "pt-br": "Yogyakarta",
+          "fr": "Yogyakarta",
+          "de": "Yogyakarta"
+        },
+        "lat": -7.80139,
+        "lon": 110.36472,
+        "source": "https://www.geonames.org/1621177/"
+      },
+      "region": "035"
     },
     {
       "iso2": "CD",
@@ -234,7 +424,26 @@
         "value": 4.521,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "金沙萨",
+          "zh-tw": "金夏沙",
+          "ja": "キンシャサ",
+          "ko": "킨샤사",
+          "ru": "Киншаса",
+          "th": "กินชาซา",
+          "en": "Kinshasa",
+          "es": "Kinshasa",
+          "pt-br": "Kinshasa",
+          "fr": "Kinshasa",
+          "de": "Kinshasa"
+        },
+        "lat": -4.32758,
+        "lon": 15.31357,
+        "source": "https://www.geonames.org/2314302/"
+      },
+      "region": "202"
     },
     {
       "iso2": "ET",
@@ -255,7 +464,26 @@
         "value": 4.248,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "亚的斯亚贝巴",
+          "zh-tw": "阿迪斯阿貝巴",
+          "ja": "アディスアベバ",
+          "ko": "아디스아바바",
+          "ru": "Аддис-Абеба",
+          "th": "แอดดิสอาบาบา",
+          "en": "Addis Ababa",
+          "es": "Adís Abeba",
+          "pt-br": "Adis Abeba",
+          "fr": "Addis-Abeba",
+          "de": "Addis Abeba"
+        },
+        "lat": 9.02497,
+        "lon": 38.74689,
+        "source": "https://www.geonames.org/344979/"
+      },
+      "region": "202"
     },
     {
       "iso2": "BR",
@@ -276,7 +504,26 @@
         "value": 2.692,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "累西腓",
+          "zh-tw": "雷西非",
+          "ja": "レシフェ",
+          "ko": "헤시피",
+          "ru": "Ресифи",
+          "th": "เรซีเฟ",
+          "en": "Recife",
+          "es": "Recife",
+          "pt-br": "Recife",
+          "fr": "Recife",
+          "de": "Recife"
+        },
+        "lat": -8.05389,
+        "lon": -34.88111,
+        "source": "https://www.geonames.org/3390760/"
+      },
+      "region": "419"
     },
     {
       "iso2": "EG",
@@ -297,7 +544,26 @@
         "value": 2.489,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "亚历山大",
+          "zh-tw": "亞歷山卓",
+          "ja": "アレクサンドリア",
+          "ko": "알렉산드리아",
+          "ru": "Александрия",
+          "th": "อเล็กซานเดรีย",
+          "en": "Alexandria",
+          "es": "Alejandría",
+          "pt-br": "Alexandria",
+          "fr": "Alexandrie",
+          "de": "Alexandria"
+        },
+        "lat": 31.20176,
+        "lon": 29.91582,
+        "source": "https://www.geonames.org/361058/"
+      },
+      "region": "015"
     },
     {
       "iso2": "TZ",
@@ -318,7 +584,26 @@
         "value": 2.427,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "达累斯萨拉姆",
+          "zh-tw": "達累斯薩拉姆",
+          "ja": "ダルエスサラーム",
+          "ko": "다르에스살람",
+          "ru": "Дар-эс-Салам",
+          "th": "ดาร์เอสซาลาม",
+          "en": "Dar es Salaam",
+          "es": "Dar es Salaam",
+          "pt-br": "Dar es Salaam",
+          "fr": "Dar es Salaam",
+          "de": "Daressalam"
+        },
+        "lat": -6.82349,
+        "lon": 39.26951,
+        "source": "https://www.geonames.org/160263/"
+      },
+      "region": "202"
     },
     {
       "iso2": "MX",
@@ -339,7 +624,26 @@
         "value": 2.108,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "普埃布拉",
+          "zh-tw": "普埃布拉",
+          "ja": "プエブラ",
+          "ko": "푸에블라",
+          "ru": "Пуэбла",
+          "th": "ปวยบลา",
+          "en": "Puebla",
+          "es": "Puebla",
+          "pt-br": "Puebla",
+          "fr": "Puebla",
+          "de": "Puebla"
+        },
+        "lat": 19.04778,
+        "lon": -98.20723,
+        "source": "https://www.geonames.org/3521081/"
+      },
+      "region": "419"
     },
     {
       "iso2": "PH",
@@ -360,7 +664,26 @@
         "value": 1.904,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "伊洛伊洛",
+          "zh-tw": "伊洛伊洛",
+          "ja": "イロイロ",
+          "ko": "일로일로",
+          "ru": "Илоило",
+          "th": "อิโลอิโล",
+          "en": "Iloilo",
+          "es": "Iloilo",
+          "pt-br": "Iloilo",
+          "fr": "Iloilo",
+          "de": "Iloilo"
+        },
+        "lat": 10.69694,
+        "lon": 122.56444,
+        "source": "https://www.geonames.org/1711005/"
+      },
+      "region": "035"
     },
     {
       "iso2": "UG",
@@ -381,7 +704,26 @@
         "value": 1.772,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "坎帕拉",
+          "zh-tw": "坎帕拉",
+          "ja": "カンパラ",
+          "ko": "캄팔라",
+          "ru": "Кампала",
+          "th": "กัมปาลา",
+          "en": "Kampala",
+          "es": "Kampala",
+          "pt-br": "Kampala",
+          "fr": "Kampala",
+          "de": "Kampala"
+        },
+        "lat": 0.31628,
+        "lon": 32.58219,
+        "source": "https://www.geonames.org/232422/"
+      },
+      "region": "202"
     },
     {
       "iso2": "SD",
@@ -402,7 +744,26 @@
         "value": 1.74,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "喀土穆",
+          "zh-tw": "喀土穆",
+          "ja": "ハルツーム",
+          "ko": "하르툼",
+          "ru": "Хартум",
+          "th": "คาร์ทูม",
+          "en": "Khartoum",
+          "es": "Jartum",
+          "pt-br": "Cartum",
+          "fr": "Khartoum",
+          "de": "Khartoum"
+        },
+        "lat": 15.55177,
+        "lon": 32.53241,
+        "source": "https://www.geonames.org/379252/"
+      },
+      "region": "015"
     },
     {
       "iso2": "KE",
@@ -423,7 +784,26 @@
         "value": 1.552,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "纳库鲁",
+          "zh-tw": "納庫魯",
+          "ja": "ナクル",
+          "ko": "나쿠루",
+          "ru": "Накуру",
+          "th": "นากูรู",
+          "en": "Nakuru",
+          "es": "Nakuru",
+          "pt-br": "Nakuru",
+          "fr": "Nakuru",
+          "de": "Nakuru"
+        },
+        "lat": -0.30719,
+        "lon": 36.07225,
+        "source": "https://www.geonames.org/184622/"
+      },
+      "region": "202"
     },
     {
       "iso2": "AF",
@@ -444,7 +824,26 @@
         "value": 1.52,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "赫拉特",
+          "zh-tw": "赫拉特",
+          "ja": "ヘラート",
+          "ko": "헤라트",
+          "ru": "Герат",
+          "th": "เฮรัต",
+          "en": "Herat",
+          "es": "Herat",
+          "pt-br": "Herat",
+          "fr": "Herat",
+          "de": "Herat"
+        },
+        "lat": 34.34817,
+        "lon": 62.19967,
+        "source": "https://www.geonames.org/1140026/"
+      },
+      "region": "034"
     },
     {
       "iso2": "VN",
@@ -465,7 +864,26 @@
         "value": 1.436,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "顺化",
+          "zh-tw": "順化",
+          "ja": "フエ",
+          "ko": "후에",
+          "ru": "Хюэ",
+          "th": "เว้",
+          "en": "Huế",
+          "es": "Huế",
+          "pt-br": "Huế",
+          "fr": "Huế",
+          "de": "Huế"
+        },
+        "lat": 16.4619,
+        "lon": 107.59546,
+        "source": "https://www.geonames.org/1580240/"
+      },
+      "region": "035"
     },
     {
       "iso2": "YE",
@@ -486,7 +904,26 @@
         "value": 1.435,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "萨那",
+          "zh-tw": "沙那",
+          "ja": "サナア",
+          "ko": "사나",
+          "ru": "Сана",
+          "th": "ซานา",
+          "en": "Sanaa",
+          "es": "Sanaa",
+          "pt-br": "Sanaa",
+          "fr": "Sanaa",
+          "de": "Sanaa"
+        },
+        "lat": 15.35452,
+        "lon": 44.20646,
+        "source": "https://www.geonames.org/71137/"
+      },
+      "region": "145"
     },
     {
       "iso2": "AO",
@@ -507,7 +944,26 @@
         "value": 1.429,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "本格拉",
+          "zh-tw": "本格拉",
+          "ja": "ベンゲラ",
+          "ko": "벵겔라",
+          "ru": "Бенгела",
+          "th": "เบงเกลา",
+          "en": "Benguela",
+          "es": "Benguela",
+          "pt-br": "Benguela",
+          "fr": "Benguela",
+          "de": "Benguela"
+        },
+        "lat": -12.57674,
+        "lon": 13.40268,
+        "source": "https://www.geonames.org/3351663/"
+      },
+      "region": "202"
     },
     {
       "iso2": "RU",
@@ -528,7 +984,26 @@
         "value": 1.342,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "喀山",
+          "zh-tw": "喀山",
+          "ja": "カザン",
+          "ko": "카잔",
+          "ru": "Казань",
+          "th": "คาซาน",
+          "en": "Kazan",
+          "es": "Kazán",
+          "pt-br": "Cazã",
+          "fr": "Kazan",
+          "de": "Kasan"
+        },
+        "lat": 55.78874,
+        "lon": 49.12214,
+        "source": "https://www.geonames.org/551487/"
+      },
+      "region": "150"
     },
     {
       "iso2": "MZ",
@@ -549,7 +1024,26 @@
         "value": 1.304,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "马普托",
+          "zh-tw": "馬布托",
+          "ja": "マプト",
+          "ko": "마푸투",
+          "ru": "Мапуту",
+          "th": "มาปูโต",
+          "en": "Maputo",
+          "es": "Maputo",
+          "pt-br": "Maputo",
+          "fr": "Maputo",
+          "de": "Maputo"
+        },
+        "lat": -25.96553,
+        "lon": 32.58322,
+        "source": "https://www.geonames.org/1040652/"
+      },
+      "region": "202"
     },
     {
       "iso2": "ZA",
@@ -570,7 +1064,26 @@
         "value": 1.228,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "德班",
+          "zh-tw": "德班",
+          "ja": "ダーバン",
+          "ko": "더반",
+          "ru": "Дурбан",
+          "th": "เดอร์บัน",
+          "en": "Durban",
+          "es": "Durban",
+          "pt-br": "Durban",
+          "fr": "Durban",
+          "de": "Durban"
+        },
+        "lat": -29.8579,
+        "lon": 31.0292,
+        "source": "https://www.geonames.org/1007311/"
+      },
+      "region": "202"
     },
     {
       "iso2": "IR",
@@ -591,7 +1104,26 @@
         "value": 1.214,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "设拉子",
+          "zh-tw": "設拉子",
+          "ja": "シーラーズ",
+          "ko": "시라즈",
+          "ru": "Шираз",
+          "th": "ชีราซ",
+          "en": "Shiraz",
+          "es": "Shiraz",
+          "pt-br": "Shiraz",
+          "fr": "Shiraz",
+          "de": "Shiraz"
+        },
+        "lat": 29.61031,
+        "lon": 52.53113,
+        "source": "https://www.geonames.org/115019/"
+      },
+      "region": "034"
     },
     {
       "iso2": "IQ",
@@ -612,7 +1144,26 @@
         "value": 1.2,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "巴士拉",
+          "zh-tw": "巴斯拉",
+          "ja": "バスラ",
+          "ko": "바스라",
+          "ru": "Басра",
+          "th": "บาสรา",
+          "en": "Basra",
+          "es": "Basora",
+          "pt-br": "Basra",
+          "fr": "Bassora",
+          "de": "Basra"
+        },
+        "lat": 30.50852,
+        "lon": 47.7804,
+        "source": "https://www.geonames.org/99532/"
+      },
+      "region": "145"
     },
     {
       "iso2": "NE",
@@ -633,7 +1184,26 @@
         "value": 1.134,
         "source": "un-wpp-2024",
         "year": 2023
-      }
+      },
+      "city": {
+        "name_i18n": {
+          "zh-cn": "尼亚美",
+          "zh-tw": "尼亞美",
+          "ja": "ニアメ",
+          "ko": "니아메",
+          "ru": "Ниамей",
+          "th": "นีอาเม",
+          "en": "Niamey",
+          "es": "Niamey",
+          "pt-br": "Niamey",
+          "fr": "Niamey",
+          "de": "Niamey"
+        },
+        "lat": 13.51366,
+        "lon": 2.1098,
+        "source": "https://www.geonames.org/2440485/"
+      },
+      "region": "202"
     }
   ]
 }

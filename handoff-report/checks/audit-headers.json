@@ -1,0 +1,147 @@
+[
+  {
+    "url": "/",
+    "status": 200,
+    "cacheControl": "public, max-age=0, must-revalidate"
+  },
+  {
+    "url": "/zh-cn/passport/",
+    "status": 200,
+    "cacheControl": "public, max-age=0, must-revalidate"
+  },
+  {
+    "url": "/public-assets/og.png",
+    "status": 200,
+    "cacheControl": "public, max-age=86400"
+  },
+  {
+    "url": "/favicon.ico",
+    "status": 200,
+    "cacheControl": "no-cache"
+  },
+  {
+    "url": "/manifest.json",
+    "status": 200,
+    "cacheControl": "no-cache"
+  },
+  {
+    "url": "/assets/codex.0eeed4b4221c.css",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/seed.66bf6cd6d28f.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/life-activities.88887a5d0c28.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/narrative-state.3be208bf89fd.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/engine.42104ffeb4e9.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/shell.fc9bf87477bf.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/globe.f22bb02b3d22.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/sound-v2.22030b7a065d.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/place.ce585444ecfe.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/identity.282218094160.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/reference-poster.69f79cdeb438.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/reference-art.db3042e4d08f.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/reference-view.1b786e950ef5.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/ritual.24f14d2726a9.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/narrative-view.a0d5b913b2c9.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/game.17b25bf98d4b.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/collection-stats.985951ed2454.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/reference-collection.af15346b1817.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/passport.1f45a46806de.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/collection.c10f788c0257.js",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/site.7ad29f6629d2.css",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/countries.c61fa8278763.json",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/story-en.2d38721e5112.json",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  },
+  {
+    "url": "/assets/story-zh-cn.e8f258110c4f.json",
+    "status": 200,
+    "cacheControl": "public, max-age=31536000, immutable"
+  }
+]

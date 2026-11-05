@@ -1,5 +1,7 @@
 # Rewrite v2 local handoff report
 
+> 2026-11-05 uploaded-audit repairs completed LOCALLY: descriptive collection H1s, unambiguous cache policies, dated comparisons, localized cities, real collection counts, navigation/layout/poster fixes and independent 11-language window. 158 tests and local URL/cache/browser/axe/Lighthouse gates pass. See [AUDIT-REPAIRS.md](AUDIT-REPAIRS.md). These changes are NOT pushed/deployed; production remains source c03ba12.
+
 > 2026-11-05 02:07 Shanghai: owner-authorized ui-v4 source c03ba12 is LIVE at 100%, Worker c0e2e80a-b983-40df-8d2f-f84434f69696, deployment f522d165-8dad-417d-a10c-735849f628ff. Bindings retained; actual Chrome smoke passed for the inspected scope. See [RELEASE-c03ba12.md](RELEASE-c03ba12.md). Earlier not-deployed notes below are historical; A13 remains pending.
 
 > 2026-11-05 unfinished-task follow-up: eight verified UI/state/reading gaps fixed locally; 150 tests, 27 fallback-language flows, 4 Full + 8 Quick lives, touch/keyboard, axe, lifecycle, URL and Lighthouse gates pass. See [REMAINING-COMPLETION.md](REMAINING-COMPLETION.md). A13 remains unsigned; no deployment.
@@ -20,7 +22,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: audit follow-up — finish localized city/collection/comparison/layout recommendations from AUDIT-20261105-INPUT.md, then local browser/header gates. Critical H1/cache fixes passed build, 152 tests, offline gate and selftest. Local only; no push/deploy.
+Next: owner review/push/PR and preview of the audit-repaired rewrite/v2; then owner deployment/search steps as authorized separately. A13 actual reading timing, physical Android and native/cultural sign-off remain pending. Current audit fixes pass locally and are not deployed; production remains c03ba12.
 
 ## 2. Check output
 
@@ -251,3 +253,8 @@ See [REMAINING-COMPLETION.md](REMAINING-COMPLETION.md) for eight concrete fixes,
 ## Audit repair batch 1 — 2026-11-05
 
 Owner supplied [AUDIT-20261105-INPUT.md](AUDIT-20261105-INPUT.md). Fixed 22 SSR collection H1s with native descriptive titles and separate counts; preserved all frozen metadata/URLs. HTML cache policy now matches only slash-terminated HTML routes, so hashed assets and OG receive one Cache-Control. Extended gate to reject dash placeholders/duplicate max-age and enforce immutable referenced assets. Build + 152 tests pass; offline and selftest pass. No remote action. Follow-up recommendations remain in progress.
+
+
+## Uploaded audit remediation complete locally — 2026-11-05
+
+See [AUDIT-REPAIRS.md](AUDIT-REPAIRS.md) for each requested item, 158 passing tests, 33 native language-window cases, four targeted mobile/desktop flows, real codex denominators, 29 raw cache headers, frozen URL/selftest results and eight current Lighthouse reports. Includes first-batch critical repair commit ccb0e23. Layout/contrast findings during validation were repaired, including codex CLS 0.0876 → 0.0023. Supplied source-copy equality remains intact. No changes to D1, Worker/API, payment, secrets, DNS, advertising policy, seed rules or frozen URL inventory; no push/deploy/search submission. Human/owner-only items remain explicitly open.

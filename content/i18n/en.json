@@ -73,7 +73,7 @@
   "dataIntro": "This version draws among 30 featured countries. Together these countries accounted for {coverage}% of world births in 2023. We normalize their birth counts to draw within this group; these conditional game odds differ from each country’s share of all world births.",
   "dataMethod": "Birth shares count babies born in a year. Population shares count people alive at a point in time. They answer different questions, and this game uses birth counts rather than population counts.",
   "fiction": "This is interactive fiction. A country is never a complete description of a person. Family, culture and opportunity vary within every country; a fictional scene is not evidence of the life of a real person.",
-  "independent": "Independent game. Not affiliated with 1in8b.life.",
+  "independent": "Independent; unrelated to the other two sites · 1in8b.life / 1in8b.app.",
   "compare": "Compare the games",
   "aboutIntro": "A birthplace is one starting point, not a verdict. This game combines a weighted birth draw with authored fictional scenes. Your decisions create a record of one story, and the ending responds to choices you actually made.",
   "saving": "Read at your own pace",
@@ -317,5 +317,70 @@
   "collectionTitles": {
     "codex": "Endings Codex",
     "passport": "Life Passport"
+  },
+  "countForms": {
+    "books": {
+      "one": "passport",
+      "other": "passports",
+      "few": "passports",
+      "many": "passports"
+    },
+    "stamps": {
+      "one": "stamp",
+      "other": "stamps",
+      "few": "stamps",
+      "many": "stamps"
+    },
+    "places": {
+      "one": "birthplace",
+      "other": "birthplaces",
+      "few": "birthplaces",
+      "many": "birthplaces"
+    }
+  },
+  "auditUI": {
+    "uncommon": "Uncommon",
+    "legendary": "Legendary",
+    "whereQuestion": "Where can I play?",
+    "whereAnswer": "Open the game in your browser. No download or account is needed.",
+    "menu": "Menu",
+    "places": "Birthplaces",
+    "language": "Choose language"
+  },
+  "comparison": {
+    "labels": [
+      "Pacing",
+      "Birth draw",
+      "Named data",
+      "Price / account",
+      "UI languages",
+      "Age / content",
+      "Relationship"
+    ],
+    "lifePace": "About 30 / 60 / 90 minutes; pause, speed and Auto",
+    "appPace": "About 60 minutes; 30 / 90-minute options, up to 16×",
+    "lifeBirth": "Annual births or population, chosen by the player",
+    "appBirth": "2023 world births; 194 places",
+    "ourBirth": "30 featured birthplaces; 2023 birth weights",
+    "lifePrice": "No sign-in wall observed on the checked home page",
+    "appPrice": "Free lives, no account; optional keepsake US$3.99 (checked 2026-11-04)",
+    "ourPrice": "Free; no account or payment UI; local saves",
+    "theirAge": "15+ according to the site",
+    "ourAge": "Fictional stories; see the content notice",
+    "relation": "Independent; unrelated to the other two sites",
+    "snapshot": "According to the linked sites, checked 2026-11-04. Prices and features may change.",
+    "lifeRelation": "Its About page lists this site as unrelated",
+    "appRelation": "Independent; not affiliated with 1in8b.life"
+  },
+  "regionNames": {
+    "030": "Eastern Asia",
+    "034": "Southern Asia",
+    "021": "Northern America",
+    "202": "Sub-Saharan Africa",
+    "035": "South-eastern Asia",
+    "419": "Latin America and the Caribbean",
+    "015": "Northern Africa",
+    "145": "Western Asia",
+    "150": "Europe"
   }
 }

@@ -1,0 +1,1 @@
+{"checks": [{"width": 390, "locale": "en", "passed": true}, {"width": 390, "locale": "zh-cn", "passed": true}, {"width": 1280, "locale": "en", "passed": true}, {"width": 1280, "locale": "zh-cn", "passed": true}], "errors": []}

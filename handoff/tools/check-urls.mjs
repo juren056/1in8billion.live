@@ -330,7 +330,7 @@ jobs.push(async () => {
   const locs = got.map(u => u.match(/<loc>([^<]+)<\/loc>/)?.[1] || '').sort();
   if (locs.join() !== want.join()) bad.push(`index must list exactly ${want.length} per-language sitemaps`);
   const lmOk = (lm) => lm && /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:\d{2}))?$/.test(lm) && Date.parse(lm) <= Date.now() + 864e5;
-  for (const u of got) if (!lmOk(u.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1])) bad.push('index entry lastmod missing/invalid');
+  for (const u of got) if (/<lastmod>/.test(u) && !lmOk(u.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1])) bad.push('index entry lastmod missing/invalid');
   const listed = [];
   for (const l of layout.languages) {
     const a = await get(l.sitemap); if (a.status !== 200) { bad.push(`${l.sitemap}: status ${a.status}`); continue; }
@@ -343,7 +343,7 @@ jobs.push(async () => {
       listed.push(pth);
       const cl = CLUSTER.get(pth).alternates; const xs = [...u.matchAll(/<xhtml:link\b[^>]*>/g)].map(m => attrs(m[0]));
       if (xs.length !== Object.keys(cl).length || xs.some(x => PROD + cl[x.hreflang] !== x.href)) bad.push(`${loc}: needs exactly the ${Object.keys(cl).length} xhtml:link alternates of its cluster`);
-      if (!lmOk(u.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1])) bad.push(`${loc}: lastmod missing/invalid`);
+      if (/<lastmod>/.test(u) && !lmOk(u.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1])) bad.push(`${loc}: lastmod missing/invalid`);
     }
   }
   if (listed.length !== N_NEW || new Set(listed).size !== N_NEW) bad.push(`per-language sitemaps list ${listed.length} URLs (${new Set(listed).size} distinct), expected exactly the ${N_NEW} pages`);

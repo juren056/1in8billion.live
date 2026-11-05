@@ -1,0 +1,242 @@
+[
+  {
+    "slug": "japan",
+    "city": "Kyoto",
+    "id": "1857910",
+    "lat": 35.02107,
+    "lon": 135.75385,
+    "source": "https://www.geonames.org/1857910/"
+  },
+  {
+    "slug": "india",
+    "city": "Pune",
+    "id": "1259229",
+    "lat": 18.51957,
+    "lon": 73.85535,
+    "source": "https://www.geonames.org/1259229/"
+  },
+  {
+    "slug": "united-states",
+    "city": "Chicago",
+    "id": "4887398",
+    "lat": 41.85003,
+    "lon": -87.65005,
+    "source": "https://www.geonames.org/4887398/"
+  },
+  {
+    "slug": "south-korea",
+    "city": "Busan",
+    "id": "1838524",
+    "lat": 35.10168,
+    "lon": 129.03004,
+    "source": "https://www.geonames.org/1838524/"
+  },
+  {
+    "slug": "china",
+    "city": "杭州",
+    "id": "1808926",
+    "lat": 30.29365,
+    "lon": 120.16142,
+    "source": "https://www.geonames.org/1808926/"
+  },
+  {
+    "slug": "nigeria",
+    "city": "Enugu",
+    "id": "2343279",
+    "lat": 6.44132,
+    "lon": 7.49883,
+    "source": "https://www.geonames.org/2343279/"
+  },
+  {
+    "slug": "taiwan",
+    "city": "臺中",
+    "id": "1668399",
+    "lat": 24.1469,
+    "lon": 120.6839,
+    "source": "https://www.geonames.org/1668399/"
+  },
+  {
+    "slug": "bangladesh",
+    "city": "Khulna",
+    "id": "1336135",
+    "lat": 22.80979,
+    "lon": 89.56439,
+    "source": "https://www.geonames.org/1336135/"
+  },
+  {
+    "slug": "pakistan",
+    "city": "Lahore",
+    "id": "1172451",
+    "lat": 31.558,
+    "lon": 74.35071,
+    "source": "https://www.geonames.org/1172451/"
+  },
+  {
+    "slug": "indonesia",
+    "city": "Yogyakarta",
+    "id": "1621177",
+    "lat": -7.80139,
+    "lon": 110.36472,
+    "source": "https://www.geonames.org/1621177/"
+  },
+  {
+    "slug": "dr-congo",
+    "city": "Kinshasa",
+    "id": "2314302",
+    "lat": -4.32758,
+    "lon": 15.31357,
+    "source": "https://www.geonames.org/2314302/"
+  },
+  {
+    "slug": "ethiopia",
+    "city": "Addis Ababa",
+    "id": "344979",
+    "lat": 9.02497,
+    "lon": 38.74689,
+    "source": "https://www.geonames.org/344979/"
+  },
+  {
+    "slug": "brazil",
+    "city": "Recife",
+    "id": "3390760",
+    "lat": -8.05389,
+    "lon": -34.88111,
+    "source": "https://www.geonames.org/3390760/"
+  },
+  {
+    "slug": "egypt",
+    "city": "Alexandria",
+    "id": "361058",
+    "lat": 31.20176,
+    "lon": 29.91582,
+    "source": "https://www.geonames.org/361058/"
+  },
+  {
+    "slug": "tanzania",
+    "city": "Dar es Salaam",
+    "id": "160263",
+    "lat": -6.82349,
+    "lon": 39.26951,
+    "source": "https://www.geonames.org/160263/"
+  },
+  {
+    "slug": "mexico",
+    "city": "Puebla",
+    "id": "3521081",
+    "lat": 19.04778,
+    "lon": -98.20723,
+    "source": "https://www.geonames.org/3521081/"
+  },
+  {
+    "slug": "philippines",
+    "city": "Iloilo",
+    "id": "1711005",
+    "lat": 10.69694,
+    "lon": 122.56444,
+    "source": "https://www.geonames.org/1711005/"
+  },
+  {
+    "slug": "uganda",
+    "city": "Kampala",
+    "id": "232422",
+    "lat": 0.31628,
+    "lon": 32.58219,
+    "source": "https://www.geonames.org/232422/"
+  },
+  {
+    "slug": "sudan",
+    "city": "Khartoum",
+    "id": "379252",
+    "lat": 15.55177,
+    "lon": 32.53241,
+    "source": "https://www.geonames.org/379252/"
+  },
+  {
+    "slug": "kenya",
+    "city": "Nakuru",
+    "id": "184622",
+    "lat": -0.30719,
+    "lon": 36.07225,
+    "source": "https://www.geonames.org/184622/"
+  },
+  {
+    "slug": "afghanistan",
+    "city": "Herat",
+    "id": "1140026",
+    "lat": 34.34817,
+    "lon": 62.19967,
+    "source": "https://www.geonames.org/1140026/"
+  },
+  {
+    "slug": "vietnam",
+    "city": "Huế",
+    "id": "1580240",
+    "lat": 16.4619,
+    "lon": 107.59546,
+    "source": "https://www.geonames.org/1580240/"
+  },
+  {
+    "slug": "yemen",
+    "city": "Sana’a",
+    "id": "71137",
+    "lat": 15.35452,
+    "lon": 44.20646,
+    "source": "https://www.geonames.org/71137/"
+  },
+  {
+    "slug": "angola",
+    "city": "Benguela",
+    "id": "3351663",
+    "lat": -12.57674,
+    "lon": 13.40268,
+    "source": "https://www.geonames.org/3351663/"
+  },
+  {
+    "slug": "russia",
+    "city": "Kazan",
+    "id": "551487",
+    "lat": 55.78874,
+    "lon": 49.12214,
+    "source": "https://www.geonames.org/551487/"
+  },
+  {
+    "slug": "mozambique",
+    "city": "Maputo",
+    "id": "1040652",
+    "lat": -25.96553,
+    "lon": 32.58322,
+    "source": "https://www.geonames.org/1040652/"
+  },
+  {
+    "slug": "south-africa",
+    "city": "Durban",
+    "id": "1007311",
+    "lat": -29.8579,
+    "lon": 31.0292,
+    "source": "https://www.geonames.org/1007311/"
+  },
+  {
+    "slug": "iran",
+    "city": "Shiraz",
+    "id": "115019",
+    "lat": 29.61031,
+    "lon": 52.53113,
+    "source": "https://www.geonames.org/115019/"
+  },
+  {
+    "slug": "iraq",
+    "city": "Basra",
+    "id": "99532",
+    "lat": 30.50852,
+    "lon": 47.7804,
+    "source": "https://www.geonames.org/99532/"
+  },
+  {
+    "slug": "niger",
+    "city": "Niamey",
+    "id": "2440485",
+    "lat": 13.51366,
+    "lon": 2.1098,
+    "source": "https://www.geonames.org/2440485/"
+  }
+]

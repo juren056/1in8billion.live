@@ -33,13 +33,13 @@ const cjk = (n, seed) => Array.from({ length: n }, (_, i) => '天地山水风云
 const og = fs.readFileSync(path.join(root, 'design/icons/public-assets/og.png'));
 const manifest = fs.readFileSync(path.join(root, 'design/icons/manifest.json'), 'utf8');
 
-function page(p, broken) {
+function page(p, broken, auditDefect='') {
   const { lang, rest } = split(p); const kind = ALT.has(p) ? 'alternatives' : rest.split('/')[1] || 'home'; const id = NEW.indexOf(p);
   const brand = lang === 'zh-cn' || lang === 'zh-tw' ? '此生' : 'This One Life';
   let title = esc(COPY.get(p).title);
   if (broken && p === '/de/codex/') title = esc(COPY.get('/fr/codex/').title); // defect 1: duplicate of /fr/codex/ (and ≠ meta-copy.csv)
   const desc = esc(COPY.get(p).description);
-  const h1 = esc(COPY.get(p).h1 || `${kind} ${lang || 'en'}`);
+  const h1 = auditDefect==='dash'&&p==='/ja/codex/'?'— / 30':esc(COPY.get(p).h1 || `${kind} ${lang || 'en'}`);
   const body = CJK.has(lang) || lang === 'th' ? cjk(320, id) : words(170, id);
   const canon = PROD + p;
   const cl = CL.get(p);
@@ -64,7 +64,7 @@ function page(p, broken) {
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${canon}">${siteName}
 <meta property="og:locale" content="${OGL[lang]}">${loc}<meta property="og:image" content="${PROD}/public-assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="alt ${id}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${PROD}/public-assets/og.png">
-<meta name="google-adsense-account" content="ca-pub-2031710024449901"><script src="/analytics-config.js"></script><script>/* clarity z10y02dkut */</script>
+<meta name="google-adsense-account" content="ca-pub-2031710024449901"><link rel="stylesheet" href="/assets/mock.012345abcdef.css"><script src="/analytics-config.js"></script><script>/* clarity z10y02dkut */</script>
 ${ld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('')}</head>
 <body><main>${h1html}<p>${body}</p>${faqHtml}${playLink}${altLink}${reviewed}${badLink}<a href="/play/?country=japan">japan</a><a href="https://example.org/x">ext</a></main></body></html>`;
 }
@@ -76,10 +76,10 @@ function sitemapIndex() {
 function sitemap(lang, broken) {
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">` + NEW.filter(p => LP(p) === lang).map(p => {
     const x = Object.entries(CL.get(p)).map(([h, u]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${PROD}${u}"/>`).join('');
-    return `<url><loc>${PROD}${p}</loc>${broken && lang === 'fr' ? '' : '<lastmod>2026-11-01</lastmod>'}${x}</url>`; // defect 4: no lastmod (fr sitemap)
+    return `<url><loc>${PROD}${p}</loc>${broken && lang === 'fr' ? '<lastmod>not-a-date</lastmod>' : '<lastmod>2026-11-01</lastmod>'}${x}</url>`; // defect 4: no lastmod (fr sitemap)
   }).join('') + '</urlset>';
 }
-function serve(broken, leak = false) {
+function serve(broken, leak = false, auditDefect='') {
   const S = {
     '/ads.txt': 'google.com, pub-2031710024449901, DIRECT, f08c47fec0942fa0\n', '/robots.txt': 'User-agent: *\nAllow: /\nSitemap: https://1in8billion.live/sitemap.xml\n',
     '/llms.txt': 'x', '/yandex_5a1d54042883dd6c.html': 'x', '/favicon.ico': 'x', '/manifest.json': manifest, '/sw.js': 'caches.delete(k); self.registration.unregister();',
@@ -91,7 +91,8 @@ function serve(broken, leak = false) {
     const u = new URL(req.url, 'http://x'); const p = u.pathname;
     if (p.startsWith('/handoff/') || p.startsWith('/handoff-report/')) { res.writeHead(leak ? 200 : 404, { 'content-type': 'text/plain' }); return res.end(leak ? 'repo-only file' : ''); } // [2b]
     if (RULES.has(p)) { res.writeHead(301, { location: RULES.get(p) + u.search }); return res.end(); }
-    if (NEW.includes(p)) { res.writeHead(200, { 'content-type': 'text/html' }); return res.end(page(p, broken)); }
+    if (NEW.includes(p)) { res.writeHead(200, { 'content-type': 'text/html' }); return res.end(page(p, broken,auditDefect)); }
+    if(p==='/assets/mock.012345abcdef.css'){res.writeHead(200,{'content-type':'text/css','cache-control':auditDefect==='cache'?'public, max-age=0, must-revalidate, public, max-age=31536000, immutable':'public, max-age=31536000, immutable'});return res.end('body{}');}
     if (p === '/sitemap.xml') { res.writeHead(200); return res.end(sitemapIndex()); }
     if (SITEMAPS.includes(p)) { res.writeHead(200); return res.end(sitemap(p === '/sitemap-en.xml' ? '' : p.slice(9, -4), broken)); }
     if (p === '/public-assets/og.png') { res.writeHead(200, { 'content-type': 'image/png' }); return res.end(og); }
@@ -109,8 +110,8 @@ function serveHttp(broken) {
     res.writeHead(301, { location: PROD + p }); res.end();
   });
 }
-async function run(broken, leak = false) {
-  const srv = serve(broken, leak); await new Promise(r => srv.listen(0, '127.0.0.1', r));
+async function run(broken, leak = false, auditDefect='') {
+  const srv = serve(broken, leak,auditDefect); await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const hs = serveHttp(broken); await new Promise(r => hs.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${srv.address().port}`;
   const out = await new Promise((resolve) => {
@@ -153,4 +154,5 @@ const T = [
   [await tamper('valid reserved page added', (J, Y, csv) => addPage(J, '/guides/how-birth-odds-work/', csv, '/guides/how-birth-odds-work/,en,guide,Mock guide title for a self-test · This One Life | 1in8billion.live,' + 'Mock description for the gate self-test only; it is long enough to pass the length window of the gate check.' + ',,,,')), 0, /PASS/],
 ];
 for (const [r, code, re] of T) { const good3 = r.code === code && re.test(r.o); console.log(`[3] offline, ${r.name} → exit ${r.code} ${good3 ? 'as expected' : 'WRONG'}`); if (!good3) { ok = false; console.log(r.o); } }
+for(const [defect,pattern] of [['dash',/h1 contains placeholder/],['cache',/conflicting Cache-Control max-age/]]){const r=await run(false,false,defect);const caught=r.code===1&&pattern.test(r.o);console.log(`[4] audit ${defect} defect → exit ${r.code} ${caught?'caught':'MISSED'}`);if(!caught){ok=false;console.log(r.o);}}
 console.log(ok ? 'SELFTEST PASS' : 'SELFTEST FAIL'); process.exit(ok ? 0 : 1);

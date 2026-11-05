@@ -13,7 +13,7 @@ async function firstGesture(){const s=await sound();s.play('ui');}
 document.addEventListener('pointerdown',firstGesture,{once:true});document.addEventListener('keydown',firstGesture,{once:true});
 function syncAudio(){let state=window.Snd?.state;try{state??=JSON.parse(localStorage.getItem('cisheng:audio-v2')||'null');}catch{}for(const b of document.querySelectorAll('[data-audio]')){const k=b.dataset.audio,on=state?.[k+'On']??true;b.setAttribute('aria-pressed',String(on));}for(const input of document.querySelectorAll('[data-volume]'))input.value=Math.round((state?.[input.dataset.volume]??(input.dataset.volume==='music'?.5:.8))*100);}
 document.querySelectorAll('[data-audio]').forEach(b=>b.addEventListener('click',async()=>{const s=await sound();const on=b.dataset.audio==='music'?s.toggleMusic():s.toggleSfx();b.setAttribute('aria-pressed',String(on));}));
-let globe;if(root.dataset.page==='home')import(config.assets.globe).then(m=>{globe=m.createGlobe(document.querySelector('#globe'));const place=()=>{globe.cx=innerWidth>=900?.7:.5;globe.cy=innerWidth>=900?.54:.56;globe.draw();};place();addEventListener('resize',place);if(root.dataset.soft==='1')globe.pause();});
+let globe;function highlightCity(){const slot=document.querySelector('[data-city-slot]'),item=slot?.children[Number(slot.dataset.index||0)];if(globe&&item){globe.target=[Number(item.dataset.lat),Number(item.dataset.lon)];globe.lon0=globe.target[1];globe.lat0=globe.target[0];globe.draw();}}if(root.dataset.page==='home')import(config.assets.globe).then(m=>{globe=m.createGlobe(document.querySelector('#globe'));const place=()=>{globe.cx=innerWidth>=900?.7:.5;globe.cy=innerWidth>=900?.54:.56;globe.draw();};place();highlightCity();addEventListener('resize',place);if(root.dataset.soft==='1')globe.pause();});
 document.querySelector('button[data-soft]').addEventListener('click',()=>{const soft=root.dataset.soft!=='1'||reduced.matches;root.dataset.soft=soft?'1':'0';document.querySelector('button[data-soft]').setAttribute('aria-pressed',String(soft));setSetting('soft',soft);window.Snd?.setSoft(soft);if(globe)soft?globe.pause():globe.resume();});
 document.querySelector('button[data-soft]').setAttribute('aria-pressed',String(root.dataset.soft==='1'));
 if(root.dataset.page==='play'&&config.assets.game)import(config.assets.game).then(m=>m.mountGame(config));
@@ -27,9 +27,12 @@ if(root.dataset.page==='home'){try{const saved=JSON.parse(localStorage.getItem('
 document.addEventListener('keydown',e=>{if(e.target.getAttribute('role')!=='radio'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const group=[...e.target.closest('[role=radiogroup]').querySelectorAll('[role=radio]')],i=group.indexOf(e.target),next=e.key==='Home'?0:e.key==='End'?group.length-1:(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+group.length)%group.length;group[next].focus();group[next].click();});
 
 document.querySelectorAll('[data-passport-count]').forEach(n=>{const count=readProgress().lives.length;n.textContent=count;n.parentElement.setAttribute('aria-label',config.copy.nav.passport+' '+count);});
-const slot=document.querySelector('[data-city-slot]');if(slot){let index=0;const tick=()=>{if(document.hidden||root.dataset.soft==='1')return;index=(index+1)%slot.children.length;slot.style.transform=`translateY(${-index*1.25}em)`;};setInterval(tick,1800);}
+const slot=document.querySelector('[data-city-slot]');if(slot){let index=0;const tick=()=>{if(document.hidden||root.dataset.soft==='1')return;index=(index+1)%slot.children.length;slot.dataset.index=index;highlightCity();slot.style.transform=`translateY(${-index*1.25}em)`;};setInterval(tick,1800);}
 
 // Keep the localized fallback notice outside the clipped SEO heading and make
 // room for its real wrapped height without changing the two authored locales.
 const fallback=document.querySelector('.fallback-status:not([hidden])');
 if(fallback){const size=()=>root.style.setProperty('--fallback-h',fallback.getBoundingClientRect().height+'px');new ResizeObserver(size).observe(fallback);size();}
+
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const d of document.querySelectorAll('.languages[open]')){d.open=false;d.querySelector('summary').focus();}});
+document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.languages[open]'))if(!d.contains(e.target))d.open=false;});

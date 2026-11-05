@@ -1,0 +1,200 @@
+[
+  {
+    "width": 320,
+    "locale": "en",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 320,
+    "locale": "zh-cn",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 320,
+    "locale": "zh-tw",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 320,
+    "locale": "ja",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 320,
+    "locale": "ko",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 320,
+    "locale": "es",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 320,
+    "locale": "pt-br",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 320,
+    "locale": "fr",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 320,
+    "locale": "de",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 320,
+    "locale": "ru",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 320,
+    "locale": "th",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 390,
+    "locale": "en",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 390,
+    "locale": "zh-cn",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 390,
+    "locale": "zh-tw",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 390,
+    "locale": "ja",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 390,
+    "locale": "ko",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 390,
+    "locale": "es",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 390,
+    "locale": "pt-br",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 390,
+    "locale": "fr",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 390,
+    "locale": "de",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 390,
+    "locale": "ru",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 390,
+    "locale": "th",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 1280,
+    "locale": "en",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 1280,
+    "locale": "zh-cn",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 1280,
+    "locale": "zh-tw",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 1280,
+    "locale": "ja",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 1280,
+    "locale": "ko",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 1280,
+    "locale": "es",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 1280,
+    "locale": "pt-br",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 1280,
+    "locale": "fr",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 1280,
+    "locale": "de",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 1280,
+    "locale": "ru",
+    "options": 11,
+    "esc_dismisses": true
+  },
+  {
+    "width": 1280,
+    "locale": "th",
+    "options": 11,
+    "esc_dismisses": true
+  }
+]

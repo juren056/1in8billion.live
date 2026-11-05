@@ -1,6 +1,6 @@
 // Presentation from the supplied ui-v4 prototype. The engine remains the source
 // of truth: this module moves existing controls without replacing their actions.
-import {ART,backArt} from './reference-art.js';
+import {ART,backArt,objectArt} from './reference-art.js';
 import {lifeYear} from './identity.js';
 import {AGES} from './narrative-state.js';
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -11,6 +11,7 @@ export function referenceView(host,{life,ch,context,config,nodes,state,readCount
  if(!resizeBound){window.addEventListener('resize',()=>{const card=document.querySelector('#game .choice-card');if(card)fitSwipe(card);});resizeBound=true;}
  const zh=config.locale==='zh-cn',label=(a,b)=>config.copy.gameUI[b]??config.copy.ui[b]??(zh?a:b),stage=life.stage;
  document.body.dataset.scene=stage;
+ const ageLabel=document.querySelector('[data-current-age]');if(ageLabel){ageLabel.hidden=!['reader','choice','result','fate'].includes(stage);const age=AGES[life.chapter];ageLabel.textContent=new Intl.NumberFormat(document.documentElement.lang,{style:'unit',unit:'year',unitDisplay:'long'}).format(age);}
  const status=host.querySelector('[data-save]');status?.classList.add('visually-hidden');
  const wrap=node('section','screen on');wrap.id=['reader','choice','result','fate'].includes(stage)?'s-play':'s-'+stage;
  while(host.firstChild)wrap.append(host.firstChild);host.append(wrap);
@@ -19,7 +20,7 @@ export function referenceView(host,{life,ch,context,config,nodes,state,readCount
  if(stage==='birth'){
   wrap.prepend(node('div','crib on','<div></div>'));wrap.querySelector('.crib').setAttribute('aria-hidden','true');
   const deck=wrap.querySelector('.fate-deck');
-  [...deck.children].forEach((card,i)=>{card.classList.add('fate');const small=card.querySelector('small'),strong=card.querySelector('strong'),p=card.querySelector('p');const front=node('div','front',`<div class="n">0${i+1}</div><div class="art" aria-hidden="true">${ART[['river','family','tier'][i]]}</div>`);small.className='t';strong.className='a';p.className='b';front.append(small,strong,p);card.replaceChildren(node('div','back',backArt(7+i*31)),front);});
+  [...deck.children].forEach((card,i)=>{card.classList.add('fate');const small=card.querySelector('small'),strong=card.querySelector('strong'),p=card.querySelector('p');const front=node('div','front',`<div class="n">0${i+1}</div><div class="art" aria-hidden="true">${i===2?objectArt(life.relay?.fromCountry||life.country):ART[['river','family'][i]]}</div>`);small.className='t';strong.className='a';p.className='b';front.append(small,strong,p);card.replaceChildren(node('div','back',backArt(7+i*31)),front);});
   const name=wrap.querySelector('[data-birth-name]'),place=wrap.querySelector('[data-birth-place]'),nameBlock=node('div','birth-name');name.classList.add('nm');place.classList.add('where');nameBlock.append(place,name);deck.after(nameBlock);
   const dock=node('div','dock birth-dock');dock.append(wrap.querySelector('[data-action=advance]'),wrap.querySelector('[data-action=skip]'));dock.lastChild.className='ghost';wrap.append(dock);
   wrap.querySelector('.birth-camera').setAttribute('aria-hidden','true');
@@ -44,8 +45,9 @@ export function referenceView(host,{life,ch,context,config,nodes,state,readCount
  if(stage==='ending'){
   wrap.querySelectorAll('.chapter-track,.life-facts,.causal-river,.story-progress').forEach(n=>n.remove());
   const layout=wrap.querySelector('.ending-layout');layout.className='end-wrap';layout.querySelector('.life-poster').className='poster-col';const poster=layout.querySelector('canvas'),frame=node('div','poster');poster.before(frame);frame.append(poster);const copy=layout.querySelector('.ending-copy');copy.className='end-txt on';const heading=copy.querySelector('h2'),ending=heading.textContent;heading.className='end-h';const years=new Intl.NumberFormat(document.documentElement.lang,{style:'unit',unit:'year',unitDisplay:'long'}).format(AGES.at(-1));heading.innerHTML=esc(context.name)+'<br>'+esc(new Intl.DisplayNames([document.documentElement.lang],{type:'region'}).of(country.iso2))+' · '+esc(years);copy.querySelector('.kicker').textContent=lifeYear(life)+'–'+(lifeYear(life)+AGES.at(-1));copy.querySelector('.epigraph').className='epi';copy.querySelector('.epi').textContent=ending;
-  layout.querySelector('.poster-col').prepend(node('p','kicker center',esc(years)));layout.querySelector('.poster-col').append(node('div','fmt','<span>9:16 · PNG</span>'));
+  layout.querySelector('.poster-col').prepend(node('p','kicker center',esc(years)));layout.querySelector('.poster-col').append(node('div','fmt',`<button type="button" data-poster-format="portrait" aria-pressed="true">9:16</button><button type="button" data-poster-format="square" aria-pressed="false">1:1</button><span>PNG</span>`));
   const wish=node('div','wishr'),review=copy.querySelector('.wish-review');const score=copy.querySelector('.wish-score'),wishTitle=copy.querySelector('.epi').nextElementSibling;wishTitle.className='wr-t';score.className='wr-s';wish.append(wishTitle,score);if(review)wish.append(review);copy.querySelector('.epi').after(wish);
+  const challenge=node('a','poster-challenge',esc(config.copy.sharing)+' →');challenge.href=config.prefix+'/play/?seed='+encodeURIComponent(life.seed);layout.querySelector('.poster-col').append(challenge);
   const thread=copy.querySelector('p.echo');if(thread){const unlock=node('div','unlock');const code=node('div','ending-code',`<p class="ch-k">${esc(config.copy.ui.Endings||config.copy.nav.codex)}</p><b>${esc(ending)}</b>`);thread.className='thread';unlock.append(code,thread);wish.after(unlock);}
   const actions=copy.querySelector('.end-actions'),rewind=actions.querySelector('[data-action=rewind]'),whatif=node('div','whatif');rewind.className='wi-btn';whatif.append(rewind);copy.querySelector('.relay').before(whatif);
   const dock=node('div','dock end-dock');dock.append(actions.querySelector('[data-action=poster]'),actions.querySelector('a[href$="/passport/"]'));dock.lastChild.className='ghost';wrap.append(dock);copy.querySelector('.relay').classList.add('nextlife');
