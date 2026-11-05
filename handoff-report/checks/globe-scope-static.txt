@@ -1,0 +1,1 @@
+PASS: 85 generated pages; lobby canvas hidden on all non-home page types.

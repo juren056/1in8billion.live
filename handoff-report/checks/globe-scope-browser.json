@@ -1,0 +1,146 @@
+[
+  {
+    "direct": "/play/",
+    "width": 390,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/passport/",
+    "width": 390,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/codex/",
+    "width": 390,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/about/",
+    "width": 390,
+    "lobbyHidden": true
+  },
+  {
+    "transition": "/play",
+    "width": 390,
+    "sameDocument": true,
+    "lobbyHiddenAndStopped": true,
+    "softToggleDoesNotRestart": true,
+    "homeBackRestored": true
+  },
+  {
+    "transition": "/passport",
+    "width": 390,
+    "sameDocument": true,
+    "lobbyHiddenAndStopped": true,
+    "softToggleDoesNotRestart": true,
+    "homeBackRestored": true
+  },
+  {
+    "direct": "/play/",
+    "width": 1280,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/passport/",
+    "width": 1280,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/codex/",
+    "width": 1280,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/about/",
+    "width": 1280,
+    "lobbyHidden": true
+  },
+  {
+    "transition": "/play",
+    "width": 1280,
+    "sameDocument": true,
+    "lobbyHiddenAndStopped": true,
+    "softToggleDoesNotRestart": true,
+    "homeBackRestored": true
+  },
+  {
+    "transition": "/passport",
+    "width": 1280,
+    "sameDocument": true,
+    "lobbyHiddenAndStopped": true,
+    "softToggleDoesNotRestart": true,
+    "homeBackRestored": true
+  },
+  {
+    "direct": "/zh-cn/play/",
+    "width": 390,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/zh-cn/passport/",
+    "width": 390,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/zh-cn/codex/",
+    "width": 390,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/zh-cn/about/",
+    "width": 390,
+    "lobbyHidden": true
+  },
+  {
+    "transition": "/zh-cn/play",
+    "width": 390,
+    "sameDocument": true,
+    "lobbyHiddenAndStopped": true,
+    "softToggleDoesNotRestart": true,
+    "homeBackRestored": true
+  },
+  {
+    "transition": "/zh-cn/passport",
+    "width": 390,
+    "sameDocument": true,
+    "lobbyHiddenAndStopped": true,
+    "softToggleDoesNotRestart": true,
+    "homeBackRestored": true
+  },
+  {
+    "direct": "/zh-cn/play/",
+    "width": 1280,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/zh-cn/passport/",
+    "width": 1280,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/zh-cn/codex/",
+    "width": 1280,
+    "lobbyHidden": true
+  },
+  {
+    "direct": "/zh-cn/about/",
+    "width": 1280,
+    "lobbyHidden": true
+  },
+  {
+    "transition": "/zh-cn/play",
+    "width": 1280,
+    "sameDocument": true,
+    "lobbyHiddenAndStopped": true,
+    "softToggleDoesNotRestart": true,
+    "homeBackRestored": true
+  },
+  {
+    "transition": "/zh-cn/passport",
+    "width": 1280,
+    "sameDocument": true,
+    "lobbyHiddenAndStopped": true,
+    "softToggleDoesNotRestart": true,
+    "homeBackRestored": true
+  }
+]

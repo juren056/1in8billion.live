@@ -153,3 +153,6 @@ button[data-soft][data-state=on]>.control-state{color:inherit}
 .birth-view-label{font:11px/1.5 var(--f-body);color:var(--c-choice)}[data-birth-effect=moments] .birth-moments{top:176px;height:min(36dvh,300px)}[data-birth-effect=moments] .birth-viewport{top:108px}
 
 .reveal-accessible{user-select:none}
+
+/* The lobby canvas must never survive a same-document page transition. */
+html:not([data-page="home"]) #globe{display:none!important}
