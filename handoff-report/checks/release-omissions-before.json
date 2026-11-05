@@ -1,0 +1,17 @@
+{
+  "id": "3c65ded4-5ca0-48cc-aef3-ad39432a0189",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "marcushuang4595@gmail.com",
+  "annotations": {
+    "workers/message": "Owner-approved three birth openings and audio state UI 86f16b9; retain bindings",
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "61951925-f736-4a12-8d6e-0c3aefeb54ff",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-11-05T14:19:10.235664Z"
+}

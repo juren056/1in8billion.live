@@ -1,0 +1,17 @@
+{
+  "id": "46073aa7-19cc-4068-aedb-d34257d70a73",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "marcushuang4595@gmail.com",
+  "annotations": {
+    "workers/message": "Owner-approved omissions repairs d4afef7; retain bindings",
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "a5ab2bf4-dae8-4c88-a964-9679cb905bd9",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-11-05T16:30:53.026663Z"
+}

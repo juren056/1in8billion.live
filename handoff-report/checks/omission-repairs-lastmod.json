@@ -1,0 +1,1065 @@
+{
+  "allSame": true,
+  "note": "Identical dates are actual Git dates: every page has a dependency last changed by the same real commit. No build clock or fabricated variation is used.",
+  "records": [
+    {
+      "path": "/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/en.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/play/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/en.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/game.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/codex/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/en.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/passport/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/en.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/about/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/en.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/privacy/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/en.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/terms/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/en.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/alternatives/1in8b/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/en.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/zh-cn/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-cn.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/zh-cn/play/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-cn.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/game.js",
+        "content/story/en/chapters.json",
+        "content/story/zh-cn/chapters.json"
+      ]
+    },
+    {
+      "path": "/zh-cn/codex/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-cn.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json",
+        "content/story/zh-cn/chapters.json"
+      ]
+    },
+    {
+      "path": "/zh-cn/passport/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-cn.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json",
+        "content/story/zh-cn/chapters.json"
+      ]
+    },
+    {
+      "path": "/zh-cn/about/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-cn.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/zh-cn/privacy/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-cn.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/zh-cn/terms/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-cn.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/zh-cn/alternatives/1in8b/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-cn.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/zh-tw/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-tw.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/zh-tw/play/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-tw.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/game.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/zh-tw/codex/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-tw.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/zh-tw/passport/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-tw.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/zh-tw/about/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-tw.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/zh-tw/privacy/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-tw.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/zh-tw/terms/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/zh-tw.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/ja/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ja.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/ja/play/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ja.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/game.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/ja/codex/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ja.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/ja/passport/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ja.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/ja/about/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ja.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/ja/privacy/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ja.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/ja/terms/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ja.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/ja/alternatives/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ja.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/ko/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ko.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/ko/play/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ko.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/game.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/ko/codex/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ko.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/ko/passport/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ko.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/ko/about/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ko.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/ko/privacy/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ko.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/ko/terms/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ko.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/es/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/es.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/es/play/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/es.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/game.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/es/codex/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/es.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/es/passport/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/es.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/es/about/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/es.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/es/privacy/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/es.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/es/terms/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/es.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/es/alternatives/1in8b/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/es.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/pt-br/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/pt-br.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/pt-br/play/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/pt-br.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/game.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/pt-br/codex/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/pt-br.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/pt-br/passport/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/pt-br.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/pt-br/about/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/pt-br.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/pt-br/privacy/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/pt-br.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/pt-br/terms/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/pt-br.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/pt-br/alternatives/1in8b/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/pt-br.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/fr/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/fr.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/fr/play/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/fr.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/game.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/fr/codex/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/fr.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/fr/passport/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/fr.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/fr/about/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/fr.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/fr/privacy/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/fr.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/fr/terms/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/fr.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/fr/alternatives/1in8b/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/fr.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/de/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/de.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/de/play/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/de.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/game.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/de/codex/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/de.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/de/passport/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/de.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/de/about/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/de.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/de/privacy/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/de.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/de/terms/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/de.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/de/alternatives/1in8b/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/de.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/ru/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ru.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/ru/play/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ru.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/game.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/ru/codex/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ru.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/ru/passport/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ru.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/ru/about/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ru.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/ru/privacy/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ru.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/ru/terms/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ru.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/ru/alternatives/1in8b/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/ru.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/th/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/th.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/th/play/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/th.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/game.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/th/codex/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/th.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/th/passport/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/th.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json",
+        "site/js/collection.js",
+        "content/story/en/chapters.json"
+      ]
+    },
+    {
+      "path": "/th/about/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/th.json",
+        "handoff/seo/meta-copy.csv",
+        "content/data/featured-countries.json"
+      ]
+    },
+    {
+      "path": "/th/privacy/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/th.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    },
+    {
+      "path": "/th/terms/",
+      "date": "2026-11-06T00:27:11+08:00",
+      "commit": "d4afef75b64119b7196f35a290f33260bd2a855f",
+      "files": [
+        "site/templates/page.mjs",
+        "site/templates/content.mjs",
+        "content/i18n/th.json",
+        "handoff/seo/meta-copy.csv"
+      ]
+    }
+  ]
+}

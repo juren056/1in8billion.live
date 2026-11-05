@@ -1,0 +1,28 @@
+{
+  "method": "Owner Chrome, visible UI via CUA",
+  "revision": "d4afef75b64119b7196f35a290f33260bd2a855f",
+  "pages": [
+    "/release.json",
+    "/zh-cn/",
+    "/zh-cn/play/"
+  ],
+  "passed": [
+    "production revision matches",
+    "homepage renders",
+    "music off and SFX on display correctly",
+    "soft off label",
+    "Full and Quick entry controls available"
+  ],
+  "preserved": [
+    "owner preferences",
+    "current life",
+    "passport records"
+  ],
+  "notExecuted": [
+    "new-life overwrite",
+    "production three-animation full flow",
+    "ad click",
+    "payment",
+    "native speaker/Android physical review"
+  ]
+}
