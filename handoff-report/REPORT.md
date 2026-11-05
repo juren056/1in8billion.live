@@ -24,7 +24,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: Audit round 2 — N8 duplicate collection summary, then N7 feature heading; final browser gates pending. Local only.
+Next: Audit round 2 — N7 feature heading, then complete required local browser/URL/Lighthouse gates. Local only.
 
 ## 2. Check output
 
@@ -286,3 +286,5 @@ Input: AUDIT-ROUND2-INPUT.md and AUDIT-ROUND2-INSTRUCTIONS.md. Confirmed clean r
 | lastmod (#4) | verified / refined | This commit removes CSS-only dependencies and proves every page date against its exact template/i18n/content paths and source commit, plus child-sitemap maxima. Existing code already used Git dates; identical dates can be valid shared-template commits, not build time. See checks/r2-lastmod-provenance.json. |
 
 | N6 | implemented | This commit: one largest-remainder display function feeds gameplay totals, ending text and canvas; 1000 deterministic random groups total exactly 100. Empty input remains 0/0/0 rather than invented events. Simulation weights unchanged. |
+
+| N8 / D8 | implemented | This commit: one cx-count line uses Featured birthplaces; world card no longer repeats the count. Eleven-language SSR summary test passes. |
