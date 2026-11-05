@@ -1,0 +1,16 @@
+{
+  "method": "Owner Chrome via CUA; DOM read-only and visible navigation",
+  "revision": "99b2d3cfd7dcb5f8c183aaab8d49548e8c8f57ce",
+  "home": {
+    "page": "home",
+    "hidden": false,
+    "display": "block"
+  },
+  "homeToPassport": {
+    "page": "passport",
+    "hidden": true,
+    "display": "none"
+  },
+  "userLifeNotOverwritten": true,
+  "animationFrameStopVerified": "isolated local browser, not production instrumentation"
+}

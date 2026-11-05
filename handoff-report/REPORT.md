@@ -1,6 +1,6 @@
 # Rewrite v2 local handoff report
 
-> **当前状态（2026-11-06，覆盖下方历史状态）**：遗漏修复应用源 d4afef7 已上线，Worker a5ab2bf4-dae8-4c88-a964-9679cb905bd9，100%流量；176项发布测试通过，真实Chrome确认线上版本和主要入口。详见 [RELEASE-d4afef7.md](RELEASE-d4afef7.md) 与 [OMISSION-REPAIRS-ACCEPTANCE.md](OMISSION-REPAIRS-ACCEPTANCE.md)。A13人工阅读/物理安卓/母语文化验收仍待完成。下方历史未部署状态不代表当前生产。
+> **当前状态（2026-11-06）**：首页地球范围修复源99b2d3c已上线，Worker 21e05535-1164-4400-8ed7-d635fa47d8f6，100%流量；完整176测试及24浏览器案例通过，真实Chrome确认首页进入护照后首页地球hidden/display正确。详见 [RELEASE-99b2d3c.md](RELEASE-99b2d3c.md) 和 [GLOBE-SCOPE-FIX.md](GLOBE-SCOPE-FIX.md)。此前O1–O9修复保留；A13人工验收仍待完成，下方旧状态仅对应历史版本。
 
 > 2026-11-05 09:30 Shanghai: audit repair source 6b7db85 is LIVE at 100%, Worker d2e6e603-cebd-4d0d-b597-a2047f35ba62, deployment 3608bd4d-055a-4b30-a68e-78484b353a8c. Fresh 158-test build and owner Chrome UI smoke passed; bindings unchanged. Production raw Cache-Control remains unverified because terminal HEADs returned 403. See [RELEASE-6b7db85.md](RELEASE-6b7db85.md). Prior not-deployed notes are historical.
 

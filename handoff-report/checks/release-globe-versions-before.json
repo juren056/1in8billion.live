@@ -1,0 +1,155 @@
+[
+  {
+    "id": "08833e99-22df-478b-b07f-ea720823c0e7",
+    "number": 109,
+    "metadata": {
+      "created_on": "2026-10-29T16:51:14.649898Z",
+      "source": "wrangler",
+      "author_id": "c36447bce500514d745b8036c0956810",
+      "author_email": "marcushuang4595@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "9a0c3345-1f57-479b-9f22-54c6bb5b2d68",
+    "number": 110,
+    "metadata": {
+      "created_on": "2026-10-29T23:39:14.790954Z",
+      "source": "wrangler",
+      "author_id": "c36447bce500514d745b8036c0956810",
+      "author_email": "marcushuang4595@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "c8461332-f971-4c50-9717-16960a338447",
+    "number": 111,
+    "metadata": {
+      "created_on": "2026-10-30T04:31:35.378135Z",
+      "source": "wrangler",
+      "author_id": "c36447bce500514d745b8036c0956810",
+      "author_email": "marcushuang4595@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "9ad624c8-e12d-43fe-828d-c3fe5e455861",
+    "number": 112,
+    "metadata": {
+      "created_on": "2026-11-02T17:03:12.83704Z",
+      "source": "wrangler",
+      "author_id": "c36447bce500514d745b8036c0956810",
+      "author_email": "marcushuang4595@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/message": "Auto ads entry loading; inherit existing ORDERS binding unchanged",
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "f1772f43-3c73-4319-a72a-324e31fb4056",
+    "number": 113,
+    "metadata": {
+      "created_on": "2026-11-04T15:13:16.03419Z",
+      "source": "wrangler",
+      "author_id": "c36447bce500514d745b8036c0956810",
+      "author_email": "marcushuang4595@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/message": "Owner-authorized rewrite release; application 33f0302, metadata 4e96399; retain ORDERS",
+      "workers/tag": "rewrite-v2-4e96399",
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "c0e2e80a-b983-40df-8d2f-f84434f69696",
+    "number": 114,
+    "metadata": {
+      "created_on": "2026-11-04T18:06:31.245887Z",
+      "source": "wrangler",
+      "author_id": "c36447bce500514d745b8036c0956810",
+      "author_email": "marcushuang4595@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/message": "Owner-authorized ui-v4 release c03ba12; preserve current ORDERS and vars",
+      "workers/tag": "rewrite-v2-c03ba12",
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "d2e6e603-cebd-4d0d-b597-a2047f35ba62",
+    "number": 115,
+    "metadata": {
+      "created_on": "2026-11-05T01:30:07.967756Z",
+      "source": "wrangler",
+      "author_id": "c36447bce500514d745b8036c0956810",
+      "author_email": "marcushuang4595@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/message": "Owner-authorized audit repairs 6b7db85; retain existing bindings",
+      "workers/tag": "rewrite-v2-6b7db85",
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "06ca0fd0-1619-4bf6-9f61-110a9def6940",
+    "number": 116,
+    "metadata": {
+      "created_on": "2026-11-05T02:59:40.946556Z",
+      "source": "wrangler",
+      "author_id": "c36447bce500514d745b8036c0956810",
+      "author_email": "marcushuang4595@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/message": "Owner-authorized round-two audit repairs bd203f9; retain current bindings",
+      "workers/tag": "rewrite-v2-bd203f9",
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "61951925-f736-4a12-8d6e-0c3aefeb54ff",
+    "number": 117,
+    "metadata": {
+      "created_on": "2026-11-05T14:17:16.277487Z",
+      "source": "wrangler",
+      "author_id": "c36447bce500514d745b8036c0956810",
+      "author_email": "marcushuang4595@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/message": "Owner-authorized three birth openings and switch states 86f16b9; retain bindings",
+      "workers/tag": "rewrite-v2-86f16b9",
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "a5ab2bf4-dae8-4c88-a964-9679cb905bd9",
+    "number": 118,
+    "metadata": {
+      "created_on": "2026-11-05T16:29:44.129307Z",
+      "source": "wrangler",
+      "author_id": "c36447bce500514d745b8036c0956810",
+      "author_email": "marcushuang4595@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/message": "Owner-authorized omissions repairs d4afef7; retain current bindings",
+      "workers/tag": "rewrite-v2-d4afef7",
+      "workers/triggered_by": "version_upload"
+    }
+  }
+]
