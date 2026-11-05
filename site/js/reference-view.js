@@ -7,7 +7,7 @@ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const node=(tag,cls,html='')=>{const n=document.createElement(tag);n.className=cls;n.innerHTML=html;return n;};
 let resizeBound=false;
 function fitSwipe(card){const scrollable=card.scrollHeight>card.clientHeight+2;card.dataset.scrollable=String(scrollable);card.style.touchAction=scrollable?'pan-y':'none';}
-export function referenceView(host,{life,ch,context,config,nodes,state,readCount,isKey,memories=[],country}){
+export function referenceView(host,{life,ch,context,config,nodes,state,readCount,isKey,memories=[],country,wishPresentation}){
  if(!resizeBound){window.addEventListener('resize',()=>{const card=document.querySelector('#game .choice-card');if(card)fitSwipe(card);});resizeBound=true;}
  const zh=config.locale==='zh-cn',label=(a,b)=>config.copy.gameUI[b]??config.copy.ui[b]??(zh?a:b),stage=life.stage;
  document.body.dataset.scene=stage;
@@ -30,8 +30,8 @@ export function referenceView(host,{life,ch,context,config,nodes,state,readCount
  if(stage==='wish'){
   const options=wrap.querySelector('.wish-options');options.className='wishes';const heading=wrap.querySelector('h2');heading.className='wish-h';const sub=heading.nextElementSibling;sub.className='wish-sub';
   options.setAttribute('role','radiogroup');options.setAttribute('aria-label',heading.textContent);
-  const confirm=node('button','cta',esc(config.copy.continue));confirm.lang=uiLang;confirm.disabled=true;confirm.dataset.wishConfirm='';heading.lang=uiLang;sub.lang=uiLang;
-  [...options.children].forEach((b,i)=>{const title=b.textContent;b.className='wish';b.removeAttribute('data-action');b.dataset.wishIndex=i;b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.innerHTML=`<span class="w-k">0${i+1}</span><span class="w-t">${esc(title)}</span><span class="w-d">${esc(config.copy.endingHints[['belong','wander','learn'][i]])}</span>`;b.onclick=()=>{[...options.children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',String(x===b));});confirm.disabled=false;confirm.dataset.action='wish-'+i;};});
+  const confirm=node('button','cta',esc(config.copy.continue));confirm.lang=uiLang;confirm.disabled=true;confirm.dataset.wishConfirm='';heading.lang=uiLang;sub.lang=zh?'zh-CN':'en';
+  [...options.children].forEach((b,i)=>{const title=b.textContent;b.className='wish';b.removeAttribute('data-action');b.dataset.wishIndex=i;b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.innerHTML=`<span class="w-k">0${i+1}</span><span class="w-t">${esc(title)}</span><span class="w-d">${esc(wishPresentation.descriptions[i])}</span>`;b.onclick=()=>{[...options.children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',String(x===b));});confirm.disabled=false;confirm.dataset.action='wish-'+i;};});
   const content=node('div','wish-wrap');[...wrap.children].filter(n=>n!==status).forEach(n=>content.append(n));wrap.prepend(content);const dock=node('div','dock wish-dock');dock.append(confirm);wrap.append(dock);return;
  }
  if(stage==='title'){

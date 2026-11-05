@@ -18,7 +18,7 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    assert page.locator('.bar>.brand,.bar-r>.pill,.bar-r>button,.bar-r>.volume-tools>summary').evaluate_all("ns=>ns.every(n=>{let r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=64})"),(locale,width,'header overflow')
    disclosure();page.locator('[data-action=advance]').click();page.locator('[data-wish-index="1"]').click();page.locator('[data-wish-confirm]').click();disclosure()
-   assert page.locator('#game').get_attribute('lang')=='en';assert page.locator('.tabs').get_attribute('lang')==lang
+   assert page.locator('#game').get_attribute('lang')==lang;assert page.locator('.tabs').get_attribute('lang')==lang
    assert page.evaluate("document.querySelector('.cause').getBoundingClientRect().top>=document.querySelector('[data-fallback]').getBoundingClientRect().bottom")
    for step in range(40):
     stage=page.locator('#game').get_attribute('data-stage')

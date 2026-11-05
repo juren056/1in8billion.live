@@ -2966,5 +2966,13 @@
       "a-voice-for-you": "You ask an elder to sit beside you and begin the sentence you found difficult. Someone is willing to listen; the practical path still needs to be discussed."
     },
     "olderClose": "The younger person does not hurry you. You put {object} where you can both see it and explain why it stayed. No way of keeping things can preserve everyone who passed through your life. You can still pass on a story. They ask about a detail you were going to leave out. You pause, then decide to continue from there."
+  },
+  "wishPresentation": {
+    "intro": "A wish does not change your birthplace. It changes what you look for when you look back.",
+    "descriptions": [
+      "Choose care across more than one chapter.",
+      "Make room for departure and accept its costs.",
+      "Keep learning opportunities open for yourself and another person."
+    ]
   }
 }

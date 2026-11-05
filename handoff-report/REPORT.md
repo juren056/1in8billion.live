@@ -24,7 +24,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: Audit round 2 — N3 fallback text language and wish consistency; N1/N2 completed locally. No push/deploy.
+Next: Audit round 2 — N4 accessible names, then N5 and remaining items; final browser language traversal pending. Local only.
 
 ## 2. Check output
 
@@ -276,3 +276,5 @@ Input: AUDIT-ROUND2-INPUT.md and AUDIT-ROUND2-INSTRUCTIONS.md. Confirmed clean r
 | N1 | implemented | This commit: normalize duplicate slash paths in Worker before Assets, direct 404 aliases; enable Worker-first routing for all assets without changing vars or D1. Two routing unit tests pass. |
 
 | N2 | implemented | This commit: 404 templates omit canonical, alternate/hreflang and BreadcrumbList; normal pages retain metadata. Two metadata tests and build pass. N1 commit ecadb97. |
+
+| N3 | implemented; browser gate pending | This commit: source-based language boundaries, complete story-language wish descriptions, eleven native birth kickers. English story stays English; native UI stays native. Story-source completeness test passes. |
