@@ -390,5 +390,11 @@
     "145": "Asia occidental",
     "150": "Europa"
   },
-  "birthKicker": "En algún lugar del mundo, llegas tú"
+  "birthKicker": "En algún lugar del mundo, llegas tú",
+  "controlState": {
+    "on": "Activado",
+    "off": "Desactivado",
+    "muted": "Silenciado",
+    "softMuted": "El modo suave silencia la música y los efectos."
+  }
 }

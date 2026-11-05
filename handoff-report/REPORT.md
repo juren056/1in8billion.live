@@ -297,3 +297,8 @@ Next：按修复指令停止。站长自行审核、push/PR/合并/部署，再�
 ## Owner-authorized audit round 2 release — 2026-11-05
 
 [RELEASE-bd203f9.md](RELEASE-bd203f9.md) records the owner-requested production release of bd203f9, new Worker version 06ca0fd0-1619-4bf6-9f61-110a9def6940 at 100%, unchanged existing bindings/public vars, fresh 169-test verify and actual Chrome version/codex/passport/error-page smoke. This supersedes prior local-only status for the round-two application changes. Raw production HTTP checks returned 403 and are not claimed passed. No Git push, infrastructure/database change, search submission or repeated deployment for this report.
+
+
+## Sound/motion controls follow-up — 2026-11-05
+
+[CONTROL-STATE-REVIEW.md](CONTROL-STATE-REVIEW.md) records visible native on/off/muted states, preference-preserving soft mute, 169 passing tests and 33 localized responsive browser cases. Current birth ritual has one authored seven-second sequence; old photo/person/scene reveal is not retained. Animation/engine/sound source unchanged. This follow-up remains local and is not included in the earlier production bd203f9 release.

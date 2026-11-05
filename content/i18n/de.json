@@ -390,5 +390,11 @@
     "145": "Westasien",
     "150": "Europa"
   },
-  "birthKicker": "Irgendwo auf der Welt kommst du an"
+  "birthKicker": "Irgendwo auf der Welt kommst du an",
+  "controlState": {
+    "on": "An",
+    "off": "Aus",
+    "muted": "Stumm",
+    "softMuted": "Der sanfte Modus schaltet Musik und Effekte stumm."
+  }
 }

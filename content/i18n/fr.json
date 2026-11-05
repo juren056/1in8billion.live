@@ -390,5 +390,11 @@
     "145": "Asie occidentale",
     "150": "Europe"
   },
-  "birthKicker": "Quelque part dans le monde, vous arrivez"
+  "birthKicker": "Quelque part dans le monde, vous arrivez",
+  "controlState": {
+    "on": "Activé",
+    "off": "Désactivé",
+    "muted": "Muet",
+    "softMuted": "Le mode doux coupe la musique et les effets."
+  }
 }

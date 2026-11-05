@@ -390,5 +390,11 @@
     "145": "Western Asia",
     "150": "Europe"
   },
-  "birthKicker": "Somewhere in the world, you arrive"
+  "birthKicker": "Somewhere in the world, you arrive",
+  "controlState": {
+    "on": "On",
+    "off": "Off",
+    "muted": "Muted",
+    "softMuted": "Soft mode mutes all sound."
+  }
 }
