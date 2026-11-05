@@ -1,3 +1,4 @@
+import {watchDockSpace} from './dock-space.js';
 import {isLegacyReplay} from './seed.js';
 import {readProgress,saveProgress} from './engine.js';
 const config=JSON.parse(document.querySelector('#page-config').textContent),root=document.documentElement;
@@ -36,3 +37,5 @@ if(fallback){const size=()=>root.style.setProperty('--fallback-h',fallback.getBo
 
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const d of document.querySelectorAll('.languages[open]')){d.open=false;d.querySelector('summary').focus();}});
 document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.languages[open]'))if(!d.contains(e.target))d.open=false;});
+
+watchDockSpace();
