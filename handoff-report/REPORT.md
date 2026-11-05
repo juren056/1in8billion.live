@@ -24,7 +24,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: Audit round 2 — N2 error metadata, then N3–N8 and lastmod verification; local commits only, no push/deploy.
+Next: Audit round 2 — N3 fallback text language and wish consistency; N1/N2 completed locally. No push/deploy.
 
 ## 2. Check output
 
@@ -274,3 +274,5 @@ Input: AUDIT-ROUND2-INPUT.md and AUDIT-ROUND2-INSTRUCTIONS.md. Confirmed clean r
 | Item | Status | Commit / evidence |
 |---|---|---|
 | N1 | implemented | This commit: normalize duplicate slash paths in Worker before Assets, direct 404 aliases; enable Worker-first routing for all assets without changing vars or D1. Two routing unit tests pass. |
+
+| N2 | implemented | This commit: 404 templates omit canonical, alternate/hreflang and BreadcrumbList; normal pages retain metadata. Two metadata tests and build pass. N1 commit ecadb97. |

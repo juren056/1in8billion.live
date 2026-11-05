@@ -166,6 +166,7 @@ if (offline) done();
 async function get(p) {
   const res = await fetch(base + p, { redirect: 'manual', headers: { 'user-agent': 'rewrite-url-gate/1.0' } });
   const body = [200,404].includes(res.status) ? await res.text() : (await res.arrayBuffer(), '');
+  if(res.status===404&&canonOf(body))fail(`${p}: 404 must not contain canonical`);
   const cache=res.headers.get('cache-control')||'';if((cache.match(/max-age\s*=/gi)||[]).length>1)fail(`${p}: conflicting Cache-Control max-age values`);
   return { status: res.status, loc: res.headers.get('location'), body, headers: res.headers };
 }
