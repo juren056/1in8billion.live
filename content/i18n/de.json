@@ -74,7 +74,10 @@
   "dataMethod": "Der Geburtenanteil zählt Kinder, die innerhalb eines Jahres geboren werden. Der Bevölkerungsanteil zählt lebende Menschen zu einem Zeitpunkt. Das Spiel nutzt Geburtenzahlen, nicht die Gesamtbevölkerung.",
   "fiction": "Dies ist interaktive Fiktion. Ein Land beschreibt niemals einen ganzen Menschen. Familien, Kulturen und Möglichkeiten unterscheiden sich auch innerhalb jedes Landes. Eine erfundene Szene belegt nichts über ein wirkliches Leben.",
   "independent": "Unabhängig, ohne Verbindung zu den beiden anderen Websites · 1in8b.life / 1in8b.app.",
-  "compare": "Spiele vergleichen",
+  "compare": {
+    "label": "Spiele vergleichen",
+    "featureCol": "Merkmal"
+  },
   "aboutIntro": "Ein Geburtsort ist ein Ausgangspunkt, kein Urteil. Das Spiel verbindet eine gewichtete Auslosung mit eigens geschriebenen Szenen. Deine wirklichen Entscheidungen im Spiel bleiben in der Geschichte erhalten und prägen ihr Ende.",
   "saving": "Lies in deinem Tempo",
   "saveText": "Wenn Speicher verfügbar ist, wird nach jeder Entscheidung in diesem Browser gespeichert. Die vollständige Geschichte bietet Kapitelpausen; die Kurzfassung führt durch sieben Schlüsselmomente. Du kannst jederzeit aufhören und zum gespeicherten Leben zurückkehren. Exportiere deinen Lebenspass, bevor du das Gerät wechselst oder Websitedaten löschst. Ohne diesen Sicherungscode können wir einen nur auf deinem Gerät gespeicherten Spielstand nicht wiederherstellen.",

@@ -74,7 +74,10 @@
   "dataMethod": "La part des naissances compte les bébés nés dans une année. La part de population compte les personnes vivantes à une date donnée. Le jeu utilise les naissances, pas la population totale.",
   "fiction": "Il s’agit de fiction interactive. Un pays ne résume jamais une personne. Familles, cultures et possibilités varient aussi au sein des pays. Une scène fictive ne prouve rien sur la vie d’une personne réelle.",
   "independent": "Indépendant, sans lien avec les deux autres sites · 1in8b.life / 1in8b.app.",
-  "compare": "Comparer les jeux",
+  "compare": {
+    "label": "Comparer les jeux",
+    "featureCol": "Critère"
+  },
   "aboutIntro": "Un lieu de naissance est un point de départ, pas une condamnation. Le jeu associe tirage pondéré et scènes originales. Vos décisions composent le souvenir d’une histoire, et sa fin répond à vos choix réels dans le jeu.",
   "saving": "Lisez à votre rythme",
   "saveText": "Si le stockage est disponible, chaque décision est enregistrée dans ce navigateur. Le mode complet propose des pauses entre les chapitres ; le mode rapide traverse sept moments essentiels. Vous pouvez quitter la page et retrouver la vie en cours. Avant de changer d’appareil ou d’effacer les données du site, exportez votre passeport. Sans cette sauvegarde, nous ne pouvons pas récupérer un récit conservé uniquement sur votre appareil.",

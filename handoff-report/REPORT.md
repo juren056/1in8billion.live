@@ -24,7 +24,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: Audit round 2 — N7 feature heading, then complete required local browser/URL/Lighthouse gates. Local only.
+Next: Audit round 2 — run the complete local verification, new Playwright text/dock/percentage checks, URL gate and Lighthouse; repair discovered failures, then stop with local commits only.
 
 ## 2. Check output
 
@@ -288,3 +288,5 @@ Input: AUDIT-ROUND2-INPUT.md and AUDIT-ROUND2-INSTRUCTIONS.md. Confirmed clean r
 | N6 | implemented | This commit: one largest-remainder display function feeds gameplay totals, ending text and canvas; 1000 deterministic random groups total exactly 100. Empty input remains 0/0/0 rather than invented events. Simulation weights unchanged. |
 
 | N8 / D8 | implemented | This commit: one cx-count line uses Featured birthplaces; world card no longer repeats the count. Eleven-language SSR summary test passes. |
+
+| N7 | implemented | This commit: compare.featureCol is a distinct native Feature label in all eleven dictionaries; eight comparison pages use it while caption/accessible table title retain compare.label. |

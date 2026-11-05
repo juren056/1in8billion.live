@@ -74,7 +74,10 @@
   "dataMethod": "A proporção de nascimentos conta bebês nascidos em um ano. A proporção populacional conta pessoas vivas em determinado momento. O jogo usa nascimentos, não população total.",
   "fiction": "Esta é uma ficção interativa. Um país não resume uma pessoa. Famílias, culturas e oportunidades variam também dentro de cada país. Uma cena fictícia não comprova como alguém real vive.",
   "independent": "Independente, sem relação com os outros dois sites · 1in8b.life / 1in8b.app.",
-  "compare": "Comparar os jogos",
+  "compare": {
+    "label": "Comparar os jogos",
+    "featureCol": "Recurso"
+  },
   "aboutIntro": "O lugar de nascimento é um começo, não uma sentença. O jogo combina sorteio ponderado e cenas originais. Suas decisões registram uma história, e o final responde ao que você realmente escolheu.",
   "saving": "Leia no seu ritmo",
   "saveText": "Quando o armazenamento está disponível, cada decisão é salva neste navegador. O modo completo oferece intervalos entre capítulos; o rápido passa por sete momentos principais. Você pode sair e retomar a vida salva. Antes de trocar de dispositivo ou limpar os dados do site, exporte um backup no passaporte. Não conseguimos recuperar um registro que existia apenas no seu dispositivo sem esse código.",
