@@ -1,0 +1,17 @@
+{
+  "id": "803547f1-72aa-4ca9-98f3-9d4fd1d4c016",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "marcushuang4595@gmail.com",
+  "annotations": {
+    "workers/message": "Owner-approved audit round two bd203f9 production release; retain bindings",
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "06ca0fd0-1619-4bf6-9f61-110a9def6940",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-11-05T03:00:35.138222Z"
+}

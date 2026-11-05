@@ -302,3 +302,8 @@ Next：按修复指令停止。站长自行审核、push/PR/合并/部署，再�
 ## Sound/motion controls follow-up — 2026-11-05
 
 [CONTROL-STATE-REVIEW.md](CONTROL-STATE-REVIEW.md) records visible native on/off/muted states, preference-preserving soft mute, 169 passing tests and 33 localized responsive browser cases. Current birth ritual has one authored seven-second sequence; old photo/person/scene reveal is not retained. Animation/engine/sound source unchanged. This follow-up remains local and is not included in the earlier production bd203f9 release.
+
+
+## Three birth openings — owner-authorized implementation and release
+
+[BIRTH-EFFECTS-ACCEPTANCE.md](BIRTH-EFFECTS-ACCEPTANCE.md) records stars/cards/moments, presentation-only no-repeat shuffle and same-life resume, 171 passing tests, 17 dedicated birth browser cases, 33 control cases, five existing Playwright regressions and 1008 local URL checks. Sound-v2, icons, life RNG/probabilities and saved game rules unchanged. Owner explicitly requests automatic production release after tests; deployment evidence follows separately.

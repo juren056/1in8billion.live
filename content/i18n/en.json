@@ -396,5 +396,10 @@
     "off": "Off",
     "muted": "Muted",
     "softMuted": "Soft mode mutes all sound."
+  },
+  "birthEffects": {
+    "stars": "Stardust arrival",
+    "cards": "The cards of fate",
+    "moments": "Glimpses of life"
   }
 }

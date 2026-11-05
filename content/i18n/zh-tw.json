@@ -396,5 +396,10 @@
     "off": "關",
     "muted": "已靜音",
     "softMuted": "柔和模式已將音樂和音效靜音。"
+  },
+  "birthEffects": {
+    "stars": "星塵定位",
+    "cards": "命運翻牌",
+    "moments": "生活剪影"
   }
 }

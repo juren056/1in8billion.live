@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "effect": "stars",
+      "width": 390,
+      "naturalCompleteAndContinue": true
+    },
+    {
+      "effect": "stars",
+      "width": 1280,
+      "naturalCompleteAndContinue": true
+    },
+    {
+      "effect": "stars",
+      "mode": "skip",
+      "complete": true
+    },
+    {
+      "effect": "stars",
+      "mode": "soft-during",
+      "complete": true
+    },
+    {
+      "effect": "stars",
+      "mode": "reduced",
+      "complete": true
+    },
+    {
+      "effect": "cards",
+      "width": 390,
+      "naturalCompleteAndContinue": true
+    },
+    {
+      "effect": "cards",
+      "width": 1280,
+      "naturalCompleteAndContinue": true
+    },
+    {
+      "effect": "cards",
+      "mode": "skip",
+      "complete": true
+    },
+    {
+      "effect": "cards",
+      "mode": "soft-during",
+      "complete": true
+    },
+    {
+      "effect": "cards",
+      "mode": "reduced",
+      "complete": true
+    },
+    {
+      "effect": "moments",
+      "width": 390,
+      "naturalCompleteAndContinue": true
+    },
+    {
+      "effect": "moments",
+      "width": 1280,
+      "naturalCompleteAndContinue": true
+    },
+    {
+      "effect": "moments",
+      "mode": "skip",
+      "complete": true
+    },
+    {
+      "effect": "moments",
+      "mode": "soft-during",
+      "complete": true
+    },
+    {
+      "effect": "moments",
+      "mode": "reduced",
+      "complete": true
+    },
+    {
+      "effect": "moments",
+      "failedImagesDoNotBlock": true
+    },
+    {
+      "refreshSameLifeEffectAndSeed": true
+    }
+  ],
+  "errors": []
+}

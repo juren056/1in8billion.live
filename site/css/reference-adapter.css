@@ -128,3 +128,21 @@ button[data-soft][data-state=on]>.control-state{color:inherit}
 .audio-soft-note{font-size:12px;line-height:1.6;padding:0 12px;color:var(--c-mut);max-width:29ch}
 .bar-r>button[data-soft],.volume-tools>summary{gap:7px}
 @media(max-width:1100px){.bar-r>.volume-tools>summary>.control-state,.bar-r>button[data-soft]>.control-state{display:none}.bar-r>button[data-soft],.volume-tools>summary{position:relative}.bar-r>button[data-soft]::after,.volume-tools>summary::after{content:"";position:absolute;right:4px;bottom:4px;width:6px;height:6px;border:1px solid var(--c-mut);border-radius:50%}.bar-r>button[data-soft][data-state=on]::after,.volume-tools>summary[data-state=on]::after{background:var(--c-choice);border-color:var(--c-choice)}.volume-tools>summary[data-state=muted]::after{border-style:dashed}}
+
+/* Three presentation-only birth openings converge on the same fate cards. */
+.birth-effect-label{position:absolute;top:62px;inset-inline:16px;text-align:center;font-size:11px;color:var(--c-choice);letter-spacing:.08em}
+[data-birth-effect=stars] #s-birth .birth-camera{opacity:.75}
+[data-birth-effect=stars].birth-zooming #s-birth .birth-camera canvas{opacity:.7}
+[data-birth-effect=cards] #s-birth .birth-camera{opacity:.08}
+[data-birth-effect=cards].birth-preparing #s-birth .fate-deck{opacity:1}
+[data-birth-effect=cards] #s-birth .fate.dealt:not(.revealed){opacity:1;transform:translateX(calc((2 - var(--card-i))*46px)) rotateY(180deg) rotateZ(calc((var(--card-i) - 2)*-12deg))}
+[data-birth-effect=cards] #s-birth .fate:nth-child(1){--card-i:1}
+[data-birth-effect=cards] #s-birth .fate:nth-child(2){--card-i:2}
+[data-birth-effect=cards] #s-birth .fate:nth-child(3){--card-i:3}
+[data-birth-effect=cards].birth-shuffled #s-birth .fate.dealt:not(.revealed){transform:rotateY(180deg)}
+.birth-moments{position:absolute;inset:128px max(20px,calc((100% - 700px)/2)) auto;height:min(42dvh,330px);z-index:2;overflow:hidden;border-radius:16px;pointer-events:none;transition:opacity 500ms}
+.birth-moments img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 650ms}
+.birth-moments img.on{opacity:1}
+.birth-moments.leaving{opacity:0}
+.birth-complete .birth-effect-label{opacity:.6}
+@media(max-width:600px){.birth-moments{top:120px;height:38dvh}.birth-effect-label{top:62px}}

@@ -396,5 +396,10 @@
     "off": "Desligado",
     "muted": "Sem som",
     "softMuted": "O modo suave silencia a música e os efeitos."
+  },
+  "birthEffects": {
+    "stars": "Chegada entre estrelas",
+    "cards": "Cartas do destino",
+    "moments": "Momentos da vida"
   }
 }

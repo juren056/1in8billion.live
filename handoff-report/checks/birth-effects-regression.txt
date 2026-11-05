@@ -1,0 +1,13 @@
+
+Running 5 tests using 1 worker
+
+
+
+(node:35580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/5] tests\browser\audit-r2.spec.cjs:5:1 › N3 Japanese UI and complete English story fragments have correct nearest lang through a Quick life
+[2/5] tests\browser\audit-r2.spec.cjs:6:69 › N5 footer never intersects fixed dock and CTA is one line  1280
+[3/5] tests\browser\audit-r2.spec.cjs:6:69 › N5 footer never intersects fixed dock and CTA is one line /de 1280
+[4/5] tests\browser\audit-r2.spec.cjs:6:69 › N5 footer never intersects fixed dock and CTA is one line /zh-cn 390
+[5/5] tests\browser\audit-r2.spec.cjs:7:1 › N4 visible labels are included in names and N8 only one count line remains
+  5 passed (7.1s)

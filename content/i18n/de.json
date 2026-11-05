@@ -396,5 +396,10 @@
     "off": "Aus",
     "muted": "Stumm",
     "softMuted": "Der sanfte Modus schaltet Musik und Effekte stumm."
+  },
+  "birthEffects": {
+    "stars": "Ankunft im Sternenstaub",
+    "cards": "Die Karten des Schicksals",
+    "moments": "Augenblicke des Lebens"
   }
 }

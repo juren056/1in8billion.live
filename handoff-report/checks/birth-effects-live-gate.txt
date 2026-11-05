@@ -1,0 +1,3 @@
+offline: 275 csv rows, 258 pages, 843 redirect rules, 85 new pages, 85 meta-copy rows
+live: 1008 checks against http://127.0.0.1:8787
+PASS

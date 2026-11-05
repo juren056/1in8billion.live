@@ -1,0 +1,1 @@
+17 browser cases passed; three natural openings at both widths, skip, soft/reduced mode, failed photos, same-life refresh; zero errors

@@ -396,5 +396,10 @@
     "off": "Désactivé",
     "muted": "Muet",
     "softMuted": "Le mode doux coupe la musique et les effets."
+  },
+  "birthEffects": {
+    "stars": "Arrivée parmi les étoiles",
+    "cards": "Les cartes du destin",
+    "moments": "Instants de vie"
   }
 }
