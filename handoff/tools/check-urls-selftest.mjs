@@ -88,8 +88,10 @@ function serve(broken, leak = false, auditDefect='') {
   for (const f of fs.readdirSync(path.join(root, 'design/icons/public-assets'))) S['/public-assets/' + f] = fs.readFileSync(path.join(root, 'design/icons/public-assets', f));
   if (broken) delete S["/LICENSE"]; // defect 5
   return http.createServer((req, res) => {
-    const u = new URL(req.url, 'http://x'); const p = u.pathname;
+    const u = new URL('http://x'+req.url); const p = u.pathname;
     if (p.startsWith('/handoff/') || p.startsWith('/handoff-report/')) { res.writeHead(leak ? 200 : 404, { 'content-type': 'text/plain' }); return res.end(leak ? 'repo-only file' : ''); } // [2b]
+    if(p.includes('//')){res.writeHead(301,{location:PROD+p.replace(/\/{2,}/g,'/')+u.search});return res.end();}
+    if(['/404.html','/404'].includes(p)){res.writeHead(404,{'content-type':'text/html'});return res.end('<meta name="robots" content="noindex">');}
     if (RULES.has(p)) { res.writeHead(301, { location: RULES.get(p) + u.search }); return res.end(); }
     if (NEW.includes(p)) { res.writeHead(200, { 'content-type': 'text/html' }); return res.end(page(p, broken,auditDefect)); }
     if(p==='/assets/mock.012345abcdef.css'){res.writeHead(200,{'content-type':'text/css','cache-control':auditDefect==='cache'?'public, max-age=0, must-revalidate, public, max-age=31536000, immutable':'public, max-age=31536000, immutable'});return res.end('body{}');}

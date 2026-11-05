@@ -8,10 +8,7 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
     "binding": "ASSETS",
-    "run_worker_first": [
-      "/api/*",
-      "/yandex_5a1d54042883dd6c.html"
-    ]
+    "run_worker_first": true
   },
   "main": "src/worker.js",
   "vars": {

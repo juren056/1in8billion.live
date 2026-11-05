@@ -165,7 +165,7 @@ if (offline) done();
 // ---------- live checks ----------
 async function get(p) {
   const res = await fetch(base + p, { redirect: 'manual', headers: { 'user-agent': 'rewrite-url-gate/1.0' } });
-  const body = res.status === 200 ? await res.text() : (await res.arrayBuffer(), '');
+  const body = [200,404].includes(res.status) ? await res.text() : (await res.arrayBuffer(), '');
   const cache=res.headers.get('cache-control')||'';if((cache.match(/max-age\s*=/gi)||[]).length>1)fail(`${p}: conflicting Cache-Control max-age values`);
   return { status: res.status, loc: res.headers.get('location'), body, headers: res.headers };
 }
@@ -362,6 +362,8 @@ for (const o of ORIGINS_301) for (const p of [...NEW, ...pages.map(r => r.old_pa
   if (res.status !== 301 || res.headers.get('location') !== PROD + p) fail(`${o}${p}: expected one 301 to ${PROD}${p}, got ${res.status} ${res.headers.get('location') || ''}`);
 });
 
+for(const p of ['/about//','//about/','/play//','/zh-cn//codex/'])jobs.push(async()=>{const r=await get(p);if(r.status!==301||r.loc!==PROD+p.replace(/\/{2,}/g,'/'))fail(`${p}: must normalize in one 301, never 307`);});
+for(const p of ['/404.html','/404'])jobs.push(async()=>{const r=await get(p);if(r.status!==404||!/<meta[^>]*name="robots"[^>]*noindex/i.test(r.body))fail(`${p}: must serve noindex 404 directly, never redirect`);});
 let i = 0; await Promise.all(Array.from({ length: 8 }, async () => { while (i < jobs.length) { const j = jobs[i++]; try { await j(); } catch (e) { fail(String(e)); } } }));
 console.log(`live: ${jobs.length} checks against ${base}${ORIGINS_301.length ? ' + 301 origins ' + ORIGINS_301.join(' ') : ''}`);
 await Promise.all([...hashedAssets].map(async p=>{try{const r=await get(p),cache=r.headers.get('cache-control')||'';if(r.status!==200||cache!=='public, max-age=31536000, immutable')fail(`${p}: hashed asset Cache-Control must be public, max-age=31536000, immutable (got ${cache})`);}catch(e){fail(String(e));}}));

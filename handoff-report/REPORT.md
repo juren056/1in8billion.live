@@ -24,7 +24,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: owner GitHub push/PR/merge and normal-network production cache-header/full-gate verification; A13 actual reading timing, physical Android and native/cultural sign-off. Audit source 6b7db85 is now LIVE; GSC/IndexNow/security headers remain owner steps.
+Next: Audit round 2 — N2 error metadata, then N3–N8 and lastmod verification; local commits only, no push/deploy.
 
 ## 2. Check output
 
@@ -265,3 +265,12 @@ See [AUDIT-REPAIRS.md](AUDIT-REPAIRS.md) for each requested item, 158 passing te
 ## Owner-authorized audit release — 2026-11-05
 
 [RELEASE-6b7db85.md](RELEASE-6b7db85.md) records the active 100% deployment, same bindings and public vars, fresh 158-test build and actual Chrome language-window/H1/passport/resume smoke. Raw production cache checks were blocked with 403 and are not claimed passed. No Git push, infrastructure change or database restoration.
+
+
+## Audit round 2
+
+Input: AUDIT-ROUND2-INPUT.md and AUDIT-ROUND2-INSTRUCTIONS.md. Confirmed clean rewrite/v2 containing 6b7db85. Local only; owner-only GitHub, cloud settings and deployment steps are not authorized this round.
+
+| Item | Status | Commit / evidence |
+|---|---|---|
+| N1 | implemented | This commit: normalize duplicate slash paths in Worker before Assets, direct 404 aliases; enable Worker-first routing for all assets without changing vars or D1. Two routing unit tests pass. |
