@@ -1,0 +1,51 @@
+{
+  "sourceRevision": "86f16b9d8dad504edc3d0146d8c00651d3b502a7",
+  "literalCuesUsed": [
+    "commit",
+    "flip",
+    "heartbeat",
+    "holdStart",
+    "page",
+    "riser",
+    "ui",
+    "whoosh",
+    "wish"
+  ],
+  "notWiredByLiteralCall": [
+    "tick",
+    "fate",
+    "chime",
+    "echo",
+    "river",
+    "star",
+    "stamp",
+    "reveal",
+    "chapter",
+    "hook",
+    "crisis",
+    "holdCancel",
+    "death",
+    "constellation",
+    "unlock",
+    "deny"
+  ],
+  "note": "Uncalled catalogue cues are evidence of incomplete wiring, not 16 automatically distinct defects. Some cues are optional alternatives.",
+  "story": {
+    "countries": 30,
+    "countryPacks": 30,
+    "episodeLengths": {
+      "6": 30
+    },
+    "storylets": 210,
+    "storyletConditionKeys": [
+      "chapter",
+      "country"
+    ],
+    "sharedChapterCount": 7,
+    "sharedAdultBranches": [
+      "home",
+      "away",
+      "campus"
+    ]
+  }
+}

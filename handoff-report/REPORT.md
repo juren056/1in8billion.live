@@ -1,5 +1,7 @@
 # Rewrite v2 local handoff report
 
+> **当前状态（2026-11-05，覆盖下方历史状态摘要）**：现网应用源86f16b9，三种开场与控件状态已发布；本轮遗漏审查见[PLAN-OMISSIONS-REVIEW.md](PLAN-OMISSIONS-REVIEW.md)。已实际复现首页首次自动开局无声音引擎、Quick音乐阶段错误。护照章声/新章/地点及原稿演出缺口见O1-O9。A13仍待人工验收。本轮只审查，没有修复或再次发布。下方旧发布摘要和测试结果仅对应各自当时版本。
+
 > 2026-11-05 09:30 Shanghai: audit repair source 6b7db85 is LIVE at 100%, Worker d2e6e603-cebd-4d0d-b597-a2047f35ba62, deployment 3608bd4d-055a-4b30-a68e-78484b353a8c. Fresh 158-test build and owner Chrome UI smoke passed; bindings unchanged. Production raw Cache-Control remains unverified because terminal HEADs returned 403. See [RELEASE-6b7db85.md](RELEASE-6b7db85.md). Prior not-deployed notes are historical.
 
 > 2026-11-05 uploaded-audit repairs completed LOCALLY: descriptive collection H1s, unambiguous cache policies, dated comparisons, localized cities, real collection counts, navigation/layout/poster fixes and independent 11-language window. 158 tests and local URL/cache/browser/axe/Lighthouse gates pass. See [AUDIT-REPAIRS.md](AUDIT-REPAIRS.md). These changes are NOT pushed/deployed; production remains source c03ba12.
@@ -24,7 +26,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: Audit round 2 — run the complete local verification, new Playwright text/dock/percentage checks, URL gate and Lighthouse; repair discovered failures, then stop with local commits only.
+Next: Owner-requested omissions review complete — address O1/O2 first, then O3–O9 as documented; no application repair or release in this review.
 
 ## 2. Check output
 
@@ -312,3 +314,8 @@ Next：按修复指令停止。站长自行审核、push/PR/合并/部署，再�
 ## Owner-authorized three-opening release — 2026-11-05
 
 [RELEASE-86f16b9.md](RELEASE-86f16b9.md) records 100% production activation of Worker 61951925-f736-4a12-8d6e-0c3aefeb54ff from 86f16b9, fresh171-test verify, unchanged bindings and owner Chrome version/control/game-entry smoke. Prior local-only status for sound controls is superseded. No owner life overwritten for testing, no Git push/database/DNS change. All three natural animations have local isolated-browser evidence; production full-animation replay is not claimed.
+
+
+## Plan omissions review — 2026-11-05
+
+[PLAN-OMISSIONS-REVIEW.md](PLAN-OMISSIONS-REVIEW.md) distinguishes confirmed gaps, partially ported interactions, implemented features, explicit v2 deferrals and human acceptance. Browser evidence: checks/omissions-browser.json and omissions-quick-music.json. Previous engine-byte-equality and green unit tests did not cover the homepage cross-document first-start audio route. No application change, production action or user-save mutation this turn.

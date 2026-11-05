@@ -1,0 +1,30 @@
+[
+  {
+    "snd": false,
+    "unlocked": null,
+    "contexts": [],
+    "effect": "cards",
+    "stage": "birth",
+    "cribOpacity": "0",
+    "coordinateCount": 0,
+    "altitudeCount": 0,
+    "flashCount": 0,
+    "nameLetterSpans": 0,
+    "entry": "home-primary"
+  },
+  {
+    "snd": true,
+    "unlocked": true,
+    "contexts": [
+      "running"
+    ],
+    "effect": "stars",
+    "stage": "birth",
+    "cribOpacity": "0.97407",
+    "coordinateCount": 0,
+    "altitudeCount": 0,
+    "flashCount": 0,
+    "nameLetterSpans": 0,
+    "entry": "play-same-page"
+  }
+]

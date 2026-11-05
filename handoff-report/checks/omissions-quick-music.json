@@ -1,0 +1,62 @@
+[
+  {
+    "stage": "choice",
+    "phase": "countdown"
+  },
+  {
+    "stage": "result",
+    "phase": "countdown"
+  },
+  {
+    "stage": "choice",
+    "phase": "countdown"
+  },
+  {
+    "stage": "result",
+    "phase": "countdown"
+  },
+  {
+    "stage": "choice",
+    "phase": "crisis"
+  },
+  {
+    "stage": "result",
+    "phase": "crisis"
+  },
+  {
+    "stage": "choice",
+    "phase": "crisis"
+  },
+  {
+    "stage": "result",
+    "phase": "crisis"
+  },
+  {
+    "stage": "choice",
+    "phase": "crisis"
+  },
+  {
+    "stage": "result",
+    "phase": "crisis"
+  },
+  {
+    "stage": "choice",
+    "phase": "crisis"
+  },
+  {
+    "stage": "result",
+    "phase": "crisis"
+  },
+  {
+    "stage": "choice",
+    "phase": "crisis"
+  },
+  {
+    "stage": "result",
+    "phase": "crisis"
+  },
+  {
+    "stage": "ending",
+    "phase": "ending"
+  }
+]
