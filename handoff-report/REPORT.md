@@ -24,7 +24,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: Audit round 2 — N4 accessible names, then N5 and remaining items; final browser language traversal pending. Local only.
+Next: Audit round 2 — N5 footer/dock geometry, then lastmod and N6/N8/N7; final browser gates pending. Local only.
 
 ## 2. Check output
 
@@ -278,3 +278,5 @@ Input: AUDIT-ROUND2-INPUT.md and AUDIT-ROUND2-INSTRUCTIONS.md. Confirmed clean r
 | N2 | implemented | This commit: 404 templates omit canonical, alternate/hreflang and BreadcrumbList; normal pages retain metadata. Two metadata tests and build pass. N1 commit ecadb97. |
 
 | N3 | implemented; browser gate pending | This commit: source-based language boundaries, complete story-language wish descriptions, eleven native birth kickers. English story stays English; native UI stays native. Story-source completeness test passes. |
+
+| N4 | implemented | This commit: Sound and language accessible names begin with visible labels in all eleven locales; native summary-name unit test passes. Lighthouse confirmation pending final build. |
