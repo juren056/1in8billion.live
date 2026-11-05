@@ -234,7 +234,11 @@
     "Available memory threads": "記憶の糸",
     "Someone spoke for you": "誰かがあなたのために話した",
     "Your wish": "願い",
-    "Hold the button briefly to let the decision settle.": "長押しして選択"
+    "Hold the button briefly to let the decision settle.": "長押しして選択",
+    "She will remember you in this story": "彼女はこの物語であなたを覚えています",
+    "Its meaning is still waiting to be written": "その意味は、これからの日々が紡いでいきます",
+    "A kept object enters the next story. Your completed life stays in the passport.": "残した物は次の物語へ引き継がれます。終えた人生はパスポートに残ります。",
+    "This reflection follows the decisions you actually made in the story.": "この振り返りは、物語の中で実際に選んだことだけをもとにしています。"
   },
   "gameState": {
     "preschool": "就学前",

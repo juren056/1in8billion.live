@@ -234,7 +234,11 @@
     "Available memory threads": "记忆丝线",
     "Someone spoke for you": "有人为你说过话",
     "Your wish": "愿望",
-    "Hold the button briefly to let the decision settle.": "长按作出选择"
+    "Hold the button briefly to let the decision settle.": "长按作出选择",
+    "She will remember you in this story": "她会在这个故事里记得你",
+    "Its meaning is still waiting to be written": "它的意义，由往后的日子写下",
+    "A kept object enters the next story. Your completed life stays in the passport.": "留下的物件会进入下一段故事，已完成的人生仍保存在护照中。",
+    "This reflection follows the decisions you actually made in the story.": "这份回应只根据你在故事中真正做过的选择。"
   },
   "gameState": {
     "preschool": "学龄前",

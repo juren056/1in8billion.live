@@ -234,7 +234,11 @@
     "Available memory threads": "Hilos",
     "Someone spoke for you": "Alguien habló por ti",
     "Your wish": "Deseo",
-    "Hold the button briefly to let the decision settle.": "Mantén pulsado para elegir"
+    "Hold the button briefly to let the decision settle.": "Mantén pulsado para elegir",
+    "She will remember you in this story": "Ella te recordará en esta historia",
+    "Its meaning is still waiting to be written": "Su significado se escribirá en los días que vendrán",
+    "A kept object enters the next story. Your completed life stays in the passport.": "Un objeto conservado pasa a la siguiente historia. Tu vida terminada permanece en el pasaporte.",
+    "This reflection follows the decisions you actually made in the story.": "Esta reflexión sigue las decisiones que realmente tomaste en la historia."
   },
   "gameState": {
     "preschool": "Preescolar",

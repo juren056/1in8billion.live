@@ -290,3 +290,5 @@ Input: AUDIT-ROUND2-INPUT.md and AUDIT-ROUND2-INSTRUCTIONS.md. Confirmed clean r
 | N8 / D8 | implemented | This commit: one cx-count line uses Featured birthplaces; world card no longer repeats the count. Eleven-language SSR summary test passes. |
 
 | N7 | implemented | This commit: compare.featureCol is a distinct native Feature label in all eleven dictionaries; eight comparison pages use it while caption/accessible table title retain compare.label. |
+
+N3 first browser traversal exposed four missing native birth/ending UI explanations, native Echo summary inherited en, and path labels not consulting existing ui translations. Added all eleven native strings and source-correct labels; final traversal remains the acceptance gate. N5 footer intersections/CTA height and N4/N8 browser assertions already pass.

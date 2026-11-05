@@ -234,7 +234,11 @@
     "Available memory threads": "Нити памяти",
     "Someone spoke for you": "Кто-то заступился за вас",
     "Your wish": "Желание",
-    "Hold the button briefly to let the decision settle.": "Удерживайте для выбора"
+    "Hold the button briefly to let the decision settle.": "Удерживайте для выбора",
+    "She will remember you in this story": "Она запомнит вас в этой истории",
+    "Its meaning is still waiting to be written": "Его смысл напишут грядущие дни",
+    "A kept object enters the next story. Your completed life stays in the passport.": "Сохранённая вещь перейдёт в следующую историю. Завершённая жизнь останется в паспорте.",
+    "This reflection follows the decisions you actually made in the story.": "Этот отклик основан только на решениях, которые вы действительно приняли в истории."
   },
   "gameState": {
     "preschool": "До школы",

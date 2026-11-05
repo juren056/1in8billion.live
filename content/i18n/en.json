@@ -234,7 +234,11 @@
     "Available memory threads": "Threads",
     "Someone spoke for you": "Someone spoke for you",
     "Your wish": "Wish",
-    "Hold the button briefly to let the decision settle.": "Hold to choose"
+    "Hold the button briefly to let the decision settle.": "Hold to choose",
+    "She will remember you in this story": "She will remember you in this story",
+    "Its meaning is still waiting to be written": "Its meaning is still waiting to be written",
+    "A kept object enters the next story. Your completed life stays in the passport.": "A kept object enters the next story. Your completed life stays in the passport.",
+    "This reflection follows the decisions you actually made in the story.": "This reflection follows the decisions you actually made in the story."
   },
   "gameState": {
     "preschool": "Preschool",

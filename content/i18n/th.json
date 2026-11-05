@@ -234,7 +234,11 @@
     "Available memory threads": "สายใยความทรงจำ",
     "Someone spoke for you": "มีคนพูดแทนคุณ",
     "Your wish": "ความปรารถนา",
-    "Hold the button briefly to let the decision settle.": "กดค้างเพื่อเลือก"
+    "Hold the button briefly to let the decision settle.": "กดค้างเพื่อเลือก",
+    "She will remember you in this story": "เธอจะจดจำคุณในเรื่องราวนี้",
+    "Its meaning is still waiting to be written": "ความหมายของมันจะถูกเขียนขึ้นในวันข้างหน้า",
+    "A kept object enters the next story. Your completed life stays in the passport.": "สิ่งของที่เก็บไว้จะเข้าสู่เรื่องราวถัดไป ชีวิตที่จบแล้วจะยังอยู่ในหนังสือเดินทาง",
+    "This reflection follows the decisions you actually made in the story.": "การทบทวนนี้อิงจากการตัดสินใจที่คุณได้ทำจริงในเรื่องราวเท่านั้น"
   },
   "gameState": {
     "preschool": "ก่อนวัยเรียน",
