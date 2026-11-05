@@ -292,3 +292,5 @@ Input: AUDIT-ROUND2-INPUT.md and AUDIT-ROUND2-INSTRUCTIONS.md. Confirmed clean r
 | N7 | implemented | This commit: compare.featureCol is a distinct native Feature label in all eleven dictionaries; eight comparison pages use it while caption/accessible table title retain compare.label. |
 
 N3 first browser traversal exposed four missing native birth/ending UI explanations, native Echo summary inherited en, and path labels not consulting existing ui translations. Added all eleven native strings and source-correct labels; final traversal remains the acceptance gate. N5 footer intersections/CTA height and N4/N8 browser assertions already pass.
+
+N5 visual confirmation: footer separation and one-line passport buttons pass. Scoped auto-width rules to pp-dock so the reference full-width wish/birth actions remain unchanged; added a mobile wish-confirm width assertion.
