@@ -2974,5 +2974,277 @@
       "Make room for departure and accept its costs.",
       "Keep learning opportunities open for yourself and another person."
     ]
+  },
+  "countryDetails": {
+    "japan": [
+      "A bird is drawn on the back of the borrowing slip. Your mother lets you name it before offering a correction.",
+      "You count the books waiting for boxes and realise you are afraid of losing the people who come each week.",
+      "The binder asks you to open a damaged book. Repair begins with admitting where something has broken.",
+      "Orders have a written deadline; promised afternoons do not. You begin putting both on the same page.",
+      "A child draws in the margin. Before erasing it, you ask whose story it tells.",
+      "The first borrowing slip has yellowed. Its bird still has no official name.",
+      "When the last binding is finished, you leave a space on the flyleaf for another hand."
+    ],
+    "india": [
+      "The radio voice comes and goes. Your mother still hears you calling her.",
+      "You want to bring the exhibition home in sound without forgetting who waits at the counter.",
+      "The trainer asks you to listen to the static. Turning everything louder cannot solve every fault.",
+      "The new tools arrive, but the bench where two people sat now holds one chair.",
+      "A child plays a wrong note. In its hesitation you recognise your younger self.",
+      "The recording catches a bowl touching the table, and you remember who was there.",
+      "You keep the unfinished sentence at the end of the tape for someone else to hear."
+    ],
+    "united-states": [
+      "The houses on the postcards have different colours. The handwriting belongs to the same hands.",
+      "You stop over the address line, unsure whether the teacher means a building or a home.",
+      "You keep an unsent card so a departure does not have to end a friendship.",
+      "The new key is light. The old porch chair travels with a weight no suitcase records.",
+      "A child asks if a team remembers those who leave. You think of friends without forwarding addresses.",
+      "You photograph an ordinary afternoon at home instead of keeping only moving days.",
+      "The cards do not form a victorious route, but places where someone once opened a door."
+    ],
+    "south-korea": [
+      "Your mother's laughter happens just after recording stops. You learn to wait one more second.",
+      "As the school screen unfolds, you are still thinking of the equipment left to move.",
+      "A friend asks what you want to film. For once, you do not choose a safe answer.",
+      "The editor has an undo button. The missed visit has none.",
+      "A child puts your name in the credits before knowing if you can reach the screening.",
+      "In the discarded takes, your family looks more at ease than in the approved shots.",
+      "The last shot has no narration. You let the laughter remain by itself."
+    ],
+    "china": [
+      "A wood shaving falls beside a bowl. Your mother moves the meal instead of scolding you.",
+      "You want the model to reach the display without abandoning the help you promised.",
+      "A teacher circles an empty part of the sketch and asks if you will try filling it.",
+      "Repairing a table leg makes you compare two things you want to keep: a home and an unfinished design.",
+      "The child's model wobbles. You stop your hand from finishing it for them.",
+      "An old mark of glue reminds you who held the first piece steady.",
+      "After writing the names, you leave one section unsealed for the next change."
+    ],
+    "nigeria": [
+      "Your mother laughs before the curtain is straight. Your favourite photograph is not the neatest one.",
+      "Everyone is ready for the group picture. You look for the person who always presses the shutter.",
+      "Keeping the old camera means more than hiding it where it cannot break.",
+      "When the commission is paid, you call home and nearly speak only about work.",
+      "A child photographs the audience. For the first time, you see yourself waiting.",
+      "You add names to the backs of photographs and notice the care no camera caught.",
+      "For the last group picture, you set a timer and enter the frame."
+    ],
+    "taiwan": [
+      "You recognise the scraps by touch before you can name their colours.",
+      "The market table and the late order both need your hands. You write time beside the pattern.",
+      "Drawing your first design does not require erasing your mother's stitches.",
+      "You return with unsold work, wanting most to talk about the people you met.",
+      "A child wants to press the pedal. You move your chair aside and leave room.",
+      "The old pattern carries many corrections. Crossed-out lines stop looking like failure.",
+      "You leave a blank pattern in the cloth box without choosing the next person's size."
+    ],
+    "bangladesh": [
+      "The silver anklet sounds, and someone turns towards you. You know that response before you know the river.",
+      "You hold your shoes and look towards the school, then back at the person waiting for help.",
+      "An elder asks what you want. The question lasts longer than a decision made for you.",
+      "Your friend's letter has been folded many times. You ask about his tiredness as well as work.",
+      "Another letter about leaving appears. You slide it within reach of the younger person concerned.",
+      "When telling the river story, you finally include those who rowed and waited.",
+      "When the younger person takes the letter, you do not open it for her."
+    ],
+    "pakistan": [
+      "You remember the envelope's worn corner before its words. Your mother smooths it again.",
+      "You want to take a family story into class without saying more than its owner allowed.",
+      "The invitation is formal. What makes you hesitate is an ordinary sentence from home.",
+      "Translating someone else's story reminds you of a conversation you still owe your family.",
+      "A child puts an application on the table. You first ask where they hope to go.",
+      "Behind the oldest letter, there is finally a reply that was never written then.",
+      "You keep the envelopes, including the traces of refusal and hesitation."
+    ],
+    "indonesia": [
+      "When the bell rings, you look towards the door. Someone always greets you before finishing the repair.",
+      "The outing is about to leave while a wheel still turns on the bench.",
+      "The trainer hands you a tool without tightening the final screw for you.",
+      "The route map is full. You look for space that can belong to an old promise.",
+      "A child gets dirty hands and smiles more intently than when receiving a new bicycle.",
+      "Cleaning a borrowed tool, you remember the first person who allowed you to learn slowly.",
+      "The instructions keep a name to contact, not only a list of parts."
+    ],
+    "dr-congo": [
+      "The pots receive the sun before you do. Your mother shows you a leaf before naming it.",
+      "After watering the school seedlings, you remember a pot at home that still needs shade.",
+      "Beside notes about soil, you add the names of those who promised to care for it.",
+      "Running out of space shows how another order can displace someone else's place.",
+      "The failed seed is not crossed out. A child draws a question beside it.",
+      "You record the failed dates so someone else knows waiting has no guaranteed result.",
+      "The notebook's blank pages matter as much as the leaves that grew."
+    ],
+    "ethiopia": [
+      "Old paint gathers beside the chair. Your mother says not every earlier colour needs hiding.",
+      "The new chair on your drawing and the broken one at the door both occupy your thoughts.",
+      "At the workshop, someone asks if the chair is comfortable before asking if it looks right.",
+      "With every evening assigned to work, you realise how long it has been since you sat down for a meal.",
+      "The child's chair is unfamiliar. You ask them to try sitting before correcting it.",
+      "A chair made by someone else reaches the table without having to match the old furniture.",
+      "The space you leave beside it is remembered longer than your final piece of work."
+    ],
+    "brazil": [
+      "Pages turn quietly while several voices give the same song different endings.",
+      "You want another rehearsal and remember someone waiting for help with the meal.",
+      "A friend hums an uncertain note. You do not rush to correct it.",
+      "With the journey planned, you count visits home rather than stages.",
+      "The child's new words differ from yours. You first lower your own voice.",
+      "You finish the old song and leave a silence instead of continuing for everyone.",
+      "You do not write instructions for singing on the next blank page."
+    ],
+    "egypt": [
+      "You know which way to turn the chipped bowl before it touches your finger. Someone once did that for you.",
+      "The boxes need sealing, and you want to bring the workshop's new ideas into class.",
+      "You keep the first uneven rim where you can see it.",
+      "As orders grow, you ask if a beautiful piece is worth another person's lost evening.",
+      "A child shows you an uneven bowl. You ask what they want to put in it.",
+      "At the ordinary dinner table, that uneven bowl is used most often.",
+      "You keep the used bowl in daily reach instead of locking away a perfect piece."
+    ],
+    "tanzania": [
+      "Different handwriting fills the recipe margins. You learn who visited by their corrections.",
+      "Two kitchens wait for you. Caring for people also needs a place for your own time.",
+      "Your mother asks which taste you would miss before teaching the final dish.",
+      "Planning another person's shift brings back the rest you never asked for.",
+      "You taste the child's changed recipe before speaking.",
+      "Beside the ingredients, you name your teachers and the lesson you never finished.",
+      "You hand over the recipes without demanding that the next meal follow them."
+    ],
+    "mexico": [
+      "Your mother asks you to turn the book carefully around the paper edges, like an unfinished story.",
+      "Two pieces need signatures. You begin deciding which part is truly your own.",
+      "A fresh sheet does not require the old family pattern to be the only answer.",
+      "When the buyer asks to remove a name, you count a cost beyond the finished work.",
+      "A child circles their contribution. You leave its signature in place.",
+      "Paper fades, but you stop hiding names in the easiest corner to cover.",
+      "You keep the offcuts so someone else can see how the piece was made."
+    ],
+    "philippines": [
+      "After the message ends, you stay beside it as though another greeting might arrive.",
+      "You practise the speech and the sentence you most want to say on the call.",
+      "Before leaving, you ask whether tiredness can be admitted as well as when to call.",
+      "As calendar spaces shrink, you deliberately circle an ordinary breakfast.",
+      "A child moves a bowl into the camera's view to give the distant person a seat.",
+      "Nothing important happens in the recording except everyone saying good morning.",
+      "You leave an uncelebrated morning for someone who may later miss home."
+    ],
+    "uganda": [
+      "The map's lines are not straight, but the people who helped are easy to find.",
+      "You want an accurate school route without missing a goodbye before the neighbour moves.",
+      "The new course has precise coordinates. A friend asks if you will still recognise the way back.",
+      "Planning other journeys, you start entering your own visits in the same notebook.",
+      "The child's route is longer. Walking it reveals whose doorway the detour passes.",
+      "You add a stop the old map never recorded.",
+      "The final lines lead outward and also offer a way back."
+    ],
+    "sudan": [
+      "The empty spaces do not stop your mother turning pages. A story may wait without an answer.",
+      "You ask before borrowing the photograph instead of making the school exercise a reason to decide for its owner.",
+      "Before leaving, you ask which photograph your family wants you to take.",
+      "While organising someone's records, you put down the pen to hear what remains uncertain.",
+      "A child wants a photograph of their own without first being told whom they resemble.",
+      "Beside an empty space, you write that you do not know instead of a complete-looking guess.",
+      "You pass on the album and the freedom to keep asking questions."
+    ],
+    "kenya": [
+      "The repaired sole makes a sound you have known since childhood.",
+      "You watch the practice time and the relative waiting for relief at the shop.",
+      "Before the course begins, you admit that returning should be more than a comforting promise.",
+      "Others record results. You begin recording the dinners you missed.",
+      "A child reaches the finish slowly. Your first sentence is not about winning.",
+      "The old shoes no longer fit, but someone remembers how you first set out.",
+      "You count the road walked with company as part of your life too."
+    ],
+    "afghanistan": [
+      "The wrapping cloth grows worn before every page of the notebook is filled.",
+      "You move a chair aside to make room for the shared lesson.",
+      "Between two kinds of training, you ask which one leaves room to keep learning.",
+      "Preparing a lesson, you remember the first person who waited for your whole question.",
+      "A child's untidy question is worth keeping before it becomes neat.",
+      "You write what you do not know and whom you later ask.",
+      "This family's story reaches this page without claiming to end everyone else's."
+    ],
+    "vietnam": [
+      "The crooked rim touches your fingers. You first remember that your mother did not throw it away.",
+      "With two deadlines together, you ask whether help can be shared.",
+      "Beside the family pattern, you carefully place another idea.",
+      "Larger orders teach you to check your own calendar before agreeing.",
+      "The child's new pattern does not destroy the old basket; it makes you look longer.",
+      "You name both patterns instead of hiding what you learned later.",
+      "A short unfinished thread lets another person continue."
+    ],
+    "yemen": [
+      "The lamp lights before the story begins. You remember someone waiting until you are seated.",
+      "You leave with a book and turn back to ask which tool the neighbour needs.",
+      "Receiving new tools, you also ask what your family hopes you will learn.",
+      "You come home quietly and later discover someone had stayed awake.",
+      "A child opens the lamp. You sit beside them before turning concern into a ban on questions.",
+      "You name everyone who helped repair it instead of keeping all the credit.",
+      "The lamp remains, but the next person chooses which story belongs beside it."
+    ],
+    "angola": [
+      "Curled shavings gather beside the bench. You always want to keep one until after dinner.",
+      "Both shelves and school work are nearly finished. You practise explaining the difficulty.",
+      "A relative teaches you to measure wood. You want to know how to measure a job's time.",
+      "Before accepting the contract, you mark the rest days you already promised.",
+      "The child's books differ from yours. You do not size the shelf only for the old ones.",
+      "An unused piece of wood later becomes someone else's first project.",
+      "The empty shelf space lets the family story outlast your chosen books."
+    ],
+    "russia": [
+      "A corner of a letter appears when the instrument case opens. Your mother asks you to dry your hands.",
+      "Before the recital, you wonder who will support the other end of the instrument being moved.",
+      "A steady job and a new course sit side by side. You listen to your own preference.",
+      "The new home's key rests beside packed luggage. Departure brings more than excitement.",
+      "A child chooses another piece. Your familiarity is not a reason to demand the old one.",
+      "A wrong note in the recording recalls someone waiting nervously too.",
+      "You keep the whole recording, including the hesitation before the applause."
+    ],
+    "mozambique": [
+      "The boat model always leans a little. Your mother does not hide every experiment.",
+      "A real bench and a paper model help you separate what can wait from what you promised.",
+      "Asked if leaving means forever, you try giving an answer you can keep.",
+      "Once the workspace is yours, you invite the person who first built beside you.",
+      "A child wants to dismantle the old model. You ask what they would change.",
+      "As marks accumulate, you stop displaying only its best-looking side.",
+      "You lower the model so the next hands can truly reach it."
+    ],
+    "south-africa": [
+      "A tile from the old room shows how a little colour can travel after leaving.",
+      "An unfinished wall and a visiting relative both need room in your day.",
+      "Sign painting is definite work. Another invitation makes you want to try something uncertain.",
+      "The public work is witnessed; the small promise at home needs your own memory.",
+      "A child paints over your design. You ask what they want that space to become.",
+      "You keep the later brushstrokes without pretending you never minded.",
+      "The wall keeps several hands instead of an answer no one may change."
+    ],
+    "iran": [
+      "Before you understand the poems, you learn not to touch the newly repaired cup.",
+      "Sorting old books, you find a sentence you want to take into class.",
+      "Both the course and workshop offer a place. You ask which lost possibility frightens you more.",
+      "Editing another person's words reminds you of a letter you have not answered.",
+      "The child's poem sounds unfamiliar. You let them do the reading.",
+      "You keep the notebook carefully without making the new voice use an old rhyme.",
+      "The last blank page can hold a sentence you never imagined."
+    ],
+    "iraq": [
+      "The traced doorway is not perfectly straight, but you recognise the family's hands in its lines.",
+      "The new door is not steady yet. The drawing reminds you of the help you promised.",
+      "The course plans show tidy rooms. You want to add the people who actually live inside.",
+      "Travelling work sounds important; the stubborn door at home still waits too.",
+      "The child's future room has none of your layout. You ask who will live there.",
+      "Once the repaired door closes, you stand and listen to the house for a moment.",
+      "The door need not keep the story inside. You pass the key to the next person."
+    ],
+    "niger": [
+      "Your mother offers a thread without choosing its colour for you.",
+      "School craft and the family order lie together. You identify the small part you made.",
+      "Learning the old stitch, you also ask how the course's new tools work.",
+      "The machine has a clear price. The lost afternoons with family do not.",
+      "The child's colours differ from your pattern. You let a small section be finished first.",
+      "A new colour enters the box without being hidden at the bottom.",
+      "You leave threads that can be rearranged rather than a pattern that must be copied."
+    ]
   }
 }

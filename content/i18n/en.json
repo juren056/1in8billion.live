@@ -401,5 +401,20 @@
     "stars": "Stardust arrival",
     "cards": "The cards of fate",
     "moments": "Glimpses of life"
-  }
+  },
+  "stampAction": "Stamp this life",
+  "stampStages": [
+    "Infancy",
+    "Childhood",
+    "Adolescence",
+    "Young adulthood",
+    "Building a life",
+    "Middle age",
+    "Later life"
+  ],
+  "birthViews": [
+    "Distant view",
+    "Drawing closer",
+    "Arriving"
+  ]
 }

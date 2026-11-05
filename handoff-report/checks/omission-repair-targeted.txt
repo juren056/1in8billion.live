@@ -1,0 +1,13 @@
+✔ every life stage exits countdown/crisis correctly in both play modes (1.0278ms)
+✔ passport places follow recorded chapter transitions without naming an unrecorded city (1.6998ms)
+✔ all thirty countries have seven distinct bilingual authored additions; legacy prose and rules stay on the old path (30.7561ms)
+✔ new ending text is the recorded final answer while old passports keep their previous title (0.2641ms)
+✔ new country readings do not repeat a conditional callback inside several paragraphs (1.8683ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.7541

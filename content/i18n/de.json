@@ -401,5 +401,20 @@
     "stars": "Ankunft im Sternenstaub",
     "cards": "Die Karten des Schicksals",
     "moments": "Augenblicke des Lebens"
-  }
+  },
+  "stampAction": "Dieses Leben abstempeln",
+  "stampStages": [
+    "Frühe Kindheit",
+    "Kindheit",
+    "Jugend",
+    "Junge Jahre",
+    "Erwachsenenleben",
+    "Mittlere Jahre",
+    "Späte Jahre"
+  ],
+  "birthViews": [
+    "Aus der Ferne",
+    "Näher kommen",
+    "Ankommen"
+  ]
 }

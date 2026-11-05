@@ -401,5 +401,20 @@
     "stars": "Arrivée parmi les étoiles",
     "cards": "Les cartes du destin",
     "moments": "Instants de vie"
-  }
+  },
+  "stampAction": "Apposer les tampons de cette vie",
+  "stampStages": [
+    "Petite enfance",
+    "Enfance",
+    "Adolescence",
+    "Jeunesse",
+    "Vie adulte",
+    "Maturité",
+    "Dernières années"
+  ],
+  "birthViews": [
+    "Au loin",
+    "Plus près",
+    "L’arrivée"
+  ]
 }

@@ -1,0 +1,1 @@
+17 cases passed: all-language first start, mute, direct link, Full/Quick music and ending, new stamps only and actual places; zero browser errors

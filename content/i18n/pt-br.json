@@ -401,5 +401,20 @@
     "stars": "Chegada entre estrelas",
     "cards": "Cartas do destino",
     "moments": "Momentos da vida"
-  }
+  },
+  "stampAction": "Carimbar esta vida",
+  "stampStages": [
+    "Primeira infância",
+    "Infância",
+    "Adolescência",
+    "Juventude",
+    "Vida adulta",
+    "Meia-idade",
+    "Velhice"
+  ],
+  "birthViews": [
+    "Ao longe",
+    "Mais perto",
+    "A chegada"
+  ]
 }

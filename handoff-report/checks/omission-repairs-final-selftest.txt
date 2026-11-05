@@ -1,0 +1,9 @@
+[1] compliant mock → exit 0: live: 1312 checks against http://127.0.0.1:57551 + 301 origins http://127.0.0.1:57552 / PASS
+[2] mock with 12 defects → exit 1, 15 failure lines, missed 0, unexpected 0
+[2b] compliant mock serving handoff/ + handoff-report/ → exit 1, 1 failure line as expected
+[3] offline, page outside reserved patterns → exit 1 as expected
+[3] offline, frozen page removed → exit 1 as expected
+[3] offline, valid reserved page added → exit 0 as expected
+[4] audit dash defect → exit 1 caught
+[4] audit cache defect → exit 1 caught
+SELFTEST PASS

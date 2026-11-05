@@ -1,0 +1,54 @@
+[
+  {
+    "run": "b",
+    "page": "/",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 954.142,
+    "total-blocking-time": 155.0000000000001,
+    "cumulative-layout-shift": 0
+  },
+  {
+    "run": "b",
+    "page": "/play/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 950.8679999999999,
+    "total-blocking-time": 0,
+    "cumulative-layout-shift": 0
+  },
+  {
+    "run": "b",
+    "page": "/passport/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 945.3530000000001,
+    "total-blocking-time": 0,
+    "cumulative-layout-shift": 0.005581776402791278
+  },
+  {
+    "run": "b",
+    "page": "/zh-cn/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 940.813,
+    "total-blocking-time": 17.500000000000057,
+    "cumulative-layout-shift": 0
+  }
+]

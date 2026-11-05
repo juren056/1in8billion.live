@@ -401,5 +401,20 @@
     "stars": "Llegada entre estrellas",
     "cards": "Las cartas del destino",
     "moments": "Instantes de vida"
-  }
+  },
+  "stampAction": "Sellar esta vida",
+  "stampStages": [
+    "Infancia temprana",
+    "Niñez",
+    "Adolescencia",
+    "Juventud",
+    "Vida adulta",
+    "Madurez",
+    "Vejez"
+  ],
+  "birthViews": [
+    "Desde lejos",
+    "Más cerca",
+    "La llegada"
+  ]
 }

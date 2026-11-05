@@ -1,0 +1,165 @@
+[
+  {
+    "stage": "birth",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          [
+            ".fate.dealt:nth-child(1) > .front > .n"
+          ],
+          [
+            ".fate.dealt:nth-child(2) > .front > .n"
+          ],
+          [
+            ".fate.dealt:nth-child(3) > .front > .n"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "wish",
+    "violations": []
+  },
+  {
+    "stage": "title",
+    "violations": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "nodes": [
+          [
+            ".tc-e"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "reader",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          [
+            "button[data-action=\"read\"]"
+          ],
+          [
+            "button[data-action=\"all\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "stage": "choice",
+    "violations": []
+  },
+  {
+    "stage": "result",
+    "violations": []
+  },
+  {
+    "stage": "hook",
+    "violations": []
+  },
+  {
+    "stage": "fate",
+    "violations": []
+  },
+  {
+    "stage": "ending",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          [
+            "button[data-poster-format=\"portrait\"]"
+          ],
+          [
+            "button[data-poster-format=\"square\"]"
+          ],
+          [
+            ".end-h"
+          ],
+          [
+            ".epi"
+          ],
+          [
+            ".wr-t"
+          ],
+          [
+            ".wish-review > p:nth-child(1)"
+          ],
+          [
+            "p:nth-child(1) > b"
+          ],
+          [
+            "p:nth-child(1) > small"
+          ],
+          [
+            ".wish-review > p:nth-child(2)"
+          ],
+          [
+            "p:nth-child(2) > b"
+          ],
+          [
+            "p:nth-child(2) > small"
+          ],
+          [
+            ".wish-review > p:nth-child(3)"
+          ],
+          [
+            "p:nth-child(3) > b"
+          ],
+          [
+            "p:nth-child(3) > small"
+          ],
+          [
+            ".ch-k"
+          ],
+          [
+            ".ending-code > b"
+          ],
+          [
+            ".thread"
+          ],
+          [
+            ".wi-btn"
+          ],
+          [
+            ".relay > h3"
+          ],
+          [
+            ".relay > p[lang=\"en\"]"
+          ],
+          [
+            "button[data-action=\"relay-family\"]"
+          ],
+          [
+            "button[data-action=\"relay-friend\"]"
+          ],
+          [
+            "button[data-action=\"relay-stranger\"]"
+          ],
+          [
+            ".end-history > summary"
+          ],
+          [
+            "p:nth-child(9)"
+          ],
+          [
+            "button[data-action=\"challenge\"]"
+          ],
+          [
+            ".end-actions > .pill[href$=\"codex/\"]"
+          ]
+        ]
+      }
+    ]
+  }
+]

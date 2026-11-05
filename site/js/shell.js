@@ -1,3 +1,4 @@
+import {installEntry} from './entry.js';
 import {watchDockSpace} from './dock-space.js';
 import {isLegacyReplay} from './seed.js';
 import {readProgress,saveProgress} from './engine.js';
@@ -9,7 +10,8 @@ const q=new URLSearchParams(location.search);if(q.get('edu')==='1')document.quer
 let mode=settings.mode==='quick'?'quick':'full';
 function syncMode(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-checked',b.dataset.mode===mode?'true':'false'));}
 syncMode();document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;setSetting('mode',mode);syncMode();}));
-let soundPromise;function sound(){return soundPromise??=import(config.assets.sound).then(()=>{window.Snd.setSoft(root.dataset.soft==='1');/* The unchanged engine also names a cue unlock; notify its internal gesture listener after deferred import. This runs only from the real first-gesture handler. */if(!window.Snd.state.unlocked)document.dispatchEvent(new Event('touchend'));window.Snd.music(root.dataset.page==='passport'?'passport':'lobby');window.Snd.onChange(syncAudio);syncAudio();return window.Snd;});}
+let soundPromise;function sound(){return soundPromise??=import(config.assets.sound).then(()=>{window.Snd.setSoft(root.dataset.soft==='1');/* The unchanged engine also names a cue unlock; notify its internal gesture listener after deferred import. This runs only from the real first-gesture handler. */if(!window.Snd.state.unlocked&&navigator.userActivation?.hasBeenActive)document.dispatchEvent(new Event('touchend'));window.Snd.music(root.dataset.page==='passport'?'passport':'lobby');window.Snd.onChange(syncAudio);syncAudio();document.dispatchEvent(new Event('audio-ready'));return window.Snd;});}
+window.ThisOneLifeAudio={ready:sound};
 async function firstGesture(){const s=await sound();s.play('ui');}
 document.addEventListener('pointerdown',firstGesture,{once:true});document.addEventListener('keydown',firstGesture,{once:true});
 function syncAudio(){let state=window.Snd?.state;try{state??=JSON.parse(localStorage.getItem('cisheng:audio-v2')||'null');}catch{}
@@ -38,10 +40,10 @@ const slot=document.querySelector('[data-city-slot]');if(slot){let index=0;const
 
 // Keep the localized fallback notice outside the clipped SEO heading and make
 // room for its real wrapped height without changing the two authored locales.
-const fallback=document.querySelector('.fallback-status:not([hidden])');
-if(fallback){const size=()=>root.style.setProperty('--fallback-h',fallback.getBoundingClientRect().height+'px');new ResizeObserver(size).observe(fallback);size();}
+let fallbackObserver;function watchFallback(){fallbackObserver?.disconnect();const fallback=document.querySelector('.fallback-status:not([hidden])');if(fallback){const size=()=>root.style.setProperty('--fallback-h',fallback.getBoundingClientRect().height+'px');fallbackObserver=new ResizeObserver(size);fallbackObserver.observe(fallback);size();}else root.style.removeProperty('--fallback-h');}watchFallback();document.addEventListener('page-content-ready',watchFallback);
 
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const d of document.querySelectorAll('.languages[open]')){d.open=false;d.querySelector('summary').focus();}});
 document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.languages[open]'))if(!d.contains(e.target))d.open=false;});
 
+installEntry(config,sound,()=>globe?.pause());
 watchDockSpace();

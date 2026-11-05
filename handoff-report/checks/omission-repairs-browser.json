@@ -1,0 +1,836 @@
+{
+  "cases": [
+    {
+      "entry": "en",
+      "sameDocument": true,
+      "runningContext": true,
+      "scheduledOscillators": true,
+      "riser": true
+    },
+    {
+      "entry": "zh-cn",
+      "sameDocument": true,
+      "runningContext": true,
+      "scheduledOscillators": true,
+      "riser": true
+    },
+    {
+      "entry": "zh-tw",
+      "sameDocument": true,
+      "runningContext": true,
+      "scheduledOscillators": true,
+      "riser": true
+    },
+    {
+      "entry": "ja",
+      "sameDocument": true,
+      "runningContext": true,
+      "scheduledOscillators": true,
+      "riser": true
+    },
+    {
+      "entry": "ko",
+      "sameDocument": true,
+      "runningContext": true,
+      "scheduledOscillators": true,
+      "riser": true
+    },
+    {
+      "entry": "es",
+      "sameDocument": true,
+      "runningContext": true,
+      "scheduledOscillators": true,
+      "riser": true
+    },
+    {
+      "entry": "pt-br",
+      "sameDocument": true,
+      "runningContext": true,
+      "scheduledOscillators": true,
+      "riser": true
+    },
+    {
+      "entry": "fr",
+      "sameDocument": true,
+      "runningContext": true,
+      "scheduledOscillators": true,
+      "riser": true
+    },
+    {
+      "entry": "de",
+      "sameDocument": true,
+      "runningContext": true,
+      "scheduledOscillators": true,
+      "riser": true
+    },
+    {
+      "entry": "ru",
+      "sameDocument": true,
+      "runningContext": true,
+      "scheduledOscillators": true,
+      "riser": true
+    },
+    {
+      "entry": "th",
+      "sameDocument": true,
+      "runningContext": true,
+      "scheduledOscillators": true,
+      "riser": true
+    },
+    {
+      "mutedPreferencesRetained": true
+    },
+    {
+      "directLinkRequiresRealGesture": true
+    },
+    {
+      "mode": "full",
+      "lang": "en",
+      "width": 1280,
+      "music": [
+        {
+          "stage": "birth",
+          "phase": "countdown"
+        },
+        {
+          "stage": "wish",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "crisis"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "crisis"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "crisis"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "ending",
+          "phase": "ending"
+        }
+      ],
+      "motto": "I made room for people",
+      "places": [
+        "Kyoto",
+        "Kyoto",
+        "Kyoto",
+        "another city",
+        "near the campus",
+        "another city",
+        "another city",
+        "another city",
+        "another city"
+      ],
+      "stampOnce": true,
+      "exportImportPreserved": true,
+      "cues": [
+        "chapter",
+        "commit",
+        "constellation",
+        "death",
+        "echo",
+        "holdStart",
+        "hook",
+        "page",
+        "riser",
+        "river",
+        "ui",
+        "unlock",
+        "wish"
+      ]
+    },
+    {
+      "mode": "full",
+      "lang": "zh-cn",
+      "width": 390,
+      "music": [
+        {
+          "stage": "birth",
+          "phase": "countdown"
+        },
+        {
+          "stage": "wish",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "crisis"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "crisis"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "title",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "reader",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "crisis"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "hook",
+          "phase": "life"
+        },
+        {
+          "stage": "ending",
+          "phase": "ending"
+        }
+      ],
+      "motto": "我给身边的人留过位置",
+      "places": [
+        "京都",
+        "京都",
+        "京都",
+        "另一座城",
+        "校园附近",
+        "另一座城",
+        "另一座城",
+        "另一座城",
+        "另一座城"
+      ],
+      "stampOnce": true,
+      "exportImportPreserved": true,
+      "cues": [
+        "chapter",
+        "commit",
+        "constellation",
+        "death",
+        "echo",
+        "holdStart",
+        "hook",
+        "page",
+        "riser",
+        "river",
+        "ui",
+        "unlock",
+        "wish"
+      ]
+    },
+    {
+      "mode": "quick",
+      "lang": "en",
+      "width": 390,
+      "music": [
+        {
+          "stage": "birth",
+          "phase": "countdown"
+        },
+        {
+          "stage": "wish",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "crisis"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "ending",
+          "phase": "ending"
+        }
+      ],
+      "motto": "I made room for people",
+      "places": [
+        "Kyoto",
+        "Kyoto",
+        "Kyoto",
+        "another city",
+        "near the campus",
+        "another city",
+        "another city",
+        "another city",
+        "another city"
+      ],
+      "stampOnce": true,
+      "exportImportPreserved": true,
+      "cues": [
+        "commit",
+        "constellation",
+        "death",
+        "echo",
+        "holdStart",
+        "page",
+        "riser",
+        "river",
+        "ui",
+        "unlock",
+        "wish"
+      ]
+    },
+    {
+      "mode": "quick",
+      "lang": "zh-cn",
+      "width": 1280,
+      "music": [
+        {
+          "stage": "birth",
+          "phase": "countdown"
+        },
+        {
+          "stage": "wish",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "crisis"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "choice",
+          "phase": "life"
+        },
+        {
+          "stage": "result",
+          "phase": "life"
+        },
+        {
+          "stage": "ending",
+          "phase": "ending"
+        }
+      ],
+      "motto": "我给身边的人留过位置",
+      "places": [
+        "京都",
+        "京都",
+        "京都",
+        "另一座城",
+        "校园附近",
+        "另一座城",
+        "另一座城",
+        "另一座城",
+        "另一座城"
+      ],
+      "stampOnce": true,
+      "exportImportPreserved": true,
+      "cues": [
+        "commit",
+        "constellation",
+        "death",
+        "echo",
+        "holdStart",
+        "page",
+        "riser",
+        "river",
+        "ui",
+        "unlock",
+        "wish"
+      ]
+    }
+  ],
+  "errors": []
+}

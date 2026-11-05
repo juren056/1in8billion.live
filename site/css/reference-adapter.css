@@ -146,3 +146,10 @@ button[data-soft][data-state=on]>.control-state{color:inherit}
 .birth-moments.leaving{opacity:0}
 .birth-complete .birth-effect-label{opacity:.6}
 @media(max-width:600px){.birth-moments{top:120px;height:38dvh}.birth-effect-label{top:62px}}
+
+.reveal-letter{display:inline-block;white-space:pre;opacity:0;animation:letter-arrive 200ms ease-out forwards}.reveal-done .reveal-letter{opacity:1;animation:none}@keyframes letter-arrive{from{opacity:0;transform:translateY(.16em)}to{opacity:1;transform:none}}
+.birth-viewport{position:absolute;top:114px;left:24px;z-index:3;font:12px/1.6 var(--f-mono);color:var(--c-mut);pointer-events:none}.birth-coordinates{font-size:11px}.birth-viewport.close-view{color:var(--c-choice)}.birth-complete .birth-viewport{display:none}.birth-flash{position:fixed;inset:0;pointer-events:none;z-index:15;background:#fff4da;opacity:0}.birth-flash.go{animation:birth-light 750ms ease-out forwards}@keyframes birth-light{0%,100%{opacity:0}15%{opacity:.3}}html[data-soft="1"] .birth-flash{display:none}.stamp-activate{display:block;margin:12px auto}.pp-grid .stamp{animation-delay:0ms}
+
+.birth-view-label{font:11px/1.5 var(--f-body);color:var(--c-choice)}[data-birth-effect=moments] .birth-moments{top:176px;height:min(36dvh,300px)}[data-birth-effect=moments] .birth-viewport{top:108px}
+
+.reveal-accessible{user-select:none}
