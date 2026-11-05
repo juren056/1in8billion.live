@@ -1,0 +1,127 @@
+[
+  {
+    "id": "b5163c7c-2c04-4af1-a005-e98a46579f91",
+    "number": 105,
+    "metadata": {
+      "created_on": "2026-10-28T16:48:26.753689Z",
+      "source": "wrangler",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "017695fa-2be3-4aef-bb18-901a989d26fb",
+    "number": 106,
+    "metadata": {
+      "created_on": "2026-10-28T16:56:51.272615Z",
+      "source": "wrangler",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "3d1c4e4b-2dcc-4dd8-a373-caf0864c0769",
+    "number": 107,
+    "metadata": {
+      "created_on": "2026-10-29T02:47:56.923571Z",
+      "source": "wrangler",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "0f8edad2-8069-46e0-b11a-242428f7cbcb",
+    "number": 108,
+    "metadata": {
+      "created_on": "2026-10-29T16:22:57.505568Z",
+      "source": "wrangler",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "08833e99-22df-478b-b07f-ea720823c0e7",
+    "number": 109,
+    "metadata": {
+      "created_on": "2026-10-29T16:51:14.649898Z",
+      "source": "wrangler",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "9a0c3345-1f57-479b-9f22-54c6bb5b2d68",
+    "number": 110,
+    "metadata": {
+      "created_on": "2026-10-29T23:39:14.790954Z",
+      "source": "wrangler",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "c8461332-f971-4c50-9717-16960a338447",
+    "number": 111,
+    "metadata": {
+      "created_on": "2026-10-30T04:31:35.378135Z",
+      "source": "wrangler",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "9ad624c8-e12d-43fe-828d-c3fe5e455861",
+    "number": 112,
+    "metadata": {
+      "created_on": "2026-11-02T17:03:12.83704Z",
+      "source": "wrangler",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/message": "Auto ads entry loading; inherit existing ORDERS binding unchanged",
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "f1772f43-3c73-4319-a72a-324e31fb4056",
+    "number": 113,
+    "metadata": {
+      "created_on": "2026-11-04T15:13:16.03419Z",
+      "source": "wrangler",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/message": "Owner-authorized rewrite release; application 33f0302, metadata 4e96399; retain ORDERS",
+      "workers/tag": "rewrite-v2-4e96399",
+      "workers/triggered_by": "version_upload"
+    }
+  },
+  {
+    "id": "c0e2e80a-b983-40df-8d2f-f84434f69696",
+    "number": 114,
+    "metadata": {
+      "created_on": "2026-11-04T18:06:31.245887Z",
+      "source": "wrangler",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/message": "Owner-authorized ui-v4 release c03ba12; preserve current ORDERS and vars",
+      "workers/tag": "rewrite-v2-c03ba12",
+      "workers/triggered_by": "version_upload"
+    }
+  }
+]

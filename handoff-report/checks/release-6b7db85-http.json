@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/release.json",
+    "status": 403,
+    "cacheControl": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
+  },
+  {
+    "path": "/assets/site.7ad29f6629d2.css",
+    "status": 403,
+    "cacheControl": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
+  },
+  {
+    "path": "/public-assets/og.png",
+    "status": 403,
+    "cacheControl": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
+  },
+  {
+    "path": "/zh-cn/codex/",
+    "status": 403,
+    "cacheControl": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
+  }
+]

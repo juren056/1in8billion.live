@@ -1,0 +1,43 @@
+{
+  "source": "6b7db850fc77bf55789ad771e2e5abc27085c058",
+  "version": "d2e6e603-cebd-4d0d-b597-a2047f35ba62",
+  "deployment": "3608bd4d-055a-4b30-a68e-78484b353a8c",
+  "created_on": "2026-11-05T01:30:47.486911Z",
+  "traffic": 100,
+  "owner_chrome": {
+    "release_matches_source": true,
+    "native_language_options": [
+      "English",
+      "简体中文",
+      "繁體中文",
+      "日本語",
+      "한국어",
+      "Español",
+      "Português",
+      "Français",
+      "Deutsch",
+      "Русский",
+      "ไทย"
+    ],
+    "click_english_changes_page_to_root": true,
+    "codex_descriptive_ssr_h1": "Endings Codex",
+    "codex_regions": 9,
+    "passport_h1": "人生护照",
+    "passport_counts": "1 本护照 · 9 枚章 · 1 个出生地",
+    "existing_current_life_resumed_to_reader": true,
+    "age_visible": true,
+    "save_status_visible": true,
+    "mobile_inner_width": 390,
+    "mobile_scroll_width": 375,
+    "mobile_language_options": 11,
+    "viewport_reset": true
+  },
+  "limits": [
+    "Command-line production HEAD requests received 403; production Cache-Control not independently verified",
+    "Browser auto-translation changed the English codex text after its initial original SSR observation",
+    "No production full gate, Lighthouse or load test",
+    "No real payment, ad clicks or fill validation",
+    "A13 remains pending; no historical ORDERS recovery"
+  ],
+  "bindings": "Sanitized names/types/IDs and five public vars exactly match before/after; original config unchanged; temporary inherit config removed."
+}

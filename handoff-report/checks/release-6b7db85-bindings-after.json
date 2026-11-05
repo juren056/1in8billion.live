@@ -1,0 +1,61 @@
+{
+  "id": "d2e6e603-cebd-4d0d-b597-a2047f35ba62",
+  "bindings": [
+    {
+      "name": "ASSETS",
+      "type": "assets"
+    },
+    {
+      "name": "AUTHOR_SUPPORT_ENABLED",
+      "type": "plain_text"
+    },
+    {
+      "name": "CONTENT_ADS_ENABLED",
+      "type": "plain_text"
+    },
+    {
+      "name": "KEEPSAKE_CHECKOUT_ENABLED",
+      "type": "plain_text"
+    },
+    {
+      "name": "KEEPSAKE_FULFILLMENT_ENABLED",
+      "type": "plain_text"
+    },
+    {
+      "name": "KEEPSAKE_PREVIEW_ENABLED",
+      "type": "plain_text"
+    },
+    {
+      "name": "ORDERS",
+      "type": "d1",
+      "id": "4a38f0a0-81ca-4c68-8c9e-fec415638941"
+    },
+    {
+      "name": "ORDER_SIGNING_SECRET",
+      "type": "secret_text"
+    },
+    {
+      "name": "PUBLIC_ORIGIN",
+      "type": "plain_text"
+    },
+    {
+      "name": "STRIPE_PRICE_ID",
+      "type": "plain_text"
+    },
+    {
+      "name": "STRIPE_SECRET_KEY",
+      "type": "secret_text"
+    },
+    {
+      "name": "STRIPE_WEBHOOK_SECRET",
+      "type": "secret_text"
+    }
+  ],
+  "publicVars": {
+    "AUTHOR_SUPPORT_ENABLED": "true",
+    "CONTENT_ADS_ENABLED": "true",
+    "KEEPSAKE_CHECKOUT_ENABLED": "false",
+    "KEEPSAKE_PREVIEW_ENABLED": "true",
+    "PUBLIC_ORIGIN": "https://1in8billion.live"
+  }
+}

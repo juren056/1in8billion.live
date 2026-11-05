@@ -1,5 +1,7 @@
 # Rewrite v2 local handoff report
 
+> 2026-11-05 09:30 Shanghai: audit repair source 6b7db85 is LIVE at 100%, Worker d2e6e603-cebd-4d0d-b597-a2047f35ba62, deployment 3608bd4d-055a-4b30-a68e-78484b353a8c. Fresh 158-test build and owner Chrome UI smoke passed; bindings unchanged. Production raw Cache-Control remains unverified because terminal HEADs returned 403. See [RELEASE-6b7db85.md](RELEASE-6b7db85.md). Prior not-deployed notes are historical.
+
 > 2026-11-05 uploaded-audit repairs completed LOCALLY: descriptive collection H1s, unambiguous cache policies, dated comparisons, localized cities, real collection counts, navigation/layout/poster fixes and independent 11-language window. 158 tests and local URL/cache/browser/axe/Lighthouse gates pass. See [AUDIT-REPAIRS.md](AUDIT-REPAIRS.md). These changes are NOT pushed/deployed; production remains source c03ba12.
 
 > 2026-11-05 02:07 Shanghai: owner-authorized ui-v4 source c03ba12 is LIVE at 100%, Worker c0e2e80a-b983-40df-8d2f-f84434f69696, deployment f522d165-8dad-417d-a10c-735849f628ff. Bindings retained; actual Chrome smoke passed for the inspected scope. See [RELEASE-c03ba12.md](RELEASE-c03ba12.md). Earlier not-deployed notes below are historical; A13 remains pending.
@@ -22,7 +24,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: owner review/push/PR and preview of the audit-repaired rewrite/v2; then owner deployment/search steps as authorized separately. A13 actual reading timing, physical Android and native/cultural sign-off remain pending. Current audit fixes pass locally and are not deployed; production remains c03ba12.
+Next: owner GitHub push/PR/merge and normal-network production cache-header/full-gate verification; A13 actual reading timing, physical Android and native/cultural sign-off. Audit source 6b7db85 is now LIVE; GSC/IndexNow/security headers remain owner steps.
 
 ## 2. Check output
 
@@ -258,3 +260,8 @@ Owner supplied [AUDIT-20261105-INPUT.md](AUDIT-20261105-INPUT.md). Fixed 22 SSR 
 ## Uploaded audit remediation complete locally — 2026-11-05
 
 See [AUDIT-REPAIRS.md](AUDIT-REPAIRS.md) for each requested item, 158 passing tests, 33 native language-window cases, four targeted mobile/desktop flows, real codex denominators, 29 raw cache headers, frozen URL/selftest results and eight current Lighthouse reports. Includes first-batch critical repair commit ccb0e23. Layout/contrast findings during validation were repaired, including codex CLS 0.0876 → 0.0023. Supplied source-copy equality remains intact. No changes to D1, Worker/API, payment, secrets, DNS, advertising policy, seed rules or frozen URL inventory; no push/deploy/search submission. Human/owner-only items remain explicitly open.
+
+
+## Owner-authorized audit release — 2026-11-05
+
+[RELEASE-6b7db85.md](RELEASE-6b7db85.md) records the active 100% deployment, same bindings and public vars, fresh 158-test build and actual Chrome language-window/H1/passport/resume smoke. Raw production cache checks were blocked with 403 and are not claimed passed. No Git push, infrastructure change or database restoration.
