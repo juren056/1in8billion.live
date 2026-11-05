@@ -37,7 +37,7 @@ with sync_playwright() as p:
  before=page.locator('[data-city-slot]').get_attribute('style');page.wait_for_timeout(2100);assert page.locator('[data-city-slot]').get_attribute('style')!=before
  page.locator('.home-dock .cta').click();page.wait_for_selector('#game[data-stage=birth]');assert page.locator('[data-action=advance]').is_disabled()
  page.wait_for_timeout(7500);assert page.locator('.fate.revealed').count()==3;assert page.locator('[data-action=advance]').is_enabled()
- page.locator('.volume-tools>summary').click();page.locator('[data-audio=music]').click();page.wait_for_function('window.Snd && !window.Snd.state.musicOn');assert page.evaluate('!window.Snd.state.musicOn')
+ page.locator('.volume-tools>summary').click();page.wait_for_function('window.Snd && window.Snd.state.unlocked');page.locator('[data-audio=music]').click();page.wait_for_function('window.Snd && !window.Snd.state.musicOn');assert page.evaluate('!window.Snd.state.musicOn')
  page.locator('[data-volume=sfx]').fill('35');page.locator('[data-volume=sfx]').dispatch_event('input');page.wait_for_timeout(100);assert page.evaluate('window.Snd.state.sfx')==.35
  page.locator('[data-audio=sfx]').click();assert page.evaluate('!window.Snd.state.sfxOn');ctx.close();browser.close()
 Path('handoff-report/checks/reference-matrix.json').write_text(json.dumps({'pages':len(results),'widths':[320,360,390,768,1280],'additional_reader_runs':15,'normal_birth_ritual':True,'gesture_audio':True,'errors':errors},ensure_ascii=False,indent=2),encoding='utf-8')

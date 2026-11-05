@@ -269,28 +269,26 @@ See [AUDIT-REPAIRS.md](AUDIT-REPAIRS.md) for each requested item, 158 passing te
 
 ## Audit round 2
 
-Input: AUDIT-ROUND2-INPUT.md and AUDIT-ROUND2-INSTRUCTIONS.md. Confirmed clean rewrite/v2 containing 6b7db85. Local only; owner-only GitHub, cloud settings and deployment steps are not authorized this round.
+已按 [原始复查报告](AUDIT-ROUND2-INPUT.md) 和 [修复指令](AUDIT-ROUND2-INSTRUCTIONS.md) 完成本轮九个必修项目。逐项实施、commit、验收输出及保留范围见 [AUDIT-ROUND2-REPAIRS.md](AUDIT-ROUND2-REPAIRS.md)。以下为本轮最终状态，取代早期 pending 记录。
 
-| Item | Status | Commit / evidence |
+| 项目 | 状态 | 本地提交 |
 |---|---|---|
-| N1 | implemented | This commit: normalize duplicate slash paths in Worker before Assets, direct 404 aliases; enable Worker-first routing for all assets without changing vars or D1. Two routing unit tests pass. |
+| N1 双斜杠/错误别名 | 已修复验收 | ecadb97 |
+| N2 404 metadata | 已修复验收 | d6caad3 |
+| N3 UI/故事语言 | 已修复验收 | 9ab5e92、bb8c8a4 |
+| N4 可见文字与辅助名称 | 已修复验收 | d11d534 |
+| N5 护照固定栏与按钮 | 已修复验收 | 21958e1、04fcebb |
+| 第一轮 #4 sitemap lastmod | 真实 Git 日期已逐页核验 | 966f301 |
+| N6 整数百分比 | 已修复验收 | 732f1d4 |
+| N8 / D8 图鉴重复统计 | 已修复验收 | 5112b94 |
+| N7 对比表项目列 | 已修复验收 | d704154 |
 
-| N2 | implemented | This commit: 404 templates omit canonical, alternate/hreflang and BreadcrumbList; normal pages retain metadata. Two metadata tests and build pass. N1 commit ecadb97. |
+最终 build/完整 verify：169 项测试通过，无失败/跳过；离线 gate、本地 1008 项 URL 检查及 selftest 通过。5 项真实 Playwright 测试通过；日文 Quick 全流程文本语言违规为零；85 页与 15 额外响应式案例、4 Full + 8 Quick、27 个额外原生 fallback 场景及 axe 检查通过。22 个交付设计/图标/音频拷贝保持字节一致。
 
-| N3 | implemented; browser gate pending | This commit: source-based language boundaries, complete story-language wish descriptions, eleven native birth kickers. English story stays English; native UI stays native. Story-source completeness test passes. |
+Lighthouse 8 份本地报告无障碍均 100，指定中文图鉴的 label-content-name-mismatch 通过。屏蔽第三方的 4 份 P/A/BP/SEO 均 100；保留第三方的 BP 77，第三方 Cookie/Chrome Issues 限制已记录，不宣称全项 100。原始 JSON 与截图均已保存。
 
-| N4 | implemented | This commit: Sound and language accessible names begin with visible labels in all eleven locales; native summary-name unit test passes. Lighthouse confirmation pending final build. |
+lastmod 的 85 页日期及 11 个子 sitemap 最大值均与真实 Git 依赖记录一致。目前相同日期 2026-11-05T10:37:45+08:00 来自 bb8c8a4 对全部语言字典的实际更新，非构建时间。证据 checks/r2-lastmod-provenance.json。
 
-| N5 | implemented; geometry gate pending | This commit: measured dock height reserves footer space; desktop CTA is nowrap/auto width with mobile fit rules. Final Playwright checks will assert footer/dock nonintersection and CTA height ≤60px for en/de desktop and zh-cn mobile. |
+只在本地 rewrite/v2 工作；N1 在本地配置开启 Worker-first，其余 vars/D1/支付/广告设置不变。未 push、未开 PR、未部署、未提交 GSC/IndexNow。最近有记录的生产发布源仍为 6b7db85。可选三项未做，A13 人工阅读计时、安卓真机、母语与文化人工审核仍待完成。
 
-| lastmod (#4) | verified / refined | This commit removes CSS-only dependencies and proves every page date against its exact template/i18n/content paths and source commit, plus child-sitemap maxima. Existing code already used Git dates; identical dates can be valid shared-template commits, not build time. See checks/r2-lastmod-provenance.json. |
-
-| N6 | implemented | This commit: one largest-remainder display function feeds gameplay totals, ending text and canvas; 1000 deterministic random groups total exactly 100. Empty input remains 0/0/0 rather than invented events. Simulation weights unchanged. |
-
-| N8 / D8 | implemented | This commit: one cx-count line uses Featured birthplaces; world card no longer repeats the count. Eleven-language SSR summary test passes. |
-
-| N7 | implemented | This commit: compare.featureCol is a distinct native Feature label in all eleven dictionaries; eight comparison pages use it while caption/accessible table title retain compare.label. |
-
-N3 first browser traversal exposed four missing native birth/ending UI explanations, native Echo summary inherited en, and path labels not consulting existing ui translations. Added all eleven native strings and source-correct labels; final traversal remains the acceptance gate. N5 footer intersections/CTA height and N4/N8 browser assertions already pass.
-
-N5 visual confirmation: footer separation and one-line passport buttons pass. Scoped auto-width rules to pp-dock so the reference full-width wish/birth actions remain unchanged; added a mobile wish-confirm width assertion.
+Next：按修复指令停止。站长自行审核、push/PR/合并/部署，再运行生产 gate 并提交 GSC/IndexNow；安全头由站长决定。

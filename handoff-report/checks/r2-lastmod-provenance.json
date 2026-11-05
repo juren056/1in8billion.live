@@ -1,11 +1,11 @@
 {
   "allSame": true,
-  "note": "Identical dates are actual Git dates: every page depends on the same most recently committed template. No build clock or fabricated variation is used.",
+  "note": "Identical dates are actual Git dates: every page has a dependency last changed by the same real commit. No build clock or fabricated variation is used.",
   "records": [
     {
       "path": "/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -16,8 +16,8 @@
     },
     {
       "path": "/play/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -30,8 +30,8 @@
     },
     {
       "path": "/codex/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -44,8 +44,8 @@
     },
     {
       "path": "/passport/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -58,8 +58,8 @@
     },
     {
       "path": "/about/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -70,8 +70,8 @@
     },
     {
       "path": "/privacy/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -81,8 +81,8 @@
     },
     {
       "path": "/terms/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -92,8 +92,8 @@
     },
     {
       "path": "/alternatives/1in8b/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -103,8 +103,8 @@
     },
     {
       "path": "/zh-cn/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -115,8 +115,8 @@
     },
     {
       "path": "/zh-cn/play/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -130,8 +130,8 @@
     },
     {
       "path": "/zh-cn/codex/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -145,8 +145,8 @@
     },
     {
       "path": "/zh-cn/passport/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -160,8 +160,8 @@
     },
     {
       "path": "/zh-cn/about/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -172,8 +172,8 @@
     },
     {
       "path": "/zh-cn/privacy/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -183,8 +183,8 @@
     },
     {
       "path": "/zh-cn/terms/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -194,8 +194,8 @@
     },
     {
       "path": "/zh-cn/alternatives/1in8b/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -205,8 +205,8 @@
     },
     {
       "path": "/zh-tw/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -217,8 +217,8 @@
     },
     {
       "path": "/zh-tw/play/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -231,8 +231,8 @@
     },
     {
       "path": "/zh-tw/codex/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -245,8 +245,8 @@
     },
     {
       "path": "/zh-tw/passport/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -259,8 +259,8 @@
     },
     {
       "path": "/zh-tw/about/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -271,8 +271,8 @@
     },
     {
       "path": "/zh-tw/privacy/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -282,8 +282,8 @@
     },
     {
       "path": "/zh-tw/terms/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -293,8 +293,8 @@
     },
     {
       "path": "/ja/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -305,8 +305,8 @@
     },
     {
       "path": "/ja/play/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -319,8 +319,8 @@
     },
     {
       "path": "/ja/codex/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -333,8 +333,8 @@
     },
     {
       "path": "/ja/passport/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -347,8 +347,8 @@
     },
     {
       "path": "/ja/about/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -359,8 +359,8 @@
     },
     {
       "path": "/ja/privacy/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -370,8 +370,8 @@
     },
     {
       "path": "/ja/terms/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -381,8 +381,8 @@
     },
     {
       "path": "/ja/alternatives/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -392,8 +392,8 @@
     },
     {
       "path": "/ko/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -404,8 +404,8 @@
     },
     {
       "path": "/ko/play/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -418,8 +418,8 @@
     },
     {
       "path": "/ko/codex/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -432,8 +432,8 @@
     },
     {
       "path": "/ko/passport/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -446,8 +446,8 @@
     },
     {
       "path": "/ko/about/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -458,8 +458,8 @@
     },
     {
       "path": "/ko/privacy/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -469,8 +469,8 @@
     },
     {
       "path": "/ko/terms/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -480,8 +480,8 @@
     },
     {
       "path": "/es/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -492,8 +492,8 @@
     },
     {
       "path": "/es/play/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -506,8 +506,8 @@
     },
     {
       "path": "/es/codex/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -520,8 +520,8 @@
     },
     {
       "path": "/es/passport/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -534,8 +534,8 @@
     },
     {
       "path": "/es/about/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -546,8 +546,8 @@
     },
     {
       "path": "/es/privacy/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -557,8 +557,8 @@
     },
     {
       "path": "/es/terms/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -568,8 +568,8 @@
     },
     {
       "path": "/es/alternatives/1in8b/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -579,8 +579,8 @@
     },
     {
       "path": "/pt-br/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -591,8 +591,8 @@
     },
     {
       "path": "/pt-br/play/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -605,8 +605,8 @@
     },
     {
       "path": "/pt-br/codex/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -619,8 +619,8 @@
     },
     {
       "path": "/pt-br/passport/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -633,8 +633,8 @@
     },
     {
       "path": "/pt-br/about/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -645,8 +645,8 @@
     },
     {
       "path": "/pt-br/privacy/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -656,8 +656,8 @@
     },
     {
       "path": "/pt-br/terms/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -667,8 +667,8 @@
     },
     {
       "path": "/pt-br/alternatives/1in8b/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -678,8 +678,8 @@
     },
     {
       "path": "/fr/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -690,8 +690,8 @@
     },
     {
       "path": "/fr/play/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -704,8 +704,8 @@
     },
     {
       "path": "/fr/codex/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -718,8 +718,8 @@
     },
     {
       "path": "/fr/passport/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -732,8 +732,8 @@
     },
     {
       "path": "/fr/about/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -744,8 +744,8 @@
     },
     {
       "path": "/fr/privacy/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -755,8 +755,8 @@
     },
     {
       "path": "/fr/terms/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -766,8 +766,8 @@
     },
     {
       "path": "/fr/alternatives/1in8b/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -777,8 +777,8 @@
     },
     {
       "path": "/de/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -789,8 +789,8 @@
     },
     {
       "path": "/de/play/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -803,8 +803,8 @@
     },
     {
       "path": "/de/codex/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -817,8 +817,8 @@
     },
     {
       "path": "/de/passport/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -831,8 +831,8 @@
     },
     {
       "path": "/de/about/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -843,8 +843,8 @@
     },
     {
       "path": "/de/privacy/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -854,8 +854,8 @@
     },
     {
       "path": "/de/terms/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -865,8 +865,8 @@
     },
     {
       "path": "/de/alternatives/1in8b/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -876,8 +876,8 @@
     },
     {
       "path": "/ru/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -888,8 +888,8 @@
     },
     {
       "path": "/ru/play/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -902,8 +902,8 @@
     },
     {
       "path": "/ru/codex/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -916,8 +916,8 @@
     },
     {
       "path": "/ru/passport/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -930,8 +930,8 @@
     },
     {
       "path": "/ru/about/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -942,8 +942,8 @@
     },
     {
       "path": "/ru/privacy/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -953,8 +953,8 @@
     },
     {
       "path": "/ru/terms/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -964,8 +964,8 @@
     },
     {
       "path": "/ru/alternatives/1in8b/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -975,8 +975,8 @@
     },
     {
       "path": "/th/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -987,8 +987,8 @@
     },
     {
       "path": "/th/play/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -1001,8 +1001,8 @@
     },
     {
       "path": "/th/codex/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -1015,8 +1015,8 @@
     },
     {
       "path": "/th/passport/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -1029,8 +1029,8 @@
     },
     {
       "path": "/th/about/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -1041,8 +1041,8 @@
     },
     {
       "path": "/th/privacy/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",
@@ -1052,8 +1052,8 @@
     },
     {
       "path": "/th/terms/",
-      "date": "2026-11-05T10:24:21+08:00",
-      "commit": "d11d534d1758b0b9ab5eea61c685c5a377c61bc8",
+      "date": "2026-11-05T10:37:45+08:00",
+      "commit": "bb8c8a45325bb94d6590a3a196d95b9ad046b8a8",
       "files": [
         "site/templates/page.mjs",
         "site/templates/content.mjs",

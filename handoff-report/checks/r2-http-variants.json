@@ -1,0 +1,51 @@
+[
+  {
+    "path": "/about//?x=1",
+    "status": 301,
+    "location": "https://1in8billion.live/about/?x=1",
+    "canonicalCount": 0,
+    "noindex": false
+  },
+  {
+    "path": "//about/",
+    "status": 301,
+    "location": "https://1in8billion.live/about/",
+    "canonicalCount": 0,
+    "noindex": false
+  },
+  {
+    "path": "/play//",
+    "status": 301,
+    "location": "https://1in8billion.live/play/",
+    "canonicalCount": 0,
+    "noindex": false
+  },
+  {
+    "path": "/zh-cn//codex/",
+    "status": 301,
+    "location": "https://1in8billion.live/zh-cn/codex/",
+    "canonicalCount": 0,
+    "noindex": false
+  },
+  {
+    "path": "/404.html",
+    "status": 404,
+    "location": null,
+    "canonicalCount": 0,
+    "noindex": true
+  },
+  {
+    "path": "/404",
+    "status": 404,
+    "location": null,
+    "canonicalCount": 0,
+    "noindex": true
+  },
+  {
+    "path": "/zh-cn/nope-xyz/",
+    "status": 404,
+    "location": null,
+    "canonicalCount": 0,
+    "noindex": true
+  }
+]
