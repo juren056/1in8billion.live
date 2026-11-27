@@ -1,0 +1,83 @@
+[
+  {
+    "name": "full-reading",
+    "locale": "en",
+    "stage": "reader",
+    "textLength": 1859,
+    "overflow": false
+  },
+  {
+    "name": "full-people-tab",
+    "locale": "en",
+    "selected": "true",
+    "visiblePanel": true
+  },
+  {
+    "name": "resume-network-retry",
+    "locale": "en",
+    "beforeId": "5f00l0iayy-mwyl20zr",
+    "afterId": "5f005hd12v-mwyl225s",
+    "beforeHistory": 0,
+    "afterHistory": 0,
+    "errorText": "This page could not open\n\nCheck the connection and try again. Your saved record is retained.\n\nTry again",
+    "retained": false
+  },
+  {
+    "name": "full-reading",
+    "locale": "zh-cn",
+    "stage": "reader",
+    "textLength": 587,
+    "overflow": false
+  },
+  {
+    "name": "full-people-tab",
+    "locale": "zh-cn",
+    "selected": "true",
+    "visiblePanel": true
+  },
+  {
+    "name": "resume-network-retry",
+    "locale": "zh-cn",
+    "beforeId": "5f00m0i4ap-mwyl22iy",
+    "afterId": "5f00itmq6z-mwyl2328",
+    "beforeHistory": 0,
+    "afterHistory": 0,
+    "errorText": "这一页暂时没能打开\n\n请检查连接后重试，已保存的记录仍然保留。\n\n重试",
+    "retained": false
+  },
+  {
+    "name": "mobile-language-confirmation",
+    "summaryVisible": true,
+    "visibleLanguages": 11
+  },
+  {
+    "name": "short-mobile-home",
+    "button": {
+      "x": 20,
+      "y": 487,
+      "width": 350,
+      "height": 56
+    },
+    "height": 667
+  },
+  {
+    "name": "text-scale-200-percent",
+    "route": "/",
+    "overflow": false
+  },
+  {
+    "name": "text-scale-200-percent",
+    "route": "/play/",
+    "overflow": false
+  },
+  {
+    "name": "text-scale-200-percent",
+    "route": "/codex/",
+    "overflow": false
+  },
+  {
+    "name": "text-scale-200-percent",
+    "route": "/passport/",
+    "overflow": false
+  }
+]

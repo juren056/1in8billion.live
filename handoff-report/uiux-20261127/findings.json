@@ -1,0 +1,205 @@
+{
+  "date": "2026-11-27",
+  "scope": {
+    "routes": 85,
+    "languages": 11,
+    "layout_cases": 194,
+    "viewports": [
+      [
+        320,
+        740
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1280,
+        844
+      ]
+    ]
+  },
+  "score": {
+    "accessibility": 3,
+    "performance": 3,
+    "theming": 3,
+    "responsive": 2,
+    "implementation_integrity": 2,
+    "total": 13,
+    "maximum": 20,
+    "note": "内部启发式技术评分，非用户满意度或第三方认证。"
+  },
+  "issues": [
+    {
+      "priority": "P1",
+      "kind": "UX",
+      "title": "继续人生失败后的重试会替换原人生",
+      "location": "site/js/game.js:51",
+      "evidence": "中英文Full人生进入阅读阶段后刷新，拦截剧情JSON使“继续人生”失败；恢复网络点击“重试”，current.id改变，回到新人生出生阶段。错误提示却声称保存记录仍保留。见advanced.json。",
+      "impact": "用户以为在恢复进度，实际上未完成的人生被新建记录覆盖。",
+      "fix": "将retry与start分开，保留失败前的操作意图；恢复原life并重试load/render，只有明确选择新开人生才调用newLife。",
+      "acceptance": "故障注入后重试，current.id、wish、chapter、history及seed全部保持，仍可继续原人生。",
+      "screenshot": null
+    },
+    {
+      "priority": "P1",
+      "kind": "UI",
+      "title": "手机选择项被三行截断，决定信息不完整",
+      "location": "site/css/reference-adapter.css:30",
+      "evidence": "390px英文和日文UI流程的第一项选择“The voice of someone coming back for you”，clientHeight55px、scrollHeight73px，末尾被截断；中文短句未复现。见flows.json。",
+      "impact": "用户在不可逆决定前看不到完整的选项含义。",
+      "fix": "选择项使用完整换行与自适应高度，或先显示完整选择说明再确认；长按与普通选择使用一致的信息可见性。",
+      "acceptance": "320/390px、最长本地化文本和200%文字情况下，所有决定文字可完整读取，不依赖hover或title。",
+      "screenshot": "flow-en-390-choice.png"
+    },
+    {
+      "priority": "P1",
+      "kind": "UX",
+      "title": "游戏模块加载失败后开始按钮无响应",
+      "location": "site/js/shell.js:28",
+      "evidence": "拦截/assets/game.*.js后，页面保留“Start this life”按钮，点击不开始也不显示错误；动态import缺少catch。见flows.json failure-game-module。",
+      "impact": "慢网、断网或资源请求失败时，用户无法识别问题和恢复。",
+      "fix": "为模块加载加入明确状态、错误文案和重试；模块就绪前的开始动作应可排队或禁用并说明。",
+      "acceptance": "阻断模块后提供可见、可读屏的失败状态；恢复网络点击重试可开始，且不损坏存档。",
+      "screenshot": "error-game-module.png"
+    },
+    {
+      "priority": "P2",
+      "kind": "UX",
+      "title": "同页跳转后语言切换仍指向旧页面",
+      "location": "site/js/entry.js:3",
+      "evidence": "桌面从首页点击Passport进入同文档/passport/，打开语言菜单，zh-CN链接仍为/zh-cn/，而不是/zh-cn/passport/。页面只换main/head，没有同步语言菜单。",
+      "impact": "切换语言会丢失当前页面上下文，用户要重新找功能。",
+      "fix": "同文档切页同步语言菜单目标与其他依赖路由的公共导航；按新canonical的hreflang分组更新。",
+      "acceptance": "home→play、home→passport、ending→passport后，每种语言都链接到对应页面，并保留既有存档。",
+      "screenshot": null
+    },
+    {
+      "priority": "P2",
+      "kind": "UX",
+      "title": "异步开始过程没有可见等待反馈",
+      "location": "site/js/game.js:27",
+      "evidence": "人为将剧情JSON延迟1.8秒，开始按钮disabled=false、aria-busy缺失、文案仍为Start this life。见loading.json。",
+      "impact": "用户容易重复点击，误以为按钮失效；同一开始流程可能并发。",
+      "fix": "增加单次请求锁、aria-busy、加载提示及失败后的恢复；保留原按钮宽度，避免文案切换引起跳动。",
+      "acceptance": "延迟和重复点击下只创建一次人生，100ms内给出反馈，失败后按钮可恢复。",
+      "screenshot": null
+    },
+    {
+      "priority": "P2",
+      "kind": "UI / UX",
+      "title": "护照备份入口埋得过深，空状态留白过多",
+      "location": "site/css/reference-adapter.css:50",
+      "evidence": "390×844空护照页#collection从y309占844px；备份输入框在y2034，导出按钮在y2158。首屏有开始按钮，底部固定栏又重复开始按钮。见details.json。",
+      "impact": "想导入旧记录或保护数据的用户需要滚动数屏；大片留白弱化工具页效率。",
+      "fix": "空状态按内容定高；将导入/导出作为护照页明显的次操作；先解释“本机保存/如何备份”，保持主要开始按钮清晰。",
+      "acceptance": "空护照下首屏或紧接首屏可找到导入入口；保留底部安全区，页脚与固定栏互不遮挡。",
+      "screenshot": "passport-390.png"
+    },
+    {
+      "priority": "P2",
+      "kind": "UI / UX",
+      "title": "图鉴30国横向列表缺少快速定位",
+      "location": "site/js/collection.js:20",
+      "evidence": "手机一次只能看到少数国家，完整30国放在水平滚动条里；没有搜索、分区筛选或明确滚动提示。页面不整体横向溢出，属于组件内滚动。",
+      "impact": "用户难以发现靠后的国家，也难以对照上方区域进度。",
+      "fix": "提供国家选择器或搜索、区域筛选及可见滚动提示；选中状态保持明显。",
+      "acceptance": "键盘与触屏都能快速定位任意国家；当前国家在筛选或切页后可恢复。",
+      "screenshot": "live_zh-cn_codex_.png"
+    },
+    {
+      "priority": "P2",
+      "kind": "UX",
+      "title": "图鉴标签和国家选择在刷新后丢失",
+      "location": "site/js/collection.js:22",
+      "evidence": "选择People后刷新，重新选中Endings；selectedCountry仅为模块局部变量，初始化固定调用codex()。四个Quick测试均复现。",
+      "impact": "查图鉴时返回或刷新需要重复操作，难以保存当前位置。",
+      "fix": "为tab和country使用稳定查询参数或本地偏好；个人解锁数据继续仅保存在本机。",
+      "acceptance": "刷新、浏览器前进后退、分享图鉴查看链接后保持相同公开筛选，不把私人进度塞进URL。",
+      "screenshot": null
+    },
+    {
+      "priority": "P2",
+      "kind": "UI / UX",
+      "title": "完整版阅读区域的内部滚动提示不足",
+      "location": "site/js/reference-view.js:78",
+      "evidence": "390px中文完整版将长段落限制在纸卡内部，初始截图能看到被截断的下一行，卡外选择控件已经出现。存在内外两层滚动，不能凭截图断言文字丢失。",
+      "impact": "新用户可能把视觉裁切误认为内容结束，没读完就选。",
+      "fix": "为可滚动纸卡增加渐隐边缘、“继续向下阅读”提示或阅读进度；明确全文与选择的关系，保留自然触屏滚动。",
+      "acceptance": "长篇、横屏和大字情况下能读完全文；滚动边界明确，滑动不会意外触发选择。",
+      "screenshot": "full-zh-cn-reader.png"
+    },
+    {
+      "priority": "P2",
+      "kind": "UI / UX",
+      "title": "结局页同时出现过多并列的下一步",
+      "location": "site/js/reference-view.js:46",
+      "evidence": "同屏依次出现9:16/1:1、分享起点、保存海报、人生护照、愿望回顾、结局、丝线、如果当时、三种传承、记忆及再次分享/图鉴。见结局截图。",
+      "impact": "用户到达情绪高潮后，难以判断先保存、分享、回看还是开始下一生。",
+      "fix": "先呈现结局与一个明确主操作，按“保存与分享”“回顾这生”“下一生”分组；高级传承选项逐步展开。",
+      "acceptance": "第一次进入结局页能明确识别主操作，后续功能都仍可访问，不改变已完成的游戏记录。",
+      "screenshot": "flow-zh-cn-390-ending.png"
+    },
+    {
+      "priority": "P2",
+      "kind": "UI",
+      "title": "辅助文字和统计数字偏小",
+      "location": "site/css/reference-adapter.css:89",
+      "evidence": "手机头部工具约11px，图鉴国家计数和tab计数11px，护照邮戳地点10px。小字号本身不是自动认定WCAG失败的依据。",
+      "impact": "需要辨认进度、地点和按钮状态时较费力，国际化长文案更突出。",
+      "fix": "任务相关标签优先13–14px，正文保持16px及以上；通过调整密度和分组腾出空间，装饰性MRZ可保持小字。",
+      "acceptance": "大字模式下不裁切关键信息；不以缩小字号解决长标签问题。",
+      "screenshot": null
+    },
+    {
+      "priority": "P2",
+      "kind": "UI / UX",
+      "title": "比较表在手机需要反复横向对照",
+      "location": "site/css/reference-adapter.css:92",
+      "evidence": "comparison-table最小宽度760px，390px下放在可聚焦的横向滚动区域，页面本身无溢出。已提供region语义，是正确基础。",
+      "impact": "横向滑动查看后面的产品时，不容易同时看到左侧指标名。",
+      "fix": "移动端固定指标列或改为按指标分组的对比卡，并给出明确横向提示。",
+      "acceptance": "三个产品均可比较，指标名始终能辨认，键盘可滚动，内容与SEO引用不丢失。",
+      "screenshot": null
+    },
+    {
+      "priority": "P2",
+      "kind": "UX",
+      "title": "图鉴数据加载失败仅提示稍后再试",
+      "location": "site/js/collection.js:9",
+      "evidence": "阻断国家数据请求后只显示The collection could not load. Please try again later.，区域内没有重试按钮。见flows.json。",
+      "impact": "用户需要猜测刷新页面才能恢复，错误恢复与Play页不一致。",
+      "fix": "提供原地重试与返回游戏入口；失败状态保留图鉴标题、说明和原筛选。",
+      "acceptance": "恢复网络后无需整页刷新即可加载，错误通过status/alert适度宣布。",
+      "screenshot": "error-collection-data.png"
+    },
+    {
+      "priority": "P3",
+      "kind": "维护",
+      "title": "设计说明仍记录旧版四主题，检测器误报较多",
+      "location": "DESIGN.md:1",
+      "evidence": "当前实际为星尘/纸面v2，DESIGN.md与PRODUCT.md仍记录旧版多主题和旧页面数。detector产出184项，其中173项为设计文档颜色/字号/圆角advisory；还扫描了未必进入产物的CSS。",
+      "impact": "后续开发可能按旧规范修改新版，自动检测信噪比低。不能把184项都当成用户缺陷。",
+      "fix": "单独同步当前品牌和表面规范、记录合理例外，再缩小检测范围到实际产物依赖；本轮只报告，不自动重写设计文档。",
+      "acceptance": "规范与当前tokens/templates一致，实际规则告警逐项核验，原有参考档案保留。",
+      "screenshot": null
+    }
+  ],
+  "counts": {
+    "P1": 3,
+    "P2": 10,
+    "P3": 1
+  },
+  "page_overflow_cases": [],
+  "axe_checked_pages": 85,
+  "axe_violations": 0,
+  "quick_runs": 4
+}

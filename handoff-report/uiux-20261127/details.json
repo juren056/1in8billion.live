@@ -1,0 +1,46 @@
+[
+  {
+    "name": "passport-backup-position",
+    "positions": [
+      {
+        "tag": "DIV",
+        "role": "collection",
+        "text": "No completed lives yet. The first blank page is yo",
+        "y": 308.796875,
+        "height": 844
+      },
+      {
+        "tag": "TEXTAREA",
+        "role": "passport-code",
+        "text": "",
+        "y": 2034.296875,
+        "height": 120
+      },
+      {
+        "tag": "BUTTON",
+        "role": "export",
+        "text": "Export passport",
+        "y": 2158.296875,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "role": "pill",
+        "text": "Import passport",
+        "y": 2158.296875,
+        "height": 36
+      },
+      {
+        "tag": "ASIDE",
+        "role": "ad-space",
+        "text": "",
+        "y": 2492.296875,
+        "height": 330
+      }
+    ]
+  },
+  {
+    "name": "cause-accessibility-tree",
+    "snapshot": "- img \"Birth / Chance / Choice\": Birth 100% Chance 0% Choice 0%"
+  }
+]

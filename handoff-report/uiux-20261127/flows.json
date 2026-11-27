@@ -1,0 +1,1153 @@
+{
+  "flows": [
+    {
+      "locale": "en",
+      "width": 390,
+      "steps": [
+        "birth",
+        "wish",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "ending"
+      ],
+      "states": [
+        {
+          "stage": "birth",
+          "overflow": false,
+          "active": "<button lang=\"en\" class=\"cta\" data-action=\"advance\">Start this life</button>",
+          "controls": [
+            {
+              "text": "Start this life",
+              "height": 56,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "wish",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"wish-h\" lang=\"en\">What do you want from this life?</h2>",
+          "controls": [
+            {
+              "text": "01\nA home where staying feels safe\nChoose care across more than one chapter.",
+              "height": 112,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "02\nBeyond the familiar riverbank\nMake room for departure and accept its costs.",
+              "height": 112,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "03\nA younger person with another choice\nKeep learning opportunities open for yourself and another pe",
+              "height": 156,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "Continue",
+              "height": 56,
+              "width": 350,
+              "font": "16px",
+              "disabled": true
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "choice",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\">Which memory will you carry?</h2>",
+          "controls": [
+            {
+              "text": "←\nThe voice of someone coming back for you",
+              "height": 90,
+              "width": 102,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "↑\nWatching a little boat with an adult",
+              "height": 90,
+              "width": 102,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "→\nHelping an adult mend a lamp",
+              "height": 90,
+              "width": 102,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "Story",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "People",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "Memories",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "Data",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            }
+          ],
+          "truncated": [
+            {
+              "text": "The voice of someone coming back for you",
+              "client": 55,
+              "scroll": 73
+            }
+          ],
+          "axe": []
+        },
+        {
+          "stage": "result",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"rd-h\">Watching a little boat with an adult</h2>",
+          "controls": [
+            {
+              "text": "Continue",
+              "height": 48,
+              "width": 119,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "Story",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "People",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "Memories",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "Data",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "ending",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"end-h\" lang=\"en\"><span lang=\"en\">Hana</span><br>Japan · 72 years</h2>",
+          "controls": [
+            {
+              "text": "9:16",
+              "height": 48,
+              "width": 48,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "1:1",
+              "height": 48,
+              "width": 48,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "Share the starting point →",
+              "height": 48,
+              "width": 152,
+              "font": "12px"
+            },
+            {
+              "text": "What if: return to that night",
+              "height": 72,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "Another page of the family",
+              "height": 64,
+              "width": 350,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "A familiar person, another life",
+              "height": 64,
+              "width": 350,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "A stranger somewhere else",
+              "height": 64,
+              "width": 350,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "Share this starting point",
+              "height": 48,
+              "width": 164,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "Codex",
+              "height": 48,
+              "width": 62,
+              "font": "12px"
+            },
+            {
+              "text": "Save poster",
+              "height": 56,
+              "width": 248,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "Passport",
+              "height": 48,
+              "width": 94,
+              "font": "14px"
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        }
+      ],
+      "wishArrowResult": 1,
+      "completed": true,
+      "savedLives": 1,
+      "exportGenerated": true,
+      "invalidImport": {
+        "text": "The code is damaged, too large or unsupported. Check the complete code and try again.",
+        "focused": ""
+      },
+      "escapeDialog": {
+        "visible": false,
+        "remaining": 1
+      },
+      "codexReloadSelected": "endings"
+    },
+    {
+      "locale": "zh-cn",
+      "width": 390,
+      "steps": [
+        "birth",
+        "wish",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "ending"
+      ],
+      "states": [
+        {
+          "stage": "birth",
+          "overflow": false,
+          "active": "<button lang=\"zh-CN\" class=\"cta\" data-action=\"advance\">开始此生</button>",
+          "controls": [
+            {
+              "text": "开始此生",
+              "height": 56,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "wish",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"wish-h\" lang=\"zh-CN\">这一生，你最想要什么？</h2>",
+          "controls": [
+            {
+              "text": "01\n守住身边真正重要的人\n在不止一个篇章里认真选择照顾。",
+              "height": 112,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "02\n第一次认真为自己出发\n给出发留位置，也承认它的代价。",
+              "height": 112,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "03\n把学到的机会交给别人\n替自己和另一个人守住学习机会。",
+              "height": 112,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "继续",
+              "height": 56,
+              "width": 350,
+              "font": "16px",
+              "disabled": true
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "choice",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\">你想把哪一段记忆带走？</h2>",
+          "controls": [
+            {
+              "text": "←\n有人回来找你的声音",
+              "height": 71,
+              "width": 102,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "↑\n和大人一起看过的小船",
+              "height": 71,
+              "width": 102,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "→\n和大人一起修亮的灯",
+              "height": 71,
+              "width": 102,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "故事",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "人物",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "记忆",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "数据",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "result",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"rd-h\">和大人一起看过的小船</h2>",
+          "controls": [
+            {
+              "text": "继续",
+              "height": 48,
+              "width": 75,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "故事",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "人物",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "记忆",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "数据",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "ending",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"end-h\" lang=\"zh-CN\"><span lang=\"zh-CN\">Hana</span><br>日本 · 72年</h2>",
+          "controls": [
+            {
+              "text": "9:16",
+              "height": 48,
+              "width": 48,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "1:1",
+              "height": 48,
+              "width": 48,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "把相同的起点分享出去 →",
+              "height": 48,
+              "width": 136,
+              "font": "12px"
+            },
+            {
+              "text": "如果当时：回到少年那一晚",
+              "height": 72,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "同一家族的下一页",
+              "height": 64,
+              "width": 350,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "熟悉的人，另一段人生",
+              "height": 64,
+              "width": 350,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "交给远方的陌生人",
+              "height": 64,
+              "width": 350,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "分享相同的起点",
+              "height": 48,
+              "width": 110,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "图鉴",
+              "height": 48,
+              "width": 50,
+              "font": "12px"
+            },
+            {
+              "text": "保存海报",
+              "height": 56,
+              "width": 250,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "人生护照",
+              "height": 48,
+              "width": 92,
+              "font": "14px"
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        }
+      ],
+      "wishArrowResult": 1,
+      "completed": true,
+      "savedLives": 1,
+      "exportGenerated": true,
+      "invalidImport": {
+        "text": "代码损坏、过大或格式不支持，请检查完整代码后重试。",
+        "focused": ""
+      },
+      "escapeDialog": {
+        "visible": false,
+        "remaining": 1
+      },
+      "codexReloadSelected": "endings"
+    },
+    {
+      "locale": "ja",
+      "width": 390,
+      "steps": [
+        "birth",
+        "wish",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "ending"
+      ],
+      "states": [
+        {
+          "stage": "birth",
+          "overflow": false,
+          "active": "<button lang=\"ja\" class=\"cta\" data-action=\"advance\">この人生を始める</button>",
+          "controls": [
+            {
+              "text": "この人生を始める",
+              "height": 56,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "wish",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"wish-h\" lang=\"ja\">この人生に何を望みますか？</h2>",
+          "controls": [
+            {
+              "text": "01\nStop saving company for later\nChoose care across more than one chapter.",
+              "height": 112,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "02\nTry beyond the path arranged for you\nMake room for departure and accept its costs.",
+              "height": 133,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "03\nLeave another person room to choose\nKeep learning opportunities open for yourself and another per",
+              "height": 156,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "続ける",
+              "height": 56,
+              "width": 350,
+              "font": "16px",
+              "disabled": true
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "choice",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\">Which memory will you carry?</h2>",
+          "controls": [
+            {
+              "text": "←\nThe voice of someone coming back for you",
+              "height": 88,
+              "width": 102,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "↑\nWatching a little boat with an adult",
+              "height": 88,
+              "width": 102,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "→\nHelping an adult mend a lamp",
+              "height": 88,
+              "width": 102,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "物語",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "人物",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "記憶",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "データ",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            }
+          ],
+          "truncated": [
+            {
+              "text": "The voice of someone coming back for you",
+              "client": 55,
+              "scroll": 73
+            }
+          ],
+          "axe": []
+        },
+        {
+          "stage": "result",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"rd-h\">Watching a little boat with an adult</h2>",
+          "controls": [
+            {
+              "text": "続ける",
+              "height": 48,
+              "width": 90,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "物語",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "人物",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "記憶",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "データ",
+              "height": 59,
+              "width": 98,
+              "font": "14px",
+              "disabled": false
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "ending",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"end-h\" lang=\"ja\"><span lang=\"en\">Hana</span><br>日本 · 72 年</h2>",
+          "controls": [
+            {
+              "text": "9:16",
+              "height": 48,
+              "width": 48,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "1:1",
+              "height": 48,
+              "width": 48,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "同じ出発点を共有する →",
+              "height": 48,
+              "width": 136,
+              "font": "12px"
+            },
+            {
+              "text": "もしあの夜に戻れたら",
+              "height": 72,
+              "width": 350,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "同じ家族の次のページ",
+              "height": 64,
+              "width": 350,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "親しい人の別の人生",
+              "height": 64,
+              "width": 350,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "どこかにいる知らない人",
+              "height": 64,
+              "width": 350,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "同じ出発点を共有",
+              "height": 48,
+              "width": 122,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "図鑑",
+              "height": 48,
+              "width": 50,
+              "font": "12px"
+            },
+            {
+              "text": "ポスターを保存",
+              "height": 56,
+              "width": 208,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "人生パスポート",
+              "height": 48,
+              "width": 134,
+              "font": "14px"
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        }
+      ],
+      "wishArrowResult": 1,
+      "completed": true,
+      "savedLives": 1,
+      "exportGenerated": true,
+      "invalidImport": {
+        "text": "破損、サイズ超過、または未対応のコードです。全文を確認してください。",
+        "focused": ""
+      },
+      "escapeDialog": {
+        "visible": false,
+        "remaining": 1
+      },
+      "codexReloadSelected": "endings"
+    },
+    {
+      "locale": "en",
+      "width": 1280,
+      "steps": [
+        "birth",
+        "wish",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "choice",
+        "result",
+        "ending"
+      ],
+      "states": [
+        {
+          "stage": "birth",
+          "overflow": false,
+          "active": "<button lang=\"en\" class=\"cta\" data-action=\"advance\">Start this life</button>",
+          "controls": [
+            {
+              "text": "Start this life",
+              "height": 56,
+              "width": 360,
+              "font": "16px",
+              "disabled": false
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "wish",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"wish-h\" lang=\"en\">What do you want from this life?</h2>",
+          "controls": [
+            {
+              "text": "01\nKeep the people who matter close\nChoose care across more than one chapter.",
+              "height": 133,
+              "width": 319,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "02\nTake a departure that is truly yours\nMake room for departure and accept its costs.",
+              "height": 133,
+              "width": 319,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "03\nPass on an opportunity to learn\nKeep learning opportunities open for yourself and another person.",
+              "height": 133,
+              "width": 319,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "Continue",
+              "height": 56,
+              "width": 360,
+              "font": "16px",
+              "disabled": true
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "choice",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\">Which memory will you carry?</h2>",
+          "controls": [
+            {
+              "text": "←\nThe voice of someone coming back for you",
+              "height": 71,
+              "width": 168,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "↑\nWatching a little boat with an adult",
+              "height": 71,
+              "width": 168,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "→\nHelping an adult mend a lamp",
+              "height": 71,
+              "width": 168,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "Story",
+              "height": 50,
+              "width": 90,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "People",
+              "height": 50,
+              "width": 90,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "Memories",
+              "height": 50,
+              "width": 90,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "Data",
+              "height": 50,
+              "width": 90,
+              "font": "14px",
+              "disabled": false
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "result",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"rd-h\">Watching a little boat with an adult</h2>",
+          "controls": [
+            {
+              "text": "Continue",
+              "height": 48,
+              "width": 119,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "Story",
+              "height": 50,
+              "width": 90,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "People",
+              "height": 50,
+              "width": 90,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "Memories",
+              "height": 50,
+              "width": 90,
+              "font": "14px",
+              "disabled": false
+            },
+            {
+              "text": "Data",
+              "height": 50,
+              "width": 90,
+              "font": "14px",
+              "disabled": false
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        },
+        {
+          "stage": "ending",
+          "overflow": false,
+          "active": "<h2 tabindex=\"-1\" class=\"end-h\" lang=\"en\"><span lang=\"en\">Hana</span><br>Japan · 72 years</h2>",
+          "controls": [
+            {
+              "text": "9:16",
+              "height": 48,
+              "width": 48,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "1:1",
+              "height": 48,
+              "width": 48,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "Share the starting point →",
+              "height": 48,
+              "width": 152,
+              "font": "12px"
+            },
+            {
+              "text": "What if: return to that night",
+              "height": 72,
+              "width": 520,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "Another page of the family",
+              "height": 64,
+              "width": 168,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "A familiar person, another life",
+              "height": 64,
+              "width": 168,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "A stranger somewhere else",
+              "height": 64,
+              "width": 168,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "Share this starting point",
+              "height": 48,
+              "width": 164,
+              "font": "12px",
+              "disabled": false
+            },
+            {
+              "text": "Codex",
+              "height": 48,
+              "width": 62,
+              "font": "12px"
+            },
+            {
+              "text": "Save poster",
+              "height": 56,
+              "width": 260,
+              "font": "16px",
+              "disabled": false
+            },
+            {
+              "text": "Passport",
+              "height": 48,
+              "width": 94,
+              "font": "14px"
+            }
+          ],
+          "truncated": [],
+          "axe": []
+        }
+      ],
+      "wishArrowResult": 1,
+      "completed": true,
+      "savedLives": 1,
+      "exportGenerated": true,
+      "invalidImport": {
+        "text": "The code is damaged, too large or unsupported. Check the complete code and try again.",
+        "focused": ""
+      },
+      "escapeDialog": {
+        "visible": false,
+        "remaining": 1
+      },
+      "codexReloadSelected": "endings"
+    }
+  ],
+  "checks": [
+    {
+      "name": "mobile-language-switch",
+      "visibleLocaleLinks": 0,
+      "menu": "Menu\nPlay\nCodex\nPassport\nAbout"
+    },
+    {
+      "name": "same-document-language-destination",
+      "current": "http://127.0.0.1:4186/passport/",
+      "zhLink": "/zh-cn/"
+    },
+    {
+      "name": "failure-game-module",
+      "text": "Where will you begin?\n\nFree. No sign-up. Your progress stays on this device.\n\nFull · about 30 minutes\nQuick · about 3 minutes\nStart this life",
+      "buttons": [
+        "Full · about 30 minutes",
+        "Quick · about 3 minutes",
+        "Start this life"
+      ]
+    },
+    {
+      "name": "failure-collection-data",
+      "text": "The collection could not load. Please try again later.",
+      "buttons": []
+    },
+    {
+      "name": "failure-story-data",
+      "text": "This page could not open\n\nCheck the connection and try again. Your saved record is retained.\n\nTry again",
+      "buttons": [
+        "Try again"
+      ]
+    }
+  ]
+}
