@@ -1,0 +1,1452 @@
+{
+  "page_count": 85,
+  "issue_count": 0,
+  "warning_count": 0,
+  "pages": [
+    {
+      "route": "/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/",
+        "canonical": [
+          "https://1in8billion.live/"
+        ],
+        "matches_local": false,
+        "description": "Be born in a country drawn by real birth odds, then live a whole life in 7 chapters: a 3-minute quick read or the full 30-minute story. Free, no sign-up.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/play/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/play/",
+        "canonical": [
+          "https://1in8billion.live/play/"
+        ],
+        "matches_local": false,
+        "description": "Your birthplace is drawn from real birth shares. Make choices in 7 chapters, reach your ending, then send a friend a challenge link with the same start.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/codex/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/codex/",
+        "canonical": [
+          "https://1in8billion.live/codex/"
+        ],
+        "matches_local": false,
+        "description": "Every ending you reach is collected here, rare ones too. See what is still locked, read the hints and live again to fill the book. Saved on your device.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/passport/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/passport/",
+        "canonical": [
+          "https://1in8billion.live/passport/"
+        ],
+        "matches_local": false,
+        "description": "One page per life you lived: birthplace, chapters, ending. Collect country stamps and move your progress to another device with an export code. No account.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/about/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/about/",
+        "canonical": [
+          "https://1in8billion.live/about/"
+        ],
+        "matches_local": false,
+        "description": "Why your birthplace follows birth share, not population share; which UN, WHO and World Bank data we use; what is fiction; and answers to common questions.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/privacy/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/privacy/",
+        "canonical": [
+          "https://1in8billion.live/privacy/"
+        ],
+        "matches_local": false,
+        "description": "Your game progress stays in your browser. Which analytics and ad services we use (Google Analytics, Microsoft Clarity, Google AdSense) and your choices.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/terms/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/terms/",
+        "canonical": [
+          "https://1in8billion.live/terms/"
+        ],
+        "matches_local": false,
+        "description": "This One Life is a free, fictional life game for fun and learning, not a prediction or advice. The rules on content, links, liability and contact.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/alternatives/1in8b/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/alternatives/1in8b/",
+        "canonical": [
+          "https://1in8billion.live/alternatives/1in8b/"
+        ],
+        "matches_local": false,
+        "description": "Looking for a 1in8b alternative? We compare browser life games like 1 in 8 Billion: length, saving, sharing, cost and data sources. This site is independent.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-cn/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-cn/",
+        "canonical": [
+          "https://1in8billion.live/zh-cn/"
+        ],
+        "matches_local": false,
+        "description": "按真实出生概率随机投胎到一个国家，在这款人生模拟器里用 7 章读完一生：3 分钟速览，或 30 分钟完整故事。免费，无需注册，打开就玩。",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-cn/play/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-cn/play/",
+        "canonical": [
+          "https://1in8billion.live/zh-cn/play/"
+        ],
+        "matches_local": false,
+        "description": "出生地按真实出生占比抽取。走过 7 章人生、做出选择、看到结局，再把同命挑战链接发给朋友，看他会不会活出不一样的一生。",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-cn/codex/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-cn/codex/",
+        "canonical": [
+          "https://1in8billion.live/zh-cn/codex/"
+        ],
+        "matches_local": false,
+        "description": "每个到达的结局都会收进图鉴，稀有结局也在其中。看看还有哪些没解锁、读读提示，再活一世把图鉴补全。进度只存在你的设备上。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-cn/passport/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-cn/passport/",
+        "canonical": [
+          "https://1in8billion.live/zh-cn/passport/"
+        ],
+        "matches_local": false,
+        "description": "每一世一页：出生地、七章经历和结局。收集各国印章；进度可以导出成一串代码，在另一台设备上导入。不需要账号。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-cn/about/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-cn/about/",
+        "canonical": [
+          "https://1in8billion.live/zh-cn/about/"
+        ],
+        "matches_local": false,
+        "description": "出生地按出生占比抽取，而不是人口占比。这里说明联合国、世卫组织、世界银行的数据怎么用、哪些内容是虚构的，以及常见问题。",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-cn/privacy/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-cn/privacy/",
+        "canonical": [
+          "https://1in8billion.live/zh-cn/privacy/"
+        ],
+        "matches_local": false,
+        "description": "游戏进度只保存在你的浏览器里。这里说明我们使用的统计和广告服务（Google Analytics、Microsoft Clarity、Google AdSense）以及你的选择。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-cn/terms/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-cn/terms/",
+        "canonical": [
+          "https://1in8billion.live/zh-cn/terms/"
+        ],
+        "matches_local": false,
+        "description": "此生是免费的虚构人生游戏，用于娱乐和学习，不是预测，也不构成任何建议。这里写明内容、链接、责任和联系方式。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-cn/alternatives/1in8b/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-cn/alternatives/1in8b/",
+        "canonical": [
+          "https://1in8billion.live/zh-cn/alternatives/1in8b/"
+        ],
+        "matches_local": false,
+        "description": "想找类似《80亿分之一》（1in8b.life）的游戏？这里对比几款浏览器人生模拟器的时长、存档、分享、费用和数据来源。本站是独立项目，与原作无关。",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/es/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/es/",
+        "canonical": [
+          "https://1in8billion.live/es/"
+        ],
+        "matches_local": false,
+        "description": "Naces en un país sorteado según las probabilidades reales de nacimiento y vives una vida en 7 capítulos: en 3 minutos o completa en 30. Gratis.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/es/play/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/es/play/",
+        "canonical": [
+          "https://1in8billion.live/es/play/"
+        ],
+        "matches_local": false,
+        "description": "Tu país de nacimiento sale de la proporción real de nacimientos. Decide en 7 capítulos, llega a tu final y reta a un amigo con el mismo comienzo.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/es/codex/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/es/codex/",
+        "canonical": [
+          "https://1in8billion.live/es/codex/"
+        ],
+        "matches_local": false,
+        "description": "Cada final que alcanzas queda en el códice, también los raros. Mira cuáles faltan, lee las pistas y vuelve a nacer. Se guarda en tu dispositivo.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/es/passport/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/es/passport/",
+        "canonical": [
+          "https://1in8billion.live/es/passport/"
+        ],
+        "matches_local": false,
+        "description": "Una página por cada vida: dónde naciste, los 7 capítulos y el final. Junta sellos y pasa tu progreso a otro dispositivo con un código. Sin cuenta.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/es/about/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/es/about/",
+        "canonical": [
+          "https://1in8billion.live/es/about/"
+        ],
+        "matches_local": false,
+        "description": "Por qué el país depende de los nacimientos y no de la población, qué datos de la ONU, la OMS y el Banco Mundial usamos, qué es ficción y la FAQ.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/es/privacy/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/es/privacy/",
+        "canonical": [
+          "https://1in8billion.live/es/privacy/"
+        ],
+        "matches_local": false,
+        "description": "Tu progreso se queda en tu navegador. Qué servicios de analítica y publicidad usamos (Google Analytics, Microsoft Clarity, Google AdSense) y cómo elegir.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/es/terms/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/es/terms/",
+        "canonical": [
+          "https://1in8billion.live/es/terms/"
+        ],
+        "matches_local": false,
+        "description": "This One Life es un juego de vida ficticio y gratuito para divertirse y aprender, no una predicción. Contenido, enlaces, responsabilidad y contacto.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/es/alternatives/1in8b/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/es/alternatives/1in8b/",
+        "canonical": [
+          "https://1in8billion.live/es/alternatives/1in8b/"
+        ],
+        "matches_local": false,
+        "description": "¿Buscas juegos como 1in8b (1 in 8 Billion)? Comparamos simuladores de vida en el navegador: duración, guardado, compartir, coste y fuentes de datos.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/pt-br/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/pt-br/",
+        "canonical": [
+          "https://1in8billion.live/pt-br/"
+        ],
+        "matches_local": false,
+        "description": "Nasça num país sorteado pelas chances reais de nascimento e viva uma vida em 7 capítulos: em 3 minutos ou completa em 30. Grátis, sem cadastro.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/pt-br/play/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/pt-br/play/",
+        "canonical": [
+          "https://1in8billion.live/pt-br/play/"
+        ],
+        "matches_local": false,
+        "description": "Seu país de nascimento é sorteado pela proporção real de nascimentos. Escolha nos 7 capítulos, chegue ao seu final e desafie um amigo com o mesmo começo.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/pt-br/codex/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/pt-br/codex/",
+        "canonical": [
+          "https://1in8billion.live/pt-br/codex/"
+        ],
+        "matches_local": false,
+        "description": "Todo final que você alcança entra no códice, inclusive os raros. Veja o que falta, leia as dicas e nasça de novo. Fica salvo no seu aparelho.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/pt-br/passport/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/pt-br/passport/",
+        "canonical": [
+          "https://1in8billion.live/pt-br/passport/"
+        ],
+        "matches_local": false,
+        "description": "Uma página para cada vida: onde nasceu, os 7 capítulos e o final. Junte carimbos e leve seu progresso para outro aparelho com um código. Sem conta.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/pt-br/about/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/pt-br/about/",
+        "canonical": [
+          "https://1in8billion.live/pt-br/about/"
+        ],
+        "matches_local": false,
+        "description": "Por que o país vem da parcela de nascimentos e não da população, quais dados da ONU, OMS e Banco Mundial usamos, o que é ficção e perguntas frequentes.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/pt-br/privacy/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/pt-br/privacy/",
+        "canonical": [
+          "https://1in8billion.live/pt-br/privacy/"
+        ],
+        "matches_local": false,
+        "description": "Seu progresso fica no seu navegador. Quais serviços de análise e anúncios usamos (Google Analytics, Microsoft Clarity, Google AdSense) e suas escolhas.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/pt-br/terms/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/pt-br/terms/",
+        "canonical": [
+          "https://1in8billion.live/pt-br/terms/"
+        ],
+        "matches_local": false,
+        "description": "This One Life é um jogo de vida fictício e gratuito, para diversão e aprendizado; não é previsão nem conselho. Conteúdo, links, responsabilidade e contato.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/pt-br/alternatives/1in8b/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/pt-br/alternatives/1in8b/",
+        "canonical": [
+          "https://1in8billion.live/pt-br/alternatives/1in8b/"
+        ],
+        "matches_local": false,
+        "description": "Procurando jogos como 1in8b (1 in 8 Billion)? Comparamos simuladores de vida no navegador: duração, salvamento, compartilhamento, custo e fontes de dados.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/fr/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/fr/",
+        "canonical": [
+          "https://1in8billion.live/fr/"
+        ],
+        "matches_local": false,
+        "description": "Naissez dans un pays tiré selon les vraies probabilités de naissance, puis vivez une vie en 7 chapitres : en 3 minutes ou en entier en 30. Gratuit.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/fr/play/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/fr/play/",
+        "canonical": [
+          "https://1in8billion.live/fr/play/"
+        ],
+        "matches_local": false,
+        "description": "Votre pays de naissance est tiré selon la part réelle des naissances. Choisissez sur 7 chapitres, atteignez votre fin et défiez un ami au même départ.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/fr/codex/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/fr/codex/",
+        "canonical": [
+          "https://1in8billion.live/fr/codex/"
+        ],
+        "matches_local": false,
+        "description": "Chaque fin atteinte rejoint le codex, même les plus rares. Voyez ce qui reste à découvrir, lisez les indices et renaissez. Sauvegardé sur votre appareil.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/fr/passport/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/fr/passport/",
+        "canonical": [
+          "https://1in8billion.live/fr/passport/"
+        ],
+        "matches_local": false,
+        "description": "Une page par vie vécue : lieu de naissance, 7 chapitres, fin. Collectionnez les tampons et transférez votre progression par un code. Sans compte.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/fr/about/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/fr/about/",
+        "canonical": [
+          "https://1in8billion.live/fr/about/"
+        ],
+        "matches_local": false,
+        "description": "Pourquoi le pays suit la part des naissances et non la population, quelles données de l’ONU, l’OMS et la Banque mondiale, ce qui est fictif, et la FAQ.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/fr/privacy/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/fr/privacy/",
+        "canonical": [
+          "https://1in8billion.live/fr/privacy/"
+        ],
+        "matches_local": false,
+        "description": "Votre progression reste dans votre navigateur. Nos services d’analyse et de publicité (Google Analytics, Microsoft Clarity, Google AdSense) et vos choix.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/fr/terms/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/fr/terms/",
+        "canonical": [
+          "https://1in8billion.live/fr/terms/"
+        ],
+        "matches_local": false,
+        "description": "This One Life est un jeu de vie fictif et gratuit, pour se divertir et apprendre ; ni prédiction ni conseil. Contenu, liens, responsabilité et contact.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/fr/alternatives/1in8b/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/fr/alternatives/1in8b/",
+        "canonical": [
+          "https://1in8billion.live/fr/alternatives/1in8b/"
+        ],
+        "matches_local": false,
+        "description": "Vous cherchez un jeu comme 1 sur 8 milliards (1in8b) ? Comparatif de simulateurs de vie dans le navigateur : durée, sauvegarde, partage, coût et sources.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/de/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/de/",
+        "canonical": [
+          "https://1in8billion.live/de/"
+        ],
+        "matches_local": false,
+        "description": "Werde in einem Land geboren, das nach echten Geburtenzahlen gezogen wird, und lebe ein Leben in 7 Kapiteln: in 3 Minuten oder ganz in 30. Kostenlos.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/de/play/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/de/play/",
+        "canonical": [
+          "https://1in8billion.live/de/play/"
+        ],
+        "matches_local": false,
+        "description": "Dein Geburtsland wird nach echten Geburtenanteilen gezogen. Entscheide in 7 Kapiteln, erreiche dein Ende und fordere Freunde zum selben Start heraus.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/de/codex/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/de/codex/",
+        "canonical": [
+          "https://1in8billion.live/de/codex/"
+        ],
+        "matches_local": false,
+        "description": "Jedes erreichte Ende landet im Kodex, auch die seltenen. Sieh, was noch fehlt, lies die Hinweise und werde neu geboren. Gespeichert auf deinem Gerät.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/de/passport/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/de/passport/",
+        "canonical": [
+          "https://1in8billion.live/de/passport/"
+        ],
+        "matches_local": false,
+        "description": "Eine Seite pro gelebtem Leben: Geburtsort, 7 Kapitel, Ende. Sammle Stempel und nimm deinen Fortschritt per Code auf ein anderes Gerät mit. Ohne Konto.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/de/about/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/de/about/",
+        "canonical": [
+          "https://1in8billion.live/de/about/"
+        ],
+        "matches_local": false,
+        "description": "Warum das Land nach Geburten statt nach Bevölkerung gezogen wird, welche Daten von UN, WHO und Weltbank wir nutzen, was Fiktion ist – und häufige Fragen.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/de/privacy/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/de/privacy/",
+        "canonical": [
+          "https://1in8billion.live/de/privacy/"
+        ],
+        "matches_local": false,
+        "description": "Dein Spielstand bleibt in deinem Browser. Welche Analyse- und Werbedienste wir nutzen (Google Analytics, Microsoft Clarity, Google AdSense) und deine Wahl.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/de/terms/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/de/terms/",
+        "canonical": [
+          "https://1in8billion.live/de/terms/"
+        ],
+        "matches_local": false,
+        "description": "This One Life ist ein kostenloses, fiktives Lebensspiel zum Spaß und zum Lernen – keine Vorhersage, keine Beratung. Inhalte, Links, Haftung, Kontakt.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/de/alternatives/1in8b/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/de/alternatives/1in8b/",
+        "canonical": [
+          "https://1in8billion.live/de/alternatives/1in8b/"
+        ],
+        "matches_local": false,
+        "description": "Du suchst eine 1in8b Alternative? Wir vergleichen Lebenssimulationen im Browser: Dauer, Speichern, Teilen, Kosten und Datenquellen. Unabhängiges Projekt.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ru/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ru/",
+        "canonical": [
+          "https://1in8billion.live/ru/"
+        ],
+        "matches_local": false,
+        "description": "Родитесь в стране, выпавшей по реальной доле рождений, и проживите жизнь в 7 главах: за 3 минуты или полную историю за 30. Бесплатно, без регистрации.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ru/play/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ru/play/",
+        "canonical": [
+          "https://1in8billion.live/ru/play/"
+        ],
+        "matches_local": false,
+        "description": "Страна рождения выпадает по реальной доле рождений. Делайте выбор в 7 главах, дойдите до финала и бросьте другу вызов с тем же стартом.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ru/codex/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ru/codex/",
+        "canonical": [
+          "https://1in8billion.live/ru/codex/"
+        ],
+        "matches_local": false,
+        "description": "Каждый достигнутый финал попадает в кодекс, даже редкие. Смотрите, что ещё закрыто, читайте подсказки и родитесь снова. Прогресс хранится на устройстве.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ru/passport/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ru/passport/",
+        "canonical": [
+          "https://1in8billion.live/ru/passport/"
+        ],
+        "matches_local": false,
+        "description": "По странице на каждую прожитую жизнь: место рождения, 7 глав, финал. Собирайте печати стран и переносите прогресс кодом на другое устройство. Без аккаунта.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ru/about/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ru/about/",
+        "canonical": [
+          "https://1in8billion.live/ru/about/"
+        ],
+        "matches_local": false,
+        "description": "Почему страна выпадает по доле рождений, а не населения, какие данные ООН, ВОЗ и Всемирного банка мы используем, что здесь вымысел, и частые вопросы.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ru/privacy/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ru/privacy/",
+        "canonical": [
+          "https://1in8billion.live/ru/privacy/"
+        ],
+        "matches_local": false,
+        "description": "Прогресс игры хранится только в вашем браузере. Какие сервисы аналитики и рекламы мы используем (Google Analytics, Microsoft Clarity, Google AdSense).",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ru/terms/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ru/terms/",
+        "canonical": [
+          "https://1in8billion.live/ru/terms/"
+        ],
+        "matches_local": false,
+        "description": "This One Life — бесплатная вымышленная игра о жизни для развлечения и обучения, а не прогноз и не совет. Контент, ссылки, ответственность и контакты.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ru/alternatives/1in8b/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ru/alternatives/1in8b/",
+        "canonical": [
+          "https://1in8billion.live/ru/alternatives/1in8b/"
+        ],
+        "matches_local": false,
+        "description": "Ищете игру как «1 из 8 миллиардов» (1in8b) на русском? Сравниваем симуляторы жизни в браузере: длительность, сохранения, ссылки, цена и источники данных.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ja/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ja/",
+        "canonical": [
+          "https://1in8billion.live/ja/"
+        ],
+        "matches_local": false,
+        "description": "実際の出生数の割合で、生まれる国がランダムに決まります。7章で一生を体験：3分の速読モードか、30分のフルストーリー。無料・登録不要。",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ja/play/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ja/play/",
+        "canonical": [
+          "https://1in8billion.live/ja/play/"
+        ],
+        "matches_local": false,
+        "description": "生まれる国は実際の出生数の割合で決まります。7つの章で選択を重ねて結末へ。同じスタートの挑戦リンクを友だちに送り、違う人生になるか比べよう。",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ja/codex/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ja/codex/",
+        "canonical": [
+          "https://1in8billion.live/ja/codex/"
+        ],
+        "matches_local": false,
+        "description": "たどり着いたエンディングはすべて図鑑に記録されます。レアな結末も。まだ見ていない結末のヒントを読んで、もう一度生まれ直そう。進行状況は端末に保存。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ja/passport/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ja/passport/",
+        "canonical": [
+          "https://1in8billion.live/ja/passport/"
+        ],
+        "matches_local": false,
+        "description": "生きた人生ごとに1ページ：生まれた国、7章の歩み、結末。国のスタンプを集め、進行状況はコードで書き出して別の端末に読み込めます。アカウント不要。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ja/about/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ja/about/",
+        "canonical": [
+          "https://1in8billion.live/ja/about/"
+        ],
+        "matches_local": false,
+        "description": "生まれる国は人口ではなく出生数の割合で抽選します。国連・WHO・世界銀行のデータの使い方、どこがフィクションか、よくある質問にお答えします。",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ja/privacy/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ja/privacy/",
+        "canonical": [
+          "https://1in8billion.live/ja/privacy/"
+        ],
+        "matches_local": false,
+        "description": "ゲームの進行状況はブラウザ内だけに保存されます。利用している解析・広告サービス（Google アナリティクス、Microsoft Clarity、Google AdSense）と選択肢について。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ja/terms/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ja/terms/",
+        "canonical": [
+          "https://1in8billion.live/ja/terms/"
+        ],
+        "matches_local": false,
+        "description": "This One Life は娯楽と学びのための無料のフィクション人生ゲームで、予測や助言ではありません。コンテンツ、リンク、責任、お問い合わせについて。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ja/alternatives/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ja/alternatives/",
+        "canonical": [
+          "https://1in8billion.live/ja/alternatives/"
+        ],
+        "matches_local": false,
+        "description": "「80億分の1」に似たゲームはどこで遊べる？ブラウザの人生シミュレーターを、遊ぶ時間・保存・共有・料金・データの出典で比較。原作とは無関係の独立サイトです。",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ko/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ko/",
+        "canonical": [
+          "https://1in8billion.live/ko/"
+        ],
+        "matches_local": false,
+        "description": "실제 출생 비율로 태어날 나라가 랜덤으로 정해지는 인생 시뮬레이터. 7개의 장으로 한 생을 살아 보세요. 3분 빠른 모드 또는 30분 전체 이야기. 무료, 가입 없음.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ko/play/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ko/play/",
+        "canonical": [
+          "https://1in8billion.live/ko/play/"
+        ],
+        "matches_local": false,
+        "description": "태어날 나라는 실제 출생 비율로 뽑힙니다. 7개의 장에서 선택하고 결말에 닿은 뒤, 같은 출발점의 도전 링크를 친구에게 보내 보세요.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ko/codex/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ko/codex/",
+        "canonical": [
+          "https://1in8billion.live/ko/codex/"
+        ],
+        "matches_local": false,
+        "description": "도달한 엔딩은 모두 도감에 모입니다. 희귀한 결말까지요. 아직 잠긴 엔딩의 힌트를 읽고 다시 태어나 도감을 채워 보세요. 진행 상황은 기기에만 저장됩니다.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ko/passport/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ko/passport/",
+        "canonical": [
+          "https://1in8billion.live/ko/passport/"
+        ],
+        "matches_local": false,
+        "description": "살아 본 삶마다 한 페이지: 태어난 나라, 7개의 장, 결말. 나라 도장을 모으고 진행 상황을 코드로 내보내 다른 기기에서 가져올 수 있어요. 계정은 필요 없습니다.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ko/about/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ko/about/",
+        "canonical": [
+          "https://1in8billion.live/ko/about/"
+        ],
+        "matches_local": false,
+        "description": "태어날 나라는 인구가 아니라 출생 비율로 뽑습니다. 유엔·WHO·세계은행 데이터를 어떻게 쓰는지, 무엇이 허구인지, 자주 묻는 질문을 정리했습니다.",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ko/privacy/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ko/privacy/",
+        "canonical": [
+          "https://1in8billion.live/ko/privacy/"
+        ],
+        "matches_local": false,
+        "description": "게임 진행 상황은 브라우저에만 저장됩니다. 사용하는 분석·광고 서비스(Google Analytics, Microsoft Clarity, Google AdSense)와 선택 방법을 안내합니다.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/ko/terms/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/ko/terms/",
+        "canonical": [
+          "https://1in8billion.live/ko/terms/"
+        ],
+        "matches_local": false,
+        "description": "This One Life는 재미와 배움을 위한 무료 허구 인생 게임이며 예측이나 조언이 아닙니다. 콘텐츠, 링크, 책임, 문의 방법을 안내합니다.",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-tw/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-tw/",
+        "canonical": [
+          "https://1in8billion.live/zh-tw/"
+        ],
+        "matches_local": false,
+        "description": "依真實出生機率隨機投胎到一個國家，在這款人生模擬器裡用 7 章走完一生：3 分鐘速覽，或 30 分鐘完整故事。免費、免註冊，打開就能玩。",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-tw/play/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-tw/play/",
+        "canonical": [
+          "https://1in8billion.live/zh-tw/play/"
+        ],
+        "matches_local": false,
+        "description": "出生地依真實出生占比抽出。走過 7 章人生、做出選擇、看見結局，再把同命挑戰連結傳給朋友，看他會不會活出不同的一生。",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-tw/codex/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-tw/codex/",
+        "canonical": [
+          "https://1in8billion.live/zh-tw/codex/"
+        ],
+        "matches_local": false,
+        "description": "每個走到的結局都會收進圖鑑，稀有結局也在其中。看看還有哪些沒解鎖、讀讀提示，再活一世把圖鑑補齊。進度只存在你的裝置上。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-tw/passport/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-tw/passport/",
+        "canonical": [
+          "https://1in8billion.live/zh-tw/passport/"
+        ],
+        "matches_local": false,
+        "description": "每一世一頁：出生地、七章經歷與結局。收集各國印章；進度可以匯出成一串代碼，在另一台裝置上匯入。不需要帳號。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-tw/about/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-tw/about/",
+        "canonical": [
+          "https://1in8billion.live/zh-tw/about/"
+        ],
+        "matches_local": false,
+        "description": "出生地依出生占比抽出，而不是人口占比。這裡說明聯合國、世界衛生組織、世界銀行的資料怎麼使用、哪些內容是虛構的，還有常見問題。",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-tw/privacy/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-tw/privacy/",
+        "canonical": [
+          "https://1in8billion.live/zh-tw/privacy/"
+        ],
+        "matches_local": false,
+        "description": "遊戲進度只保存在你的瀏覽器裡。這裡說明我們使用的統計與廣告服務（Google Analytics、Microsoft Clarity、Google AdSense）以及你的選擇。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/zh-tw/terms/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/zh-tw/terms/",
+        "canonical": [
+          "https://1in8billion.live/zh-tw/terms/"
+        ],
+        "matches_local": false,
+        "description": "此生是免費的虛構人生遊戲，供娛樂與學習使用，不是預測，也不構成任何建議。這裡寫明內容、連結、責任與聯絡方式。",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/th/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/th/",
+        "canonical": [
+          "https://1in8billion.live/th/"
+        ],
+        "matches_local": false,
+        "description": "เกิดในประเทศที่สุ่มตามสัดส่วนการเกิดจริง แล้วใช้ชีวิตหนึ่งชีวิตใน 7 บท: โหมดเร็ว 3 นาที หรือเรื่องเต็ม 30 นาที เล่นฟรี ไม่ต้องสมัคร",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/th/play/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/th/play/",
+        "canonical": [
+          "https://1in8billion.live/th/play/"
+        ],
+        "matches_local": false,
+        "description": "ประเทศที่คุณเกิดสุ่มตามสัดส่วนการเกิดจริง เลือกทางเดินใน 7 บท ไปให้ถึงตอนจบ แล้วส่งลิงก์ท้าทายที่เริ่มต้นเหมือนกันให้เพื่อน",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/th/codex/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/th/codex/",
+        "canonical": [
+          "https://1in8billion.live/th/codex/"
+        ],
+        "matches_local": false,
+        "description": "ทุกตอนจบที่ไปถึงจะถูกเก็บไว้ในสมุด รวมถึงตอนจบหายาก ดูว่ายังขาดอะไร อ่านคำใบ้ แล้วเกิดใหม่อีกครั้ง ความคืบหน้าบันทึกไว้ในอุปกรณ์ของคุณ",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/th/passport/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/th/passport/",
+        "canonical": [
+          "https://1in8billion.live/th/passport/"
+        ],
+        "matches_local": false,
+        "description": "หนึ่งหน้าต่อหนึ่งชีวิต: ที่เกิด 7 บท และตอนจบ สะสมตราประทับประเทศ และย้ายความคืบหน้าไปอุปกรณ์อื่นด้วยรหัส ไม่ต้องมีบัญชี",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/th/about/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 2,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/th/about/",
+        "canonical": [
+          "https://1in8billion.live/th/about/"
+        ],
+        "matches_local": false,
+        "description": "ทำไมประเทศเกิดจึงสุ่มตามสัดส่วนการเกิด ไม่ใช่ประชากร เราใช้ข้อมูลจาก UN, WHO และธนาคารโลกอย่างไร ส่วนไหนเป็นเรื่องแต่ง และคำถามที่พบบ่อย",
+        "schema_blocks": 2,
+        "issues": []
+      }
+    },
+    {
+      "route": "/th/privacy/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/th/privacy/",
+        "canonical": [
+          "https://1in8billion.live/th/privacy/"
+        ],
+        "matches_local": false,
+        "description": "ความคืบหน้าของเกมอยู่ในเบราว์เซอร์ของคุณเท่านั้น บริการวิเคราะห์และโฆษณาที่เราใช้ (Google Analytics, Microsoft Clarity, Google AdSense) และตัวเลือกของคุณ",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    },
+    {
+      "route": "/th/terms/",
+      "issues": [],
+      "warnings": [],
+      "schema_blocks": 1,
+      "live": {
+        "status": 200,
+        "url": "https://1in8billion.live/th/terms/",
+        "canonical": [
+          "https://1in8billion.live/th/terms/"
+        ],
+        "matches_local": false,
+        "description": "This One Life เป็นเกมจำลองชีวิตแนวเรื่องแต่งที่เล่นฟรี เพื่อความบันเทิงและการเรียนรู้ ไม่ใช่คำทำนายหรือคำแนะนำ ว่าด้วยเนื้อหา ลิงก์ ความรับผิดชอบ และการติดต่อ",
+        "schema_blocks": 1,
+        "issues": []
+      }
+    }
+  ]
+}

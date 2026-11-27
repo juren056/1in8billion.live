@@ -324,3 +324,12 @@ Next：按修复指令停止。站长自行审核、push/PR/合并/部署，再�
 ## Owner-authorized omissions repair candidate
 
 [OMISSION-REPAIRS-ACCEPTANCE.md](OMISSION-REPAIRS-ACCEPTANCE.md) maps O1–O9 plus 30-country detail additions to code and tests.176 unit tests,17 entry/Full/Quick cases,17 birth cases,33 control cases,5 previous Playwright cases,1008 URL checks and 9 normal plus 9 soft axe states pass. Four b-group Lighthouse baselines are100 in all categories. Actual production evidence follows. A13/explicit v2 scope remains separate and is not marked achieved.
+
+
+## 全站SEO检查与修复 — 2026-11-27（本地）
+
+本次核对生产85个URL、11个语言sitemap及当前新版源码，排除原258页旧目录。修正11个About元描述中的WHO/世界银行失实声明；在11个Play页加入已有本地化条件概率说明；保留Play首次绘制标题，避免初始化重建导致LCP延迟。元描述按SEO-LAYOUT-FINAL §0在CSV修改，不改冻结URL、标题、索引、重定向或页面结构。
+
+完整证据见 [全站报告](../1in8billion.live-audit/FULL-AUDIT-REPORT.md)。严格SEO/资源/数据检查、176测试、离线gate/selftest、44无JS响应式检查及2项中英文速读启动回归通过。本地Lighthouse：首页性能96/SEO100；Play性能91→100、LCP3.45s→1.20s。首页TBT232ms仍待真实环境复测；无GSC/CrUX账号数据，不能声称真实收录/INP通过。新增多语言meta保留原draft review状态。
+
+未push、未部署、未修改云资源或提交索引。Owner launch steps：审核本地提交；按既有流程发布；核对22页更新和sitemap；按需由站长提交GSC/IndexNow。Next：站长审核本次SEO修复并决定发布。

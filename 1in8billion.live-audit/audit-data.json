@@ -1,0 +1,118 @@
+{
+  "summary": {
+    "health_score": null,
+    "score_note": "No reliable aggregate without GSC, CrUX and authority data; automated local checks passed 100%.",
+    "business_type": "Free browser interactive-fiction game",
+    "top_findings": [
+      "11 inaccurate About descriptions fixed",
+      "11 Play conditional odds explanations added",
+      "11 Play headings preserved to prevent delayed LCP"
+    ],
+    "quick_wins": [
+      "Strict build checks added"
+    ]
+  },
+  "categories": [
+    {
+      "name": "technical",
+      "score": null,
+      "what_works": [],
+      "findings": [
+        {
+          "title": "technical",
+          "severity": "Info",
+          "description": "85页canonical、唯一标签、资源与JSON-LD检查通过；11份语言sitemap完整；843重定向契约通过。公开规范化抽测为301，404正确。未逐个在线访问843旧URL。",
+          "recommendation": "See ACTION-PLAN.md"
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "score": null,
+      "what_works": [],
+      "findings": [
+        {
+          "title": "content",
+          "severity": "Info",
+          "description": "已修正11个About元描述不实来源和11个Play概率分母说明；全站meta按语言唯一。没有虚构评分/作者。竞品事实仍为2026-11-04快照，母语审核与账号索引数据未取得。",
+          "recommendation": "See ACTION-PLAN.md"
+        }
+      ]
+    },
+    {
+      "name": "performance",
+      "score": null,
+      "what_works": [],
+      "findings": [
+        {
+          "title": "performance",
+          "severity": "Info",
+          "description": "本地移动首页性能96/SEO100，LCP1204ms/CLS0/TBT232ms。Play保留SSR标题后性能100/SEO100，LCP1205ms/CLS0/TBT0；此前LCP3454ms。为本地第一方实验室测量，无真实用户INP或生产CWV。",
+          "recommendation": "See ACTION-PLAN.md"
+        }
+      ]
+    },
+    {
+      "name": "visual",
+      "score": null,
+      "what_works": [],
+      "findings": [
+        {
+          "title": "visual",
+          "severity": "Info",
+          "description": "22页乘390/1280宽度的44次无JS检查通过；4截图；中英文2次标题节点保留及Quick启动回归通过。未据此声称所有UI所有状态通过无障碍人工验收。",
+          "recommendation": "See ACTION-PLAN.md"
+        }
+      ]
+    },
+    {
+      "name": "agentic",
+      "score": null,
+      "what_works": [],
+      "findings": [
+        {
+          "title": "agentic",
+          "severity": "Info",
+          "description": "静态主内容和链接、语言标记与llms.txt存在。未运行Lighthouse Agentic Browsing分数，无WebMCP完整验证；不存在依据需强行新增发现文件。",
+          "recommendation": "See ACTION-PLAN.md"
+        }
+      ]
+    },
+    {
+      "name": "schema",
+      "score": null,
+      "what_works": [],
+      "findings": [
+        {
+          "title": "schema",
+          "severity": "Info",
+          "description": "85页JSON-LD可解析，11 WebSite、30 FAQPage、74 BreadcrumbList、11 VideoGame；FAQ与可见内容一致，Breadcrumb最终节点为canonical。无虚构review或aggregateRating。",
+          "recommendation": "See ACTION-PLAN.md"
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Local repairs",
+        "timeframe": "2026-11-27",
+        "items": [
+          "Completed metadata, static content, LCP and regression checks"
+        ]
+      },
+      {
+        "name": "Owner release and field validation",
+        "timeframe": "After review",
+        "items": [
+          "Publish using existing workflow",
+          "Inspect GSC and CrUX; verify updated pages"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}

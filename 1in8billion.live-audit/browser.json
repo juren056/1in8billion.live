@@ -1,0 +1,322 @@
+[
+  {
+    "route": "/play/",
+    "width": 390,
+    "h1": "Play · This One Life",
+    "overflow": false,
+    "mainCharacters": 2704
+  },
+  {
+    "route": "/about/",
+    "width": 390,
+    "h1": "About",
+    "overflow": false,
+    "mainCharacters": 2556
+  },
+  {
+    "route": "/zh-cn/play/",
+    "width": 390,
+    "h1": "开始人生 · 此生",
+    "overflow": false,
+    "mainCharacters": 1274
+  },
+  {
+    "route": "/zh-cn/about/",
+    "width": 390,
+    "h1": "关于",
+    "overflow": false,
+    "mainCharacters": 1369
+  },
+  {
+    "route": "/es/play/",
+    "width": 390,
+    "h1": "Jugar · This One Life",
+    "overflow": false,
+    "mainCharacters": 2802
+  },
+  {
+    "route": "/es/about/",
+    "width": 390,
+    "h1": "Acerca de",
+    "overflow": false,
+    "mainCharacters": 2499
+  },
+  {
+    "route": "/pt-br/play/",
+    "width": 390,
+    "h1": "Jogar · This One Life",
+    "overflow": false,
+    "mainCharacters": 2760
+  },
+  {
+    "route": "/pt-br/about/",
+    "width": 390,
+    "h1": "Sobre",
+    "overflow": false,
+    "mainCharacters": 2395
+  },
+  {
+    "route": "/fr/play/",
+    "width": 390,
+    "h1": "Jouer · This One Life",
+    "overflow": false,
+    "mainCharacters": 2864
+  },
+  {
+    "route": "/fr/about/",
+    "width": 390,
+    "h1": "À propos",
+    "overflow": false,
+    "mainCharacters": 2524
+  },
+  {
+    "route": "/de/play/",
+    "width": 390,
+    "h1": "Spielen · This One Life",
+    "overflow": false,
+    "mainCharacters": 2985
+  },
+  {
+    "route": "/de/about/",
+    "width": 390,
+    "h1": "Über das Spiel",
+    "overflow": false,
+    "mainCharacters": 2602
+  },
+  {
+    "route": "/ru/play/",
+    "width": 390,
+    "h1": "Играть · This One Life",
+    "overflow": false,
+    "mainCharacters": 2713
+  },
+  {
+    "route": "/ru/about/",
+    "width": 390,
+    "h1": "Об игре",
+    "overflow": false,
+    "mainCharacters": 2375
+  },
+  {
+    "route": "/ja/play/",
+    "width": 390,
+    "h1": "遊ぶ · This One Life",
+    "overflow": false,
+    "mainCharacters": 1454
+  },
+  {
+    "route": "/ja/about/",
+    "width": 390,
+    "h1": "遊び方",
+    "overflow": false,
+    "mainCharacters": 1442
+  },
+  {
+    "route": "/ko/play/",
+    "width": 390,
+    "h1": "플레이 · This One Life",
+    "overflow": false,
+    "mainCharacters": 1593
+  },
+  {
+    "route": "/ko/about/",
+    "width": 390,
+    "h1": "게임 소개",
+    "overflow": false,
+    "mainCharacters": 1478
+  },
+  {
+    "route": "/zh-tw/play/",
+    "width": 390,
+    "h1": "開始人生 · 此生",
+    "overflow": false,
+    "mainCharacters": 1220
+  },
+  {
+    "route": "/zh-tw/about/",
+    "width": 390,
+    "h1": "關於",
+    "overflow": false,
+    "mainCharacters": 1240
+  },
+  {
+    "route": "/th/play/",
+    "width": 390,
+    "h1": "เล่น · This One Life",
+    "overflow": false,
+    "mainCharacters": 2391
+  },
+  {
+    "route": "/th/about/",
+    "width": 390,
+    "h1": "เกี่ยวกับ",
+    "overflow": false,
+    "mainCharacters": 2132
+  },
+  {
+    "route": "/play/",
+    "width": 1280,
+    "h1": "Play · This One Life",
+    "overflow": false,
+    "mainCharacters": 2704
+  },
+  {
+    "route": "/about/",
+    "width": 1280,
+    "h1": "About",
+    "overflow": false,
+    "mainCharacters": 2556
+  },
+  {
+    "route": "/zh-cn/play/",
+    "width": 1280,
+    "h1": "开始人生 · 此生",
+    "overflow": false,
+    "mainCharacters": 1274
+  },
+  {
+    "route": "/zh-cn/about/",
+    "width": 1280,
+    "h1": "关于",
+    "overflow": false,
+    "mainCharacters": 1369
+  },
+  {
+    "route": "/es/play/",
+    "width": 1280,
+    "h1": "Jugar · This One Life",
+    "overflow": false,
+    "mainCharacters": 2802
+  },
+  {
+    "route": "/es/about/",
+    "width": 1280,
+    "h1": "Acerca de",
+    "overflow": false,
+    "mainCharacters": 2499
+  },
+  {
+    "route": "/pt-br/play/",
+    "width": 1280,
+    "h1": "Jogar · This One Life",
+    "overflow": false,
+    "mainCharacters": 2760
+  },
+  {
+    "route": "/pt-br/about/",
+    "width": 1280,
+    "h1": "Sobre",
+    "overflow": false,
+    "mainCharacters": 2395
+  },
+  {
+    "route": "/fr/play/",
+    "width": 1280,
+    "h1": "Jouer · This One Life",
+    "overflow": false,
+    "mainCharacters": 2864
+  },
+  {
+    "route": "/fr/about/",
+    "width": 1280,
+    "h1": "À propos",
+    "overflow": false,
+    "mainCharacters": 2524
+  },
+  {
+    "route": "/de/play/",
+    "width": 1280,
+    "h1": "Spielen · This One Life",
+    "overflow": false,
+    "mainCharacters": 2985
+  },
+  {
+    "route": "/de/about/",
+    "width": 1280,
+    "h1": "Über das Spiel",
+    "overflow": false,
+    "mainCharacters": 2602
+  },
+  {
+    "route": "/ru/play/",
+    "width": 1280,
+    "h1": "Играть · This One Life",
+    "overflow": false,
+    "mainCharacters": 2713
+  },
+  {
+    "route": "/ru/about/",
+    "width": 1280,
+    "h1": "Об игре",
+    "overflow": false,
+    "mainCharacters": 2375
+  },
+  {
+    "route": "/ja/play/",
+    "width": 1280,
+    "h1": "遊ぶ · This One Life",
+    "overflow": false,
+    "mainCharacters": 1454
+  },
+  {
+    "route": "/ja/about/",
+    "width": 1280,
+    "h1": "遊び方",
+    "overflow": false,
+    "mainCharacters": 1442
+  },
+  {
+    "route": "/ko/play/",
+    "width": 1280,
+    "h1": "플레이 · This One Life",
+    "overflow": false,
+    "mainCharacters": 1593
+  },
+  {
+    "route": "/ko/about/",
+    "width": 1280,
+    "h1": "게임 소개",
+    "overflow": false,
+    "mainCharacters": 1478
+  },
+  {
+    "route": "/zh-tw/play/",
+    "width": 1280,
+    "h1": "開始人生 · 此生",
+    "overflow": false,
+    "mainCharacters": 1220
+  },
+  {
+    "route": "/zh-tw/about/",
+    "width": 1280,
+    "h1": "關於",
+    "overflow": false,
+    "mainCharacters": 1240
+  },
+  {
+    "route": "/th/play/",
+    "width": 1280,
+    "h1": "เล่น · This One Life",
+    "overflow": false,
+    "mainCharacters": 2391
+  },
+  {
+    "route": "/th/about/",
+    "width": 1280,
+    "h1": "เกี่ยวกับ",
+    "overflow": false,
+    "mainCharacters": 2132
+  },
+  {
+    "route": "/play/",
+    "javascript": true,
+    "headingPreserved": true,
+    "quickStart": true
+  },
+  {
+    "route": "/zh-cn/play/",
+    "javascript": true,
+    "headingPreserved": true,
+    "quickStart": true
+  }
+]
