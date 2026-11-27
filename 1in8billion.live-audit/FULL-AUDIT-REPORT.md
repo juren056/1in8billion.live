@@ -1,5 +1,7 @@
 # 全站 SEO 审计与修复 — 2026-11-27
 
+> 发布状态更新：用户随后授权部署，已于2026-11-27 14:03（上海）上线到100%流量。85页、11份sitemap及中英文游戏开局验证通过，见 [发布记录](../handoff-report/RELEASE-62cce05.md)。下文“尚未部署”描述的是初次审计完成时的状态，由本更新覆盖。
+
 ## 范围与版本
 
 审计对象是当前正式站 https://1in8billion.live 的 85 个 canonical 页面、11 种语言、11 个语言 sitemap，以及新版源码 `E:/GitHub/1in8billion.live-rewrite-v2`。原目录 `E:/GitHub/1in8billion.live` 为旧版 258 页，不能用其构建产物发布新版。

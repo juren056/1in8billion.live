@@ -333,3 +333,10 @@ Next：按修复指令停止。站长自行审核、push/PR/合并/部署，再�
 完整证据见 [全站报告](../1in8billion.live-audit/FULL-AUDIT-REPORT.md)。严格SEO/资源/数据检查、176测试、离线gate/selftest、44无JS响应式检查及2项中英文速读启动回归通过。本地Lighthouse：首页性能96/SEO100；Play性能91→100、LCP3.45s→1.20s。首页TBT232ms仍待真实环境复测；无GSC/CrUX账号数据，不能声称真实收录/INP通过。新增多语言meta保留原draft review状态。
 
 未push、未部署、未修改云资源或提交索引。Owner launch steps：审核本地提交；按既有流程发布；核对22页更新和sitemap；按需由站长提交GSC/IndexNow。Next：站长审核本次SEO修复并决定发布。
+
+
+## 用户授权SEO修复上线 — 2026-11-27
+
+用户明确要求“部署上线”。[RELEASE-62cce05.md](RELEASE-62cce05.md) 记录应用源62cce05、Worker版本eab76e13-3fc2-4aa9-a7d3-eaa423983618、100%流量和2026-11-27 14:03:33上海时间生效。上传时176项测试通过，12绑定保持一致；生产85页元描述及canonical、11个sitemap、新游戏资源逐字验证通过，中英文手机Chrome速读开局与SSR标题保留通过。
+
+本轮此前“未部署/站长决定发布”状态已被本次授权上线覆盖。无Git push、DNS/数据库/密钥/广告策略修改，未提交GSC/IndexNow。Next：本轮部署完成；GSC收录、CrUX真实用户指标和母语审校仍需后续数据。
