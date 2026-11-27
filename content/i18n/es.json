@@ -416,5 +416,22 @@
     "Desde lejos",
     "Más cerca",
     "La llegada"
-  ]
+  ],
+  "ux": {
+    "loading": "Cargando…",
+    "retry": "Reintentar",
+    "moduleError": "No se pudo cargar el juego. Revisa la conexión y reintenta.",
+    "collectionError": "No se pudo cargar la colección. Tu progreso guardado sigue intacto.",
+    "searchCountries": "Buscar países",
+    "chooseCountry": "Elegir país",
+    "noCountries": "No hay países coincidentes",
+    "backup": "Copia y restauración",
+    "backupHint": "El progreso se guarda en este dispositivo. Exporta una copia o importa la de otro navegador.",
+    "readMore": "Desplázate dentro de la página para seguir leyendo",
+    "readEnd": "Has llegado al final de la página",
+    "review": "Repasar esta vida",
+    "nextLife": "Comenzar otra vida",
+    "shareSave": "Guardar y compartir",
+    "compareScroll": "Desliza de lado para comparar. La primera columna permanece visible."
+  }
 }

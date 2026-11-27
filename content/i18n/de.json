@@ -416,5 +416,22 @@
     "Aus der Ferne",
     "Näher kommen",
     "Ankommen"
-  ]
+  ],
+  "ux": {
+    "loading": "Wird geladen…",
+    "retry": "Erneut versuchen",
+    "moduleError": "Das Spiel konnte nicht geladen werden. Verbindung prüfen und erneut versuchen.",
+    "collectionError": "Die Sammlung konnte nicht geladen werden. Dein gespeicherter Fortschritt bleibt erhalten.",
+    "searchCountries": "Länder suchen",
+    "chooseCountry": "Land auswählen",
+    "noCountries": "Keine passenden Länder",
+    "backup": "Sichern und wiederherstellen",
+    "backupHint": "Der Fortschritt bleibt auf diesem Gerät. Exportiere eine Sicherung oder importiere sie aus einem anderen Browser.",
+    "readMore": "Innerhalb der Seite nach unten scrollen, um weiterzulesen",
+    "readEnd": "Du hast das Ende dieser Seite erreicht",
+    "review": "Dieses Leben ansehen",
+    "nextLife": "Ein weiteres Leben beginnen",
+    "shareSave": "Speichern und teilen",
+    "compareScroll": "Zum Vergleichen seitlich scrollen. Die erste Spalte bleibt sichtbar."
+  }
 }

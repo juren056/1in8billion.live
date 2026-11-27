@@ -1,3 +1,5 @@
+> Historical v1 surface reference. Current v2 implementation follows PRODUCT.md, DESIGN.md and handoff/docs/SEO-LAYOUT-FINAL.md; this file is not an active v2 specification.
+
 ---
 version: 1
 slug: "premium-keepsake-preview-js"

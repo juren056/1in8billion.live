@@ -1,3 +1,5 @@
+> Historical v1 surface reference. Current v2 implementation follows PRODUCT.md, DESIGN.md and handoff/docs/SEO-LAYOUT-FINAL.md; this file is not an active v2 specification.
+
 # Keepsake readiness and checkout continuity
 
 Mode: Operate; ordinary hardening of the accepted four-theme studio and order workspace. Preserve existing typography, materials, nine languages, expanded content and six export designs.

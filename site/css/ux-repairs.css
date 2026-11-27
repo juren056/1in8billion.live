@@ -1,0 +1,73 @@
+/* Task surfaces share the shipped Stardust / paper palette and safe-area rules. */
+input[type="search"],select{width:100%;min-width:0;min-height:48px;border:1px solid var(--c-line);border-radius:var(--r-s);padding:10px 12px;background:var(--c-ink);color:var(--c-text);font:inherit}
+input::placeholder,textarea::placeholder{color:var(--c-mut);opacity:1}
+select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--c-choice);outline-offset:3px}
+[data-load-status]{min-height:28px;color:var(--c-choice);font-size:14px}
+[aria-busy="true"]{cursor:progress}
+main>article.content:not(.reference-collection){padding-top:88px}
+.country-picker{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0;max-width:700px}
+.country-picker label{min-width:0;font-size:14px;color:var(--c-mut)}
+.country-picker input,.country-picker select{display:block;margin-top:6px;color:var(--c-text)}
+.country-picker [data-country-results]{grid-column:1/-1;margin:0;font-size:14px;color:var(--c-mut)}
+.reference-collection #collection{min-height:0}
+.reference-collection #collection>.empty{margin-block:24px;padding:28px 24px}
+.reference-collection:has(.pp-dock) #collection>.empty .cta{display:none}
+.passport-transfer{margin:24px 0;border-block:1px solid var(--c-line)}
+.passport-transfer>summary{padding:16px 0;min-height:56px;cursor:pointer;color:var(--c-choice);font-size:16px;line-height:1.6}
+.passport-transfer .paper{margin:0 0 24px;padding:24px}
+.passport-transfer .paper h2{font-size:24px;margin-top:0}
+.passport-transfer label{display:block;margin:16px 0 8px;font-weight:600}
+.passport-transfer textarea{font-family:var(--f-mono);font-size:16px;resize:vertical}
+.passport-transfer .mode{gap:10px}
+.passport-transfer .pill{font-size:14px;min-height:48px;line-height:1.5}
+.passport-transfer [aria-invalid="true"]{border:2px solid var(--c-ritual)}
+.passport-transfer [role="status"]{font-size:15px;min-height:24px}
+.reference-collection .cty small,.tab-count,.reference-collection .regions small,.reference-collection .pp-grid small{font-size:13px;line-height:1.5}
+.reference-collection .collection-tabs .tab-count,.reference-collection .cx-world .regions small{font-size:13px;line-height:1.5}
+.reference-collection .codex-item p,.collection-intro summary{font-size:15px;line-height:1.7}
+.bar-r .tool-label{font-size:12px}
+#s-play .choice-options .lb,#s-play .thumbs .lb,#tp-story.reading .thumbs .lb{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:14px;line-height:1.5;overflow-wrap:anywhere;white-space:normal}
+#s-play .choice-options .choice{height:auto;min-height:72px;overflow:visible}
+#s-play .thumbs .th{height:auto;min-height:72px}
+.reading-status{flex:none;margin:4px 20px 8px 56px;color:var(--c-mut);font-size:13px;line-height:1.5;text-align:left}
+#s-play .reader{scrollbar-color:var(--c-paper-mut) var(--c-paper-2);scrollbar-width:thin}
+#s-play .reader[data-reading-complete="false"]{box-shadow:0 18px 36px -20px #0009,inset 0 -12px 14px -14px var(--c-paper-mut)}
+#s-ending .ending-group{margin:20px 0;border-block:1px solid var(--c-line)}
+#s-ending .ending-group>summary{cursor:pointer;min-height:56px;padding:14px 0;color:var(--c-text);font-size:17px;font-family:var(--f-display)}
+#s-ending .ending-group-body,#s-ending .ending-group>.relay{padding-bottom:16px}
+#s-ending .ending-group .wishr{margin-top:0}
+#s-ending .ending-sharing{margin-top:24px}
+#s-ending .ending-sharing h3{font-size:17px;color:var(--c-mut)}
+#s-ending .ending-sharing .end-actions{display:flex;flex-wrap:wrap;gap:10px}
+#s-ending .ending-group .relay-options{display:grid;grid-template-columns:1fr;gap:10px}
+#s-ending .relay-options button{font-size:15px!important;min-height:56px;line-height:1.6}
+#s-ending .wishr .wr-t,#s-ending .wish-review p{font-size:16px}
+#s-ending .wish-review small{font-size:14px}
+#s-ending .end-dock{gap:16px}
+.comparison-hint{font-size:14px}
+.comparison-table th:first-child{position:sticky;left:0;z-index:1;background:var(--c-space);min-width:120px;max-width:160px;box-shadow:6px 0 8px -8px var(--c-mut)}
+.comparison-table thead th:first-child{z-index:2}
+.comparison-table tbody th{width:150px}
+.table-wrap{scrollbar-color:var(--c-mut) var(--c-ink);overscroll-behavior-inline:contain}
+@media(min-width:900px){.reading-status{margin:4px 0 8px}.passport-transfer{max-width:880px}.comparison-hint{max-width:70ch}}
+@media(max-width:600px){
+ .country-picker{grid-template-columns:1fr;gap:10px}
+ .country-picker label{font-size:15px}
+ .reference-collection .cx-head{min-height:0;gap:24px}
+ .reference-collection .cx-world{padding:16px}
+ #s-play .choice-options{grid-template-columns:1fr;gap:6px}
+ #s-play .choice-options .choice{flex-direction:row;justify-content:flex-start;align-items:center;min-height:48px;padding:8px 12px;gap:12px}
+ #s-play .choice-options .ar{flex:none;width:16px}
+ #s-play .choice-options .lb{flex:1;min-width:0}
+ #s-play .stage{min-height:160px}
+ #s-play .stack{min-height:150px}
+ .reading-status{font-size:13px;margin-left:56px}
+ #s-ending .end-wrap{padding-bottom:180px}
+ .reference-collection .pp-head h1{font-size:28px}
+ .reference-collection .pp-head .kicker{text-align:left}
+ .reference-collection .pp-head>p{text-align:left}
+ .passport-transfer .paper{padding:20px}
+ .comparison-table{min-width:700px}
+ .comparison-table th:first-child{min-width:112px;max-width:128px}
+}
+@media(max-height:600px){#s-play .panel{height:auto!important;min-height:600px}#s-play .stage{min-height:280px}#s-play .stack{min-height:260px}}

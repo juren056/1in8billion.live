@@ -1,3 +1,5 @@
+> Historical v1 surface reference. Current v2 implementation follows PRODUCT.md, DESIGN.md and handoff/docs/SEO-LAYOUT-FINAL.md; this file is not an active v2 specification.
+
 # Author support: a coffee letter
 
 Recorded 29 October 2026. Scope: locally implemented end-of-life invitation, standalone support page and existing-Stripe support integration. This surface brief extends the incumbent system; it does not refresh or replace `PRODUCT.md`, `DESIGN.md` or `.impeccable/design.json`.

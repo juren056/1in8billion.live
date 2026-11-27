@@ -416,5 +416,22 @@
     "Au loin",
     "Plus près",
     "L’arrivée"
-  ]
+  ],
+  "ux": {
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "moduleError": "Le jeu ne se charge pas. Vérifiez la connexion et réessayez.",
+    "collectionError": "La collection ne se charge pas. Votre progression reste enregistrée.",
+    "searchCountries": "Rechercher un pays",
+    "chooseCountry": "Choisir un pays",
+    "noCountries": "Aucun pays correspondant",
+    "backup": "Sauvegarde et restauration",
+    "backupHint": "La progression reste sur cet appareil. Exportez une sauvegarde ou importez celle d’un autre navigateur.",
+    "readMore": "Faites défiler la page intérieure pour poursuivre la lecture",
+    "readEnd": "Vous avez atteint la fin de cette page",
+    "review": "Revoir cette vie",
+    "nextLife": "Commencer une autre vie",
+    "shareSave": "Enregistrer et partager",
+    "compareScroll": "Faites défiler horizontalement pour comparer. La première colonne reste visible."
+  }
 }

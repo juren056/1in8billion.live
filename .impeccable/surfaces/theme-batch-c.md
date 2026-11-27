@@ -1,3 +1,5 @@
+> Historical v1 surface reference. Current v2 implementation follows PRODUCT.md, DESIGN.md and handoff/docs/SEO-LAYOUT-FINAL.md; this file is not an active v2 specification.
+
 # All-site reading and tools · Batch C
 Mode: Read for guides, sources and policy; Operate for comparison, odds and country discovery.
 Direction authority: the approved four-theme user reference world and codex/cinematic-redesign-plan-20261021.md, code-led. No generated comp approval is claimed.

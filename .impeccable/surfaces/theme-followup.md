@@ -1,3 +1,5 @@
+> Historical v1 surface reference. Current v2 implementation follows PRODUCT.md, DESIGN.md and handoff/docs/SEO-LAYOUT-FINAL.md; this file is not an active v2 specification.
+
 # Secondary journey completion
 Mode: Operate. Preserve the accepted four-theme world and all model/calendar/private-data boundaries.
 THESIS: existing tools must be reachable and understandable, including empty, loading and recovery states.

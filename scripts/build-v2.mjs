@@ -10,8 +10,9 @@ const hash=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,12),as
 function asset(file){if(assetMap.has(file))return assetMap.get(file);let s=fs.readFileSync('site/js/'+file,'utf8');s=s.replace(/(['"])\.\/([a-z0-9-]+\.js)\1/g,(all,q,dep)=>q+asset(dep)+q);const dest='/assets/'+file.replace('.js','.'+hash(s)+'.js');write(dest,s);assetMap.set(file,dest);return dest;}
 const css=fs.readFileSync('site/css/tokens.css','utf8')+'\n'+fs.readFileSync('site/css/site.css','utf8');
 const referenceCss=['reference-app.css','reference-adapter.css'].map(f=>fs.readFileSync('site/css/'+f,'utf8')).join('\n');
-const finalCss=css+'\n'+referenceCss;
-const codexCss=css+'\n'+['reference-app.css','reference-codex.css','reference-adapter.css'].map(f=>fs.readFileSync('site/css/'+f,'utf8')).join('\n'),codexCssUrl='/assets/codex.'+hash(codexCss)+'.css';write(codexCssUrl,codexCss);
+const repairsCss=fs.readFileSync('site/css/ux-repairs.css','utf8');
+const finalCss=css+'\n'+referenceCss+'\n'+repairsCss;
+const codexCss=css+'\n'+['reference-app.css','reference-codex.css','reference-adapter.css'].map(f=>fs.readFileSync('site/css/'+f,'utf8')).join('\n')+'\n'+repairsCss,codexCssUrl='/assets/codex.'+hash(codexCss)+'.css';write(codexCssUrl,codexCss);
 const assets={css:'/assets/site.'+hash(finalCss)+'.css',shell:asset('shell.js'),globe:asset('globe.js'),sound:asset('sound-v2.js')};
 if(fs.existsSync('site/js/game.js'))assets.game=asset('game.js');if(fs.existsSync('site/js/collection.js'))assets.collection=asset('collection.js');write(assets.css,finalCss);
 function dataAsset(file,name){const s=fs.readFileSync(file);const dest='/assets/'+name+'.'+hash(s)+'.json';write(dest,s);return dest;}

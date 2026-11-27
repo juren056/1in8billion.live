@@ -416,5 +416,22 @@
     "遠景",
     "逐漸靠近",
     "來到身邊"
-  ]
+  ],
+  "ux": {
+    "loading": "正在載入…",
+    "retry": "重試",
+    "moduleError": "遊戲未能載入，請檢查網路後重試。",
+    "collectionError": "圖鑑未能載入，已儲存的進度仍然保留。",
+    "searchCountries": "搜尋國家或地區",
+    "chooseCountry": "選擇出生地",
+    "noCountries": "沒有符合的國家或地區",
+    "backup": "備份與還原",
+    "backupHint": "進度儲存在本機。可匯出備份，或匯入另一瀏覽器的備份。",
+    "readMore": "在紙頁內向下捲動，繼續閱讀",
+    "readEnd": "這一頁已讀到底",
+    "review": "回顧這一生",
+    "nextLife": "開始下一生",
+    "shareSave": "儲存與分享",
+    "compareScroll": "左右捲動查看比較，首欄會固定顯示。"
+  }
 }

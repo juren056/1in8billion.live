@@ -1,3 +1,5 @@
+> Historical v1 surface reference. Current v2 implementation follows PRODUCT.md, DESIGN.md and handoff/docs/SEO-LAYOUT-FINAL.md; this file is not an active v2 specification.
+
 # Batch A · Four website themes
 
 Mode: Persuade for home; Operate for the sample-driven design gallery. Primary target: theme-system.css. Related: scripts/build-theme-preview.mjs, site-theme.js, scripts/build-design-gallery.mjs, design-preview.js.

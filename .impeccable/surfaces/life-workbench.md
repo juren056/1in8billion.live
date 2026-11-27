@@ -1,3 +1,5 @@
+> Historical v1 surface reference. Current v2 implementation follows PRODUCT.md, DESIGN.md and handoff/docs/SEO-LAYOUT-FINAL.md; this file is not an active v2 specification.
+
 # Reference-led life workbench
 
 Mode: Operate + Read. Scope: active generator only. User's 28 October 2026 screenshot and https://1in8b.life/zh-hans/ set the structural authority: horizontal playback masthead; identity and statistics on the left; scene, current focus and newest-first life record in the middle; family, fictional companions and elapsed-year map on the right.

@@ -416,5 +416,22 @@
     "Distant view",
     "Drawing closer",
     "Arriving"
-  ]
+  ],
+  "ux": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "moduleError": "The game could not load. Check your connection and try again.",
+    "collectionError": "The collection could not load. Your saved progress is safe.",
+    "searchCountries": "Search countries",
+    "chooseCountry": "Choose a country",
+    "noCountries": "No matching countries",
+    "backup": "Backup and restore",
+    "backupHint": "Progress stays on this device. Export a backup or import one from another browser.",
+    "readMore": "Scroll inside the page to keep reading",
+    "readEnd": "You have reached the end of this page",
+    "review": "Review this life",
+    "nextLife": "Begin another life",
+    "shareSave": "Save and share",
+    "compareScroll": "Scroll sideways to compare. The first column stays in view."
+  }
 }
