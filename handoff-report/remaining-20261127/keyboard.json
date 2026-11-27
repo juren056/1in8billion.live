@@ -1,0 +1,33 @@
+{
+  "scope": "Keyboard activation, visible focus and accessibility-tree structure. Not a human screen-reader certification.",
+  "cases": [
+    {
+      "locale": "en",
+      "skip": true,
+      "keyboardQuick": true,
+      "keyboardWish": true,
+      "keyHold": true,
+      "endingDisclosure": true,
+      "keyboardExport": true,
+      "focus": {
+        "outline": "solid",
+        "width": "2px"
+      },
+      "causeTree": "- img \"Birth / Chance / Choice\": Birth 100% Chance 0% Choice 0%"
+    },
+    {
+      "locale": "/zh-cn",
+      "skip": true,
+      "keyboardQuick": true,
+      "keyboardWish": true,
+      "keyHold": true,
+      "endingDisclosure": true,
+      "keyboardExport": true,
+      "focus": {
+        "outline": "solid",
+        "width": "2px"
+      },
+      "causeTree": "- img \"出身 / 运气 / 选择\": 出身 100% 运气 0% 选择 0%"
+    }
+  ]
+}

@@ -1,0 +1,1913 @@
+[
+  {
+    "route": "/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — A BIRTH LOTTERY GAME: WHERE WOULD YOU BE BORN?",
+    "counts": [],
+    "axe": []
+  },
+  {
+    "route": "/play/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Play · This One Life",
+    "counts": [],
+    "axe": []
+  },
+  {
+    "route": "/codex/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Endings Codex",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "axe": []
+  },
+  {
+    "route": "/passport/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Life Passport",
+    "backupY": 328.1875,
+    "counts": [],
+    "axe": []
+  },
+  {
+    "route": "/about/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "About",
+    "counts": []
+  },
+  {
+    "route": "/privacy/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Privacy",
+    "counts": []
+  },
+  {
+    "route": "/terms/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Terms",
+    "counts": []
+  },
+  {
+    "route": "/alternatives/1in8b/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "1in8b alternatives: games like 1 in 8 Billion, compared",
+    "counts": [],
+    "axe": []
+  },
+  {
+    "route": "/zh-cn/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "此生 · 投胎模拟器：你会出生在哪里？",
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/play/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "开始人生 · 此生",
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/codex/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "结局图鉴",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "axe": []
+  },
+  {
+    "route": "/zh-cn/passport/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "人生护照",
+    "backupY": 328.1875,
+    "counts": [],
+    "axe": []
+  },
+  {
+    "route": "/zh-cn/about/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "关于",
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/privacy/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "隐私政策",
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/terms/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "使用条款",
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/alternatives/1in8b/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "类似《80亿分之一》（1in8b）的游戏：浏览器人生模拟器对比",
+    "counts": []
+  },
+  {
+    "route": "/es/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE: LA LOTERÍA DE NACIMIENTO. ¿DÓNDE NACERÍAS?",
+    "counts": []
+  },
+  {
+    "route": "/es/play/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Jugar · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/es/codex/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Catálogo de finales",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/es/passport/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Pasaporte de vidas",
+    "backupY": 328.1875,
+    "counts": []
+  },
+  {
+    "route": "/es/about/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Acerca de",
+    "counts": []
+  },
+  {
+    "route": "/es/privacy/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Privacidad",
+    "counts": []
+  },
+  {
+    "route": "/es/terms/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Condiciones",
+    "counts": []
+  },
+  {
+    "route": "/es/alternatives/1in8b/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Juegos como 1in8b (1 in 8 Billion): comparativa de simuladores de vida",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE: A LOTERIA DE NASCIMENTO. ONDE VOCÊ NASCERIA?",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/play/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Jogar · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/codex/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Catálogo de finais",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/pt-br/passport/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Passaporte de vidas",
+    "backupY": 328.1875,
+    "counts": []
+  },
+  {
+    "route": "/pt-br/about/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Sobre",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/privacy/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Privacidade",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/terms/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Termos",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/alternatives/1in8b/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Jogos como 1in8b (1 in 8 Billion): comparação de simuladores de vida",
+    "counts": []
+  },
+  {
+    "route": "/fr/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE : LA LOTERIE DE NAISSANCE. OÙ SERIEZ-VOUS NÉ ?",
+    "counts": []
+  },
+  {
+    "route": "/fr/play/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Jouer · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/fr/codex/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Codex des fins",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/fr/passport/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Passeport de vies",
+    "backupY": 328.1875,
+    "counts": []
+  },
+  {
+    "route": "/fr/about/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "À propos",
+    "counts": []
+  },
+  {
+    "route": "/fr/privacy/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Confidentialité",
+    "counts": []
+  },
+  {
+    "route": "/fr/terms/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Conditions",
+    "counts": []
+  },
+  {
+    "route": "/fr/alternatives/1in8b/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Jeux comme 1 sur 8 milliards (1in8b) : comparatif des simulateurs de vie",
+    "counts": []
+  },
+  {
+    "route": "/de/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE – DIE GEBURTSLOTTERIE: WO WÄRST DU GEBOREN?",
+    "counts": []
+  },
+  {
+    "route": "/de/play/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Spielen · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/de/codex/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Enden-Kodex",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/de/passport/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Lebenspass",
+    "backupY": 328.1875,
+    "counts": [],
+    "axe": []
+  },
+  {
+    "route": "/de/about/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Über das Spiel",
+    "counts": []
+  },
+  {
+    "route": "/de/privacy/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Datenschutz",
+    "counts": []
+  },
+  {
+    "route": "/de/terms/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Nutzungsbedingungen",
+    "counts": []
+  },
+  {
+    "route": "/de/alternatives/1in8b/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "1in8b Alternative: Spiele wie 1 in 8 Billion im Vergleich",
+    "counts": []
+  },
+  {
+    "route": "/ru/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — ЛОТЕРЕЯ РОЖДЕНИЯ: ГДЕ БЫ ВЫ РОДИЛИСЬ?",
+    "counts": []
+  },
+  {
+    "route": "/ru/play/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Играть · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/ru/codex/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Атлас финалов",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/ru/passport/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Паспорт жизней",
+    "backupY": 328.1875,
+    "counts": []
+  },
+  {
+    "route": "/ru/about/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Об игре",
+    "counts": []
+  },
+  {
+    "route": "/ru/privacy/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Конфиденциальность",
+    "counts": []
+  },
+  {
+    "route": "/ru/terms/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Условия",
+    "counts": []
+  },
+  {
+    "route": "/ru/alternatives/1in8b/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "Игры как «1 из 8 миллиардов» (1in8b): сравнение симуляторов жизни",
+    "counts": []
+  },
+  {
+    "route": "/ja/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — 出生ガチャ：あなたはどこに生まれる？",
+    "counts": []
+  },
+  {
+    "route": "/ja/play/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "遊ぶ · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/ja/codex/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "結末図鑑",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "axe": []
+  },
+  {
+    "route": "/ja/passport/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "人生パスポート",
+    "backupY": 328.1875,
+    "counts": []
+  },
+  {
+    "route": "/ja/about/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "遊び方",
+    "counts": []
+  },
+  {
+    "route": "/ja/privacy/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "プライバシー",
+    "counts": []
+  },
+  {
+    "route": "/ja/terms/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "利用規約",
+    "counts": []
+  },
+  {
+    "route": "/ja/alternatives/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "80億分の1に似たゲーム：ブラウザで遊べる人生シミュレーター比較",
+    "counts": []
+  },
+  {
+    "route": "/ko/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — 출생 시뮬레이터: 나는 어디서 태어날까? 랜덤 출생 인생 시뮬레이터",
+    "counts": []
+  },
+  {
+    "route": "/ko/play/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "플레이 · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/ko/codex/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "결말 도감",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/ko/passport/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "인생 여권",
+    "backupY": 328.1875,
+    "counts": []
+  },
+  {
+    "route": "/ko/about/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "게임 소개",
+    "counts": []
+  },
+  {
+    "route": "/ko/privacy/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "개인정보",
+    "counts": []
+  },
+  {
+    "route": "/ko/terms/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "이용약관",
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "此生 · 投胎模擬器：你會出生在哪裡？",
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/play/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "開始人生 · 此生",
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/codex/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "結局圖鑑",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/zh-tw/passport/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "人生護照",
+    "backupY": 328.1875,
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/about/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "關於",
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/privacy/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "隱私政策",
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/terms/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "使用條款",
+    "counts": []
+  },
+  {
+    "route": "/th/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — คุณจะเกิดที่ไหน? เกมจำลองชีวิตสุ่มประเทศเกิด",
+    "counts": []
+  },
+  {
+    "route": "/th/play/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "เล่น · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/th/codex/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "สารานุกรมตอนจบ",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/th/passport/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "หนังสือเดินทางชีวิต",
+    "backupY": 328.1875,
+    "counts": []
+  },
+  {
+    "route": "/th/about/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "เกี่ยวกับ",
+    "counts": []
+  },
+  {
+    "route": "/th/privacy/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "ความเป็นส่วนตัว",
+    "counts": []
+  },
+  {
+    "route": "/th/terms/",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "h1": "ข้อกำหนด",
+    "counts": []
+  },
+  {
+    "route": "/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — A BIRTH LOTTERY GAME: WHERE WOULD YOU BE BORN?",
+    "counts": []
+  },
+  {
+    "route": "/play/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Play · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/codex/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Endings Codex",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/passport/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Life Passport",
+    "backupY": 348.1875,
+    "counts": []
+  },
+  {
+    "route": "/about/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "About",
+    "counts": []
+  },
+  {
+    "route": "/privacy/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Privacy",
+    "counts": []
+  },
+  {
+    "route": "/terms/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Terms",
+    "counts": []
+  },
+  {
+    "route": "/alternatives/1in8b/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "1in8b alternatives: games like 1 in 8 Billion, compared",
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "此生 · 投胎模拟器：你会出生在哪里？",
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/play/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "开始人生 · 此生",
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/codex/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "结局图鉴",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/zh-cn/passport/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "人生护照",
+    "backupY": 348.1875,
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/about/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "关于",
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/privacy/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "隐私政策",
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/terms/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "使用条款",
+    "counts": []
+  },
+  {
+    "route": "/zh-cn/alternatives/1in8b/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "类似《80亿分之一》（1in8b）的游戏：浏览器人生模拟器对比",
+    "counts": []
+  },
+  {
+    "route": "/es/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE: LA LOTERÍA DE NACIMIENTO. ¿DÓNDE NACERÍAS?",
+    "counts": []
+  },
+  {
+    "route": "/es/play/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Jugar · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/es/codex/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Catálogo de finales",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/es/passport/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Pasaporte de vidas",
+    "backupY": 348.1875,
+    "counts": []
+  },
+  {
+    "route": "/es/about/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Acerca de",
+    "counts": []
+  },
+  {
+    "route": "/es/privacy/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Privacidad",
+    "counts": []
+  },
+  {
+    "route": "/es/terms/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Condiciones",
+    "counts": []
+  },
+  {
+    "route": "/es/alternatives/1in8b/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Juegos como 1in8b (1 in 8 Billion): comparativa de simuladores de vida",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE: A LOTERIA DE NASCIMENTO. ONDE VOCÊ NASCERIA?",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/play/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Jogar · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/codex/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Catálogo de finais",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/pt-br/passport/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Passaporte de vidas",
+    "backupY": 348.1875,
+    "counts": []
+  },
+  {
+    "route": "/pt-br/about/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Sobre",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/privacy/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Privacidade",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/terms/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Termos",
+    "counts": []
+  },
+  {
+    "route": "/pt-br/alternatives/1in8b/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Jogos como 1in8b (1 in 8 Billion): comparação de simuladores de vida",
+    "counts": []
+  },
+  {
+    "route": "/fr/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE : LA LOTERIE DE NAISSANCE. OÙ SERIEZ-VOUS NÉ ?",
+    "counts": []
+  },
+  {
+    "route": "/fr/play/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Jouer · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/fr/codex/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Codex des fins",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/fr/passport/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Passeport de vies",
+    "backupY": 348.1875,
+    "counts": []
+  },
+  {
+    "route": "/fr/about/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "À propos",
+    "counts": []
+  },
+  {
+    "route": "/fr/privacy/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Confidentialité",
+    "counts": []
+  },
+  {
+    "route": "/fr/terms/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Conditions",
+    "counts": []
+  },
+  {
+    "route": "/fr/alternatives/1in8b/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Jeux comme 1 sur 8 milliards (1in8b) : comparatif des simulateurs de vie",
+    "counts": []
+  },
+  {
+    "route": "/de/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE – DIE GEBURTSLOTTERIE: WO WÄRST DU GEBOREN?",
+    "counts": []
+  },
+  {
+    "route": "/de/play/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Spielen · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/de/codex/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Enden-Kodex",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/de/passport/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Lebenspass",
+    "backupY": 348.1875,
+    "counts": []
+  },
+  {
+    "route": "/de/about/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Über das Spiel",
+    "counts": []
+  },
+  {
+    "route": "/de/privacy/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Datenschutz",
+    "counts": []
+  },
+  {
+    "route": "/de/terms/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Nutzungsbedingungen",
+    "counts": []
+  },
+  {
+    "route": "/de/alternatives/1in8b/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "1in8b Alternative: Spiele wie 1 in 8 Billion im Vergleich",
+    "counts": []
+  },
+  {
+    "route": "/ru/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — ЛОТЕРЕЯ РОЖДЕНИЯ: ГДЕ БЫ ВЫ РОДИЛИСЬ?",
+    "counts": []
+  },
+  {
+    "route": "/ru/play/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Играть · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/ru/codex/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Атлас финалов",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/ru/passport/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Паспорт жизней",
+    "backupY": 348.1875,
+    "counts": []
+  },
+  {
+    "route": "/ru/about/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Об игре",
+    "counts": []
+  },
+  {
+    "route": "/ru/privacy/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Конфиденциальность",
+    "counts": []
+  },
+  {
+    "route": "/ru/terms/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Условия",
+    "counts": []
+  },
+  {
+    "route": "/ru/alternatives/1in8b/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "Игры как «1 из 8 миллиардов» (1in8b): сравнение симуляторов жизни",
+    "counts": []
+  },
+  {
+    "route": "/ja/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — 出生ガチャ：あなたはどこに生まれる？",
+    "counts": []
+  },
+  {
+    "route": "/ja/play/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "遊ぶ · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/ja/codex/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "結末図鑑",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/ja/passport/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "人生パスポート",
+    "backupY": 348.1875,
+    "counts": []
+  },
+  {
+    "route": "/ja/about/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "遊び方",
+    "counts": []
+  },
+  {
+    "route": "/ja/privacy/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "プライバシー",
+    "counts": []
+  },
+  {
+    "route": "/ja/terms/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "利用規約",
+    "counts": []
+  },
+  {
+    "route": "/ja/alternatives/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "80億分の1に似たゲーム：ブラウザで遊べる人生シミュレーター比較",
+    "counts": []
+  },
+  {
+    "route": "/ko/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — 출생 시뮬레이터: 나는 어디서 태어날까? 랜덤 출생 인생 시뮬레이터",
+    "counts": []
+  },
+  {
+    "route": "/ko/play/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "플레이 · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/ko/codex/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "결말 도감",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/ko/passport/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "인생 여권",
+    "backupY": 348.1875,
+    "counts": []
+  },
+  {
+    "route": "/ko/about/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "게임 소개",
+    "counts": []
+  },
+  {
+    "route": "/ko/privacy/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "개인정보",
+    "counts": []
+  },
+  {
+    "route": "/ko/terms/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "이용약관",
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "此生 · 投胎模擬器：你會出生在哪裡？",
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/play/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "開始人生 · 此生",
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/codex/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "結局圖鑑",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/zh-tw/passport/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "人生護照",
+    "backupY": 348.1875,
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/about/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "關於",
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/privacy/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "隱私政策",
+    "counts": []
+  },
+  {
+    "route": "/zh-tw/terms/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "使用條款",
+    "counts": []
+  },
+  {
+    "route": "/th/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — คุณจะเกิดที่ไหน? เกมจำลองชีวิตสุ่มประเทศเกิด",
+    "counts": []
+  },
+  {
+    "route": "/th/play/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "เล่น · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/th/codex/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "สารานุกรมตอนจบ",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/th/passport/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "หนังสือเดินทางชีวิต",
+    "backupY": 348.1875,
+    "counts": []
+  },
+  {
+    "route": "/th/about/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "เกี่ยวกับ",
+    "counts": []
+  },
+  {
+    "route": "/th/privacy/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "ความเป็นส่วนตัว",
+    "counts": []
+  },
+  {
+    "route": "/th/terms/",
+    "width": 1280,
+    "height": 844,
+    "overflow": false,
+    "h1": "ข้อกำหนด",
+    "counts": []
+  },
+  {
+    "route": "/",
+    "width": 320,
+    "height": 740,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — A BIRTH LOTTERY GAME: WHERE WOULD YOU BE BORN?",
+    "counts": []
+  },
+  {
+    "route": "/play/",
+    "width": 320,
+    "height": 740,
+    "overflow": false,
+    "h1": "Play · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/codex/",
+    "width": 320,
+    "height": 740,
+    "overflow": false,
+    "h1": "Endings Codex",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/passport/",
+    "width": 320,
+    "height": 740,
+    "overflow": false,
+    "h1": "Life Passport",
+    "backupY": 328.1875,
+    "counts": []
+  },
+  {
+    "route": "/about/",
+    "width": 320,
+    "height": 740,
+    "overflow": false,
+    "h1": "About",
+    "counts": []
+  },
+  {
+    "route": "/privacy/",
+    "width": 320,
+    "height": 740,
+    "overflow": false,
+    "h1": "Privacy",
+    "counts": []
+  },
+  {
+    "route": "/terms/",
+    "width": 320,
+    "height": 740,
+    "overflow": false,
+    "h1": "Terms",
+    "counts": []
+  },
+  {
+    "route": "/alternatives/1in8b/",
+    "width": 320,
+    "height": 740,
+    "overflow": false,
+    "h1": "1in8b alternatives: games like 1 in 8 Billion, compared",
+    "counts": []
+  },
+  {
+    "route": "/",
+    "width": 768,
+    "height": 1024,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — A BIRTH LOTTERY GAME: WHERE WOULD YOU BE BORN?",
+    "counts": []
+  },
+  {
+    "route": "/play/",
+    "width": 768,
+    "height": 1024,
+    "overflow": false,
+    "h1": "Play · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/codex/",
+    "width": 768,
+    "height": 1024,
+    "overflow": false,
+    "h1": "Endings Codex",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/passport/",
+    "width": 768,
+    "height": 1024,
+    "overflow": false,
+    "h1": "Life Passport",
+    "backupY": 317.796875,
+    "counts": []
+  },
+  {
+    "route": "/about/",
+    "width": 768,
+    "height": 1024,
+    "overflow": false,
+    "h1": "About",
+    "counts": []
+  },
+  {
+    "route": "/privacy/",
+    "width": 768,
+    "height": 1024,
+    "overflow": false,
+    "h1": "Privacy",
+    "counts": []
+  },
+  {
+    "route": "/terms/",
+    "width": 768,
+    "height": 1024,
+    "overflow": false,
+    "h1": "Terms",
+    "counts": []
+  },
+  {
+    "route": "/alternatives/1in8b/",
+    "width": 768,
+    "height": 1024,
+    "overflow": false,
+    "h1": "1in8b alternatives: games like 1 in 8 Billion, compared",
+    "counts": []
+  },
+  {
+    "route": "/",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "h1": "THIS ONE LIFE — A BIRTH LOTTERY GAME: WHERE WOULD YOU BE BORN?",
+    "counts": []
+  },
+  {
+    "route": "/play/",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "h1": "Play · This One Life",
+    "counts": []
+  },
+  {
+    "route": "/codex/",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "h1": "Endings Codex",
+    "counts": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ]
+  },
+  {
+    "route": "/passport/",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "h1": "Life Passport",
+    "backupY": 317.796875,
+    "counts": []
+  },
+  {
+    "route": "/about/",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "h1": "About",
+    "counts": []
+  },
+  {
+    "route": "/privacy/",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "h1": "Privacy",
+    "counts": []
+  },
+  {
+    "route": "/terms/",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "h1": "Terms",
+    "counts": []
+  },
+  {
+    "route": "/alternatives/1in8b/",
+    "width": 844,
+    "height": 390,
+    "overflow": false,
+    "h1": "1in8b alternatives: games like 1 in 8 Billion, compared",
+    "counts": []
+  }
+]

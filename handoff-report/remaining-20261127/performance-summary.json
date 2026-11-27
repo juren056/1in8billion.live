@@ -1,0 +1,61 @@
+{
+  "scope": "Local Lighthouse mobile simulation; third-party domains blocked; not field data; samples vary, baseline overlaps other automation. after samples are projection only; capped samples are final.",
+  "samples": [
+    {
+      "sample": "lighthouse-after-1.json",
+      "performance": 96.0,
+      "TBTms": 222.5,
+      "LCPms": 1353.4533520671298,
+      "globeCPUms": 7304.635999999997,
+      "globeScriptingMs": 6225.4639999999945
+    },
+    {
+      "sample": "lighthouse-after-2.json",
+      "performance": 96.0,
+      "TBTms": 215,
+      "LCPms": 1353.3857077851917,
+      "globeCPUms": 6098.755999999999,
+      "globeScriptingMs": 5263.347999999999
+    },
+    {
+      "sample": "lighthouse-after-3.json",
+      "performance": 97.0,
+      "TBTms": 198.1837877509845,
+      "LCPms": 1352.7351510039384,
+      "globeCPUms": 5859.087999999995,
+      "globeScriptingMs": 5032.139999999995
+    },
+    {
+      "sample": "lighthouse-before-1.json",
+      "performance": 99.0,
+      "TBTms": 136.49999999999977,
+      "LCPms": 1362.0081282123356,
+      "globeCPUms": 6441.864000000002,
+      "globeScriptingMs": 5590.572
+    },
+    {
+      "sample": "lighthouse-before-2.json",
+      "performance": 98.0,
+      "TBTms": 0,
+      "LCPms": 1953.181577133911,
+      "globeCPUms": 6246.484,
+      "globeScriptingMs": 5381.688
+    },
+    {
+      "sample": "lighthouse-capped-1.json",
+      "performance": 96.0,
+      "TBTms": 230.226133193873,
+      "LCPms": 1352.904532775493,
+      "globeCPUms": 3544.460000000003,
+      "globeScriptingMs": 2889.120000000003
+    },
+    {
+      "sample": "lighthouse-capped-2.json",
+      "performance": 96.0,
+      "TBTms": 213.69003775045303,
+      "LCPms": 1352.7601510018121,
+      "globeCPUms": 3443.0640000000044,
+      "globeScriptingMs": 2774.2000000000035
+    }
+  ]
+}

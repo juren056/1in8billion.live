@@ -1,0 +1,431 @@
+{
+  "reportUpdated": "2026-11-23",
+  "captured": "2026-11-27",
+  "pages": [
+    {
+      "route": "/pt-br/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-25"
+    },
+    {
+      "route": "/zh-cn/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-24"
+    },
+    {
+      "route": "/th/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-24"
+    },
+    {
+      "route": "/pt-br/play/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-24"
+    },
+    {
+      "route": "/de/play/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-24"
+    },
+    {
+      "route": "/de/about/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-24"
+    },
+    {
+      "route": "/alternatives/1in8b/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-23"
+    },
+    {
+      "route": "/pt-br/about/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-20"
+    },
+    {
+      "route": "/zh-cn/passport/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-20"
+    },
+    {
+      "route": "/zh-tw/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-19"
+    },
+    {
+      "route": "/es/about/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-18"
+    },
+    {
+      "route": "/ru/passport/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-15"
+    },
+    {
+      "route": "/ja/play/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-11"
+    },
+    {
+      "route": "/zh-cn/about/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-10"
+    },
+    {
+      "route": "/fr/alternatives/1in8b/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-10"
+    },
+    {
+      "route": "/about/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-09"
+    },
+    {
+      "route": "/ru/privacy/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-09"
+    },
+    {
+      "route": "/fr/about/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-09"
+    },
+    {
+      "route": "/ja/privacy/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-09"
+    },
+    {
+      "route": "/ko/play/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-09"
+    },
+    {
+      "route": "/es/passport/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-09"
+    },
+    {
+      "route": "/zh-tw/about/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-09"
+    },
+    {
+      "route": "/ko/privacy/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-09"
+    },
+    {
+      "route": "/th/privacy/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-08"
+    },
+    {
+      "route": "/zh-cn/alternatives/1in8b/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-08"
+    },
+    {
+      "route": "/play/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/pt-br/passport/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/th/passport/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/zh-tw/passport/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/ko/passport/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/es/terms/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/ja/passport/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/fr/passport/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/de/passport/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/passport/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/es/alternatives/1in8b/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/de/alternatives/1in8b/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/ja/about/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/zh-cn/play/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/de/privacy/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/zh-tw/play/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/ru/terms/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/de/terms/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/fr/terms/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/th/terms/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/zh-cn/terms/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/ja/terms/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/es/play/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-05"
+    },
+    {
+      "route": "/fr/play/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-05"
+    },
+    {
+      "route": "/th/about/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-05"
+    },
+    {
+      "route": "/zh-cn/privacy/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-03"
+    },
+    {
+      "route": "/fr/privacy/",
+      "status": "crawled",
+      "lastCrawl": "2026-11-02"
+    },
+    {
+      "route": "/codex/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/de/codex/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/es/codex/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/fr/codex/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/ja/codex/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/ko/codex/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/pt-br/codex/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/ru/codex/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/th/codex/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/th/play/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/zh-cn/codex/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/zh-tw/codex/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/zh-tw/privacy/",
+      "status": "discovered",
+      "lastCrawl": null
+    },
+    {
+      "route": "/fr/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-23"
+    },
+    {
+      "route": "/ru/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-23"
+    },
+    {
+      "route": "/es/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-23"
+    },
+    {
+      "route": "/de/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-22"
+    },
+    {
+      "route": "/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-22"
+    },
+    {
+      "route": "/ja/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-21"
+    },
+    {
+      "route": "/ko/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-21"
+    },
+    {
+      "route": "/zh-tw/terms/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/pt-br/terms/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/terms/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/ru/alternatives/1in8b/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/pt-br/alternatives/1in8b/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/ja/alternatives/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/es/privacy/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/ru/play/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-07"
+    },
+    {
+      "route": "/ko/about/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/ru/about/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/ko/terms/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-06"
+    },
+    {
+      "route": "/privacy/",
+      "status": "indexed",
+      "lastCrawl": "2026-11-02"
+    },
+    {
+      "route": "/pt-br/privacy/",
+      "status": "indexed",
+      "lastCrawl": "2026-10-31"
+    }
+  ]
+}

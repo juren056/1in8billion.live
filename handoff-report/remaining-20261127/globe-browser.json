@@ -1,0 +1,14 @@
+[
+  {
+    "engine": "chromium",
+    "framesIn2Seconds": 42,
+    "softStopsAnimation": true,
+    "passportGlobeHidden": true
+  },
+  {
+    "engine": "webkit",
+    "framesIn2Seconds": 44,
+    "softStopsAnimation": true,
+    "passportGlobeHidden": true
+  }
+]

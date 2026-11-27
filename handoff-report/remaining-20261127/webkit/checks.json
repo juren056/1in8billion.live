@@ -1,0 +1,58 @@
+[
+  {
+    "name": "saved life survives story and country failures en",
+    "passed": true
+  },
+  {
+    "name": "saved life survives story and country failures /zh-cn",
+    "passed": true
+  },
+  {
+    "name": "single-flight start provides loading feedback",
+    "passed": true
+  },
+  {
+    "name": "module failure has an operable reload recovery",
+    "passed": true
+  },
+  {
+    "name": "collection data retries without page reload",
+    "passed": true
+  },
+  {
+    "name": "same-document navigation updates language destinations",
+    "passed": true
+  },
+  {
+    "name": "codex search, refresh and back retain public state",
+    "passed": true
+  },
+  {
+    "name": "complete life, full choices, ending groups, passport en",
+    "passed": true
+  },
+  {
+    "name": "complete life, full choices, ending groups, passport /zh-cn",
+    "passed": true
+  },
+  {
+    "name": "complete life, full choices, ending groups, passport /ja",
+    "passed": true
+  },
+  {
+    "name": "choice text remains complete at 320px / 1x",
+    "passed": true
+  },
+  {
+    "name": "choice text remains complete at 390px / 2x",
+    "passed": true
+  },
+  {
+    "name": "WebKit reading progress and wheel scrolling",
+    "passed": true
+  },
+  {
+    "name": "comparison feature column stays visible while scrolling",
+    "passed": true
+  }
+]
