@@ -1,0 +1,17 @@
+{
+  "id": "ce5f6b8f-11ad-432b-b30f-756fc66ed481",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "marcushuang4595@gmail.com",
+  "annotations": {
+    "workers/message": "Owner-approved tested remaining repairs dbf9b06",
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "e210135a-a141-446a-9b5a-303aafcc6c8f",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-11-27T07:51:25.275564Z"
+}

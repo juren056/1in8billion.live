@@ -16,7 +16,7 @@ try{
   results.push({path,status:200,metadataMatches:true,canonicalMatches:true});
  }}));
  const play=await get('/play/');const cfg=JSON.parse(play.match(/<script id="page-config" type="application\/json">(.*?)<\/script>/s)[1]);assert.equal(await get(cfg.assets.game),fs.readFileSync('dist'+cfg.assets.game,'utf8'),'Game asset differs');
- for(const resource of [cfg.assets.css,cfg.assets.collection,cfg.assets.shell])assert.equal(await get(resource),fs.readFileSync('dist'+resource,'utf8'),resource+' mismatch');
+ for(const resource of [cfg.assets.css,cfg.assets.collection,cfg.assets.shell,cfg.assets.globe])assert.equal(await get(resource),fs.readFileSync('dist'+resource,'utf8'),resource+' mismatch');
  fs.writeFileSync(output,JSON.stringify({checkedAt:new Date().toISOString(),revision:release.revision,sitemaps:11,pages:results.length,gameAsset:cfg.assets.game,results},null,2));
- console.log('Production verified: expected revision, all 85 page metadata/canonicals, 11 sitemaps, backup entries and exact CSS/game/collection/shell assets.');
+ console.log('Production verified: expected revision, all 85 page metadata/canonicals, 11 sitemaps, backup entries and exact CSS/game/collection/shell/globe assets.');
 }catch(error){fs.writeFileSync(output,JSON.stringify({checkedAt:new Date().toISOString(),error:String(error),completed:results},null,2));throw error;}

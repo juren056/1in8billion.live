@@ -1,6 +1,6 @@
 # Rewrite v2 local handoff report
 
-> **当前状态（2026-11-27）**：14项UI/UX修复源85dda9f已100%上线。剩余自动任务完成跨引擎、键盘及真实GSC数据核验；本轮地球性能优化待发布。177项测试通过，TBT<200ms仍未稳定达到，人工验收仍待完成。详见 [REMAINING-20261127.md](REMAINING-20261127.md)。下方旧版本记录为历史证据。
+> **当前状态（2026-11-27）**：14项UI/UX修复已保留，本轮地球性能优化源dbf9b06已100%上线（Worker e210135a-a141-446a-9b5a-303aafcc6c8f）。85页/11份站点地图及中英日线上核心流程验收通过，12个绑定一致；跨引擎、键盘及真实GSC数据核验已完成。177项测试通过，TBT<200ms仍未稳定达到，人工验收仍待完成。详见 [REMAINING-20261127.md](REMAINING-20261127.md)。下方旧版本记录为历史证据。
 
 > 2026-11-05 09:30 Shanghai: audit repair source 6b7db85 is LIVE at 100%, Worker d2e6e603-cebd-4d0d-b597-a2047f35ba62, deployment 3608bd4d-055a-4b30-a68e-78484b353a8c. Fresh 158-test build and owner Chrome UI smoke passed; bindings unchanged. Production raw Cache-Control remains unverified because terminal HEADs returned 403. See [RELEASE-6b7db85.md](RELEASE-6b7db85.md). Prior not-deployed notes are historical.
 
@@ -26,7 +26,7 @@
 | M5 | done | de8f809 | 2026-11-04 | Eleven localized interfaces, legal pages and comparison facts |
 | M6 | in progress | HEAD (ui-v4 reference parity) | 2026-11-05 | Local browser, URL, axe and Lighthouse gates pass; human/owner acceptance pending |
 
-Next: Finish the authorized remaining-work release, then retain A13 real-device/reader/native review, the unstable <200ms TBT target and future Google/CrUX evidence as explicitly pending.
+Next: Authorized remaining-work release is live and verified. A13 real-device/reader/native review, the unstable <200ms TBT target and future Google/CrUX evidence remain explicitly pending.
 
 ## 2. Check output
 

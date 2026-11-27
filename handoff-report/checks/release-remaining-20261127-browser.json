@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-11-27T07:52:08.292Z",
+  "cases": [
+    {
+      "locale": "en",
+      "status": 200,
+      "completeQuick": true,
+      "fullChoices": true,
+      "endingGroups": true,
+      "backupExport": true,
+      "codexState": true
+    },
+    {
+      "locale": "/zh-cn",
+      "status": 200,
+      "completeQuick": true,
+      "fullChoices": true,
+      "endingGroups": true,
+      "backupExport": true,
+      "codexState": true
+    },
+    {
+      "locale": "/ja",
+      "status": 200,
+      "completeQuick": true,
+      "fullChoices": true,
+      "endingGroups": true,
+      "backupExport": true,
+      "codexState": true
+    }
+  ]
+}
