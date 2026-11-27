@@ -3,98 +3,112 @@
     "id": 1,
     "original": "继续人生失败后的重试会替换原人生",
     "priority": "P1",
-    "status": "local-passed",
-    "change": "按失败意图重试，原life深度一致；剧情与国家数据原子加载，修复部分成功后缓存污染。"
+    "status": "released",
+    "change": "按失败意图重试，原life深度一致；剧情与国家数据原子加载，修复部分成功后缓存污染。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 2,
     "original": "手机选择项被三行截断，决定信息不完整",
     "priority": "P1",
-    "status": "local-passed",
-    "change": "移除选择文字三行截断，手机纵向排列且自适应高度；320px和双倍字号可点击完成。"
+    "status": "released",
+    "change": "移除选择文字三行截断，手机纵向排列且自适应高度；320px和双倍字号可点击完成。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 3,
     "original": "游戏模块加载失败后开始按钮无响应",
     "priority": "P1",
-    "status": "local-passed",
-    "change": "模块加载失败显示本地化错误和重试，重载恢复模块，不修改存档。"
+    "status": "released",
+    "change": "模块加载失败显示本地化错误和重试，重载恢复模块，不修改存档。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 4,
     "original": "同页跳转后语言切换仍指向旧页面",
     "priority": "P2",
-    "status": "local-passed",
-    "change": "同文档导航同步目标页面语言菜单，护照切中文仍为护照。"
+    "status": "released",
+    "change": "同文档导航同步目标页面语言菜单，护照切中文仍为护照。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 5,
     "original": "异步开始过程没有可见等待反馈",
     "priority": "P2",
-    "status": "local-passed",
-    "change": "异步操作单次请求锁、禁用按钮、aria-busy与本地化加载提示。"
+    "status": "released",
+    "change": "异步操作单次请求锁、禁用按钮、aria-busy与本地化加载提示。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 6,
     "original": "护照备份入口埋得过深，空状态留白过多",
     "priority": "P2",
-    "status": "local-passed",
-    "change": "备份/恢复在护照标题区下方，带显式字段标签；空状态按内容定高。"
+    "status": "released",
+    "change": "备份/恢复在护照标题区下方，带显式字段标签；空状态按内容定高。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 7,
     "original": "图鉴30国横向列表缺少快速定位",
     "priority": "P2",
-    "status": "local-passed",
-    "change": "30国水平条改为有标签的搜索框和国家选择器，支持无结果提示。"
+    "status": "released",
+    "change": "30国水平条改为有标签的搜索框和国家选择器，支持无结果提示。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 8,
     "original": "图鉴标签和国家选择在刷新后丢失",
     "priority": "P2",
-    "status": "local-passed",
-    "change": "公开tab/country写入URL，刷新及前进后退保留，私人进度仍仅留本机。"
+    "status": "released",
+    "change": "公开tab/country写入URL，刷新及前进后退保留，私人进度仍仅留本机。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 9,
     "original": "完整版阅读区域的内部滚动提示不足",
     "priority": "P2",
-    "status": "local-passed",
-    "change": "纸页滚动提示和分段阅读百分比，读到底有明确提示，Chrome合成触屏验证可滚动。"
+    "status": "released",
+    "change": "纸页滚动提示和分段阅读百分比，读到底有明确提示，Chrome合成触屏验证可滚动。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 10,
     "original": "结局页同时出现过多并列的下一步",
     "priority": "P2",
-    "status": "local-passed",
-    "change": "保留主要保存海报操作，将回顾和下一生分别放入命名的可展开分组。"
+    "status": "released",
+    "change": "保留主要保存海报操作，将回顾和下一生分别放入命名的可展开分组。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 11,
     "original": "辅助文字和统计数字偏小",
     "priority": "P2",
-    "status": "local-passed",
-    "change": "任务计数/地区字号至少13px，选择文字14px及完整换行；保留装饰性MRZ小字。"
+    "status": "released",
+    "change": "任务计数/地区字号至少13px，选择文字14px及完整换行；保留装饰性MRZ小字。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 12,
     "original": "比较表在手机需要反复横向对照",
     "priority": "P2",
-    "status": "local-passed",
-    "change": "比较指标首列固定，可聚焦滚动区域保留，11语言提供横向提示。"
+    "status": "released",
+    "change": "比较指标首列固定，可聚焦滚动区域保留，11语言提供横向提示。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 13,
     "original": "图鉴数据加载失败仅提示稍后再试",
     "priority": "P2",
-    "status": "local-passed",
-    "change": "图鉴数据失败可原地重试和返回游戏；失败期间禁用未就绪的备份控件。"
+    "status": "released",
+    "change": "图鉴数据失败可原地重试和返回游戏；失败期间禁用未就绪的备份控件。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   },
   {
     "id": 14,
     "original": "设计说明仍记录旧版四主题，检测器误报较多",
     "priority": "P3",
-    "status": "local-passed",
-    "change": "当前PRODUCT、DESIGN和侧车同步v2；旧版上下文归档，旧surface明确历史状态。"
+    "status": "released",
+    "change": "当前PRODUCT、DESIGN和侧车同步v2；旧版上下文归档，旧surface明确历史状态。",
+    "revision": "85dda9fcbbec311e418a61ba471e904f742473cc"
   }
 ]

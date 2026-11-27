@@ -1,0 +1,519 @@
+{
+  "checkedAt": "2026-11-27T07:17:37.204Z",
+  "revision": "85dda9fcbbec311e418a61ba471e904f742473cc",
+  "sitemaps": 11,
+  "pages": 85,
+  "gameAsset": "/assets/game.2454e0853bb2.js",
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/play/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/about/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/codex/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/passport/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/privacy/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/terms/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/alternatives/1in8b/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-cn/play/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-cn/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-cn/codex/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-cn/passport/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-cn/privacy/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-cn/about/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-cn/terms/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-cn/alternatives/1in8b/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/es/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/es/play/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/es/codex/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/es/passport/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/es/about/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/es/privacy/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/es/terms/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/es/alternatives/1in8b/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/pt-br/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/pt-br/play/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/pt-br/codex/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/pt-br/about/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/pt-br/passport/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/pt-br/terms/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/pt-br/privacy/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/pt-br/alternatives/1in8b/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/fr/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/fr/play/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/fr/passport/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/fr/codex/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/fr/about/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/fr/privacy/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/fr/terms/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/fr/alternatives/1in8b/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/de/play/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/de/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/de/codex/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/de/passport/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/de/about/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/de/privacy/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/de/terms/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/de/alternatives/1in8b/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ru/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ru/play/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ru/passport/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ru/codex/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ru/privacy/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ru/about/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ru/terms/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ru/alternatives/1in8b/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ja/play/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ja/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ja/codex/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ja/passport/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ja/about/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ja/privacy/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ja/terms/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ko/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ja/alternatives/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ko/play/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ko/codex/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ko/passport/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ko/privacy/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ko/about/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/ko/terms/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-tw/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-tw/play/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-tw/codex/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-tw/passport/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-tw/about/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-tw/privacy/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/zh-tw/terms/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/th/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/th/play/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/th/codex/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/th/passport/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/th/about/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/th/privacy/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    },
+    {
+      "path": "/th/terms/",
+      "status": 200,
+      "metadataMatches": true,
+      "canonicalMatches": true
+    }
+  ]
+}

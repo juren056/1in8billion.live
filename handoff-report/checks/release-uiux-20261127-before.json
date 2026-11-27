@@ -1,0 +1,79 @@
+{
+  "revision": "85dda9fcbbec311e418a61ba471e904f742473cc",
+  "deployment": {
+    "id": "e9932513-18d5-4eaa-8d92-deb4fe297094",
+    "source": "wrangler",
+    "strategy": "percentage",
+    "author_email": "marcushuang4595@gmail.com",
+    "annotations": {
+      "workers/message": "Owner-approved SEO sources, odds and LCP fixes 62cce05",
+      "workers/triggered_by": "deployment"
+    },
+    "versions": [
+      {
+        "version_id": "eab76e13-3fc2-4aa9-a7d3-eaa423983618",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-11-27T06:03:33.662813Z"
+  },
+  "bindings": [
+    {
+      "name": "ASSETS",
+      "type": "assets"
+    },
+    {
+      "name": "AUTHOR_SUPPORT_ENABLED",
+      "text": "true",
+      "type": "plain_text"
+    },
+    {
+      "name": "CONTENT_ADS_ENABLED",
+      "text": "true",
+      "type": "plain_text"
+    },
+    {
+      "name": "KEEPSAKE_CHECKOUT_ENABLED",
+      "text": "false",
+      "type": "plain_text"
+    },
+    {
+      "name": "KEEPSAKE_FULFILLMENT_ENABLED",
+      "text": "true",
+      "type": "plain_text"
+    },
+    {
+      "name": "KEEPSAKE_PREVIEW_ENABLED",
+      "text": "true",
+      "type": "plain_text"
+    },
+    {
+      "name": "ORDER_SIGNING_SECRET",
+      "type": "secret_text"
+    },
+    {
+      "database_id": "4a38f0a0-81ca-4c68-8c9e-fec415638941",
+      "id": "4a38f0a0-81ca-4c68-8c9e-fec415638941",
+      "name": "ORDERS",
+      "type": "d1"
+    },
+    {
+      "name": "PUBLIC_ORIGIN",
+      "text": "https://1in8billion.live",
+      "type": "plain_text"
+    },
+    {
+      "name": "STRIPE_PRICE_ID",
+      "text": "price_1USwKVLYvwXgXyhf16vQk4uH",
+      "type": "plain_text"
+    },
+    {
+      "name": "STRIPE_SECRET_KEY",
+      "type": "secret_text"
+    },
+    {
+      "name": "STRIPE_WEBHOOK_SECRET",
+      "type": "secret_text"
+    }
+  ]
+}
