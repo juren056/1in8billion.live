@@ -34,6 +34,9 @@ export function installAdvertising(slot,policy){
   try{window.adsbygoogle.requestNonPersonalizedAds=1;window.adsbygoogle.push({});}catch{failed=true;slot.hidden=true;}
   new MutationObserver(()=>{if(ad.dataset.adStatus==='unfilled'){failed=true;slot.hidden=true;}}).observe(ad,{attributes:true,attributeFilter:['data-ad-status']});
  }
- new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync();},{threshold:.1}).observe(slot);
+ // Request the between-sections unit shortly before it enters the viewport.
+ const rootMargin=slot.hasAttribute('data-ad-prefetch')?'0px 0px 240px 0px':'0px';
+ const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync();},{rootMargin,threshold:.1});
+ observer.observe(slot);
  document.addEventListener('visibilitychange',sync);document.addEventListener('advertising:context',sync);sync();
 }

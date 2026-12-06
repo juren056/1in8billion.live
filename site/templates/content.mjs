@@ -17,7 +17,7 @@ const countryName = (country, l) => {
 
 const list = (c, l) => `<p class="muted">${esc(c.sourceYear)}</p><ul class="country-list">${topCountries.map(x => `<li><a href="${prefix(l)}/play/?country=${x.id}&autostart=1">${esc(countryName(x, l))}</a><span>${x.birthShare}% <small>LE ${x.le}</small></span></li>`).join('')}</ul><p><a href="https://population.un.org/wpp/">UN DESA · World Population Prospects 2024</a></p>`;
 
-export function content({ type, row, c, lang }) {
+export function content({ type, row, c, lang, contentBreakAd = '' }) {
   const p = prefix(lang);
   const play = p + '/play/';
   const isZh = (lang.prefix || '').startsWith('zh');
@@ -240,6 +240,7 @@ export function content({ type, row, c, lang }) {
         </div>
       </div>
 
+      ${contentBreakAd}
       <section class="content-section">
         <h2>${esc(c.faqTitle)}</h2>
         ${c.faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
@@ -289,6 +290,7 @@ export function content({ type, row, c, lang }) {
         <div class="table-wrap"><table><thead><tr><th>${esc(c.dataset)}</th><th>${esc(c.dataset)}</th></tr></thead><tbody>${records.map(x => `<tr><th><a href="${esc(x.url || x.urls?.[0] || 'https://population.un.org/wpp/')}">${esc(x.name || x.org || x.publisher || x.id)}</a></th><td>${esc((x.dataset || x.title || x.id) + ' · 2023')}</td></tr>`).join('')}</tbody></table></div>
         ${list(c, lang)}
         <p>${esc(c.fiction)}</p>
+        ${contentBreakAd}
         ${faq(c)}
         <p>${esc(c.independent)}${alt ? ` <a href="${alt}">${esc(c.compare.label)} →</a>` : ''}</p>
         <h2>${esc(c.contact)}</h2>
@@ -415,6 +417,7 @@ export function content({ type, row, c, lang }) {
           <p>${esc(guide.body)}</p>
           <p style="margin-bottom:0"><a href="${p}/">${esc(brand(lang))}</a> · <a href="${p}/codex/">${esc(c.nav.codex)}</a> · <a href="${p}/passport/">${esc(c.nav.passport)}</a> · <a href="${p}/about/">${esc(c.nav.about)}</a></p>
         </section>
+        ${contentBreakAd}
         ${faq(c)}
         <section><h2>${esc(c.auditUI.whereQuestion)}</h2><p>${esc(c.auditUI.whereAnswer)}</p></section>
       </article>

@@ -17,11 +17,13 @@ export const checks={
  assets(){for(const p of routes.newPages){const h=html(p);const local=[...h.matchAll(/(?:src|href)="(\/assets\/[^"?]+)"/g)].map(m=>m[1]);for(const f of local){assert(/\.[0-9a-f]{12}\.(js|css)$/.test(f));assert(fs.existsSync('dist'+f));}}const headers=fs.readFileSync('dist/_headers','utf8');assert(headers.includes('immutable'));assert(headers.includes('must-revalidate'));assert(headers.includes('nosniff'));},
  ads(){
   for(const p of routes.newPages){
-   const h=html(p),allowed=!['privacy','terms'].includes(meta.get(p).page);
+   const h=html(p),type=meta.get(p).page,allowed=!['privacy','terms'].includes(type);
+   const contentBreak=['home','about','alternatives'].includes(type);
    assert(h.includes('google-adsense-account'),p);
    assert.equal(h.includes('src="/content-ads-bootstrap.js"'),allowed,p);
-   assert.equal((h.match(/data-content-ad\b/g)||[]).length,Number(allowed),p);
-   if(allowed)assert.match(h,/<\/main><aside class="ad-space"[^>]*><div[^>]*data-slot="9459958473"[^>]*><\/div><\/aside>/);
+   assert.equal((h.match(/data-content-ad\b/g)||[]).length,Number(allowed)+Number(contentBreak),p);
+   assert.equal(h.includes('data-ad-placement="content-break"'),contentBreak,p);
+   if(allowed)assert.match(h,/<\/main><aside class="ad-space" data-ad-placement="footer"[^>]*><div[^>]*data-slot="9459958473"[^>]*><\/div><\/aside>/);
    assert.doesNotMatch(h,/<script\b[^>]+googlesyndication/,p);
   }
   assert.equal(fs.readFileSync('dist/ads.txt','utf8').trim(),'google.com, pub-2031710024449901, DIRECT, f08c47fec0942fa0');
