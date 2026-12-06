@@ -1,0 +1,116 @@
+{
+  "results": [
+    {
+      "route": "/zh-cn/",
+      "policy": "{\"allowed\":true,\"personalized\":false,\"restrictedDataProcessing\":true,\"policy\":\"visible-direct-v2\"}",
+      "pre": {
+        "afterMain": true,
+        "mainBottom": 2871.662452697754,
+        "slotY": 2895.66259765625,
+        "adHidden": false,
+        "request": false,
+        "googleStatus": "",
+        "fill": "",
+        "frames": 0,
+        "unexpected": 0,
+        "overflow": false
+      },
+      "post": {
+        "afterMain": true,
+        "mainBottom": 2964.599853515625,
+        "slotY": 2988.5999145507812,
+        "adHidden": false,
+        "request": true,
+        "googleStatus": "done",
+        "fill": "",
+        "frames": 1,
+        "unexpected": 2,
+        "overflow": false
+      }
+    },
+    {
+      "route": "/zh-cn/play/?autostart=1",
+      "policy": "{\"allowed\":true,\"personalized\":false,\"restrictedDataProcessing\":true,\"policy\":\"visible-direct-v2\"}",
+      "pre": {
+        "afterMain": true,
+        "mainBottom": 526.5375137329102,
+        "slotY": 550.5375366210938,
+        "adHidden": false,
+        "request": false,
+        "googleStatus": "",
+        "fill": "",
+        "frames": 0,
+        "unexpected": 0,
+        "overflow": false
+      },
+      "post": {
+        "afterMain": true,
+        "mainBottom": 526.5375137329102,
+        "slotY": 0,
+        "adHidden": true,
+        "request": true,
+        "googleStatus": "done",
+        "fill": "unfilled",
+        "frames": 1,
+        "unexpected": 2,
+        "overflow": false
+      }
+    },
+    {
+      "route": "/zh-cn/codex/",
+      "policy": "{\"allowed\":true,\"personalized\":false,\"restrictedDataProcessing\":true,\"policy\":\"visible-direct-v2\"}",
+      "pre": {
+        "afterMain": true,
+        "mainBottom": 468.66251373291016,
+        "slotY": 492.6625061035156,
+        "adHidden": false,
+        "request": false,
+        "googleStatus": "",
+        "fill": "",
+        "frames": 0,
+        "unexpected": 0,
+        "overflow": false
+      },
+      "post": {
+        "afterMain": true,
+        "mainBottom": 8611.262306213379,
+        "slotY": 8635.2626953125,
+        "adHidden": false,
+        "request": false,
+        "googleStatus": "",
+        "fill": "",
+        "frames": 0,
+        "unexpected": 0,
+        "overflow": false
+      }
+    },
+    {
+      "route": "/zh-cn/passport/",
+      "policy": "{\"allowed\":true,\"personalized\":false,\"restrictedDataProcessing\":true,\"policy\":\"visible-direct-v2\"}",
+      "pre": {
+        "afterMain": true,
+        "mainBottom": 1649.4875259399414,
+        "slotY": 1673.487548828125,
+        "adHidden": false,
+        "request": false,
+        "googleStatus": "",
+        "fill": "",
+        "frames": 0,
+        "unexpected": 0,
+        "overflow": false
+      },
+      "post": {
+        "afterMain": true,
+        "mainBottom": 1649.4874877929688,
+        "slotY": 1044,
+        "adHidden": true,
+        "request": true,
+        "googleStatus": "done",
+        "fill": "unfilled",
+        "frames": 1,
+        "unexpected": 2,
+        "overflow": false
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Rewrite v2 local handoff report
 
-> **当前状态（2026-12-06）**：本地预览版 aa63bbc 已于北京时间 15:58:16 上线，100% 流量。182 项测试通过，线上 85 页、11 份站点地图及 14 项核心资源核验通过。见 [RELEASE-aa63bbc.md](RELEASE-aa63bbc.md)。
+> **当前状态（2026-12-06）**：最新版 2f4fa6a 已上线，100% 流量。AdSense 自动广告已停用，四类页面保留正文之外的固定广告位。详见 [RELEASE-2f4fa6a.md](RELEASE-2f4fa6a.md)。
 
 > 2026-11-05 09:30 Shanghai: audit repair source 6b7db85 is LIVE at 100%, Worker d2e6e603-cebd-4d0d-b597-a2047f35ba62, deployment 3608bd4d-055a-4b30-a68e-78484b353a8c. Fresh 158-test build and owner Chrome UI smoke passed; bindings unchanged. Production raw Cache-Control remains unverified because terminal HEADs returned 403. See [RELEASE-6b7db85.md](RELEASE-6b7db85.md). Prior not-deployed notes are historical.
 
