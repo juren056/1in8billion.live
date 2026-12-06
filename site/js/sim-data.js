@@ -1,0 +1,200 @@
+// Core simulation constants, global name pools, currencies, grains, aptitudes, focuses & finance tables.
+
+export const CURRENCIES = {
+  USD: { symbol: '$', code: 'USD', rate: 1, name: 'US ($)' },
+  CNY: { symbol: '¥', code: 'CNY', rate: 3.7, name: 'CNY (¥)' },
+  TWD: { symbol: 'NT$', code: 'TWD', rate: 15.5, name: 'TWD (NT$)' },
+  JPY: { symbol: '¥', code: 'JPY', rate: 105, name: 'JPY (¥)' },
+  EUR: { symbol: '€', code: 'EUR', rate: 0.78, name: 'EUR (€)' },
+  GBP: { symbol: '£', code: 'GBP', rate: 0.68, name: 'GBP (£)' },
+  KRW: { symbol: '₩', code: 'KRW', rate: 890, name: 'KRW (₩)' },
+  BRL: { symbol: 'R$', code: 'BRL', rate: 2.6, name: 'BRL (R$)' },
+  RUB: { symbol: '₽', code: 'RUB', rate: 32, name: 'RUB (₽)' },
+  THB: { symbol: '฿', code: 'THB', rate: 13, name: 'THB (฿)' }
+};
+
+export const DAILY_THEMES = [
+  { id: 'poverty', en: 'Poverty', zh: '贫困', tw: '貧困', ja: '貧困', ko: '빈곤' },
+  { id: 'family', en: 'Family', zh: '家人', tw: '家人', ja: '家族', ko: '가족' },
+  { id: 'education', en: 'First classroom', zh: '第一间教室', tw: '第一間教室', ja: '最初の教室', ko: '첫 교실' },
+  { id: 'water', en: 'Clean water', zh: '干净的水', tw: '乾淨的水', ja: '安全な水', ko: '깨끗한 물' },
+  { id: 'roads', en: 'Safe roads', zh: '平安的路', tw: '平安的路', ja: '安全な道', ko: '안전한 길' },
+  { id: 'kindness', en: 'Small acts of kindness', zh: '微小善意', tw: '微小善意', ja: '小さな親切', ko: '작은 친절' },
+  { id: 'health', en: 'Longer mornings', zh: '更长的清晨', tw: '更長的清晨', ja: '長い朝', ko: '긴 아침' },
+  { id: 'work', en: 'Dignified work', zh: '体面劳动', tw: '體面勞動', ja: '尊厳ある仕事', ko: '존엄한 일' },
+  { id: 'memory', en: 'What stays behind', zh: '留下的东西', tw: '留下的東西', ja: '残るもの', ko: '남는 것' }
+];
+
+export const INVEST_OPTIONS = [
+  { id: 'savings', realReturn: 0.013, vol: 0.01, en: 'Bank savings', zh: '银行存款', tw: '銀行存款' },
+  { id: 'bonds', realReturn: 0.022, vol: 0.04, en: 'Government bonds', zh: '稳健债券', tw: '穩健債券' },
+  { id: '60-40', realReturn: 0.036, vol: 0.09, en: '60/40 balanced fund', zh: '股债平衡基金', tw: '股債平衡基金' },
+  { id: 'index', realReturn: 0.052, vol: 0.17, en: 'Domestic stock index', zh: '指数股票基金', tw: '指數股票基金' },
+  { id: 'global', realReturn: 0.056, vol: 0.19, en: 'Global equity index', zh: '全球股票指数', tw: '全球股票指數' },
+  { id: 'pick', realReturn: 0.041, vol: 0.30, en: 'Active stock picking', zh: '自主选股', tw: '自主選股' }
+];
+
+export const WAYS_OF_LIVING = [
+  { id: 'modest', costPct: 0.01, health: 0, happy: -1, en: 'Frugal living', zh: '节俭生活', tw: '節儉生活' },
+  { id: 'comfortable', costPct: 0.04, health: 1, happy: 2, en: 'Comfortable home', zh: '舒适居家', tw: '舒適居家' },
+  { id: 'insurance', costPct: 0.02, health: 2, happy: 0, en: 'Preventive health cover', zh: '医疗保险', tw: '醫療保險' },
+  { id: 'exercise', costPct: 0.005, health: 2, happy: 1, en: 'Daily exercise', zh: '规律运动', tw: '規律運動' },
+  { id: 'socialize', costPct: 0.02, health: 0, happy: 2, social: 2, en: 'Auto-socialize & gifts', zh: '定期聚会送礼', tw: '定期聚會送禮' },
+  { id: 'smoking', costPct: 0.015, health: -2, happy: 1, smoker: true, en: 'Smoking habit', zh: '吸烟习惯', tw: '吸菸習慣' }
+];
+
+export const SPEND_ACTIONS = [
+  { id: 'checkup', minAge: 10, baseCost: 120, health: 6, happy: 1, en: 'Health check-up', zh: '全面体检', tw: '健康檢查' },
+  { id: 'gifts', minAge: 8, baseCost: 90, social: 6, happy: 3, en: 'Dinner out & gifts', zh: '聚餐与送礼', tw: '聚餐與送禮' },
+  { id: 'certificate', minAge: 16, baseCost: 450, knowledge: 8, incomeBoost: 0.12, en: 'Take a certificate / course', zh: '考证与进修', tw: '考照與進修' },
+  { id: 'jobhunt', minAge: 18, maxAge: 62, baseCost: 80, incomeBoost: 0.16, happy: 2, en: 'Look for a better job', zh: '寻找更好工作', tw: '尋找更好工作' },
+  { id: 'business', minAge: 21, maxAge: 60, baseCost: 2200, business: true, en: 'Start a small business', zh: '尝试创业', tw: '嘗試創業' },
+  { id: 'partner', minAge: 20, maxAge: 55, baseCost: 150, matchmake: true, en: 'Meet someone special', zh: '结识伴侣', tw: '結識伴侶' },
+  { id: 'child', minAge: 22, maxAge: 44, baseCost: 800, planChild: true, en: 'Plan for a child', zh: '计划养育孩子', tw: '計畫養育孩子' },
+  { id: 'travel', minAge: 14, baseCost: 600, happy: 9, knowledge: 3, health: -1, en: 'Take a long trip', zh: '外出远行', tw: '外出遠行' },
+  { id: 'donate', minAge: 16, baseCost: 300, happy: 7, social: 4, en: 'Give to local community', zh: '公益捐赠', tw: '公益捐贈' }
+];
+
+export const FOCUS_OPTIONS = [
+  { id: 'balance', minAge: 5, maxAge: 110, delta: { health: 1, happy: 1, knowledge: 1, social: 1 }, en: 'Balance', zh: '平衡发展', tw: '平衡發展' },
+  { id: 'help_home', minAge: 5, maxAge: 17, delta: { social: 3, happy: 1 }, en: 'Help at home', zh: '帮家里分担', tw: '幫家裡分擔' },
+  { id: 'play', minAge: 5, maxAge: 15, delta: { happy: 3, social: 2 }, en: 'Friends & play', zh: '玩耍与伙伴', tw: '玩耍與夥伴' },
+  { id: 'study', minAge: 6, maxAge: 32, delta: { knowledge: 4, happy: -0.5 }, en: 'Study & school', zh: '专心读书', tw: '專心讀書' },
+  { id: 'exercise', minAge: 6, maxAge: 85, delta: { health: 3.5, happy: 1 }, en: 'Exercise', zh: '锻炼身体', tw: '鍛鍊身體' },
+  { id: 'hobbies', minAge: 7, maxAge: 100, delta: { happy: 2.5, knowledge: 1.5 }, hobby: true, en: 'Hobbies & craft', zh: '培养兴趣特长', tw: '培養興趣特長' },
+  { id: 'work', minAge: 16, maxAge: 68, delta: { knowledge: 1.5, happy: -1, health: -0.5 }, incomeMul: 1.16, en: 'Focus on work', zh: '全力工作', tw: '全力工作' },
+  { id: 'family', minAge: 18, maxAge: 100, delta: { social: 3.5, happy: 2.5 }, en: 'Family & friends', zh: '陪伴亲友', tw: '陪伴親友' },
+  { id: 'healthcare', minAge: 25, maxAge: 110, delta: { health: 4 }, en: 'Health care', zh: '养生保健', tw: '養生保健' },
+  { id: 'save', minAge: 20, maxAge: 70, delta: { happy: -0.5 }, saveBoost: 0.15, en: 'Save carefully', zh: '勤俭储蓄', tw: '勤儉儲蓄' },
+  { id: 'service', minAge: 45, maxAge: 110, delta: { happy: 2.5, social: 2.5 }, en: 'Faith & service', zh: '社区与信仰', tw: '社區與信仰' },
+  { id: 'rest', minAge: 55, maxAge: 110, delta: { happy: 2.5, health: 2 }, en: 'Quiet rest', zh: '安静休养', tw: '安靜休養' }
+];
+
+export const TEMPERAMENTS = [
+  { id: 'curious', mbti: 'INFP', en: 'Curious & reflective', zh: '好奇且沉思', tw: '好奇且沉思' },
+  { id: 'steady', mbti: 'ISTJ', en: 'Steady & practical', zh: '沉稳而务实', tw: '沉穩而務實' },
+  { id: 'bold', mbti: 'ENTP', en: 'Bold & restless', zh: '勇敢且不安分', tw: '勇敢且不安分' },
+  { id: 'warm', mbti: 'ENFJ', en: 'Warm & devoted', zh: '温暖且重情义', tw: '溫暖且重情義' },
+  { id: 'gentle', mbti: 'ISFJ', en: 'Gentle & observant', zh: '温和而敏锐', tw: '溫和而敏銳' }
+];
+
+export const APTITUDE_KEYS = [
+  { id: 'body', en: 'Body', zh: '体能', tw: '體能' },
+  { id: 'language', en: 'Language', zh: '语言', tw: '語言' },
+  { id: 'spatial', en: 'Spatial', zh: '空间', tw: '空間' },
+  { id: 'creativity', en: 'Creativity', zh: '创造力', tw: '創造力' },
+  { id: 'reasoning', en: 'Reasoning', zh: '推理', tw: '推理' },
+  { id: 'music', en: 'Music', zh: '乐感', tw: '樂感' },
+  { id: 'empathy', en: 'Empathy', zh: '共情', tw: '共情' },
+  { id: 'persistence', en: 'Persistence', zh: '毅力', tw: '毅力' }
+];
+
+export const HOBBIES = [
+  { id: 'drawing', en: 'Drawing & painting', zh: '绘画写生', tw: '繪畫寫生' },
+  { id: 'singing', en: 'Singing', zh: '歌唱', tw: '歌唱' },
+  { id: 'football', en: 'Football / athletics', zh: '足球与跑步', tw: '足球與跑步' },
+  { id: 'reading', en: 'Reading & writing', zh: '阅读写作', tw: '閱讀寫作' },
+  { id: 'cooking', en: 'Home cooking', zh: '家常烹饪', tw: '家常烹飪' },
+  { id: 'craft', en: 'Woodwork & repair', zh: '手工修造', tw: '手工修造' }
+];
+
+// 16 Life Grains mapped from 4 binary axes:
+// A: Together(0) vs Work(1), B: Roots(0) vs Wind(1), C: Stillness(0) vs Waves(1), D: Today(0) vs Tomorrow(1)
+export const SIXTEEN_GRAINS = [
+  { code: '0000', color: '#2E8B7D', en: 'The Quiet Hearth', zh: '守灯的人', tw: '守燈的人' },
+  { code: '0001', color: '#3E9A68', en: 'The Patient Gardener', zh: '慢种树的人', tw: '慢種樹的人' },
+  { code: '0010', color: '#C96A4A', en: 'The Warm Host', zh: '点亮客厅的人', tw: '點亮客廳的人' },
+  { code: '0011', color: '#D4833B', en: 'The Family Weaver', zh: '编织亲缘的人', tw: '編織親緣的人' },
+  { code: '0100', color: '#4B7FA6', en: 'The Gentle Witness', zh: '远方旁观者', tw: '遠方旁觀者' },
+  { code: '0101', color: '#5A78B8', en: 'The Letter Carrier', zh: '寄信去远方的人', tw: '寄信去遠方的人' },
+  { code: '0110', color: '#B84A62', en: 'The Open Road', zh: '随风而遇的人', tw: '隨風而遇的人' },
+  { code: '0111', color: '#9D4E7B', en: 'The Bridge Maker', zh: '架桥渡河的人', tw: '架橋渡河的人' },
+  { code: '1000', color: '#617A55', en: 'The Steady Hands', zh: '安静匠人', tw: '安靜匠人' },
+  { code: '1001', color: '#2F6F8F', en: 'The Keeper of Craft', zh: '积土成山的人', tw: '積土成山的人' },
+  { code: '1010', color: '#A6633C', en: 'The Breadwinner', zh: '扛起屋檐的人', tw: '扛起屋簷的人' },
+  { code: '1011', color: '#8C1D35', en: 'The Builder of Houses', zh: '筑巢引路的人', tw: '築巢引路的人' },
+  { code: '1100', color: '#6D649C', en: 'The Lone Lantern', zh: '独行点灯者', tw: '獨行點燈者' },
+  { code: '1101', color: '#3B828E', en: 'The Quiet Scholar', zh: '深水行舟者', tw: '深水行舟者' },
+  { code: '1110', color: '#C24D3A', en: 'The Starter of New Things', zh: '开辟新局的人', tw: '開闢新局的人' },
+  { code: '1111', color: '#B07D2B', en: 'The Pathfinder', zh: '远行探路者', tw: '遠行探路者' }
+];
+
+export const BADGES = [
+  { id: 'first_life', en: 'First Breath', zh: '初生之息', tw: '初生之息' },
+  { id: 'centenarian', en: 'Centenarian (95+)', zh: '长寿百岁', tw: '長壽百歲' },
+  { id: 'five_continents', en: 'Five Regions', zh: '跨越五大区', tw: '跨越五大區' },
+  { id: 'scholar', en: 'University Degree', zh: '学有所成', tw: '學有所成' },
+  { id: 'entrepreneur', en: 'Small Business', zh: '创业维艰', tw: '創業維艱' },
+  { id: 'grandparent', en: 'Three Generations', zh: '子孙满堂', tw: '子孫滿堂' },
+  { id: 'hobby_master', en: 'Craft Master (Lv.7+)', zh: '匠心独运', tw: '匠心獨運' },
+  { id: 'thoughtful', en: 'Thoughtful Soul', zh: '沉思笔记', tw: '沉思筆記' }
+];
+
+// Regional name pools covering all 7 regions cleanly
+export const NAME_POOLS = {
+  zh: {
+    last: ['张','王','李','陈','林','黄','吴','刘','蔡','杨','许','郑','谢','郭','周','徐','孙','朱','高','何'],
+    M: ['波','伟','明','磊','军','强','杰','宇','浩','轩','建华','志明','家豪','冠廷','承恩','柏翰'],
+    F: ['敏','静','丽','芳','娟','婷','燕','洁','颖','雪','雅婷','怡君','诗涵','婉婷','佳颖','思妤'],
+    enLast: ['Chen','Lin','Wang','Li','Zhang','Wu','Liu','Huang','Xu','Zhou'],
+    enM: ['Bo','Wei','Hao','Ming','Jun','Kai','Zhiyuan','Jiayou'],
+    enF: ['Mei','Lin','Fang','Ting','Ying','Min','Jia','Yuting']
+  },
+  ja: {
+    last: ['Sato','Suzuki','Takahashi','Tanaka','Watanabe','Ito','Yamamoto','Nakamura','Kobayashi','Kato'],
+    M: ['Ren','Haruto','Sota','Minato','Yuto','Kenji','Takumi','Kaito'],
+    F: ['Yui','Aoi','Hina','Sakura','Mei','Rio','Haruka','Natsuki']
+  },
+  ko: {
+    last: ['Kim','Lee','Park','Choi','Jung','Kang','Cho','Yoon','Jang','Lim'],
+    M: ['Min-jun','Seo-jun','Do-yun','Ji-ho','Hyun-woo','Jun-seo'],
+    F: ['Seo-yeon','Ji-woo','Ha-eun','Min-seo','Su-bin','Ye-rin']
+  },
+  in: {
+    last: ['Patel','Sharma','Kumar','Singh','Yadav','Das','Verma','Gupta','Nair','Reddy','Meena'],
+    M: ['Aarav','Vihaan','Aditya','Arjun','Rohan','Karan','Rahul','Vikram','Suresh'],
+    F: ['Aadhya','Saanvi','Ananya','Diya','Kavya','Riya','Meera','Priya']
+  },
+  ar: {
+    last: ['Hassan','Ahmed','Mohammed','Ali','Ibrahim','Mahmoud','Mansour','Nasser','Farouk','Saleh'],
+    M: ['Omar','Yusuf','Tariq','Karim','Bilal','Zaid','Sherif','Nabil','Samir'],
+    F: ['Layla','Amina','Nadia','Fatima','Yasmin','Salma','Huda','Maryam','Zainab']
+  },
+  af: {
+    last: ['Okafor','Mensah','Diallo','Tshabalala','Mwangi','Kamau','Ngandu','Musa','Ndlovu','Abebe','Banda'],
+    M: ['Kwame','Chinedu','Kofi','Tendai','Samuel','Benjamin','Dawit','Jabari','Olu'],
+    F: ['Amina','Zuri','Nia','Chidinma','Makena','Faith','Grace','Sadia','Abena']
+  },
+  es: {
+    last: ['Garcia','Rodriguez','Martinez','Lopez','Hernandez','Gonzalez','Perez','Sanchez','Silva','Torres','Rojas'],
+    M: ['Mateo','Santiago','Diego','Lucas','Carlos','Javier','Luis','Andres'],
+    F: ['Sofia','Valentina','Camila','Lucia','Mariana','Elena','Paula','Carmen']
+  },
+  en: {
+    last: ['Smith','Johnson','Williams','Brown','Jones','Miller','Davis','Wilson','Taylor','Clark','Walker','Hall','Young','King'],
+    M: ['Henry','James','Noah','Ethan','Liam','Daniel','Benjamin','Thomas','Arthur','Luke','Oliver','Owen'],
+    F: ['Emma','Olivia','Clara','Grace','Hannah','Alice','Sophie','Charlotte','Nora','Ruby','Maya','Lucy']
+  },
+  eu: {
+    last: ['Novak','Kowalski','Muller','Schmidt','Bernard','Dubois','Rossi','Bianchi','Petrov','Ivanov','Popov','Lindqvist'],
+    M: ['Lukas','Niklas','Matteo','Hugo','Maksim','Viktor','Tomas','Jan','Aleksandr'],
+    F: ['Anna','Lina','Sofia','Marta','Elena','Klara','Mila','Daria','Katrin']
+  }
+};
+
+export const OCCUPATIONS = [
+  { id: 'farm', tiers: [1, 2], en: 'Farmhand', zh: '农耕劳动者', tw: '農耕勞動者' },
+  { id: 'labor', tiers: [1, 2, 3], en: 'Construction worker', zh: '建筑工人', tw: '建築工人' },
+  { id: 'vendor', tiers: [1, 2, 3], en: 'Market vendor', zh: '摊贩商户', tw: '攤販商戶' },
+  { id: 'factory', tiers: [2, 3], en: 'Factory technician', zh: '工厂技工', tw: '工廠技工' },
+  { id: 'driver', tiers: [2, 3], en: 'Delivery driver', zh: '运输司机', tw: '運輸司機' },
+  { id: 'clerk', tiers: [2, 3, 4], en: 'Shop clerk', zh: '店员', tw: '店員' },
+  { id: 'homemaker', tiers: [1, 2, 3], en: 'Homemaker', zh: '家庭主妇/主夫', tw: '家庭主婦/主夫' },
+  { id: 'nurse', tiers: [3, 4], en: 'Nurse', zh: '护士', tw: '護士' },
+  { id: 'teacher', tiers: [3, 4], en: 'School teacher', zh: '中小学教师', tw: '中小學教師' },
+  { id: 'mechanic', tiers: [2, 3, 4], en: 'Mechanic', zh: '维修技师', tw: '維修技師' },
+  { id: 'accountant', tiers: [3, 4, 5], en: 'Accountant', zh: '会计师', tw: '會計師' },
+  { id: 'engineer', tiers: [4, 5], en: 'Software engineer', zh: '软件工程师', tw: '軟體工程師' },
+  { id: 'doctor', tiers: [4, 5], en: 'Physician', zh: '执业医师', tw: '執業醫師' },
+  { id: 'owner', tiers: [3, 4, 5], en: 'Small business owner', zh: '小微店主', tw: '小微店主' }
+];

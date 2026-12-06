@@ -8,4 +8,4 @@ export const meta=new Map(csv('handoff/seo/meta-copy.csv').map(r=>[r.path,r]));
 export const clusters=new Map(routes.hreflangClusters.flatMap(c=>Object.entries(c.alternates).filter(([k])=>k!=='x-default').map(([,p])=>[p,c.alternates])));
 export const languages=layout.languages;
 export const prefix=l=>l.prefix?'/'+l.prefix:'';
-export const brand=l=>['zh-cn','zh-tw'].includes(l.prefix)?'此生':'This One Life';
+export const brand=l=>l.prefix==='zh-cn'?'80亿分之一':l.prefix==='zh-tw'?'80億分之一':'1 in 8 Billion';

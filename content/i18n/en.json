@@ -18,27 +18,27 @@
   "music": "Music",
   "sound": "Sound effects",
   "soft": "Soft mode: less motion and muted sound",
-  "start": "Start this life",
+  "start": "Be born",
   "resume": "Continue your life",
   "quick": "Quick · about 3 minutes",
   "full": "Full · about 30 minutes",
   "mode": "Choose your pace",
   "poem": "Where will you begin?",
-  "intro": "Be born somewhere else. Make a wish, live seven chapters, and discover what your choices leave behind.",
+  "intro": "One of 8 billion lives. Drawn by real birth weights across 172 countries and territories, lived year by year until the end.",
   "free": "Free. No sign-up. Your progress stays on this device.",
-  "how": "One life, seven chapters",
+  "how": "How one life unfolds",
   "steps": [
     [
       "Be born",
-      "Your birthplace is drawn using cited UN birth shares among 30 featured countries. Your fictional character begins without a predetermined ending."
+      "Your birthplace, family income, and 4 same-second peers are drawn by real UN birth shares across 172 countries and territories."
     ],
     [
-      "Choose what matters",
-      "Choose a wish. Read the moments between decisions, meet people who remember your actions, and discover how an earlier choice can return."
+      "Live year by year",
+      "Set your annual focus, spend and invest, navigate big decisions, and compare milestones against your actual country."
     ],
     [
-      "Carry something forward",
-      "Finish a life to collect its ending and a thread of memory. Your passport keeps the lives you have completed, ready to export to another browser."
+      "Leave a record",
+      "At death, inspect your 16 Life Grains, 8 aptitudes, 6 free share cards, and build your House & Village of Past Lives."
     ]
   ],
   "faqTitle": "Before you begin",
@@ -70,7 +70,7 @@
   ],
   "births": "Where new lives begin",
   "sources": "Sources and method",
-  "dataIntro": "This version draws among 30 featured countries. Together these countries accounted for {coverage}% of world births in 2023. We normalize their birth counts to draw within this group; these conditional game odds differ from each country’s share of all world births.",
+  "dataIntro": "Birthplace probabilities are weighted across 172 countries and territories using UN World Population Prospects 2024 annual births or total population.",
   "dataMethod": "Birth shares count babies born in a year. Population shares count people alive at a point in time. They answer different questions, and this game uses birth counts rather than population counts.",
   "fiction": "This is interactive fiction. A country is never a complete description of a person. Family, culture and opportunity vary within every country; a fictional scene is not evidence of the life of a real person.",
   "independent": "Independent; unrelated to the other two sites · 1in8b.life / 1in8b.app.",
@@ -78,14 +78,14 @@
     "label": "Compare the games",
     "featureCol": "Feature"
   },
-  "aboutIntro": "A birthplace is one starting point, not a verdict. This game combines a weighted birth draw with authored fictional scenes. Your decisions create a record of one story, and the ending responds to choices you actually made.",
+  "aboutIntro": "1 in 8 Billion combines weighted UN WPP 2024 birth sampling across 172 countries with Gompertz life tables, WHO cause-of-death distributions, and year-by-year choices.",
   "saving": "Read at your own pace",
-  "saveText": "You can stop after a card or chapter. Progress saves to this browser after every decision, provided device storage is available. The Full route offers chapter breaks; Quick runs through seven central moments. Returning to this page offers the current saved life. Keeping a separate passport export protects your progress when changing devices.",
+  "saveText": "Progress saves automatically in your browser. Use Export/Import on the Passport page to back up or transfer your archive across devices.",
   "sharing": "Share the starting point",
-  "shareText": "A challenge link includes a short seed. The same valid seed starts the same fictional life; the same choices reproduce its path. Different decisions can produce different endings. The link does not include your personal notes, your passport or your browser history. A share poster is a locally generated image of the completed story.",
+  "shareText": "Every birth generates a deterministic challenge seed link so friends can live from the exact same birthplace, parents, and peers.",
   "fallback": "This story is not yet translated into this language; showing the complete English story.",
-  "codexIntro": "Every completed life adds an ending to your codex. Locked entries remain silhouettes, with hints about the decisions that lead to them. Explore endings, familiar people, threads and birthplaces; a hint is an invitation, not a promise that a real life follows the same path.",
-  "passportIntro": "Your life passport keeps the fictional lives you have completed on this device. Export a backup code or import a code from another browser. Review the preview before choosing whether to merge it with this passport or replace your current progress.",
+  "codexIntro": "Track which of the 172 countries you have lived in, unlock all 16 Life Grains, and collect milestone badges. Saved locally in your browser.",
+  "passportIntro": "Revisit every completed life in your Past Lives Shelf, wander your Village of Past Lives, or export/import your backup code.",
   "empty": "No completed lives yet. The first blank page is yours.",
   "privacyText": [
     "Game progress is stored only in this browser under cisheng.v1. Audio preferences are stored separately under cisheng:audio-v2. We do not create a game account or upload your progress. Export codes contain your fictional game history and should be kept by you. Clearing browser storage deletes the local copy.",
@@ -322,8 +322,8 @@
     "recordedNote": "Proportions describe recorded events, not a life forecast."
   },
   "collectionTitles": {
-    "codex": "Endings Codex",
-    "passport": "Life Passport"
+    "codex": "172-Country Atlas & Grains Codex",
+    "passport": "Past Lives Archive & Village"
   },
   "countForms": {
     "books": {
@@ -380,15 +380,15 @@
     "appRelation": "Independent; not affiliated with 1in8b.life"
   },
   "regionNames": {
+    "145": "Western Asia",
+    "150": "Europe",
+    "202": "Sub-Saharan Africa",
+    "419": "Latin America and the Caribbean",
     "030": "Eastern Asia",
     "034": "Southern Asia",
     "021": "Northern America",
-    "202": "Sub-Saharan Africa",
     "035": "South-eastern Asia",
-    "419": "Latin America and the Caribbean",
-    "015": "Northern Africa",
-    "145": "Western Asia",
-    "150": "Europe"
+    "015": "Northern Africa"
   },
   "birthKicker": "Somewhere in the world, you arrive",
   "controlState": {

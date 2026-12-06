@@ -1,0 +1,2863 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "inf_steps",
+      "minAge": 1,
+      "maxAge": 3,
+      "delta": {
+        "health": 2,
+        "happy": 3
+      },
+      "source": "Early childhood",
+      "en": "You steadied your small hands against the table and took wobbly steps while family cheered.",
+      "zh": "你扶着桌沿晃晃悠悠迈出几步，全家人围在旁边笑着鼓掌。",
+      "tw": "你扶著桌沿晃晃悠悠邁出幾步，全家人圍在旁邊笑著鼓掌。"
+    },
+    {
+      "id": "inf_fever",
+      "minAge": 1,
+      "maxAge": 4,
+      "delta": {
+        "health": -2,
+        "social": 3
+      },
+      "source": "UN IGME",
+      "en": "A high seasonal fever brought anxious nights, damp towels and relief when your breath cooled.",
+      "zh": "一场换季高烧让家里人彻夜轮流敷额头，退烧那天清晨所有人都松了口气。",
+      "tw": "一場換季高燒讓家裡人徹夜輪流敷額頭，退燒那天清晨所有人都鬆了口氣。"
+    },
+    {
+      "id": "inf_vaccine",
+      "minAge": 1,
+      "maxAge": 4,
+      "delta": {
+        "health": 4,
+        "happy": -1
+      },
+      "source": "WHO EPI",
+      "en": "A local nurse stamped your immunization card; one sharp pinch brought brief tears and safer years ahead.",
+      "zh": "社区护士在接种本上盖下印章，短暂的哭声之后，换来童年安稳的一道屏障。",
+      "tw": "社區護士在接種本上蓋下印章，短暫的哭聲之後，換來童年安穩的一道屏障。"
+    },
+    {
+      "id": "inf_neighbor",
+      "minAge": 2,
+      "maxAge": 5,
+      "delta": {
+        "happy": 3,
+        "social": 3
+      },
+      "source": "Neighborhood",
+      "en": "A neighbor came by with fresh bread and taught you clapping rhymes on the doorstep.",
+      "zh": "邻居提着刚做好的点心串门，在门口教你念顺口溜、拍巴掌。",
+      "tw": "鄰居提著剛做好的點心串門，在門口教你唸順口溜、拍巴掌。"
+    },
+    {
+      "id": "inf_water_walk",
+      "minAge": 3,
+      "maxAge": 8,
+      "quintileMax": 2,
+      "ruralOnly": true,
+      "delta": {
+        "health": -1,
+        "social": 2
+      },
+      "source": "UNICEF WASH",
+      "en": "You carried a small tin bucket behind older relatives to fetch morning water along the dusty track.",
+      "zh": "清晨你提着小铁桶跟在大人身后走过土路挑水，学会了第一件家务活。",
+      "tw": "清晨你提著小鐵桶跟在大人身後走過土路挑水，學會了第一件家務活。"
+    },
+    {
+      "id": "inf_radio_lullaby",
+      "minAge": 1,
+      "maxAge": 4,
+      "maxYear": 2005,
+      "delta": {
+        "happy": 3,
+        "knowledge": 1
+      },
+      "source": "Family memory",
+      "en": "Rain tapped the roof while the kitchen radio crackled warm evening songs across the room.",
+      "zh": "雨点敲打屋檐时，收音机沙沙地放出温暖晚歌，伴着你慢慢睡着。",
+      "tw": "雨點敲打屋簷時，收音機沙沙地放出溫暖晚歌，伴著你慢慢睡著。"
+    },
+    {
+      "id": "ch_classroom_question",
+      "minAge": 6,
+      "maxAge": 14,
+      "inSchoolOnly": true,
+      "delta": {
+        "knowledge": 4,
+        "happy": 3
+      },
+      "source": "UNESCO UIS",
+      "en": "You raised your hand with a quiet question, and the teacher wrote your idea across the whole blackboard.",
+      "zh": "你在课堂上小声举手提问，老师眼睛一亮，把你的想法写满了黑板。",
+      "tw": "你在課堂上小聲舉手提問，老師眼睛一亮，把你的想法寫滿了黑板。"
+    },
+    {
+      "id": "ch_shared_book",
+      "minAge": 6,
+      "maxAge": 13,
+      "quintileMax": 3,
+      "inSchoolOnly": true,
+      "delta": {
+        "knowledge": 3,
+        "social": 3
+      },
+      "source": "UNESCO",
+      "en": "Textbooks were shared three to a desk; you memorized the ink smudges of whoever owned yours last term.",
+      "zh": "课本要两三个人凑着看，你甚至记住了上一届学生留在页角的涂鸦。",
+      "tw": "課本要兩三個人湊著看，你甚至記住了上一屆學生留在頁角的塗鴉。"
+    },
+    {
+      "id": "ch_evening_hobby",
+      "minAge": 6,
+      "maxAge": 15,
+      "hobbyBoost": true,
+      "delta": {
+        "happy": 4,
+        "knowledge": 2
+      },
+      "source": "Daily life",
+      "en": "Every free afternoon folded into {hobby}, long after streetlamps flickered awake outside.",
+      "zh": "放学后的每个傍晚，你都一头扎进「{hobby}」，直到路灯亮起才肯收手。",
+      "tw": "放學後的每個傍晚，你都一頭栽進「{hobby}」，直到路燈亮起才肯收手。"
+    },
+    {
+      "id": "ch_walk_home",
+      "minAge": 7,
+      "maxAge": 15,
+      "delta": {
+        "social": 4,
+        "happy": 3
+      },
+      "source": "Friendship",
+      "en": "Walking the long way home with {friend}, you traded wild promises about where life might carry you both.",
+      "zh": "和好朋友 {friend} 绕远路走回家，一路争论长大以后要去多远的地方。",
+      "tw": "和好朋友 {friend} 繞遠路走回家，一路爭論長大以後要去多遠的地方。"
+    },
+    {
+      "id": "ch_lamp_outage",
+      "minAge": 7,
+      "maxAge": 16,
+      "quintileMax": 3,
+      "delta": {
+        "knowledge": 2,
+        "happy": -1
+      },
+      "source": "World Bank Energy",
+      "en": "Evening power cuts forced homework onto a low stool beside a candle and battery lantern.",
+      "zh": "夜里偶尔停电，你蹲在矮凳边凑着应急灯写完功课，眼皮直打架。",
+      "tw": "夜裡偶爾停電，你蹲在矮凳邊湊著應急燈寫完功課，眼皮直打架。"
+    },
+    {
+      "id": "ch_street_match",
+      "minAge": 7,
+      "maxAge": 15,
+      "delta": {
+        "health": 4,
+        "happy": 3,
+        "social": 2
+      },
+      "source": "Youth play",
+      "en": "Sweat, scraped knees, and breathless laughter lasted until dusk in an alley or dusty field game.",
+      "zh": "在空地或巷口疯跑到黄昏，膝盖蹭破了皮却笑得喘不过气。",
+      "tw": "在空地或巷口瘋跑到黃昏，膝蓋蹭破了皮卻笑得喘不過氣。"
+    },
+    {
+      "id": "ch_library_card",
+      "minAge": 8,
+      "maxAge": 16,
+      "quintileMin": 2,
+      "delta": {
+        "knowledge": 5,
+        "happy": 2
+      },
+      "source": "Public access",
+      "en": "Stepping into the quiet reading room felt like discovering doors hidden behind every shelf.",
+      "zh": "第一次借出图书馆的小说和图册，觉得每一排书架背后都通向另一个世界。",
+      "tw": "第一次借出圖書館的小說和圖冊，覺得每一排書架背後都通向另一個世界。"
+    },
+    {
+      "id": "ch_market_errands",
+      "minAge": 8,
+      "maxAge": 15,
+      "delta": {
+        "knowledge": 2,
+        "social": 3,
+        "happy": 1
+      },
+      "source": "Household",
+      "en": "Running market errands taught you coin arithmetic, seasonal prices, and how adults bargain gently.",
+      "zh": "替家里跑腿买菜，你很快学会了心算找零、挑时令菜，还有大人们讨价还价的分寸。",
+      "tw": "替家裡跑腿買菜，你很快學會了心算找零、挑時令菜，還有大人們討價還價的分寸。"
+    },
+    {
+      "id": "ch_holiday_feast",
+      "minAge": 5,
+      "maxAge": 16,
+      "delta": {
+        "happy": 5,
+        "social": 4
+      },
+      "source": "Tradition",
+      "en": "New clothes, sweet festival food, and crowded voices around the table made the whole week shine.",
+      "zh": "新衣、甜点心和满屋亲友的热闹说笑，让这个节庆成了童年最亮的一周。",
+      "tw": "新衣、甜點心和滿屋親友的熱鬧說笑，讓這個節慶成了童年最亮的一周。"
+    },
+    {
+      "id": "ch_first_screen",
+      "minAge": 10,
+      "maxAge": 17,
+      "minNet": 30,
+      "minYear": 1998,
+      "delta": {
+        "knowledge": 4,
+        "happy": 2,
+        "social": -1
+      },
+      "source": "ITU Digital Access",
+      "en": "A glowing screen connected your small room to distant voices, maps and unfamiliar slang.",
+      "zh": "屏幕亮起的那一刻，远方的影像、歌单和新闻第一次涌进了小小的房间。",
+      "tw": "螢幕亮起的那一刻，遠方的影像、歌單和新聞第一次湧進了小小的房間。"
+    },
+    {
+      "id": "th_poverty_child",
+      "theme": "poverty",
+      "minAge": 6,
+      "maxAge": 16,
+      "quintileMax": 2,
+      "delta": {
+        "happy": -2,
+        "knowledge": 2
+      },
+      "source": "Today's Theme: Poverty",
+      "en": "Outgrown shoes pinched before harvest; you hid your heels so your parents would not worry.",
+      "zh": "旧鞋穿小了也舍不得开口要新的，你悄悄把鞋后跟踩低以免父母发愁。",
+      "tw": "舊鞋穿小了也捨不得開口要新的，你悄悄把鞋後跟踩低以免父母發愁。"
+    },
+    {
+      "id": "y_exam_cram",
+      "minAge": 15,
+      "maxAge": 21,
+      "inSchoolOnly": true,
+      "delta": {
+        "knowledge": 6,
+        "happy": -3,
+        "health": -2
+      },
+      "source": "UNESCO Secondary",
+      "en": "Months of mock exams and cold tea boiled down to one crowded testing hall and hopeful silence.",
+      "zh": "几个月的题海与浓茶最终汇聚成考场里沙沙作响的笔尖，和全家屏息的等待。",
+      "tw": "幾個月的題海與濃茶最終匯聚成考場裡沙沙作響的筆尖，和全家屏息的等待。"
+    },
+    {
+      "id": "y_night_bus",
+      "minAge": 17,
+      "maxAge": 26,
+      "migratedOnly": true,
+      "delta": {
+        "happy": -2,
+        "knowledge": 4,
+        "social": -2
+      },
+      "source": "IOM Migration",
+      "en": "An overnight train or intercity bus dropped you at dawn with one suitcase and a hand-drawn street map.",
+      "zh": "凌晨的夜班车把你放在陌生车站，手里攥着一只旧箱子和写满换乘路线的纸条。",
+      "tw": "凌晨的夜班車把你放在陌生車站，手裡攥著一隻舊箱子和寫滿換乘路線的紙條。"
+    },
+    {
+      "id": "y_shared_dorm",
+      "minAge": 18,
+      "maxAge": 26,
+      "urbanOnly": true,
+      "delta": {
+        "social": 4,
+        "happy": 2
+      },
+      "source": "Youth transition",
+      "en": "Cramped walls meant sharing a stove and midnight noodles with roommates from three different towns.",
+      "zh": "挤在几平米合租屋或宿舍里，和天南海北的室友合用一口锅煮夜宵成了日后难忘的温暖。",
+      "tw": "擠在幾坪合租屋或宿舍裡，和天南海北的室友合用一口鍋煮宵夜成了日後難忘的溫暖。"
+    },
+    {
+      "id": "y_first_paycheck",
+      "minAge": 18,
+      "maxAge": 26,
+      "jobOnly": true,
+      "delta": {
+        "happy": 6,
+        "social": 3
+      },
+      "source": "ILO Youth Work",
+      "en": "Holding your very first wages, you sent a third home and bought everyone a real dinner.",
+      "zh": "拿到人生第一笔工资那天，你寄了一笔回老家，又拉着亲友吃了一顿热气腾腾的好菜。",
+      "tw": "拿到人生第一筆薪水那天，你寄了一筆回老家，又拉著親友吃了一頓熱騰騰的好菜。"
+    },
+    {
+      "id": "y_mentor_word",
+      "minAge": 19,
+      "maxAge": 32,
+      "jobOnly": true,
+      "delta": {
+        "knowledge": 4,
+        "happy": 2
+      },
+      "source": "Workplace",
+      "en": "An older coworker stayed late to show you a trick of the trade nobody puts in manuals.",
+      "zh": "一位老师傅下班后留下来教你几招真本事，那是任何手册里都不会写的诀窍。",
+      "tw": "一位老師傅下班後留下來教你幾招真本事，那是任何手冊裡都不會寫的訣竅。"
+    },
+    {
+      "id": "y_traffic_scare",
+      "minAge": 16,
+      "maxAge": 45,
+      "gentlerSafe": false,
+      "delta": {
+        "health": -3,
+        "happy": -3
+      },
+      "source": "WHO Road Safety",
+      "en": "Slick roads and a sudden swerve left bruised ribs and a quiet oath never to rush past dusk again.",
+      "zh": "雨夜路滑险些撞上来车，擦伤之余让你狠下心以后宁慢十分不抢一秒。",
+      "tw": "雨夜路滑險些撞上來車，擦傷之餘讓你狠下心以後寧慢十分不搶一秒。"
+    },
+    {
+      "id": "y_city_commute",
+      "minAge": 20,
+      "maxAge": 45,
+      "urbanOnly": true,
+      "jobOnly": true,
+      "delta": {
+        "health": -1,
+        "knowledge": 2
+      },
+      "source": "Urban Labour",
+      "en": "Standing shoulder-to-shoulder on packed morning transit, you listened to podcasts and counted stops.",
+      "zh": "早高峰地铁或公交里人贴着人，你在耳机声里站着背书或盘算这一天的工作。",
+      "tw": "早尖峰捷運或公車裡人貼著人，你在耳機聲裡站著讀書或盤算這一天的工作。"
+    },
+    {
+      "id": "y_remittance",
+      "minAge": 21,
+      "maxAge": 38,
+      "jobOnly": true,
+      "quintileMax": 3,
+      "delta": {
+        "social": 4,
+        "netAssets": -350,
+        "happy": 2
+      },
+      "source": "World Bank Remittances",
+      "en": "You wired savings home before the new school term so younger kin would not drop out.",
+      "zh": "新学期开学前你又寄了一笔钱回家，让家里的学费有了着落。",
+      "tw": "新學期開學前你又寄了一筆錢回家，讓家裡的學費有了著落。"
+    },
+    {
+      "id": "y_friend_drift",
+      "minAge": 22,
+      "maxAge": 34,
+      "delta": {
+        "happy": -2,
+        "social": -2
+      },
+      "source": "Relationships",
+      "en": "A close friend moved far away; messages slowed from every week to holiday greetings.",
+      "zh": "曾经无话不谈的旧友去了外地发展，联系从每周见一面慢慢变成节日问候。",
+      "tw": "曾經無話不談的舊友去了外地發展，聯繫從每週見一面慢慢變成節日問候。"
+    },
+    {
+      "id": "ad_child_bike",
+      "minAge": 28,
+      "maxAge": 48,
+      "childOnly": true,
+      "delta": {
+        "happy": 6,
+        "social": 4
+      },
+      "source": "Family memory",
+      "en": "Letting go of the saddle in the courtyard while your child wobbled upright felt like letting them grow wings.",
+      "zh": "在院子里松手护着孩子学会骑单车的那一瞬间，你忽然红了眼眶又笑出声来。",
+      "tw": "在院子裡鬆手護著孩子學會騎單車的那一瞬間，你忽然紅了眼眶又笑出聲來。"
+    },
+    {
+      "id": "ad_midnight_clinic",
+      "minAge": 26,
+      "maxAge": 55,
+      "childOnly": true,
+      "delta": {
+        "happy": -3,
+        "health": -1,
+        "netAssets": -420
+      },
+      "source": "WHO Out-of-Pocket",
+      "en": "A child's midnight cough meant rushing to the clinic queue until sunrise and paying the pharmacy bill out of pocket.",
+      "zh": "半夜抱着高烧的孩子去急诊排长队，折腾到天亮买齐药回家，心才真正落地。",
+      "tw": "半夜抱著高燒的孩子去急診排長隊，折騰到天亮買齊藥回家，心才真正落地。"
+    },
+    {
+      "id": "ad_couple_walk",
+      "minAge": 26,
+      "maxAge": 60,
+      "spouseOnly": true,
+      "delta": {
+        "happy": 5,
+        "social": 4
+      },
+      "source": "Household harmony",
+      "en": "After the dishes dried, you and {spouse} walked slowly around the block, solving nothing yet feeling lighter.",
+      "zh": "洗完碗后你和 {spouse} 下楼慢慢散步，没聊出什么宏大规划，心里的弦却悄然松了。",
+      "tw": "洗完碗後你和 {spouse} 下樓慢慢散步，沒聊出什麼宏大規劃，心裡的弦卻悄然鬆了。"
+    },
+    {
+      "id": "ad_couple_quarrel",
+      "minAge": 28,
+      "maxAge": 58,
+      "spouseOnly": true,
+      "delta": {
+        "happy": -4,
+        "social": -2
+      },
+      "source": "Marriage",
+      "en": "Bills and exhaustion turned a small misunderstanding with {spouse} into two silent days before an awkward apology.",
+      "zh": "生活账单与疲惫叠在一起，你和 {spouse} 为一件小事冷战了两天，最后各自退了一步。",
+      "tw": "生活帳單與疲憊疊在一起，你和 {spouse} 為一件小事冷戰了兩天，最後各自退了一步。"
+    },
+    {
+      "id": "ad_work_overtime",
+      "minAge": 24,
+      "maxAge": 58,
+      "jobOnly": true,
+      "delta": {
+        "health": -3,
+        "knowledge": 2,
+        "incomePct": 0.14
+      },
+      "source": "ILO Hours",
+      "en": "A grueling busy season paid an extra bonus—though your lower back remembered every late shift.",
+      "zh": "连轴转的大忙季换来一笔辛苦补贴，只是腰背连续酸痛了好几个星期。",
+      "tw": "連軸轉的大忙季換來一筆辛苦補貼，只是腰背連續痠痛了好幾個星期。"
+    },
+    {
+      "id": "ad_hobby_respect",
+      "minAge": 25,
+      "maxAge": 68,
+      "hobbyBoost": true,
+      "delta": {
+        "happy": 4,
+        "social": 3
+      },
+      "source": "Craft & community",
+      "en": "Years with {hobby} showed: neighbors began asking your advice or displaying what you made.",
+      "zh": "坚持多年的「{hobby}」终于有了模样，邻里和朋友都开始慕名向你请教。",
+      "tw": "堅持多年的「{hobby}」終於有了模樣，鄰裡和朋友都開始慕名向你請教。"
+    },
+    {
+      "id": "ad_roof_repair",
+      "minAge": 28,
+      "maxAge": 64,
+      "delta": {
+        "happy": -2,
+        "netAssets": -650
+      },
+      "source": "Household budget",
+      "en": "A leaking roof and broken pump forced a sudden dip into savings right before winter.",
+      "zh": "一场大雨漏了屋顶、水管也跟着坏了，不得不在入冬前动用一笔备用存款。",
+      "tw": "一場大雨漏了屋頂、水管也跟著壞了，不得不在入冬前動用一筆備用存款。"
+    },
+    {
+      "id": "ad_harvest_good",
+      "minAge": 20,
+      "maxAge": 65,
+      "ruralOnly": true,
+      "delta": {
+        "happy": 4,
+        "health": 1,
+        "netAssets": 500
+      },
+      "source": "FAO Agriculture",
+      "en": "Timely rains brought a clean harvest; sacks filled the shed and creditors left smiling.",
+      "zh": "今年雨水匀称，庄稼和果园收成格外饱满，全家提前备好了冬粮。",
+      "tw": "今年雨水勻稱，莊稼和果園收成格外飽滿，全家提前備好了冬糧。"
+    },
+    {
+      "id": "ad_drought_squeeze",
+      "minAge": 20,
+      "maxAge": 65,
+      "ruralOnly": true,
+      "delta": {
+        "happy": -4,
+        "health": -2,
+        "netAssets": -400
+      },
+      "source": "FAO Climate",
+      "en": "Weeks without rain dried nearby wells and sent fodder and vegetable prices climbing.",
+      "zh": "连月少雨让水井水位骤降，青菜与粮价跟着涨了起来。",
+      "tw": "連月少雨讓水井水位驟降，青菜與糧價跟著漲了起來。"
+    },
+    {
+      "id": "ad_reunion_night",
+      "minAge": 32,
+      "maxAge": 62,
+      "delta": {
+        "happy": 4,
+        "social": 5
+      },
+      "source": "Community",
+      "en": "An unexpected reunion with old classmates turned into hours of comparing graying hair and old jokes.",
+      "zh": "旧同学聚会一直聊到夜深，大家笑着数着鬓角新添的白发，仿佛又回到少年。",
+      "tw": "舊同學聚會一直聊到夜深，大家笑著數著鬢角新添的白髮，彷彿又回到少年。"
+    },
+    {
+      "id": "ad_checkup_relief",
+      "minAge": 36,
+      "maxAge": 70,
+      "delta": {
+        "health": 3,
+        "happy": 3
+      },
+      "source": "WHO Screening",
+      "en": "A routine blood test flagged borderline numbers early enough for simple diet changes to steady them.",
+      "zh": "体检时查出一项指标偏高，幸好发现得早，调整饮食和晚饭后散步很快便稳住了。",
+      "tw": "健檢時查出一項指標偏高，幸好發現得早，調整飲食和晚飯後散步很快便穩住了。"
+    },
+    {
+      "id": "ad_promotion_step",
+      "minAge": 29,
+      "maxAge": 54,
+      "jobOnly": true,
+      "delta": {
+        "knowledge": 3,
+        "happy": 4,
+        "incomePct": 0.2
+      },
+      "source": "ILO Career",
+      "en": "Your steady hand through a messy project earned responsibility—and a firmer footing in pay.",
+      "zh": "熬过最棘手的几个项目后，你的可靠赢得认可，职位与待遇悄悄上了一个台阶。",
+      "tw": "熬過最棘手的幾個項目後，你的可靠贏得認可，職位與待遇悄悄上了一個台階。"
+    },
+    {
+      "id": "ad_parent_clinic",
+      "minAge": 35,
+      "maxAge": 58,
+      "delta": {
+        "social": 5,
+        "happy": -1,
+        "health": -1
+      },
+      "source": "Family duty",
+      "en": "You took a morning off to carry bags and queue at the hospital window with an aging parent.",
+      "zh": "请假半天陪日渐年迈的父母去医院取药挂号，忽然真切感到角色慢慢对调了。",
+      "tw": "請假半天陪日漸年邁的父母去醫院取藥掛號，忽然真切感到角色慢慢對調了。"
+    },
+    {
+      "id": "ad_community_aid",
+      "minAge": 25,
+      "maxAge": 75,
+      "delta": {
+        "happy": 5,
+        "social": 5
+      },
+      "source": "Civic life",
+      "en": "Helping a newly arrived family haul furniture forged a friendship that lasted a decade.",
+      "zh": "热心帮新搬来的邻居收拾行李、安顿厨房，结下一段往后互相照应十年的交情。",
+      "tw": "熱心幫新搬來的鄰居收拾行李、安頓廚房，結下一段往後互相照應十年的交情。"
+    },
+    {
+      "id": "ad_skill_cert",
+      "minAge": 26,
+      "maxAge": 52,
+      "delta": {
+        "knowledge": 5,
+        "happy": 2
+      },
+      "source": "Lifelong learning",
+      "en": "Weekend classes tired your eyes, yet holding a new qualification opened quieter confidence.",
+      "zh": "利用周末学完一门新技能并拿到证书，夜里合上笔记本时心里踏实了不少。",
+      "tw": "利用週末學完一門新技能並拿到證書，夜裡合上筆記本時心裡踏實了不少。"
+    },
+    {
+      "id": "sen_window_tea",
+      "minAge": 62,
+      "maxAge": 105,
+      "delta": {
+        "happy": 4,
+        "health": 1
+      },
+      "source": "WHO Ageing",
+      "en": "Warm sun across the windowsill, a kettle humming, and nowhere you have to hurry before noon.",
+      "zh": "上午的阳光斜斜铺在窗台，热茶在手边冒着烟，时间终于归还给了自己。",
+      "tw": "上午的陽光斜斜鋪在窗台，熱茶在手邊冒著煙，時間終於歸還給了自己。"
+    },
+    {
+      "id": "sen_park_walk",
+      "minAge": 60,
+      "maxAge": 95,
+      "delta": {
+        "health": 4,
+        "social": 3,
+        "happy": 3
+      },
+      "source": "Healthy Ageing",
+      "en": "Morning walks under neighborhood trees turned familiar faces into an unspoken check-in club.",
+      "zh": "每天清早在公园或路边林荫道散步，和固定打招呼的老街坊成了无声的互相照看。",
+      "tw": "每天清早在公園或路邊林蔭道散步，和固定打招呼的老街坊成了無聲的互相照看。"
+    },
+    {
+      "id": "sen_grandchild",
+      "minAge": 58,
+      "maxAge": 100,
+      "childOnly": true,
+      "delta": {
+        "happy": 6,
+        "social": 5
+      },
+      "source": "Generations",
+      "en": "Smaller shoes piled in the entryway for the weekend, filling quiet rooms with spilled juice and laughter.",
+      "zh": "周末门口又摆满了小鞋子，打翻的果汁与清脆笑声瞬间填满了原本安静的屋子。",
+      "tw": "週末門口又擺滿了小鞋子，打翻的果汁與清脆笑聲瞬間填滿了原本安靜的屋子。"
+    },
+    {
+      "id": "sen_photo_album",
+      "minAge": 66,
+      "maxAge": 105,
+      "delta": {
+        "happy": 3,
+        "knowledge": 2
+      },
+      "source": "Memory",
+      "en": "Sorting faded photographs, you penciled dates and names on the backs before anyone could forget.",
+      "zh": "你翻出泛黄的旧相册，用铅笔在每张背面认真写下日期和名字，怕以后没人认得出。",
+      "tw": "你翻出泛黃的舊相冊，用鉛筆在每張背面認真寫下日期和名字，怕以後沒人認得出。"
+    },
+    {
+      "id": "sen_damp_knees",
+      "minAge": 64,
+      "maxAge": 105,
+      "delta": {
+        "health": -3,
+        "happy": -1
+      },
+      "source": "Ageing",
+      "en": "Damp winter air made knees ache before rain fell; a wool scarf and slower stairs helped.",
+      "zh": "阴冷天膝盖先比天气预报更早发紧，出门戴上护膝、慢慢抓紧楼梯扶手。",
+      "tw": "陰冷天膝蓋先比天氣預報更早發緊，出門戴上護膝、慢慢抓緊樓梯扶手。"
+    },
+    {
+      "id": "sen_friend_farewell",
+      "minAge": 68,
+      "maxAge": 105,
+      "delta": {
+        "happy": -4,
+        "social": -2
+      },
+      "source": "Later years",
+      "en": "Someone who remembered your teenage voice passed away quietly; you brewed two cups out of habit.",
+      "zh": "一位还记得你少年嗓音的老朋友走了，你在桌前习惯性地差点多倒了一杯茶。",
+      "tw": "一位還記得你少年嗓音的老朋友走了，你在桌前習慣性地差點多倒了一杯茶。"
+    },
+    {
+      "id": "sen_teach_youth",
+      "minAge": 63,
+      "maxAge": 95,
+      "hobbyBoost": true,
+      "delta": {
+        "happy": 5,
+        "social": 4,
+        "knowledge": 2
+      },
+      "source": "Intergenerational",
+      "en": "Showing a neighborhood teenager the patience behind {hobby} made decades of practice feel passed along.",
+      "zh": "把几十年磨出来的「{hobby}」手艺细细讲给社区年轻人听，心里觉得格外踏实。",
+      "tw": "把幾十年磨出來的「{hobby}」手藝細細講給社區年輕人聽，心裡覺得格外踏實。"
+    }
+  ],
+  "historical": [
+    {
+      "id": "hist_radio_60s",
+      "minYear": 1958,
+      "maxYear": 1972,
+      "minAge": 7,
+      "delta": {
+        "knowledge": 3,
+        "happy": 2
+      },
+      "source": "Historical Archive",
+      "en": "Small battery radios brought distant music and market broadcasts right onto wooden porch tables.",
+      "zh": "口袋大小的晶体管收音机渐渐流行，远方戏曲、新闻和天气顺着电波传进了千家万户。",
+      "tw": "口袋大小的電晶體收音機漸漸流行，遠方戲曲、新聞與天氣順著電波傳進了千家萬戶。"
+    },
+    {
+      "id": "hist_chn_1983",
+      "countryIds": [
+        "CHN"
+      ],
+      "minYear": 1982,
+      "maxYear": 1988,
+      "minAge": 2,
+      "maxAge": 12,
+      "delta": {
+        "knowledge": 2
+      },
+      "source": "Historical Census",
+      "en": "Courtyard radio speakers announced reform-era grain quotas and small family workshops opening down the lane.",
+      "zh": "村口和巷子里的广播讲着联产承包和个体小铺的新气象，街坊们的精气神明显不同。",
+      "tw": "村口與巷子裡的廣播講著改革開放與個體小鋪的新氣象，街坊們的精氣神明顯不同。"
+    },
+    {
+      "id": "hist_1991_world",
+      "minYear": 1991,
+      "maxYear": 1991,
+      "minAge": 7,
+      "delta": {
+        "knowledge": 3
+      },
+      "source": "Historical Record",
+      "en": "World maps inside classrooms changed borders overnight as the Cold War ended across evening headlines.",
+      "zh": "夜里新闻播报着远方冷战落幕与版图改写，教室墙上的世界地图一夜之间成了旧版。",
+      "tw": "夜裡新聞播報著遠方冷戰落幕與版圖改寫，教室牆上的世界地圖一夜之間成了舊版。"
+    },
+    {
+      "id": "hist_net_2000",
+      "minYear": 1999,
+      "maxYear": 2006,
+      "minAge": 10,
+      "delta": {
+        "knowledge": 4,
+        "happy": 2
+      },
+      "source": "ITU History",
+      "en": "Dial-up tones and tiny SMS screens suddenly made faraway cities feel one message away.",
+      "zh": "拨号上网的嘀嘀声和黑白屏手机短信悄然出现，写一封问候不再需要等上两周邮差。",
+      "tw": "撥號上網的嘀嘀聲與黑白屏手機簡訊悄然出現，寫一封問候不再需要等上兩週郵差。"
+    },
+    {
+      "id": "hist_2008_shock",
+      "minYear": 2008,
+      "maxYear": 2009,
+      "minAge": 10,
+      "delta": {
+        "happy": -2,
+        "netAssets": -450
+      },
+      "source": "World Bank 2008",
+      "en": "Global credit turmoil cooled orders and raised prices on everyday flour, oil and transit.",
+      "zh": "全球金融风暴顺着出口订单和油米物价波及街头巷尾，人人谈起生计都多了一分小心。",
+      "tw": "全球金融風暴順著出口訂單與油米物價波及街頭巷尾，人人談起生計都多了一分小心。"
+    },
+    {
+      "id": "hist_2020_pandemic",
+      "minYear": 2020,
+      "maxYear": 2021,
+      "minAge": 4,
+      "delta": {
+        "social": -4,
+        "happy": -4,
+        "health": -1
+      },
+      "source": "WHO 2020",
+      "en": "Empty streets, cloth masks, and quiet months indoors turned family video calls into an anchor.",
+      "zh": "戴上口罩与空荡荡的街道改变了一整年的节奏，屏幕里的报平安成了家里最踏实的声音。",
+      "tw": "戴上口罩與空蕩蕩的街道改變了一整年的節奏，螢幕裡的報平安成了家裡最踏實的聲音。"
+    },
+    {
+      "id": "hist_2027_ai",
+      "minYear": 2027,
+      "maxYear": 2036,
+      "minAge": 14,
+      "delta": {
+        "knowledge": 4,
+        "happy": -1
+      },
+      "source": "OECD Future of Work",
+      "en": "Automated tools reshaped clinic queues and office desks alike, rewarding hands-on craft and calm judgment.",
+      "zh": "智能系统悄悄走进医院分诊和日常办公桌，稳重判断与真实手艺反而愈发显出份量。",
+      "tw": "智慧系統悄悄走進醫院分診與日常辦公桌，穩重判斷與真實手藝反而愈發顯出份量。"
+    },
+    {
+      "id": "hist_2045_heat",
+      "minYear": 2042,
+      "maxYear": 2075,
+      "minAge": 5,
+      "delta": {
+        "health": -2,
+        "happy": -2
+      },
+      "source": "IPCC AR6",
+      "en": "Record summer heatwaves shifted markets and outdoor labor to pre-dawn hours under solar shade roofs.",
+      "zh": "罕见的高温夏夜让集市和户外工地纷纷提前到天亮前开工，屋顶铺满了凉棚与光伏板。",
+      "tw": "罕見的高溫夏夜讓市集與戶外工地紛紛提前到天亮前開工，屋頂鋪滿了涼棚與太陽能板。"
+    }
+  ],
+  "aroundPulses": {
+    "rural": [
+      {
+        "en": "Cool morning mist over fields; market stalls stacked early.",
+        "zh": "清晨田埂飘着薄雾，集市摊位天刚亮就摆开。",
+        "tw": "清晨田埂飄著薄霧，市集攤位天剛亮就擺開。"
+      },
+      {
+        "en": "Diesel pump hummed along the canal; grain prices held steady.",
+        "zh": "渠边抽水机嗡嗡响，粮食价格还算平稳。",
+        "tw": "渠邊抽水機嗡嗡響，糧食價格還算平穩。"
+      },
+      {
+        "en": "Locals repaired the dirt culvert together before monsoon season.",
+        "zh": "雨季来临前村里邻里合力清了涵洞，排水顺畅了许多。",
+        "tw": "雨季來臨前鄰裡合力清了涵洞，排水順暢了許多。"
+      }
+    ],
+    "urban": [
+      {
+        "en": "Busy streetcars and café steam; apartment rents nudged higher.",
+        "zh": "清晨公交车水马龙，房租又悄悄上浮了一截。",
+        "tw": "清晨公車車水馬龍，房租又悄悄上浮了一截。"
+      },
+      {
+        "en": "New clinics and evening night-markets lit up the avenue.",
+        "zh": "街角开了新诊所，傍晚灯火亮起的夜市人流不减。",
+        "tw": "街角開了新診所，傍晚燈火亮起的夜市人流不減。"
+      },
+      {
+        "en": "Delivery scooters hummed past scaffolding across three avenues.",
+        "zh": "三条街外又起新楼，外卖电车在晚风里穿梭不息。",
+        "tw": "三條街外又起新樓，外送機車在晚風裡穿梭不息。"
+      }
+    ],
+    "future": [
+      {
+        "en": "Solar microgrids kept clinics cool through mid-afternoon peak heat.",
+        "zh": "社区微电网在午后高温高峰撑起了诊所和学校的清凉。",
+        "tw": "社區微電網在午後高溫高峰撐起了診所和學校的清涼。"
+      },
+      {
+        "en": "Quiet electric buses glided down tree-lined lanes at dawn.",
+        "zh": "静音电动巴士贴着新栽的林荫道滑过清晨街头。",
+        "tw": "靜音電動巴士貼著新栽的林蔭道滑過清晨街頭。"
+      }
+    ]
+  },
+  "themeMoments": {
+    "poverty": {
+      "en": "Counting every coin before winter reminded you how thin the margin between calm and crisis can be.",
+      "zh": "精打细算每一分钱过冬的日子，让你深知安稳与窘迫之间有时只隔一场意外。",
+      "tw": "精打細算每一分錢過冬的日子，讓你深知安穩與窘迫之間有時只隔一場意外。"
+    },
+    "water": {
+      "en": "Carrying or boiling safe water every morning never stopped feeling like a quiet blessing.",
+      "zh": "每天拧开洁净水或烧开井水的日常，让你对一口干净水怀有格外具体的珍惜。",
+      "tw": "每天擰開潔淨水或燒開井水的日常，讓你對一口乾淨水懷有格外具體的珍惜。"
+    },
+    "education": {
+      "en": "A borrowed book and one patient teacher bent the trajectory of your whole adult household.",
+      "zh": "一本借来的书与一位耐心指点你的老师，悄悄改写了整个家庭往后的上限。",
+      "tw": "一本借來的書與一位耐心指點你的老師，悄悄改寫了整個家庭往後的上限。"
+    },
+    "roads": {
+      "en": "Every safe arrival home from the highway felt earned only after lights finally shone on the porch.",
+      "zh": "每次平安穿过车流推开家门，听到屋里说话声的那刻，才真正觉得一天完结。",
+      "tw": "每次平安穿過車流推開家門，聽到屋裡說話聲的那刻，才真正覺得一天完結。"
+    },
+    "family": {
+      "en": "An extra bowl of warm soup kept waiting on the table held more care than any long speech.",
+      "zh": "桌上一碗温着的热汤和没关的门厅灯，胜过千言万语。",
+      "tw": "桌上一碗溫著的熱湯與沒關的玄關燈，勝過千言萬語。"
+    },
+    "kindness": {
+      "en": "A small favor from a stranger years ago returned to your mind when you held the door open for someone else.",
+      "zh": "多年以前陌生人搭过的一把手，今天你转头顺手扶起了另一位赶路的人。",
+      "tw": "多年以前陌生人搭過的一把手，今天你轉頭順手扶起了另一位趕路的人。"
+    },
+    "health": {
+      "en": "Listening to your breath on early morning walks taught you that ordinary health is quiet wealth.",
+      "zh": "清晨走路时听着平稳的呼吸，你忽然明白无病无痛本身就是沉甸甸的财富。",
+      "tw": "清晨走路時聽著平穩的呼吸，你忽然明白無病無痛本身就是沉甸甸的財富。"
+    },
+    "work": {
+      "en": "Calluses or tired eyes after honest work carried a dignity no ledger number quite measured.",
+      "zh": "双手劳动换来的安稳晚饭与尊重，是任何账本数字都替代不了的踏实。",
+      "tw": "雙手勞動換來的安穩晚飯與尊重，是任何帳本數字都替代不了的踏實。"
+    },
+    "memory": {
+      "en": "You kept a small tin of ticket stubs and handwritten notes so ordinary days would not vanish.",
+      "zh": "你用一个旧铁盒收起车票、照片和纸条，把平常日子妥妥地安放在时间里。",
+      "tw": "你用一個舊鐵盒收起車票、照片和紙條，把平常日子妥妥地安放在時間裡。"
+    }
+  },
+  "funerals": {
+    "M": {
+      "en": "Wrapped in simple white cloth and laid to rest before sunset the same day, with quiet prayers from neighbors.",
+      "zh": "亲友以素净白布相送，在当天日落前入土为安，街坊邻里站成两排轻声祈祷。",
+      "tw": "親友以素淨白布相送，在當天日落前入土為安，街坊鄰裡站成兩排輕聲祈禱。"
+    },
+    "C": {
+      "en": "Candles flickered beside familiar hymns; kin laid white flowers and lingered outside sharing stories over bread.",
+      "zh": "礼堂烛光伴随着熟悉的圣歌，亲友献上白花，散去前围在一起回忆你最幽默的几件旧事。",
+      "tw": "禮堂燭光伴隨著熟悉的聖歌，親友獻上白花，散去前圍在一起回憶你最幽默的幾件舊事。"
+    },
+    "H": {
+      "en": "Marigold garlands, warm incense, and prayers by quiet water marked a gentle farewell surrounded by kin.",
+      "zh": "万寿菊花环、清香与河畔的祷词送你最后一程，亲人把你的善意记在心底。",
+      "tw": "萬壽菊花環、清香與河畔的禱詞送你最後一程，親人把你的善意記在心底。"
+    },
+    "B": {
+      "en": "Oil lamps burned softly beside low wooden chanting while relatives released wishes for peaceful stillness.",
+      "zh": "佛灯与木鱼声安安静静伴过七日，亲人低声祝愿来路清安、不再受尘劳所困。",
+      "tw": "佛燈與木魚聲安安靜靜伴過七日，親人低聲祝願來路清安、不再受塵勞所困。"
+    },
+    "N": {
+      "en": "Relatives and old friends gathered in plain clothes with tea and photographs, promising to keep visiting.",
+      "zh": "家人在素色衣衫中斟起一杯清茶、翻开旧相册，轻声约定每年清明都会来看看你。",
+      "tw": "家人在素色衣衫中斟起一杯清茶、翻開舊相冊，輕聲約定每年清明都會來看看你。"
+    },
+    "O": {
+      "en": "Elders burned cedar smoke and poured a libation onto the doorway earth to honor a life well walked.",
+      "zh": "长辈在门前敬一杯浊酒、燃一缕松香，送你圆满走完这一生归途。",
+      "tw": "長輩在門前敬一杯濁酒、燃一縷松香，送你圓滿走完這一生歸途。"
+    }
+  },
+  "decisions": [
+    {
+      "id": "age2",
+      "minAge": 2,
+      "maxAge": 2,
+      "cite": "UNESCO ECCE · Child Development",
+      "title": {
+        "en": "Toddler years at home",
+        "zh": "两岁的日常",
+        "tw": "兩歲的日常"
+      },
+      "prompt": {
+        "en": "{name} is learning words and reaching for everything. What fills the days most?",
+        "zh": "{name} 开始学说话，伸手够向眼前的一切。这一年家里最常发生什么？",
+        "tw": "{name} 開始學說話，伸手夠向眼前的一切。這一年家裡最常發生什麼？"
+      },
+      "options": [
+        {
+          "id": "stories",
+          "label": {
+            "en": "Picture books, songs and bedtime stories",
+            "zh": "听故事、唱歌谣和翻图画书",
+            "tw": "聽故事、唱歌謠與翻圖畫書"
+          },
+          "hint": {
+            "en": "Knowledge+ · Happiness+",
+            "zh": "知识+ · 幸福+",
+            "tw": "知識+ · 幸福+"
+          },
+          "suit": [
+            "curious",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 2,
+            "family": 2,
+            "balanced": 2
+          },
+          "delta": {
+            "knowledge": 5,
+            "happy": 4
+          }
+        },
+        {
+          "id": "outdoors",
+          "label": {
+            "en": "Running barefoot outside with neighborhood kids",
+            "zh": "和邻居家孩子在屋外跑跳玩耍",
+            "tw": "和鄰居孩子在屋外跑跳玩耍"
+          },
+          "hint": {
+            "en": "Health+ · Relationships+",
+            "zh": "健康+ · 人际+",
+            "tw": "健康+ · 人際+"
+          },
+          "suit": [
+            "bold",
+            "warm"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 2,
+            "balanced": 2
+          },
+          "delta": {
+            "health": 5,
+            "social": 5
+          }
+        },
+        {
+          "id": "quiet_help",
+          "label": {
+            "en": "Staying close to family chores and errands",
+            "zh": "跟在大人身边帮忙照看日常",
+            "tw": "跟在大人身邊幫忙照看日常"
+          },
+          "hint": {
+            "en": "Relationships+ · Steady temperament",
+            "zh": "人际+ · 性格沉稳",
+            "tw": "人際+ · 性格沉穩"
+          },
+          "suit": [
+            "steady"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "social": 4,
+            "happy": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "age6_low",
+      "storeId": "age6",
+      "minAge": 6,
+      "maxAge": 6,
+      "cond": "lowSchool",
+      "cite": "UNESCO UIS · Expected Years of Schooling",
+      "title": {
+        "en": "School age arrives",
+        "zh": "到了上学的年纪",
+        "tw": "到了上學的年紀"
+      },
+      "prompt": {
+        "en": "Primary school opens nearby, though fees and lost help at home weigh heavily on a {quintile}/5 income household.",
+        "zh": "附近的小学开学了，但学费、衣履与家里少一个帮手的压力并不轻。",
+        "tw": "附近的小學開學了，但學費、制服與家裡少一個幫手的壓力並不輕。"
+      },
+      "options": [
+        {
+          "id": "enroll_eager",
+          "label": {
+            "en": "Go to school every morning and sit near the front",
+            "zh": "坚持每天去上学，坐到前排听讲",
+            "tw": "堅持每天去上學，坐到前排聽講"
+          },
+          "hint": {
+            "en": "Knowledge++ · Formal schooling",
+            "zh": "知识++ · 正式入学",
+            "tw": "知識++ · 正式入學"
+          },
+          "suit": [
+            "curious",
+            "steady"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "knowledge": 8,
+            "happy": 2
+          },
+          "fx": "edu1_in"
+        },
+        {
+          "id": "split_home",
+          "label": {
+            "en": "Attend classes when possible, help at home after",
+            "zh": "能去就去上课，放学后分担家务",
+            "tw": "能去就去上課，放學後分擔家務"
+          },
+          "hint": {
+            "en": "Knowledge+ · Relationships+",
+            "zh": "知识+ · 人际+",
+            "tw": "知識+ · 人際+"
+          },
+          "suit": [
+            "warm",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "knowledge": 4,
+            "social": 5
+          },
+          "fx": "edu1_in"
+        },
+        {
+          "id": "work_early",
+          "label": {
+            "en": "Stay back to help earn food and care for siblings",
+            "zh": "留在家里帮工糊口、照看弟妹",
+            "tw": "留在家裡幫工糊口、照看弟妹"
+          },
+          "hint": {
+            "en": "Household relief · Missed school",
+            "zh": "家庭缓口气 · 暂未入学",
+            "tw": "家庭緩口氣 · 暫未入學"
+          },
+          "suit": [
+            "bold"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 2,
+            "family": 2,
+            "balanced": 1
+          },
+          "delta": {
+            "knowledge": -2,
+            "social": 3,
+            "netAssets": 180
+          },
+          "fx": "miss_school"
+        }
+      ]
+    },
+    {
+      "id": "age6_std",
+      "storeId": "age6",
+      "minAge": 6,
+      "maxAge": 6,
+      "cond": "!lowSchool",
+      "cite": "UNESCO UIS · Expected Years of Schooling",
+      "title": {
+        "en": "School age arrives",
+        "zh": "到了上学的年纪",
+        "tw": "到了上學的年紀"
+      },
+      "prompt": {
+        "en": "{name} reaches school age in {country}. How do you step into this new world?",
+        "zh": "{name} 到了入学的年纪。你打算怎样迈出这一步？",
+        "tw": "{name} 到了入學的年紀。你打算怎麼邁出這一步？"
+      },
+      "options": [
+        {
+          "id": "enroll_eager",
+          "label": {
+            "en": "Go to school every morning and sit near the front",
+            "zh": "坚持每天去上学，坐到前排听讲",
+            "tw": "堅持每天去上學，坐到前排聽講"
+          },
+          "hint": {
+            "en": "Knowledge++ · Formal schooling",
+            "zh": "知识++ · 正式入学",
+            "tw": "知識++ · 正式入學"
+          },
+          "suit": [
+            "curious",
+            "steady"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "knowledge": 8,
+            "happy": 2
+          },
+          "fx": "edu1_in"
+        },
+        {
+          "id": "split_home",
+          "label": {
+            "en": "Attend classes and help parents with evening chores",
+            "zh": "按时上学，放学后帮父母分担家务",
+            "tw": "按時上學，放學後幫父母分擔家務"
+          },
+          "hint": {
+            "en": "Knowledge+ · Relationships+",
+            "zh": "知识+ · 人际+",
+            "tw": "知識+ · 人際+"
+          },
+          "suit": [
+            "warm",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "knowledge": 4,
+            "social": 5
+          },
+          "fx": "edu1_in"
+        },
+        {
+          "id": "work_early",
+          "label": {
+            "en": "Spend free hours learning hands-on craft outdoors",
+            "zh": "少坐书桌，多跟着大人跑腿学手艺",
+            "tw": "少坐書桌，多跟著大人跑腿學手藝"
+          },
+          "hint": {
+            "en": "Craft & earnings · Knowledge-",
+            "zh": "动手能力+ · 识字较慢",
+            "tw": "動手能力+ · 識字較慢"
+          },
+          "suit": [
+            "bold"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 2,
+            "family": 2,
+            "balanced": 1
+          },
+          "delta": {
+            "health": 2,
+            "social": 4,
+            "netAssets": 140
+          },
+          "fx": "edu1_out"
+        }
+      ]
+    },
+    {
+      "id": "age9_miss",
+      "storeId": "age9",
+      "minAge": 9,
+      "maxAge": 9,
+      "cond": "missedSchool",
+      "cite": "UNESCO · Out-of-School Children",
+      "title": {
+        "en": "A second chance at school",
+        "zh": "九岁时再次路过教室窗边",
+        "tw": "九歲時再次路過教室窗邊"
+      },
+      "prompt": {
+        "en": "Watching friends carry slates stings. You ask your parents once more to let you enter primary school.",
+        "zh": "看着同伴背书包走进教室，你鼓起勇气再次向父母提出想去读书。",
+        "tw": "看著同伴揹書包走進教室，你鼓起勇氣再次向父母提出想去讀書。"
+      },
+      "options": [
+        {
+          "id": "beg_school",
+          "label": {
+            "en": "Work mornings and attend afternoon school classes",
+            "zh": "清晨做完家务再去下午班",
+            "tw": "清晨做完家務再去下午班"
+          },
+          "hint": {
+            "en": "Knowledge++ · Late enrollment",
+            "zh": "知识++ · 如愿入学",
+            "tw": "知識++ · 如願入學"
+          },
+          "suit": [
+            "curious",
+            "steady"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "knowledge": 9,
+            "happy": 5,
+            "health": -2
+          },
+          "fx": "beg_school"
+        },
+        {
+          "id": "stay_trade",
+          "label": {
+            "en": "Keep helping at the stall and learn mental math",
+            "zh": "留在摊位学算账、攒补贴家用的钱",
+            "tw": "留在攤位學算帳、存補貼家用的錢"
+          },
+          "hint": {
+            "en": "Savings+ · Practical grit",
+            "zh": "贴补家用 · 务实",
+            "tw": "貼補家用 · 務實"
+          },
+          "suit": [
+            "steady"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "social": 4,
+            "netAssets": 260
+          }
+        },
+        {
+          "id": "teach_self",
+          "label": {
+            "en": "Borrow worn primers and study by evening lamp",
+            "zh": "借朋友用旧的课本，夜里借灯一点点自学",
+            "tw": "借朋友用舊的課本，夜裡借燈一點點自學"
+          },
+          "hint": {
+            "en": "Knowledge+ · Self-taught",
+            "zh": "自学认字 · 韧性",
+            "tw": "自學認字 · 韌性"
+          },
+          "suit": [
+            "gentle",
+            "curious"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 2,
+            "family": 2,
+            "balanced": 2
+          },
+          "delta": {
+            "knowledge": 5,
+            "happy": 2
+          },
+          "fx": "self_edu1"
+        }
+      ]
+    },
+    {
+      "id": "age9_pet",
+      "storeId": "age9",
+      "minAge": 9,
+      "maxAge": 9,
+      "cond": "!missedSchool",
+      "cite": "Everyday Childhood Memory",
+      "title": {
+        "en": "A stray followed you home",
+        "zh": "九岁那年跟着回家的流浪小家伙",
+        "tw": "九歲那年跟著回家的流浪小傢伙"
+      },
+      "prompt": {
+        "en": "On a rainy walk home with {friend}, a shivering puppy trots at your heels right to the doorway.",
+        "zh": "雨后放学路上，一只湿漉漉的小狗跟着你和 {friend} 一路走到家门口。",
+        "tw": "雨後放學路上，一隻濕漉漉的小狗跟著你和 {friend} 一路走到家門口。"
+      },
+      "input": {
+        "label": {
+          "en": "Give your companion a name (optional)",
+          "zh": "替它取个名字（选填）",
+          "tw": "替牠取個名字（選填）"
+        },
+        "defaultValue": {
+          "en": "Bini",
+          "zh": "阿黄",
+          "tw": "阿黃"
+        }
+      },
+      "options": [
+        {
+          "id": "adopt_pet",
+          "label": {
+            "en": "Promise extra chores to keep the puppy in a dry corner",
+            "zh": "答应承包扫地洗碗，留下它作伴",
+            "tw": "答應包辦家務，留下牠作伴"
+          },
+          "hint": {
+            "en": "Companion pet · Happiness++",
+            "zh": "伙伴同行 · 幸福++",
+            "tw": "夥伴同行 · 幸福++"
+          },
+          "suit": [
+            "warm",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 1,
+            "bold": 2,
+            "family": 3,
+            "balanced": 3
+          },
+          "delta": {
+            "happy": 8,
+            "social": 4,
+            "pppCost": 90
+          },
+          "fx": "adopt_pet"
+        },
+        {
+          "id": "feed_rehome",
+          "label": {
+            "en": "Feed it warm leftovers and find a kindly neighbor",
+            "zh": "喂饱它后请院子宽敞的街坊收养",
+            "tw": "餵飽牠後請院子寬敞的街坊收養"
+          },
+          "hint": {
+            "en": "Kindness · Relationships+",
+            "zh": "善意 · 人际+",
+            "tw": "善意 · 人際+"
+          },
+          "suit": [
+            "steady"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "happy": 3,
+            "social": 3
+          }
+        },
+        {
+          "id": "walk_on",
+          "label": {
+            "en": "Shoo it gently away since budgets are already tight",
+            "zh": "家里开销紧，只能忍痛让它离开",
+            "tw": "家裡開銷緊，只能忍痛讓牠離開"
+          },
+          "hint": {
+            "en": "Prudent · Happiness-",
+            "zh": "谨慎 · 有些失落",
+            "tw": "謹慎 · 有些失落"
+          },
+          "suit": [
+            "cautious"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 1,
+            "balanced": 1
+          },
+          "delta": {
+            "happy": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "age12",
+      "minAge": 12,
+      "maxAge": 12,
+      "cite": "Adolescent Agency",
+      "title": {
+        "en": "Twelve: finding your own voice",
+        "zh": "十二岁 · 同伴与热爱的考验",
+        "tw": "十二歲 · 同伴與熱愛的考驗"
+      },
+      "prompt": {
+        "en": "{friend} dares you to slip away to explore the river bank just when you planned to practice {hobby}.",
+        "zh": "这周末你想练「{hobby}」，{friend} 却拉你溜去城郊/河滩探险。",
+        "tw": "這週末你想練「{hobby}」，{friend} 卻拉你溜去郊外/河灘探險。"
+      },
+      "options": [
+        {
+          "id": "commit_hobby",
+          "label": {
+            "en": "Stay focused and sharpen {hobby} seriously for weeks",
+            "zh": "守住计划，专心打磨「{hobby}」",
+            "tw": "守住計畫，專心打磨「{hobby}」"
+          },
+          "hint": {
+            "en": "Hobby Lv+2 · Knowledge+",
+            "zh": "兴趣 Lv+2 · 知识+",
+            "tw": "興趣 Lv+2 · 知識+"
+          },
+          "suit": [
+            "steady",
+            "curious"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "knowledge": 5,
+            "happy": 4
+          },
+          "fx": "hobby2"
+        },
+        {
+          "id": "loyalty_friend",
+          "label": {
+            "en": "Run off with {friend} and keep a sunlit childhood afternoon",
+            "zh": "跟着 {friend} 去撒欢，记住年少轻狂的一下午",
+            "tw": "跟著 {friend} 去玩耍，記住年少輕狂的一下午"
+          },
+          "hint": {
+            "en": "Friend bond++ · Happiness+",
+            "zh": "挚友亲密++ · 幸福+",
+            "tw": "摯友親密++ · 幸福+"
+          },
+          "suit": [
+            "warm",
+            "bold"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 1,
+            "balanced": 2
+          },
+          "delta": {
+            "happy": 6,
+            "social": 6
+          },
+          "fx": "friend12"
+        },
+        {
+          "id": "quiet_study",
+          "label": {
+            "en": "Spend the afternoon quietly reading beside elders",
+            "zh": "留在家里陪长辈聊天，顺手多翻几页书",
+            "tw": "留在家裡陪長輩聊天，順手多翻幾頁書"
+          },
+          "hint": {
+            "en": "Knowledge+ · Family+",
+            "zh": "知识+ · 亲情+",
+            "tw": "知識+ · 親情+"
+          },
+          "suit": [
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "knowledge": 4,
+            "social": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "age15",
+      "minAge": 15,
+      "maxAge": 15,
+      "cite": "UNESCO · Secondary Completion",
+      "title": {
+        "en": "Crossroads at fifteen",
+        "zh": "十五岁的分岔口",
+        "tw": "十五歲的岔路口"
+      },
+      "prompt": {
+        "en": "Teenage years bring sharper choices. Schooling, trade skills and friendship pull in different directions.",
+        "zh": "十五岁这一年，继续念书、学门手艺和同伴情谊开始各自拉扯。",
+        "tw": "十五歲這一年，繼續唸書、學門手藝與同儕情誼開始各自拉扯。"
+      },
+      "options": [
+        {
+          "id": "push_highschool",
+          "label": {
+            "en": "Push hard for upper secondary school & entrance exams",
+            "zh": "全力冲刺高中与升学考试",
+            "tw": "全力衝刺高中與升學考試"
+          },
+          "hint": {
+            "en": "Knowledge++ · Future income+",
+            "zh": "知识++ · 未来收入上限+",
+            "tw": "知識++ · 未來收入上限+"
+          },
+          "suit": [
+            "curious",
+            "steady"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "knowledge": 10,
+            "happy": -2
+          },
+          "fx": "edu2_in"
+        },
+        {
+          "id": "learn_trade",
+          "label": {
+            "en": "Start an apprenticeship or practical technical course",
+            "zh": "去学实用手艺或进技校当学徒",
+            "tw": "去學實用手藝或進技校當學徒"
+          },
+          "hint": {
+            "en": "Early earnings · Trade tier 2",
+            "zh": "更早挣钱 · 务实",
+            "tw": "更早掙錢 · 務實"
+          },
+          "suit": [
+            "steady",
+            "bold"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 2,
+            "family": 2,
+            "balanced": 2
+          },
+          "delta": {
+            "knowledge": 5,
+            "netAssets": 600,
+            "health": -1
+          },
+          "fx": "trade2"
+        },
+        {
+          "id": "friends_hobby",
+          "label": {
+            "en": "Pour your heart into close friends and {hobby}",
+            "zh": "把热情留给挚友与「{hobby}」",
+            "tw": "把熱情留給摯友與「{hobby}」"
+          },
+          "hint": {
+            "en": "Happiness++ · Hobby Lv+2",
+            "zh": "幸福++ · 兴趣+2",
+            "tw": "幸福++ · 興趣+2"
+          },
+          "suit": [
+            "warm",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "happy": 9,
+            "social": 7
+          },
+          "fx": "hobby2_edu2"
+        }
+      ]
+    },
+    {
+      "id": "age18",
+      "minAge": 18,
+      "maxAge": 18,
+      "cite": "World Bank · Tertiary Enrollment",
+      "title": {
+        "en": "Coming of age",
+        "zh": "十八岁 · 成年礼",
+        "tw": "十八歲 · 成年禮"
+      },
+      "prompt": {
+        "en": "You are legally an adult in {country}. Higher education, a major city, or staying near home?",
+        "zh": "在{country}迎来了十八岁。继续深造、前往大城市闯荡，还是就在家门口开始营生？",
+        "tw": "在{country}迎來了十八歲。繼續深造、前往大城市闖蕩，還是先在家附近開始謀生？"
+      },
+      "options": [
+        {
+          "id": "university",
+          "label": {
+            "en": "Enter university (or take student loans for evening classes)",
+            "zh": "进入大学深造（或借学贷半工半读）",
+            "tw": "進入大學深造（或借學貸半工半讀）"
+          },
+          "hint": {
+            "en": "Knowledge++ · Loan/Tuition · Higher ceiling",
+            "zh": "知识++ · 初期花销 · 高收入潜力",
+            "tw": "知識++ · 初期花銷 · 高收入潛力"
+          },
+          "suit": [
+            "curious",
+            "steady"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "knowledge": 12,
+            "pppCost": 450,
+            "happy": 2
+          },
+          "fx": "uni_check_debt"
+        },
+        {
+          "id": "migrate_city",
+          "label": {
+            "en": "Pack a bag and migrate to a major city for opportunity",
+            "zh": "收拾行囊离开家乡，到大城市去闯一闯",
+            "tw": "收拾行囊離開家鄉，到大城市去闖一闖"
+          },
+          "hint": {
+            "en": "City shift · Income+ · Homesick",
+            "zh": "进城拼搏 · 收入+",
+            "tw": "進城拚搏 · 收入+"
+          },
+          "suit": [
+            "bold"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 1,
+            "balanced": 2
+          },
+          "delta": {
+            "knowledge": 4,
+            "social": -4,
+            "happy": 3
+          },
+          "fx": "migrate"
+        },
+        {
+          "id": "work_home",
+          "label": {
+            "en": "Take a steady job nearby and lift burden off parents",
+            "zh": "在家附近找份工，早点减轻父母担子",
+            "tw": "在家附近找份工作，早點減輕父母擔子"
+          },
+          "hint": {
+            "en": "Savings+ · Family closeness+",
+            "zh": "积蓄+ · 亲情更近",
+            "tw": "積蓄+ · 親情更近"
+          },
+          "suit": [
+            "warm",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "social": 7,
+            "happy": 3,
+            "pppGain": 320
+          },
+          "fx": "work_local"
+        }
+      ]
+    },
+    {
+      "id": "age21_debt",
+      "storeId": "age21",
+      "minAge": 21,
+      "maxAge": 21,
+      "cond": "debtLeft",
+      "cite": "OECD Youth Transitions",
+      "title": {
+        "en": "Bills pile up mid-degree",
+        "zh": "二十一岁 · 兼工与还贷的拉扯",
+        "tw": "二十一歲 · 兼工與還貸的拉扯"
+      },
+      "prompt": {
+        "en": "Tuition balances and rent tighten before graduation. Classmates debate night shifts vs cutting expenses.",
+        "zh": "临近毕业，学费欠款与房租叠在了一起，要不要接夜班兼职撑下去？",
+        "tw": "臨近畢業，學費欠款與房租疊在了一起，要不要接夜班兼職撐下去？"
+      },
+      "options": [
+        {
+          "id": "grind_grad",
+          "label": {
+            "en": "Take night tutoring shifts and finish the degree intact",
+            "zh": "接夜间代课或兼职撑到顺利毕业",
+            "tw": "接夜間家教或兼職撐到順利畢業"
+          },
+          "hint": {
+            "en": "Income+10% · Health-",
+            "zh": "未来薪酬+10% · 熬夜伤神",
+            "tw": "未來薪酬+10% · 熬夜傷神"
+          },
+          "suit": [
+            "steady",
+            "curious"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "knowledge": 7,
+            "health": -3
+          },
+          "fx": "inc10"
+        },
+        {
+          "id": "ask_family",
+          "label": {
+            "en": "Accept modest help from family and guard your sleep",
+            "zh": "接受家里伸手搭一把、守住睡眠",
+            "tw": "接受家裡伸手幫一把、守住睡眠"
+          },
+          "hint": {
+            "en": "Health+ · Relationships+",
+            "zh": "健康+ · 亲情+",
+            "tw": "健康+ · 親情+"
+          },
+          "suit": [
+            "warm",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "health": 4,
+            "social": 6,
+            "happy": 3
+          }
+        },
+        {
+          "id": "pivot_skill",
+          "label": {
+            "en": "Switch to paid studio projects using {hobby}",
+            "zh": "干脆用「{hobby}」接单变现试水",
+            "tw": "乾脆用「{hobby}」接案變現試水"
+          },
+          "hint": {
+            "en": "Hobby+ · Independent",
+            "zh": "手艺变现 · 独立",
+            "tw": "手藝變現 · 獨立"
+          },
+          "suit": [
+            "bold"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 1,
+            "balanced": 2
+          },
+          "delta": {
+            "happy": 5,
+            "pppGain": 200
+          },
+          "fx": "hobby1"
+        }
+      ]
+    },
+    {
+      "id": "age21_other",
+      "storeId": "age21",
+      "minAge": 21,
+      "maxAge": 21,
+      "cond": "!debtLeft",
+      "cite": "OECD Youth Transitions",
+      "title": {
+        "en": "First real footing in adulthood",
+        "zh": "二十一岁 · 年轻的十字路口",
+        "tw": "二十一歲 · 年輕的十字路口"
+      },
+      "prompt": {
+        "en": "Holidays arrive in an unfamiliar schedule. Will you hustle harder, lean toward home, or switch lanes?",
+        "zh": "二十一岁这一年，是咬牙多攒一技之长，多往家里报平安，还是干脆换条赛道看看？",
+        "tw": "二十一歲這一年，是咬牙多存一技之長，多往家裡報平安，還是乾脆換條跑道看看？"
+      },
+      "options": [
+        {
+          "id": "master_role",
+          "label": {
+            "en": "Stay late mastering the core trade everyone relies on",
+            "zh": "扎进岗位里摸透门道，学别人不愿学的难活",
+            "tw": "紮進崗位裡摸透門道，學別人不願學的難活"
+          },
+          "hint": {
+            "en": "Income+10% · Knowledge+",
+            "zh": "收入+10% · 见识+",
+            "tw": "收入+10% · 見識+"
+          },
+          "suit": [
+            "steady",
+            "curious"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "knowledge": 6,
+            "health": -2
+          },
+          "fx": "inc10"
+        },
+        {
+          "id": "keep_roots",
+          "label": {
+            "en": "Call parents weekly and keep Sundays quiet",
+            "zh": "每周往家打电话报平安，把周日留给自己",
+            "tw": "每週往家打電話報平安，把週日留給自己"
+          },
+          "hint": {
+            "en": "Health+ · Relationships+",
+            "zh": "健康+ · 人际+",
+            "tw": "健康+ · 人際+"
+          },
+          "suit": [
+            "warm",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "health": 4,
+            "social": 6,
+            "happy": 4
+          }
+        },
+        {
+          "id": "detour_21",
+          "label": {
+            "en": "Follow curiosity—join a local club or side workshop",
+            "zh": "跟着兴趣走，参加社团或业余作坊认识新人",
+            "tw": "跟著興趣走，參加社團或業餘作坊認識新人"
+          },
+          "hint": {
+            "en": "Happiness+ · Hobby+",
+            "zh": "幸福+ · 兴趣+",
+            "tw": "幸福+ · 興趣+"
+          },
+          "suit": [
+            "bold"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 1,
+            "balanced": 2
+          },
+          "delta": {
+            "happy": 6,
+            "social": 4
+          },
+          "fx": "hobby1"
+        }
+      ]
+    },
+    {
+      "id": "love",
+      "minAge": 24,
+      "maxAge": 30,
+      "cond": "!spouse",
+      "cite": "UN World Marriage Data",
+      "title": {
+        "en": "Love came along",
+        "zh": "遇见心动的人",
+        "tw": "遇見心動的人"
+      },
+      "prompt": {
+        "en": "Someone steady who remembered to bring warm soup when you fell ill shares your quiet evenings. How do you answer talk of a future?",
+        "zh": "生命里出现了一个会在你生病时递上热汤的人。谈及以后的家时你怎么决定？",
+        "tw": "生命裡出現了一個會在你生病時遞上熱湯的人。談及以後的家時你怎麼決定？"
+      },
+      "options": [
+        {
+          "id": "marry_now",
+          "label": {
+            "en": "Commit and celebrate a shared household together",
+            "zh": "携手成家，共同分担四季与烟火",
+            "tw": "攜手成家，共同分擔四季與煙火"
+          },
+          "hint": {
+            "en": "Partner joined · Happiness++ · Wedding cost",
+            "zh": "喜结连理 · 幸福++ · 婚礼开销",
+            "tw": "喜結連理 · 幸福++ · 婚禮開銷"
+          },
+          "suit": [
+            "warm",
+            "steady"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 3
+          },
+          "delta": {
+            "happy": 10,
+            "social": 8,
+            "pppCost": 420
+          },
+          "fx": "marry"
+        },
+        {
+          "id": "wait_save",
+          "label": {
+            "en": "Stay close, but save a cushion first before setting dates",
+            "zh": "继续热恋，先多攒些安稳底气再谈婚嫁",
+            "tw": "繼續熱戀，先多存些安穩底氣再談婚嫁"
+          },
+          "hint": {
+            "en": "Savings safe · Steady",
+            "zh": "守住存款 · 稳健",
+            "tw": "守住存款 · 穩健"
+          },
+          "suit": [
+            "steady"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "social": 4,
+            "happy": 3
+          }
+        },
+        {
+          "id": "stay_free",
+          "label": {
+            "en": "Keep your independence and walk your own solo path",
+            "zh": "珍惜独处自由，专心经营自己想闯的路",
+            "tw": "珍惜獨處自由，專心經營自己想闖的路"
+          },
+          "hint": {
+            "en": "Freedom · Knowledge+",
+            "zh": "高自由度 · 见识+",
+            "tw": "高自由度 · 見識+"
+          },
+          "suit": [
+            "bold",
+            "curious"
+          ],
+          "lean": {
+            "cautious": 1,
+            "bold": 3,
+            "family": 0,
+            "balanced": 1
+          },
+          "delta": {
+            "knowledge": 5,
+            "happy": 2,
+            "social": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "parenthood",
+      "minAge": 29,
+      "maxAge": 34,
+      "cond": "spouseNoChild",
+      "cite": "UN WPP Fertility · Household Choices",
+      "title": {
+        "en": "A table for two, or three?",
+        "zh": "小家的新期待",
+        "tw": "小家的新期待"
+      },
+      "prompt": {
+        "en": "Late at night you and {spouse} look at household savings and talk about welcoming a child.",
+        "zh": "深夜你和 {spouse} 对着账本与空房间，轻声商量是否准备好迎接一个孩子。",
+        "tw": "深夜你和 {spouse} 對著帳本與空房間，輕聲商量是否準備好迎接一個孩子。"
+      },
+      "options": [
+        {
+          "id": "welcome_child",
+          "label": {
+            "en": "Clear a sunny corner and welcome a child into the home",
+            "zh": "腾出朝南的小屋，准备迎接新生命",
+            "tw": "騰出朝南的小屋，準備迎接新生命"
+          },
+          "hint": {
+            "en": "Child born · Happiness+ · Expenses",
+            "zh": "添丁喜讯 · 开销+",
+            "tw": "添丁喜訊 · 開銷+"
+          },
+          "suit": [
+            "warm",
+            "steady"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "happy": 7,
+            "social": 6,
+            "pppCost": 450
+          },
+          "fx": "add_child"
+        },
+        {
+          "id": "wait_more",
+          "label": {
+            "en": "Give yourselves two calm years first to pay bills",
+            "zh": "再过两年清静日子，把家底再垫实一点",
+            "tw": "再過兩年清靜日子，把家底再墊實一點"
+          },
+          "hint": {
+            "en": "Savings+ · Unhurried",
+            "zh": "积蓄+ · 从容",
+            "tw": "積蓄+ · 從容"
+          },
+          "suit": [
+            "curious"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "happy": 3,
+            "pppGain": 280
+          }
+        },
+        {
+          "id": "stay_duo",
+          "label": {
+            "en": "Embrace a smaller household focused on travel and care",
+            "zh": "决定过两人生活，把心力和存款留给彼此",
+            "tw": "決定過兩人生活，把心力與存款留給彼此"
+          },
+          "hint": {
+            "en": "Net assets+ · Travel freedom",
+            "zh": "资产更稳 · 自由",
+            "tw": "資產更穩 · 自由"
+          },
+          "suit": [
+            "bold"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 1,
+            "balanced": 2
+          },
+          "delta": {
+            "happy": 5,
+            "knowledge": 4,
+            "pppGain": 420
+          }
+        }
+      ]
+    },
+    {
+      "id": "midcareer_edu0",
+      "storeId": "midcareer",
+      "minAge": 33,
+      "maxAge": 38,
+      "cond": "edu0",
+      "cite": "ILO · Adult Education",
+      "title": {
+        "en": "A night school certificate opens",
+        "zh": "三十多岁 · 成人夜校的机会",
+        "tw": "三十多歲 · 成人夜校的機會"
+      },
+      "prompt": {
+        "en": "Missed schooling once held pay down. An evening adult trade class just opened near the bus depot.",
+        "zh": "当年没念完书一度卡住了收入，现在附近新开了成人技能夜校。",
+        "tw": "當年沒唸完書一度卡住了收入，現在附近新開了成人技能夜校。"
+      },
+      "options": [
+        {
+          "id": "redeem_night",
+          "label": {
+            "en": "Work days, study nights, and sit the qualification exam",
+            "zh": "白天照常做工，夜里去上课拿下职业证书",
+            "tw": "白天照常做工，夜裡去上課拿下職業證書"
+          },
+          "hint": {
+            "en": "Education up · Income+25%",
+            "zh": "补齐学历 · 收入+25%",
+            "tw": "補齊學歷 · 收入+25%"
+          },
+          "suit": [
+            "bold",
+            "curious"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "knowledge": 9,
+            "health": -3,
+            "pppCost": 300
+          },
+          "fx": "redeem_edu"
+        },
+        {
+          "id": "climb_steady",
+          "label": {
+            "en": "Stick with trusted crews and deepen practical reliability",
+            "zh": "跟着老工友扎实干活、凭好口碑攒稳定活计",
+            "tw": "跟著老工友紮實幹活、憑好口碑接穩定活計"
+          },
+          "hint": {
+            "en": "Income+18% · Health kept",
+            "zh": "收入+18% · 稳健",
+            "tw": "收入+18% · 穩健"
+          },
+          "suit": [
+            "steady"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 2,
+            "family": 2,
+            "balanced": 2
+          },
+          "delta": {
+            "social": 4,
+            "pppGain": 300
+          },
+          "fx": "inc18"
+        },
+        {
+          "id": "prioritize_home",
+          "label": {
+            "en": "Keep evenings for rest, home meals and {hobby}",
+            "zh": "下班就回家吃饭休息，摆弄摆弄「{hobby}」",
+            "tw": "下班就回家吃飯休息，擺弄擺弄「{hobby}」"
+          },
+          "hint": {
+            "en": "Health+ · Happiness+",
+            "zh": "健康+ · 幸福+",
+            "tw": "健康+ · 幸福+"
+          },
+          "suit": [
+            "warm",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "health": 6,
+            "social": 6,
+            "happy": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "midcareer_std",
+      "storeId": "midcareer",
+      "minAge": 33,
+      "maxAge": 38,
+      "cond": "!edu0",
+      "cite": "ILO · Labour Force Transitions",
+      "title": {
+        "en": "Mid-career turning point",
+        "zh": "三十多岁的职业抉择",
+        "tw": "三十多歲的職涯抉擇"
+      },
+      "prompt": {
+        "en": "Years of experience give you leverage. One turning point could reshape the next decade.",
+        "zh": "多年打拼攒下底气，眼前出现一个足以决定接下来十年生活节奏的机会。",
+        "tw": "多年打拚累積了底氣，眼前出現一個足以決定接下來十年生活節奏的機會。"
+      },
+      "options": [
+        {
+          "id": "start_venture",
+          "label": {
+            "en": "Take a leap and launch a small neighborhood shop or venture",
+            "zh": "冒一次险，自己盘下小店或单干接单",
+            "tw": "冒一次險，自己盤下小店或獨立接案"
+          },
+          "hint": {
+            "en": "High risk/reward · Venture arc",
+            "zh": "创业开启 · 后续成长线",
+            "tw": "創業開啟 · 後續成長線"
+          },
+          "suit": [
+            "bold"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 1,
+            "balanced": 2
+          },
+          "delta": {
+            "happy": 4,
+            "health": -3,
+            "pppCost": 550
+          },
+          "fx": "venture"
+        },
+        {
+          "id": "climb_steady",
+          "label": {
+            "en": "Deepen your craft and step into a steadier senior post",
+            "zh": "深耕主业，争取安稳可靠的资深岗位",
+            "tw": "深耕本職，爭取安穩可靠的資深職位"
+          },
+          "hint": {
+            "en": "Income+18% · Stability+",
+            "zh": "薪酬+18% · 稳重",
+            "tw": "薪酬+18% · 穩重"
+          },
+          "suit": [
+            "steady",
+            "curious"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "knowledge": 5,
+            "pppGain": 400
+          },
+          "fx": "inc18"
+        },
+        {
+          "id": "prioritize_home",
+          "label": {
+            "en": "Turn down endless overtime to stay present for loved ones",
+            "zh": "推掉无效加班，把晚霞和餐桌还给家人与健康",
+            "tw": "推掉無效加班，把晚霞與餐桌還給家人與健康"
+          },
+          "hint": {
+            "en": "Health+ · Relationships++",
+            "zh": "健康+ · 人际++",
+            "tw": "健康+ · 人際++"
+          },
+          "suit": [
+            "warm",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "health": 6,
+            "social": 7,
+            "happy": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "filial_care",
+      "minAge": 41,
+      "maxAge": 47,
+      "cond": "parentAlive",
+      "cite": "WHO Long-Term Care",
+      "title": {
+        "en": "Parents are slowing down",
+        "zh": "父母两鬓斑白之时",
+        "tw": "父母兩鬢斑白之時"
+      },
+      "prompt": {
+        "en": "Your parents pause to catch their breath halfway up stairs. How do you arrange their care?",
+        "zh": "父母拎一袋水果上楼都要歇两口气。作为中年支柱，你怎样安排照料？",
+        "tw": "父母提一袋水果上樓都要歇兩口氣。身為中年支柱，你怎樣安排照料？"
+      },
+      "options": [
+        {
+          "id": "bring_near",
+          "label": {
+            "en": "Invite them closer or set aside a quiet ground-floor room",
+            "zh": "接来同住或租在同一条街方便每日照应",
+            "tw": "接來同住或租在同一條街方便每日照應"
+          },
+          "hint": {
+            "en": "Family closeness++ · Costs",
+            "zh": "亲情++ · 贴身照料",
+            "tw": "親情++ · 貼身照料"
+          },
+          "suit": [
+            "warm",
+            "steady"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "social": 9,
+            "happy": 4,
+            "pppCost": 420
+          }
+        },
+        {
+          "id": "send_care",
+          "label": {
+            "en": "Share clinic shifts with siblings and send steady monthly help",
+            "zh": "和兄弟姐妹轮班陪诊，每月固定打护理钱",
+            "tw": "和手足輪班陪診，每月固定轉照護費"
+          },
+          "hint": {
+            "en": "Balanced care · Moderate cost",
+            "zh": "分担稳妥",
+            "tw": "分擔穩妥"
+          },
+          "suit": [
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "social": 5,
+            "pppCost": 260
+          }
+        },
+        {
+          "id": "fund_reserve",
+          "label": {
+            "en": "Keep working extra shifts to cover any sudden hospital bill",
+            "zh": "抓紧多挣钱，备足一笔救急的医药储备金",
+            "tw": "抓緊多掙錢，備足一筆救急的醫藥儲備金"
+          },
+          "hint": {
+            "en": "Savings protected · Tired",
+            "zh": "守住财务防线",
+            "tw": "守住財務防線"
+          },
+          "suit": [
+            "bold"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 1,
+            "balanced": 2
+          },
+          "delta": {
+            "happy": -2,
+            "pppGain": 220
+          }
+        }
+      ]
+    },
+    {
+      "id": "age50",
+      "minAge": 49,
+      "maxAge": 55,
+      "cite": "WHO · Healthy Ageing",
+      "title": {
+        "en": "Autumn balance",
+        "zh": "知天命之年",
+        "tw": "知天命之年"
+      },
+      "prompt": {
+        "en": "Half a century has passed. Your body speaks plainly now while younger hands watch your example.",
+        "zh": "半生已过，身体越发诚实提醒你要慢一点，年轻人也看着你的背影。",
+        "tw": "半生已過，身體越發誠實提醒你要慢一點，年輕人也看著你的背影。"
+      },
+      "options": [
+        {
+          "id": "health_reset",
+          "label": {
+            "en": "Walk every evening, ease salt and stay loyal to check-ups",
+            "zh": "晚饭后散步、清淡饮食并坚持按期体检",
+            "tw": "晚飯後散步、清淡飲食並堅持按期健檢"
+          },
+          "hint": {
+            "en": "Health++ · Longer vitality",
+            "zh": "健康++ · 延长健康寿命",
+            "tw": "健康++ · 延長健康壽命"
+          },
+          "suit": [
+            "steady",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "health": 10,
+            "happy": 4
+          }
+        },
+        {
+          "id": "mentor_give",
+          "label": {
+            "en": "Share lessons and steady craft with younger apprentices",
+            "zh": "把踩过的坑与手艺耐心地教给年轻一辈",
+            "tw": "把踩過的坑與手藝耐心地教給年輕一輩"
+          },
+          "hint": {
+            "en": "Relationships++ · Happiness+",
+            "zh": "人际++ · 幸福+",
+            "tw": "人際++ · 幸福+"
+          },
+          "suit": [
+            "warm",
+            "curious"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "social": 9,
+            "happy": 7,
+            "knowledge": 3
+          }
+        },
+        {
+          "id": "late_dream",
+          "label": {
+            "en": "Pick up the delayed creative wish you left aside in your 20s",
+            "zh": "拾起二十多岁搁置的那个温柔心愿再试一回",
+            "tw": "拾起二十多歲擱置的那個溫柔心願再試一回"
+          },
+          "hint": {
+            "en": "Happiness++ · Hobby Lv+2",
+            "zh": "幸福++ · 兴趣突破",
+            "tw": "幸福++ · 興趣突破"
+          },
+          "suit": [
+            "bold"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 1,
+            "balanced": 2
+          },
+          "delta": {
+            "happy": 11,
+            "health": -2
+          },
+          "fx": "hobby2"
+        }
+      ]
+    },
+    {
+      "id": "retire_plan",
+      "minAge": 60,
+      "maxAge": 64,
+      "cite": "OECD Pensions & Ageing",
+      "title": {
+        "en": "Stepping back from the clock",
+        "zh": "六十岁 · 交接与退场",
+        "tw": "六十歲 · 交接與退場"
+      },
+      "prompt": {
+        "en": "The alarm clock no longer needs to rule every dawn. How do you begin your sixties?",
+        "zh": "闹钟终于可以晚一个小时响起。你打算怎样打开六十岁后的日子？",
+        "tw": "鬧鐘終於可以晚一個小時響起。你打算怎樣打開六十歲後的日子？"
+      },
+      "options": [
+        {
+          "id": "garden_retire",
+          "label": {
+            "en": "Step back cleanly into unhurried mornings, pots and reading",
+            "zh": "利落退下来，伺候花草、做一顿不急的早饭",
+            "tw": "俐落退下來，照料花草、做一頓不急的早飯"
+          },
+          "hint": {
+            "en": "Health+ · Retired peace",
+            "zh": "正式退休 · 身心松弛",
+            "tw": "正式退休 · 身心鬆弛"
+          },
+          "suit": [
+            "gentle",
+            "steady"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "health": 6,
+            "happy": 7
+          },
+          "fx": "retire"
+        },
+        {
+          "id": "consult_light",
+          "label": {
+            "en": "Help out part-time twice a week to keep minds & hands sharp",
+            "zh": "每周帮两天闲忙，留点节奏和零花钱",
+            "tw": "每週幫兩天忙，留點生活節奏與零用錢"
+          },
+          "hint": {
+            "en": "Knowledge+ · Extra savings",
+            "zh": "保持敏锐 · 零用进账",
+            "tw": "保持敏銳 · 零用進帳"
+          },
+          "suit": [
+            "curious"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 2,
+            "family": 2,
+            "balanced": 2
+          },
+          "delta": {
+            "knowledge": 4,
+            "pppGain": 320
+          }
+        },
+        {
+          "id": "late_trip",
+          "label": {
+            "en": "Take one long train or coastal trip while knees hold up",
+            "zh": "趁腿脚还利索，坐慢车去看一次向往的山海",
+            "tw": "趁腿腳還利索，搭慢車去看一次嚮往的山海"
+          },
+          "hint": {
+            "en": "Happiness++ · Memory",
+            "zh": "幸福++ · 远行记忆",
+            "tw": "幸福++ · 遠行記憶"
+          },
+          "suit": [
+            "bold",
+            "warm"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 1,
+            "balanced": 2
+          },
+          "delta": {
+            "happy": 11,
+            "pppCost": 480
+          }
+        }
+      ]
+    },
+    {
+      "id": "elder_days",
+      "minAge": 70,
+      "maxAge": 75,
+      "cite": "Later-life Wellbeing",
+      "title": {
+        "en": "Sunlight on the porch",
+        "zh": "七十岁 · 慢下来的清晨",
+        "tw": "七十歲 · 慢下來的清晨"
+      },
+      "prompt": {
+        "en": "{friend} suggests a monthly teahouse circle, while family asks you to record memories before they fade.",
+        "zh": "{friend} 提议老友们每月聚一次喝茶摆往事，家里小辈也想听你聊聊当年。",
+        "tw": "{friend} 提議老友們每月聚一次喝茶聊往事，家裡小輩也想聽你聊聊當年。"
+      },
+      "options": [
+        {
+          "id": "keep_circle",
+          "label": {
+            "en": "Meet {friend} and old neighbors at the corner table every month",
+            "zh": "赴约去茶馆见 {friend}，抓住还在身边的好友",
+            "tw": "赴約去茶館見 {friend}，抓住還在身邊的好友"
+          },
+          "hint": {
+            "en": "Relationships++ · Joy",
+            "zh": "老友相守 · 幸福+",
+            "tw": "老友相守 · 幸福+"
+          },
+          "suit": [
+            "warm"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "happy": 7,
+            "social": 8
+          }
+        },
+        {
+          "id": "write_memoir",
+          "label": {
+            "en": "Fill two notebooks with family names, recipes and youth stories",
+            "zh": "认真写下两本家庭菜谱、祖辈姓名和旧闻笔记",
+            "tw": "認真寫下兩本家庭菜譜、祖輩姓名與舊聞筆記"
+          },
+          "hint": {
+            "en": "Saved quote · Legacy",
+            "zh": "留存家族记忆",
+            "tw": "留存家族記憶"
+          },
+          "suit": [
+            "curious",
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "knowledge": 6,
+            "happy": 5
+          },
+          "fx": "write_memoir"
+        },
+        {
+          "id": "quiet_solitude",
+          "label": {
+            "en": "Keep days spare, simple and warmed by afternoon light",
+            "zh": "极简度日，在安静晒着午后太阳的椅上打盹",
+            "tw": "極簡度日，在安靜曬著午後太陽的椅上打盹"
+          },
+          "hint": {
+            "en": "Health+ · Calm",
+            "zh": "健康+ · 从容",
+            "tw": "健康+ · 從容"
+          },
+          "suit": [
+            "steady"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 2,
+            "family": 2,
+            "balanced": 2
+          },
+          "delta": {
+            "health": 4,
+            "happy": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "will_letter",
+      "minAge": 80,
+      "maxAge": 87,
+      "cite": "Cross-cultural Legacy",
+      "title": {
+        "en": "What stays behind",
+        "zh": "八十多岁 · 留给后面的人",
+        "tw": "八十多歲 · 留給後面的人"
+      },
+      "prompt": {
+        "en": "In a wooden drawer sit old deeds, photographs and savings. What final wish feels truest to you?",
+        "zh": "木盒里整齐放着旧照片、存折与几样心爱器物。最后这一笔你打算怎么安排？",
+        "tw": "木盒裡整齊放著舊照片、存摺與幾樣心愛器物。最後這一筆你打算怎麼安排？"
+      },
+      "options": [
+        {
+          "id": "all_family",
+          "label": {
+            "en": "Divide everything calmly and fairly for household peace",
+            "zh": "安稳平分给家人，唯愿往后和睦平安",
+            "tw": "安穩平分給家人，唯願往後和睦平安"
+          },
+          "hint": {
+            "en": "Family harmony+",
+            "zh": "家宅和睦",
+            "tw": "家宅和睦"
+          },
+          "suit": [
+            "steady",
+            "warm"
+          ],
+          "lean": {
+            "cautious": 2,
+            "bold": 0,
+            "family": 3,
+            "balanced": 2
+          },
+          "delta": {
+            "social": 7,
+            "happy": 4
+          }
+        },
+        {
+          "id": "give_school",
+          "label": {
+            "en": "Leave a share to build schoolbooks or clean water nearby",
+            "zh": "拨出一份给附近小学图书室或社区饮水改造",
+            "tw": "撥出一份給附近小學圖書室或社區飲水改造"
+          },
+          "hint": {
+            "en": "Community legacy",
+            "zh": "公益遗泽",
+            "tw": "公益遺澤"
+          },
+          "suit": [
+            "curious",
+            "bold"
+          ],
+          "lean": {
+            "cautious": 0,
+            "bold": 3,
+            "family": 1,
+            "balanced": 3
+          },
+          "delta": {
+            "happy": 9,
+            "pppCost": 450
+          },
+          "fx": "community_gift"
+        },
+        {
+          "id": "pass_craft",
+          "label": {
+            "en": "Label your {hobby} keepsakes so a young relative keeps creating",
+            "zh": "给「{hobby}」旧工具系上字条，留给坐得住的后辈",
+            "tw": "給「{hobby}」舊工具繫上字條，留給坐得住的後輩"
+          },
+          "hint": {
+            "en": "Craft passed down",
+            "zh": "手艺传承",
+            "tw": "手藝傳承"
+          },
+          "suit": [
+            "gentle"
+          ],
+          "lean": {
+            "cautious": 3,
+            "bold": 1,
+            "family": 2,
+            "balanced": 3
+          },
+          "delta": {
+            "happy": 6,
+            "knowledge": 3
+          }
+        }
+      ]
+    }
+  ]
+}

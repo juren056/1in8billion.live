@@ -18,7 +18,7 @@
   "music": "Música",
   "sound": "Efectos de sonido",
   "soft": "Modo suave: menos movimiento y sin sonido",
-  "start": "Empezar esta vida",
+  "start": "Nacer",
   "resume": "Continuar tu vida",
   "quick": "Rápido · unos 3 minutos",
   "full": "Completo · unos 30 minutos",
@@ -30,7 +30,7 @@
   "steps": [
     [
       "Nacer",
-      "Sorteamos entre 30 países con cifras de nacimientos de la ONU. El personaje ficticio no tiene un final predeterminado."
+      "Sorteamos entre 172 países con cifras de nacimientos de la ONU. El personaje ficticio no tiene un final predeterminado."
     ],
     [
       "Elegir lo importante",
@@ -70,7 +70,7 @@
   ],
   "births": "Donde empiezan nuevas vidas",
   "sources": "Fuentes y método",
-  "dataIntro": "Esta versión sortea entre 30 países que reunieron aproximadamente el {coverage}% de los nacimientos mundiales de 2023. Normalizamos sus cifras para sortear dentro de este grupo. Estas probabilidades del juego no equivalen a la proporción de cada país respecto al total mundial.",
+  "dataIntro": "Esta versión sortea entre 172 países que reunieron aproximadamente el {coverage}% de los nacimientos mundiales de 2023. Normalizamos sus cifras para sortear dentro de este grupo. Estas probabilidades del juego no equivalen a la proporción de cada país respecto al total mundial.",
   "dataMethod": "La proporción de nacimientos cuenta bebés nacidos en un año. La proporción de población cuenta personas vivas en un momento. El juego usa nacimientos, no población total.",
   "fiction": "Es ficción interactiva. Un país no describe por completo a una persona. Las familias, culturas y oportunidades varían dentro de cada país. Una escena ficticia no demuestra cómo vive alguien real.",
   "independent": "Independiente, sin relación con los otros dos sitios · 1in8b.life / 1in8b.app.",
@@ -380,15 +380,15 @@
     "appRelation": "Independiente, sin afiliación con 1in8b.life"
   },
   "regionNames": {
+    "145": "Asia occidental",
+    "150": "Europa",
+    "202": "África subsahariana",
+    "419": "América Latina y el Caribe",
     "030": "Asia oriental",
     "034": "Asia meridional",
     "021": "América del Norte",
-    "202": "África subsahariana",
     "035": "Sudeste asiático",
-    "419": "América Latina y el Caribe",
-    "015": "África del Norte",
-    "145": "Asia occidental",
-    "150": "Europa"
+    "015": "África del Norte"
   },
   "birthKicker": "En algún lugar del mundo, llegas tú",
   "controlState": {

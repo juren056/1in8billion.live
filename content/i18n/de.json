@@ -18,7 +18,7 @@
   "music": "Musik",
   "sound": "Soundeffekte",
   "soft": "Sanfter Modus: weniger Bewegung, ohne Ton",
-  "start": "Dieses Leben beginnen",
+  "start": "Geboren werden",
   "resume": "Dein Leben fortsetzen",
   "quick": "Kurz · etwa 3 Minuten",
   "full": "Vollständig · etwa 30 Minuten",
@@ -70,7 +70,7 @@
   ],
   "births": "Wo neue Leben beginnen",
   "sources": "Quellen und Methode",
-  "dataIntro": "Diese Version lost unter 30 Ländern aus. Zusammen entfielen auf sie etwa {coverage}% der weltweiten Geburten von 2023. Für die Auslosung werden ihre Geburtenzahlen innerhalb dieser Gruppe normiert. Die Spielwahrscheinlichkeit unterscheidet sich deshalb vom jeweiligen Anteil an allen weltweiten Geburten.",
+  "dataIntro": "Diese Version lost unter 172 Ländern aus. Zusammen entfielen auf sie etwa {coverage}% der weltweiten Geburten von 2023. Für die Auslosung werden ihre Geburtenzahlen innerhalb dieser Gruppe normiert. Die Spielwahrscheinlichkeit unterscheidet sich deshalb vom jeweiligen Anteil an allen weltweiten Geburten.",
   "dataMethod": "Der Geburtenanteil zählt Kinder, die innerhalb eines Jahres geboren werden. Der Bevölkerungsanteil zählt lebende Menschen zu einem Zeitpunkt. Das Spiel nutzt Geburtenzahlen, nicht die Gesamtbevölkerung.",
   "fiction": "Dies ist interaktive Fiktion. Ein Land beschreibt niemals einen ganzen Menschen. Familien, Kulturen und Möglichkeiten unterscheiden sich auch innerhalb jedes Landes. Eine erfundene Szene belegt nichts über ein wirkliches Leben.",
   "independent": "Unabhängig, ohne Verbindung zu den beiden anderen Websites · 1in8b.life / 1in8b.app.",
@@ -380,15 +380,15 @@
     "appRelation": "Unabhängig, nicht mit 1in8b.life verbunden"
   },
   "regionNames": {
+    "145": "Westasien",
+    "150": "Europa",
+    "202": "Subsahara-Afrika",
+    "419": "Lateinamerika und Karibik",
     "030": "Ostasien",
     "034": "Südasien",
     "021": "Nordamerika",
-    "202": "Subsahara-Afrika",
     "035": "Südostasien",
-    "419": "Lateinamerika und Karibik",
-    "015": "Nordafrika",
-    "145": "Westasien",
-    "150": "Europa"
+    "015": "Nordafrika"
   },
   "birthKicker": "Irgendwo auf der Welt kommst du an",
   "controlState": {

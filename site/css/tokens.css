@@ -1,45 +1,61 @@
-/* 「此生」A+C 混合定稿 · 设计令牌（唯一来源）。所有组件只引用这里的变量。 */
-:root{
-  /* 颜色 · 底色（星尘） */
-  --c-space:#04060D;       /* 太空底 */
-  --c-ink:#0A1020;         /* 面板底 */
-  --c-surface:#ffffff0b;   /* 玻璃面 */
-  --c-line:#ffffff1a;      /* 分隔线 */
-  --c-text:#F2EEE6;        /* 正文 */
-  --c-mut:#9AA3B5;         /* 次要文字（在 --c-space 上对比度 8.0:1） */
-  /* 颜色 · 纸面（长卷 / 护照） */
-  --c-paper:#F4EADA; --c-paper-2:#E8D9BF; --c-paper-ink:#1B1715; --c-paper-mut:#6E604D;
-  /* 颜色 · 三色因果（全站语义固定） */
-  --c-origin:#3CC8B0;      /* 出身 */
-  --c-luck:#9B8CFF;        /* 运气 */
-  --c-choice:#F4B942;      /* 选择 */
-  /* 颜色 · 仪式 */
-  --c-ritual:#E2532F;      /* 分享 / 海报强调 */
-  --c-stamp:#C8442F;       /* 邮戳红，只用在护照 */
-  --c-wax:#9C1E24;
-  /* 字体 */
-  --f-display:"Noto Serif CJK SC","Instrument Serif",serif;
-  --f-latin:"Instrument Serif","Noto Serif CJK SC",serif;
-  --f-body:Inter,"Noto Sans CJK SC",system-ui,sans-serif;
-  --f-mono:"DM Mono","Noto Sans CJK SC",monospace;
-  --f-bn:"Noto Serif Bengali","Noto Sans Bengali",serif;
-  /* 字号（手机基准；桌面 ×1.15–1.5 见 app.css） */
-  --t-12:12px; --t-14:14px; --t-16:16px; --t-20:20px; --t-28:28px; --t-40:40px; --t-64:64px; --t-120:120px;
-  /* 间距 · 4 点网格 */
-  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-12:48px; --s-16:64px;
-  /* 圆角 */
-  --r-s:10px; --r-m:16px; --r-l:24px; --r-pill:999px;
-  /* 触控 */
-  --tap-min:48px; --thumb-h:64px; --dock-h:148px; --tab-h:60px;
-  /* 动效曲线 */
-  --ease-out:cubic-bezier(.16,1,.3,1);      /* 进入、揭晓 */
-  --ease-inout:cubic-bezier(.65,0,.35,1);   /* 镜头推进、页面切换 */
-  --ease-spring:cubic-bezier(.34,1.56,.64,1);/* 卡片回弹、印章落下 */
-  --ease-in:cubic-bezier(.55,0,1,.45);      /* 卡片飞出 */
-  /* 动效时长 */
-  --d-micro:120ms; --d-short:240ms; --d-med:480ms; --d-long:900ms; --d-ritual:1600ms;
-  --hold-ms:650ms;                           /* 关键抉择长按时长 */
+/* Editorial Paper + Dark Mode + Dimensional Layering Tokens */
+:root {
+  --c-bg: #F7F5F0;
+  --c-bg-alt: #EFECE3;
+  --c-card: #FFFFFF;
+  --c-card-soft: #FDFBF7;
+  --c-ink: #14212B;
+  --c-mut: #53606B;
+  --c-line: #E2DDD2;
+  --c-line-strong: #C9C2B3;
+  --c-crimson: #8C1D35;
+  --c-crimson-hover: #73162A;
+  --c-crimson-soft: rgba(140, 29, 53, 0.08);
+  --c-teal: #1D6F63;
+  --c-teal-soft: rgba(29, 111, 99, 0.10);
+  --c-amber: #B87A1E;
+  --c-map-empty: #E7E3D8;
+  --c-bar-bg: #EAE6DC;
+
+  --shadow-sm: 0 2px 8px rgba(20, 33, 43, 0.04);
+  --shadow-md: 0 6px 22px rgba(20, 33, 43, 0.07);
+  --shadow-lg: 0 14px 36px rgba(20, 33, 43, 0.11);
+  --c-shadow: var(--shadow-md);
+
+  --f-display: Georgia, "Instrument Serif", "Noto Serif SC", "Noto Serif TC", serif;
+  --f-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "Noto Sans TC", sans-serif;
+  --f-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --r-s: 8px;
+  --r-m: 14px;
+  --r-l: 20px;
+  --r-pill: 999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
-/* 柔和模式 / 系统减少动态：所有时长压到极短，仪式改为淡入淡出 */
-html[data-soft="1"]{--d-short:1ms;--d-med:160ms;--d-long:240ms;--d-ritual:300ms}
-@media (prefers-reduced-motion:reduce){:root{--d-short:1ms;--d-med:160ms;--d-long:240ms;--d-ritual:300ms}}
+
+html[data-theme="dark"] {
+  --c-bg: #101217;
+  --c-bg-alt: #161922;
+  --c-card: #191C24;
+  --c-card-soft: #20242E;
+  --c-ink: #EFECE6;
+  --c-mut: #9AA3B5;
+  --c-line: #2C323F;
+  --c-line-strong: #3E4657;
+  --c-crimson: #D96459;
+  --c-crimson-hover: #E6766B;
+  --c-crimson-soft: rgba(217, 100, 89, 0.14);
+  --c-teal: #38B2A0;
+  --c-teal-soft: rgba(56, 178, 160, 0.14);
+  --c-amber: #E5A93C;
+  --c-map-empty: #272B35;
+  --c-bar-bg: #2A2F3A;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.48);
+}
+
+html[data-soft="1"] * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

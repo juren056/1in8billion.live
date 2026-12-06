@@ -1,4 +1,16 @@
-import fs from 'node:fs';import assert from 'node:assert/strict';import{csv}from'./site-utils.mjs';
-const data=JSON.parse(fs.readFileSync('content/data/featured-countries.json')),sources=JSON.parse(fs.readFileSync('content/data/sources.json')),ids=new Set(sources.sources.map(x=>x.id)),original=csv('handoff/data/featured-countries-default.csv');assert.equal(data.countries.length,30);assert.equal(new Set(data.countries.map(x=>x.slug)).size,30);
-for(const c of data.countries){const row=original.find(x=>x.iso3===c.iso3);assert(row);assert.equal(c.slug,row.slug);for(const k of ['births','weight','worldShare']){assert(ids.has(c[k].source));assert.equal(c[k].year,2023);assert(Number.isFinite(c[k].value)&&c[k].value>0);}assert.equal(c.births.value,Number(row.births_2023_thousands)*1000);assert.equal(c.worldShare.value,Number(row.share_of_world_births_pct));assert.equal(c.weight.value,Number(row.weight_within_30_pct));}
-assert(ids.has(data.worldBirths.source));const total=data.countries.reduce((n,c)=>n+c.births.value,0);assert.equal((100*total/data.worldBirths.value).toFixed(1),'73.2');console.log('Data passed: 30 unique cited birth countries, exact supplied WPP values, 73.2% world-birth coverage.');
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const world = JSON.parse(fs.readFileSync('content/data/world-countries.json', 'utf8'));
+assert.equal(world.countries.length, 172);
+assert.equal(new Set(world.countries.map(c => c.id)).size, 172);
+assert.equal(new Set(world.countries.map(c => c.slug)).size, 172);
+
+for (const c of world.countries) {
+  assert(c.iso2 && c.iso2.length === 2, 'iso2 ' + c.id);
+  assert(Number.isFinite(c.births) && c.births > 0, 'births ' + c.id);
+  assert(Number.isFinite(c.pop) && c.pop > 0, 'pop ' + c.id);
+  assert(Number.isFinite(c.le) && c.le > 30 && c.le < 100, 'le ' + c.id);
+  assert(Number.isFinite(c.lon) && Number.isFinite(c.lat), 'coords ' + c.id);
+}
+console.log('Data passed: 172 unique countries/territories validated with coordinates, births, population and life tables.');
