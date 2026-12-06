@@ -1,0 +1,161 @@
+[
+  {
+    "route": "/",
+    "allowed": false,
+    "pre": {
+      "mainHeight": 5501.02490234375,
+      "controlVisible": true
+    },
+    "post": {
+      "slots": 2,
+      "placements": [
+        {
+          "name": "content-break",
+          "fill": null,
+          "requested": false
+        },
+        {
+          "name": "footer",
+          "fill": "filled",
+          "requested": true
+        }
+      ],
+      "footerOutsideMain": true,
+      "inlineOutsideCards": true,
+      "overflow": false,
+      "viewport": 390,
+      "mainHeight": 5550.02490234375,
+      "automatic": []
+    }
+  },
+  {
+    "route": "/play/?autostart=1",
+    "allowed": false,
+    "pre": {
+      "mainHeight": 1071.9124755859375,
+      "controlVisible": true
+    },
+    "post": {
+      "slots": 1,
+      "placements": [
+        {
+          "name": "footer",
+          "fill": "unfilled",
+          "requested": true
+        }
+      ],
+      "footerOutsideMain": true,
+      "inlineOutsideCards": true,
+      "overflow": false,
+      "viewport": 390,
+      "mainHeight": 1071.9124755859375,
+      "automatic": []
+    }
+  },
+  {
+    "route": "/codex/",
+    "allowed": false,
+    "pre": {
+      "mainHeight": 23422.275390625,
+      "controlVisible": true
+    },
+    "post": {
+      "slots": 1,
+      "placements": [
+        {
+          "name": "footer",
+          "fill": "unfilled",
+          "requested": true
+        }
+      ],
+      "footerOutsideMain": true,
+      "inlineOutsideCards": true,
+      "overflow": false,
+      "viewport": 390,
+      "mainHeight": 23422.275390625,
+      "automatic": []
+    }
+  },
+  {
+    "route": "/passport/",
+    "allowed": false,
+    "pre": {
+      "mainHeight": 1580.1500244140625,
+      "controlVisible": true
+    },
+    "post": {
+      "slots": 1,
+      "placements": [
+        {
+          "name": "footer",
+          "fill": "unfilled",
+          "requested": true
+        }
+      ],
+      "footerOutsideMain": true,
+      "inlineOutsideCards": true,
+      "overflow": false,
+      "viewport": 390,
+      "mainHeight": 1580.1500244140625,
+      "automatic": []
+    }
+  },
+  {
+    "route": "/about/",
+    "allowed": true,
+    "pre": {
+      "mainHeight": 4787.5,
+      "controlVisible": true
+    },
+    "post": {
+      "slots": 2,
+      "placements": [
+        {
+          "name": "content-break",
+          "fill": null,
+          "requested": false
+        },
+        {
+          "name": "footer",
+          "fill": "unfilled",
+          "requested": true
+        }
+      ],
+      "footerOutsideMain": true,
+      "inlineOutsideCards": true,
+      "overflow": false,
+      "viewport": 390,
+      "mainHeight": 4788.5,
+      "automatic": []
+    }
+  },
+  {
+    "route": "/alternatives/1in8b/",
+    "allowed": true,
+    "pre": {
+      "mainHeight": 2810.675048828125,
+      "controlVisible": true
+    },
+    "post": {
+      "slots": 2,
+      "placements": [
+        {
+          "name": "content-break",
+          "fill": null,
+          "requested": false
+        },
+        {
+          "name": "footer",
+          "fill": "filled",
+          "requested": true
+        }
+      ],
+      "footerOutsideMain": true,
+      "inlineOutsideCards": true,
+      "overflow": false,
+      "viewport": 390,
+      "mainHeight": 2811.675048828125,
+      "automatic": []
+    }
+  }
+]

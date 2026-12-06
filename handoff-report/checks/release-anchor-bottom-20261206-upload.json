@@ -1,0 +1,62 @@
+{
+  "version": "e24c3eec-1c6e-497f-92dd-35fe039ad114",
+  "bindings": [
+    {
+      "name": "ASSETS",
+      "type": "assets"
+    },
+    {
+      "name": "AUTHOR_SUPPORT_ENABLED",
+      "text": "true",
+      "type": "plain_text"
+    },
+    {
+      "name": "CONTENT_ADS_ENABLED",
+      "text": "true",
+      "type": "plain_text"
+    },
+    {
+      "name": "KEEPSAKE_CHECKOUT_ENABLED",
+      "text": "false",
+      "type": "plain_text"
+    },
+    {
+      "name": "KEEPSAKE_FULFILLMENT_ENABLED",
+      "text": "true",
+      "type": "plain_text"
+    },
+    {
+      "name": "KEEPSAKE_PREVIEW_ENABLED",
+      "text": "true",
+      "type": "plain_text"
+    },
+    {
+      "name": "ORDER_SIGNING_SECRET",
+      "type": "secret_text"
+    },
+    {
+      "database_id": "4a38f0a0-81ca-4c68-8c9e-fec415638941",
+      "id": "4a38f0a0-81ca-4c68-8c9e-fec415638941",
+      "name": "ORDERS",
+      "type": "d1"
+    },
+    {
+      "name": "PUBLIC_ORIGIN",
+      "text": "https://1in8billion.live",
+      "type": "plain_text"
+    },
+    {
+      "name": "STRIPE_PRICE_ID",
+      "text": "price_1USwKVLYvwXgXyhf16vQk4uH",
+      "type": "plain_text"
+    },
+    {
+      "name": "STRIPE_SECRET_KEY",
+      "type": "secret_text"
+    },
+    {
+      "name": "STRIPE_WEBHOOK_SECRET",
+      "type": "secret_text"
+    }
+  ]
+}

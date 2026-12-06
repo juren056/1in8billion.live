@@ -1,0 +1,26 @@
+[
+  {
+    "route": "/",
+    "requested": true,
+    "fill": "unfilled",
+    "insideCard": false,
+    "overflow": false,
+    "anchor": []
+  },
+  {
+    "route": "/about/",
+    "requested": true,
+    "fill": "unfilled",
+    "insideCard": false,
+    "overflow": false,
+    "anchor": []
+  },
+  {
+    "route": "/alternatives/1in8b/",
+    "requested": true,
+    "fill": "unfilled",
+    "insideCard": false,
+    "overflow": false,
+    "anchor": []
+  }
+]

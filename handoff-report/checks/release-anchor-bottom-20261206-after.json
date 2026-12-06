@@ -1,0 +1,17 @@
+{
+  "id": "c4dbd27f-d33e-450e-8d30-9185455ee3d1",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "marcushuang4595@gmail.com",
+  "annotations": {
+    "workers/message": "Owner-approved tested controlled bottom anchor release 57e9e97",
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "e24c3eec-1c6e-497f-92dd-35fe039ad114",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-12-06T12:24:53.188817Z"
+}

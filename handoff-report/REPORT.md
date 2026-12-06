@@ -1,6 +1,6 @@
 # Rewrite v2 local handoff report
 
-> **当前状态（2026-12-06）**：最新版 2f4fa6a 已上线，100% 流量。AdSense 自动广告已停用，四类页面保留正文之外的固定广告位。详见 [RELEASE-2f4fa6a.md](RELEASE-2f4fa6a.md)。
+> **当前状态（2026-12-06）**：57e9e97 已 100% 上线，183 项测试及线上 85 页核验通过。AdSense 仅在关于和对比页允许底部锚定，66 条排除规则确认保存。详见 [RELEASE-57e9e97.md](RELEASE-57e9e97.md)。
 
 > 2026-11-05 09:30 Shanghai: audit repair source 6b7db85 is LIVE at 100%, Worker d2e6e603-cebd-4d0d-b597-a2047f35ba62, deployment 3608bd4d-055a-4b30-a68e-78484b353a8c. Fresh 158-test build and owner Chrome UI smoke passed; bindings unchanged. Production raw Cache-Control remains unverified because terminal HEADs returned 403. See [RELEASE-6b7db85.md](RELEASE-6b7db85.md). Prior not-deployed notes are historical.
 
