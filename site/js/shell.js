@@ -125,9 +125,10 @@ function syncAudio() {
   }
   for (const inp of document.querySelectorAll('[data-volume]')) {
     const k = inp.dataset.volume;
-    if (state && typeof state[k] === 'number' && document.activeElement !== inp) {
-      inp.value = String(Math.round(state[k] * 100));
-    }
+    const pct = state && typeof state[k] === 'number' ? Math.round(state[k] * 100) : Number(inp.value);
+    if (document.activeElement !== inp) inp.value = String(pct);
+    const lbl = document.querySelector(`[data-vol-pct="${k}"]`);
+    if (lbl) lbl.textContent = `${pct}%`;
   }
   const summary = document.querySelector('.volume-tools > summary');
   if (summary) {
@@ -149,6 +150,8 @@ document.querySelectorAll('[data-audio]').forEach(b =>
 );
 document.querySelectorAll('[data-volume]').forEach(inp =>
   inp.addEventListener('input', async () => {
+    const pct = document.querySelector(`[data-vol-pct="${inp.dataset.volume}"]`);
+    if (pct) pct.textContent = `${inp.value}%`;
     preUnlockAudio();
     const s = await sound();
     s?.setVolume(inp.dataset.volume, Number(inp.value) / 100);
@@ -168,11 +171,13 @@ document.addEventListener('keydown', e => {
     d.open = false;
     d.querySelector('summary')?.focus();
   }
+  document.querySelectorAll('.cselect.is-open').forEach(el => { el._close?.(); el.querySelector('.cselect-btn')?.focus(); });
 });
 document.addEventListener('click', e => {
   for (const d of document.querySelectorAll('.languages[open]')) {
     if (!d.contains(e.target)) d.open = false;
   }
+  document.querySelectorAll('.cselect.is-open').forEach(el => { if (!el.contains(e.target)) el._close?.(); });
 });
 
 // Mount page-specific JS

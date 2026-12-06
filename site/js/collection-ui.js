@@ -2,6 +2,7 @@ import { SIXTEEN_GRAINS, BADGES } from './sim-data.js';
 import { countryDisplayName, readArchive, saveArchive, drawWorldMap } from './sim-shared.js';
 import { locText } from './sim-events.js';
 import { setArtPack, drawPortrait, drawVillage } from './sim-art.js';
+import { enhanceSelects } from './cselect.js';
 
 export async function mountCollection(config) {
   const host = document.querySelector('#collection');
@@ -181,6 +182,7 @@ export async function mountCollection(config) {
 
       drawWorldMap(host.querySelector('#codex-map'), countries, { mode: 'baby', highlightId: [...livedCountryIds][0] || null });
       host.querySelector('#codex-region').value = filterRegion;
+      enhanceSelects(host);
       host.querySelector('#codex-search')?.addEventListener('input', e => { filterText = e.target.value.trim().toLowerCase(); renderCodex(); });
       host.querySelector('#codex-region')?.addEventListener('change', e => { filterRegion = e.target.value; renderCodex(); });
     };

@@ -1,4 +1,5 @@
 import { CURRENCIES, getDailyTheme, countryDisplayName, readArchive, saveArchive, drawWorldMap } from './sim-shared.js';
+import { enhanceSelects } from './cselect.js';
 
 function drawMiniRoom(canvas, { variant = 'shop', wall = '#f0e6d2', floor = '#b5895a', accent = '#8C1D35', pet = false, night = false } = {}) {
   if (!canvas) return;
@@ -276,11 +277,27 @@ export function mountHome(config) {
     });
   }
 
+  const sumEl = root.querySelector('[data-setup-summary]');
+  function renderSetupSummary() {
+    if (!sumEl) return;
+    const eraLbl = { past: String(state.pastYear || 1980), now: '2026', future: tx('Future', '未来世界', '未來世界'), any: tx('Any era', '随机年代', '隨機年代') }[state.era] || '2026';
+    const poolLbl = state.birthMode === 'all' ? tx('8B alive pool', '全球 80 亿现存', '全球 80 億現存') : tx('Newborn pool', '此刻新生儿', '此刻新生兒');
+    const paceLbl = { quick: tx('Quick', '快速'), '30min': tx('Standard', '标准', '標準'), '1hr': tx('Slow', '慢读', '慢讀') }[state.length] || tx('Standard', '标准', '標準');
+    const cObj = countries.find(c => c.id === state.homeCountryId);
+    const homeLbl = cObj ? countryDisplayName(cObj, locale) : '';
+    const tags = [eraLbl, poolLbl, paceLbl, (CURRENCIES[state.currency] || CURRENCIES.USD).name];
+    if (homeLbl) tags.push(`${tx('vs', '对比', '對比')} ${homeLbl}`);
+    if (state.gentler) tags.push(tx('Gentler', '温和', '溫和'));
+    if (state.classroom) tags.push(tx('Classroom', '课堂模式', '課堂模式'));
+    sumEl.textContent = tags.join(' · ');
+  }
+
   function persistOpts() {
     const a = readArchive();
     a.settings = a.settings || {};
-    a.settings.simOptions = state;
+    a.settings.simOptions = { ...state };
     saveArchive(a);
+    renderSetupSummary();
   }
 
   root.querySelectorAll('[data-opt-group]').forEach(group => {
@@ -334,6 +351,7 @@ export function mountHome(config) {
     leaningEl.value = state.autoLeaning;
     leaningEl.addEventListener('change', () => { state.autoLeaning = leaningEl.value; persistOpts(); });
   }
+  enhanceSelects(root);
 
   [['#opt-gentler', 'gentler'], ['#opt-classroom', 'classroom'], ['#opt-autodec', 'autoShowDecisions']].forEach(([sel, key]) => {
     const el = document.querySelector(sel);
@@ -341,6 +359,7 @@ export function mountHome(config) {
     el.checked = !!state[key];
     el.addEventListener('change', () => { state[key] = el.checked; persistOpts(); });
   });
+  persistOpts();
 
   const homeCountrySel = document.querySelector('#home-country-select');
   function populateHomeCountries() {
@@ -355,6 +374,8 @@ export function mountHome(config) {
     }
     homeCountrySel.value = state.homeCountryId;
     homeCountrySel.addEventListener('change', () => { state.homeCountryId = homeCountrySel.value; persistOpts(); });
+    enhanceSelects(homeCountrySel.parentNode);
+    persistOpts();
   }
 
   document.querySelectorAll('[data-be-born]').forEach(btn => {
@@ -364,6 +385,78 @@ export function mountHome(config) {
       location.href = `${config.prefix}/play/?autostart=1`;
     });
   });
+
+  // Hydrate "Remember this life" (记在心上) archival seals & gentle feedback
+  const keptMap = { ...(archive.settings?.keptMemorials || {}) };
+  const flaggedMap = { ...(archive.settings?.flaggedMemorials || {}) };
+  root.querySelectorAll('.memorial-card[data-mem-id]').forEach(card => {
+    const id = card.dataset.memId;
+    const base = Number(card.dataset.memBase || 0);
+    const keepBtn = card.querySelector('[data-mem-keep]');
+    const noteEl = card.querySelector('[data-mem-note]');
+    const flagBtn = card.querySelector('[data-mem-flag]');
+    const syncKeep = () => {
+      const kept = !!keptMap[id];
+      const cnt = base + (kept ? 1 : 0);
+      keepBtn?.setAttribute('aria-pressed', String(kept));
+      const b = keepBtn?.querySelector('[data-mem-cnt]');
+      if (b) b.textContent = String(cnt);
+      const s = keepBtn?.querySelector('span');
+      if (s) s.textContent = kept ? tx('Remembered', '已铭记', '已銘記') : tx('Remember', '记在心上', '記在心上');
+      if (noteEl) {
+        noteEl.textContent = kept
+          ? tx(`You & ${base} travelers remembered this`, `你与 ${base} 位旅人共同铭记`, `你與 ${base} 位旅人共同銘記`)
+          : tx(`${base} travelers remembered this`, `${base} 位旅人曾记在心上`, `${base} 位旅人曾記在心上`);
+      }
+    };
+    syncKeep();
+    keepBtn?.addEventListener('click', () => {
+      keptMap[id] = !keptMap[id];
+      const a = readArchive();
+      a.settings = a.settings || {};
+      a.settings.keptMemorials = keptMap;
+      saveArchive(a);
+      syncKeep();
+      window.Snd?.play(keptMap[id] ? 'star' : 'ui');
+    });
+    if (flaggedMap[id] && flagBtn) {
+      flagBtn.classList.add('is-flagged');
+      flagBtn.textContent = tx('Noted', '已记录', '已記錄');
+    }
+    flagBtn?.addEventListener('click', () => {
+      flaggedMap[id] = true;
+      const a = readArchive();
+      a.settings = a.settings || {};
+      a.settings.flaggedMemorials = flaggedMap;
+      saveArchive(a);
+      flagBtn.classList.add('is-flagged');
+      flagBtn.textContent = tx('Noted', '已记录', '已記錄');
+      window.Snd?.play('ui');
+    });
+  });
+
+  // Sculpted Floating Life Dock (Continue active life + Quick Be Born)
+  const floatDock = root.querySelector('[data-float-dock]');
+  if (floatDock) {
+    const active = archive.activeLife;
+    const hasActive = !!(active && !active.died && active.country);
+    if (hasActive) {
+      const resumeLink = floatDock.querySelector('[data-dock-resume]');
+      const titleEl = floatDock.querySelector('[data-dock-title]');
+      const subEl = floatDock.querySelector('[data-dock-sub]');
+      const idleEl = floatDock.querySelector('[data-dock-idle]');
+      const cLabel = countryDisplayName(active.country, locale);
+      if (titleEl) titleEl.textContent = tx(`Continue · ${cLabel}, Age ${active.age || 0}`, `继续 · ${cLabel}，${active.age || 0} 岁`, `繼續 · ${cLabel}，${active.age || 0} 歲`);
+      if (subEl) subEl.textContent = `${active.name || ''} · ${active.birthYear || ''}`;
+      if (resumeLink) resumeLink.hidden = false;
+      if (idleEl) idleEl.hidden = true;
+      floatDock.classList.add('is-visible');
+    } else {
+      const syncScroll = () => floatDock.classList.toggle('is-visible', window.scrollY > 260);
+      syncScroll();
+      window.addEventListener('scroll', syncScroll, { passive: true });
+    }
+  }
 
   fetch(config.assets.countries).then(r => r.json()).then(d => {
     countries = d.countries || [];

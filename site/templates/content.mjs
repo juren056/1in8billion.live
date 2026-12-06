@@ -97,7 +97,7 @@ export function content({ type, row, c, lang, contentBreakAd = '' }) {
         <section class="prebirth-studio" aria-label="${tx('Customize your birth', '定制你的模拟人生参数', '自訂你的模擬人生參數')}">
           <div class="setup-head">
             <h2>${tx('Shape how your life begins', '设定这一生的开局方式', '設定這一生的開局方式')}</h2>
-            <span class="muted">${tx('Saved locally · changes apply immediately when you click Be born', '设置自动保存在本地 · 点击“立即出生”后立即生效', '設定自動儲存在本地 · 點擊「立即出生」後立即生效')}</span>
+            <span class="muted">${tx('Saved locally · takes effect on your next new life', '设置自动保存在本地 · 开启新人生时立即按此配置生效', '設定自動儲存在本地 · 開啟新人生時立即依此配置生效')}</span>
           </div>
 
           <div class="setup-row-3">
@@ -175,6 +175,10 @@ export function content({ type, row, c, lang, contentBreakAd = '' }) {
               <label class="toggle-pill"><input type="checkbox" id="opt-autodec" checked /><span>${tx('Pause briefly on Auto decisions', '自动模式下仍短暂停留显示关键抉择', '自動模式下仍短暫停留顯示關鍵抉擇')}</span></label>
               <label class="toggle-pill"><input type="checkbox" id="opt-classroom" /><span>${tx('Classroom mode (skip death slides)', '课堂教学模式（直达数据结果）', '課堂教學模式（直達資料結果）')}</span></label>
             </div>
+            <div class="setup-actions">
+              <span class="setup-summary" data-setup-summary></span>
+              <button class="btn-crimson" type="button" data-be-born>${tx('Begin with these settings', '按此设置开启新人生', '按此設定開啟新人生')}</button>
+            </div>
           </div>
         </section>
 
@@ -184,26 +188,41 @@ export function content({ type, row, c, lang, contentBreakAd = '' }) {
             <a class="btn-link" href="${p}/passport/">${esc(c.homeArchive.archiveBtn)}</a>
           </div>
           <div class="memorial-grid">
-            <article class="paper-card memorial-card">
+            <article class="paper-card memorial-card" data-mem-id="eth-sherif" data-mem-base="342">
               <canvas class="mem-room" data-mem-room data-variant="shop" data-wall="#f2e9d6" data-floor="#b5895a" data-accent="#8C1D35" data-pet="1"></canvas>
               <div class="mem-meta"><span>ETH · 2026–2104</span><span>${tx('Age 78 · Quintile 3', '享年 78 岁 · 中等收入', '享年 78 歲 · 中等收入')}</span></div>
               <h3 style="margin:0;font-family:var(--f-display)">Sherif Musa · ${tx('Addis Ababa', '亚的斯亚贝巴', '阿迪斯阿貝巴')}</h3>
               <p class="mem-quote">“${tx('Walked across the city every dawn to keep the family shop open.', '每天清晨走过整座城去开店，只为让一家人吃上热饭。', '每天清晨走過整座城去開店，只為讓一家人吃上熱飯。')}”</p>
               <a class="btn-link" href="${p}/play/?country=ETH&autostart=1">${tx('Live in Ethiopia →', '在埃塞俄比亚降生 →', '在衣索比亞降生 →')}</a>
+              <div class="mem-foot">
+                <button class="mem-keep-btn" type="button" data-mem-keep="eth-sherif" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7a4 4 0 0 1 7 3.4C19 15.6 12 20 12 20z"/></svg><span>${tx('Remember', '记在心上', '記在心上')}</span> <b data-mem-cnt>342</b></button>
+                <span class="mem-keep-note" data-mem-note>${tx('342 travelers remembered this', '342 位旅人曾记在心上', '342 位旅人曾記在心上')}</span>
+                <button class="mem-flag-btn" type="button" data-mem-flag="eth-sherif">${tx('Report', '反馈', '回報')}</button>
+              </div>
             </article>
-            <article class="paper-card memorial-card">
+            <article class="paper-card memorial-card" data-mem-id="chn-linmei" data-mem-base="518">
               <canvas class="mem-room" data-mem-room data-variant="study" data-wall="#dce5db" data-floor="#765338" data-accent="#1D6F63" data-night="1"></canvas>
               <div class="mem-meta"><span>CHN · 1980–2056</span><span>${tx('Age 76 · Rural → City', '享年 76 岁 · 乡村进城', '享年 76 歲 · 鄉村進城')}</span></div>
               <h3 style="margin:0;font-family:var(--f-display)">${tx('Lin Mei · Henan', '林梅 · 河南', '林梅 · 河南')}</h3>
               <p class="mem-quote">“${tx('Saved every winter coin so both children could reach university.', '攒下每个冬天的工钱，终于送两个孩子走进了大学校门。', '存下每個冬天的工錢，終於送兩個孩子走進了大學校門。')}”</p>
               <a class="btn-link" href="${p}/play/?country=CHN&autostart=1">${tx('Live in China →', '在中国降生 →', '在中國降生 →')}</a>
+              <div class="mem-foot">
+                <button class="mem-keep-btn" type="button" data-mem-keep="chn-linmei" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7a4 4 0 0 1 7 3.4C19 15.6 12 20 12 20z"/></svg><span>${tx('Remember', '记在心上', '記在心上')}</span> <b data-mem-cnt>518</b></button>
+                <span class="mem-keep-note" data-mem-note>${tx('518 travelers remembered this', '518 位旅人曾记在心上', '518 位旅人曾記在心上')}</span>
+                <button class="mem-flag-btn" type="button" data-mem-flag="chn-linmei">${tx('Report', '反馈', '回報')}</button>
+              </div>
             </article>
-            <article class="paper-card memorial-card">
+            <article class="paper-card memorial-card" data-mem-id="bra-sofia" data-mem-base="286">
               <canvas class="mem-room" data-mem-room data-variant="choir" data-wall="#dde5ee" data-floor="#c4beb2" data-accent="#C48A2B" data-pet="1"></canvas>
               <div class="mem-meta"><span>BRA · 2002–2081</span><span>${tx('Age 79 · Quintile 4', '享年 79 岁 · 中高收入', '享年 79 歲 · 中高收入')}</span></div>
               <h3 style="margin:0;font-family:var(--f-display)">Sofia Silva · ${tx('São Paulo', '圣保罗', '聖保羅')}</h3>
               <p class="mem-quote">“${tx('Kept singing in the neighborhood choir until eighty.', '一直唱到八十岁，街坊邻居都记得她窗台上的盆栽。', '一直唱到八十歲，街坊鄰居都記得她窗台上的盆栽。')}”</p>
               <a class="btn-link" href="${p}/play/?country=BRA&autostart=1">${tx('Live in Brazil →', '在巴西降生 →', '在巴西降生 →')}</a>
+              <div class="mem-foot">
+                <button class="mem-keep-btn" type="button" data-mem-keep="bra-sofia" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7a4 4 0 0 1 7 3.4C19 15.6 12 20 12 20z"/></svg><span>${tx('Remember', '记在心上', '記在心上')}</span> <b data-mem-cnt>286</b></button>
+                <span class="mem-keep-note" data-mem-note>${tx('286 travelers remembered this', '286 位旅人曾记在心上', '286 位旅人曾記在心上')}</span>
+                <button class="mem-flag-btn" type="button" data-mem-flag="bra-sofia">${tx('Report', '反馈', '回報')}</button>
+              </div>
             </article>
           </div>
         </section>
@@ -234,10 +253,21 @@ export function content({ type, row, c, lang, contentBreakAd = '' }) {
 
         <div id="all-countries-modal" class="modal-backdrop" hidden>
           <div class="modal-box modal-wide">
-            <div class="modal-top"><span>172 ${tx('Countries & Territories', '个国家与地区', '個國家與地區')}</span><button class="btn-ghost" type="button" data-close-modal>✕</button></div>
+            <div class="modal-top"><span class="modal-badge">172 ${tx('Countries & Territories', '个国家与地区', '個國家與地區')}</span><button class="modal-skip-btn" type="button" data-close-modal>✕</button></div>
             <div class="table-wrap"><table><thead><tr><th>#</th><th>${tx('Country', '国家/地区', '國家/地區')}</th><th>${tx('Birth %', '出生占比', '出生佔比')}</th><th>${tx('Life exp.', '预期寿命', '預期壽命')}</th><th>GDP/PPP</th><th>U5</th></tr></thead><tbody></tbody></table></div>
           </div>
         </div>
+        <aside class="life-float-dock" data-float-dock aria-label="${esc(c.start)}">
+          <a class="dock-resume" href="${play}?resume=1" data-dock-resume hidden>
+            <span class="dock-pulse" aria-hidden="true"></span>
+            <span class="dock-meta"><b data-dock-title></b><small data-dock-sub></small></span>
+          </a>
+          <div class="dock-idle-copy" data-dock-idle>
+            <strong>${tx('172-country birth lottery', '172 国真实概率抽样')}</strong>
+            <small>${tx('Free · Instant start', '免费免注册 · 点即开局', '免費免註冊 · 點即開局')}</small>
+          </div>
+          <button class="btn-crimson dock-born" type="button" data-be-born>${esc(c.start)}</button>
+        </aside>
       </div>
 
       ${contentBreakAd}

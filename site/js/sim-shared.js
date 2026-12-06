@@ -76,6 +76,13 @@ export function saveArchive(archive, storage) {
   }
 }
 
+export function saveActiveLife(life, locale, storage) {
+  const a = readArchive(storage);
+  if (!life || life.died) delete a.activeLife;
+  else a.activeLife = life;
+  return saveArchive(a, storage);
+}
+
 const LAND_BOXES = [
   [-165, -55, 50, 70], [-130, -70, 25, 52], [-110, -80, 14, 28], [-82, -50, -22, 10],
   [-74, -36, -50, -5], [-10, 40, 36, 62], [35, 142, 42, 68], [26, 58, 14, 42],

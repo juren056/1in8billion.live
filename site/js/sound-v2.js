@@ -292,22 +292,6 @@ if (root.document) {
   try { const mq = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)'); if (mq && mq.matches) soft = true; } catch (e) { }
 }
 
-/* ---------------- 离线渲染（工具用：导出 MP3/WAV 试听） ---------------- */
-async function renderOffline(dur, script, o = {}) {
-  const sr = o.sampleRate || 44100, c = new OfflineAudioContext(2, Math.ceil(sr * dur), sr);
-  const g = buildGraph(c, { sfx: o.sfx ?? 0.8, music: o.music ?? 0.5, lowPower: !!o.lowPower });
-  let tr = null;
-  const E = {
-    cue(name, t, op) { return CUES[name](g, g.sfx, t, op || {}); },
-    music(name, t, op = {}) { if (tr) { tr.pump(t); tr.dead = false; tr.fadeOut(t, op.xfade ?? 1.2); } tr = name ? new Track(g, name, t, op.intensity ?? 0, op.fadeIn ?? 1.0) : null; },
-    intensity(v, t) { if (tr) { tr.pump(t); tr.I = v; } },
-    stop(t, d = 2) { if (tr) { tr.pump(t); tr.dead = false; tr.fadeOut(t, d); tr = null; } }
-  };
-  script(E);
-  if (tr) tr.pump(dur);
-  return c.startRendering();
-}
-
 /* ---------------- 公共 API ---------------- */
 const api = {
   // v1 兼容 + 新 cue：Snd.tick() … Snd.play('reveal')
@@ -331,9 +315,7 @@ const api = {
   config(o) { if (o && o.softMode) S.softMode = o.softMode === 'gentle' ? 'gentle' : 'mute'; applyVol(); },
   onChange(f) { listeners.add(f); return () => listeners.delete(f); },
   get state() { return { on: master, soft, music: S.music, sfx: S.sfx, musicOn: S.musicOn, sfxOn: S.sfxOn, phase: want, intensity: wantI, unlocked, ctxState: G ? G.ctx.state : 'uncreated', lowPower: !!(G && G.low) }; },
-  get _track() { return track && { name: track.name, bars: track.n, I: track.I }; },
-  cues: Object.keys(CUES), phases: Object.keys(PHASES),
-  renderOffline, _CUES: CUES, _PHASES: PHASES
+  get _track() { return track && { name: track.name, bars: track.n, I: track.I }; }
 };
 Object.keys(CUES).forEach(k => { api[k] = (o) => play(k, o); });
 root.Snd = api;

@@ -7,7 +7,7 @@ import {
   buildBigDecisions, buildMilestonePause, generateYearlyEvent,
   pickAroundPulse, getFuneralText, getThemeMoment, locText, setStoryPack
 } from './sim-events.js';
-import { ARCHIVE_KEY, MAX_ARCHIVE_LIVES, hashStr, getDailyTheme, countryDisplayName, readArchive, saveArchive } from './sim-shared.js';
+import { ARCHIVE_KEY, MAX_ARCHIVE_LIVES, CURRENCIES, hashStr, getDailyTheme, countryDisplayName, readArchive, saveArchive } from './sim-shared.js';
 export { ARCHIVE_KEY, MAX_ARCHIVE_LIVES, hashStr, getDailyTheme, countryDisplayName, readArchive, saveArchive, setStoryPack };
 
 export function makeRng(seed) {
@@ -357,6 +357,7 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
     options: {
       gentler: !!options.gentler,
       classroom: !!options.classroom,
+      length: options.length || '30min',
       autoShowDecisions: options.autoShowDecisions !== false,
       autoLeaning: options.autoLeaning || 'balanced',
       currency: options.currency || 'USD',
@@ -563,7 +564,7 @@ function advanceArcs(life, rng, locale, deltas) {
   }
 }
 
-export function stepYear(life, locale = 'en') {
+export function stepYear(life, locale = 'en', homeCountry = null) {
   if (life.died) return { died: true, pause: null, decision: null };
   life.rngCalls++;
   const rng = makeRng(life.seed + life.age * 7919 + life.rngCalls);
@@ -746,7 +747,7 @@ export function stepYear(life, locale = 'en') {
   recordSnapshot(life);
 
   const decision = buildBigDecisions(life, locale, rng);
-  const pause = decision ? null : buildMilestonePause(life, null, locale);
+  const pause = decision ? null : buildMilestonePause(life, homeCountry, locale);
   return { died: false, decision, pause };
 }
 
@@ -831,11 +832,12 @@ export function performSpendAction(life, actionId, locale = 'en') {
     const cSex = rng() < 0.5 ? 'M' : 'F';
     life.children.push({ name: randomPersonName(life.country, cSex, rng, locale), sex: cSex, age: 0, alive: true });
   }
+  const cur = CURRENCIES[life.options?.currency] || CURRENCIES.USD;
   life.log.push({
     age: life.age,
     year: life.birthYear + life.age,
     kind: 'spend',
-    text: `${locText(act, locale)} (-$${cost.toLocaleString()})`,
+    text: `${locText(act, locale)} (-${cur.symbol}${Math.round(cost * cur.rate).toLocaleString()})`,
     deltas: { netAssets: -cost, health: act.health || 0, happy: act.happy || 0, knowledge: act.knowledge || 0, social: act.social || 0 },
     source: 'Personal choice'
   });
