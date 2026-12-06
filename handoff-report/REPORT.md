@@ -1,6 +1,6 @@
 # Rewrite v2 local handoff report
 
-> **当前状态（2026-12-06）**：游戏页精简修改06d56ec已100%上线，Worker a9bfd038-8df1-48b5-b833-3aadc7afd9bf；11种语言的下方说明已删除，182项测试及线上85页/11份站点地图/14项资源核验通过，12个绑定一致。见 [RELEASE-06d56ec.md](RELEASE-06d56ec.md)。第三方广告遮挡余项保留，下方旧记录为历史。
+> **当前状态（2026-12-06）**：本地预览版 aa63bbc 已于北京时间 15:58:16 上线，100% 流量。182 项测试通过，线上 85 页、11 份站点地图及 14 项核心资源核验通过。见 [RELEASE-aa63bbc.md](RELEASE-aa63bbc.md)。
 
 > 2026-11-05 09:30 Shanghai: audit repair source 6b7db85 is LIVE at 100%, Worker d2e6e603-cebd-4d0d-b597-a2047f35ba62, deployment 3608bd4d-055a-4b30-a68e-78484b353a8c. Fresh 158-test build and owner Chrome UI smoke passed; bindings unchanged. Production raw Cache-Control remains unverified because terminal HEADs returned 403. See [RELEASE-6b7db85.md](RELEASE-6b7db85.md). Prior not-deployed notes are historical.
 
