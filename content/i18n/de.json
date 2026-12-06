@@ -57,7 +57,7 @@
     ],
     [
       "Kann ich einen Geburtsort wählen?",
-      "Ein Länderlink kann einen der enthaltenen Geburtsorte festlegen. Ansonsten gelten die Gewichte der Geburtenzahlen."
+      "Ein Länderlink oder die Startseite kann einen Startort festlegen. Sonst entscheidet die gewichtete UN-Auslosung aus 172 Ländern."
     ],
     [
       "Wo wird gespeichert?",
@@ -70,7 +70,7 @@
   ],
   "births": "Wo neue Leben beginnen",
   "sources": "Quellen und Methode",
-  "dataIntro": "Diese Version lost unter 172 Ländern aus. Zusammen entfielen auf sie etwa {coverage}% der weltweiten Geburten von 2023. Für die Auslosung werden ihre Geburtenzahlen innerhalb dieser Gruppe normiert. Die Spielwahrscheinlichkeit unterscheidet sich deshalb vom jeweiligen Anteil an allen weltweiten Geburten.",
+  "dataIntro": "Geburtswahrscheinlichkeiten werden über 172 Länder und Gebiete nach jährlichen Geburten oder Gesamtbevölkerung laut UN WPP 2024 gewichtet.",
   "dataMethod": "Der Geburtenanteil zählt Kinder, die innerhalb eines Jahres geboren werden. Der Bevölkerungsanteil zählt lebende Menschen zu einem Zeitpunkt. Das Spiel nutzt Geburtenzahlen, nicht die Gesamtbevölkerung.",
   "fiction": "Dies ist interaktive Fiktion. Ein Land beschreibt niemals einen ganzen Menschen. Familien, Kulturen und Möglichkeiten unterscheiden sich auch innerhalb jedes Landes. Eine erfundene Szene belegt nichts über ein wirkliches Leben.",
   "independent": "Unabhängig, ohne Verbindung zu den beiden anderen Websites · 1in8b.life / 1in8b.app.",
@@ -368,10 +368,10 @@
     "appPace": "Etwa 60 Minuten; 30 / 90 wählbar, bis zu 16×",
     "lifeBirth": "Jährliche Geburten oder Bevölkerung, frei wählbar",
     "appBirth": "Weltweite Geburten 2023; 194 Orte",
-    "ourBirth": "30 Orte; Geburtsgewichte von 2023",
-    "lifePrice": "Keine Anmeldesperre auf der geprüften Startseite gesehen",
+    "ourBirth": "172 Länder & Gebiete; UN-Geburten oder Gesamtbevölkerung",
+    "lifePrice": "Auf geprüfter Startseite kostenlos; keine Anmeldeschranke",
     "appPrice": "Leben kostenlos, ohne Konto; optionales Andenken US$3.99 (geprüft 2026-11-04)",
-    "ourPrice": "Kostenlos, ohne Konto oder Bezahloberfläche; lokale Spielstände",
+    "ourPrice": "Kostenlos, ohne Konto · 6 Gratis-Karten & lokales Backup",
     "theirAge": "15+ laut Website",
     "ourAge": "Fiktive Geschichten; Inhaltshinweis beachten",
     "relation": "Unabhängig, ohne Verbindung zu den beiden anderen Websites",

@@ -57,7 +57,7 @@
     ],
     [
       "¿Puedo elegir dónde nacer?",
-      "Un enlace de desafío puede fijar uno de los países incluidos. Sin él, se sortea con sus pesos de nacimientos."
+      "Un enlace de desafío o la portada pueden fijar tu país de inicio. Si no, el lugar se sortea con los pesos de la ONU entre 172 países."
     ],
     [
       "¿Dónde se guarda el progreso?",
@@ -70,7 +70,7 @@
   ],
   "births": "Donde empiezan nuevas vidas",
   "sources": "Fuentes y método",
-  "dataIntro": "Esta versión sortea entre 172 países que reunieron aproximadamente el {coverage}% de los nacimientos mundiales de 2023. Normalizamos sus cifras para sortear dentro de este grupo. Estas probabilidades del juego no equivalen a la proporción de cada país respecto al total mundial.",
+  "dataIntro": "Las probabilidades de nacimiento se ponderan entre 172 países y territorios usando los nacimientos anuales o la población total de UN WPP 2024.",
   "dataMethod": "La proporción de nacimientos cuenta bebés nacidos en un año. La proporción de población cuenta personas vivas en un momento. El juego usa nacimientos, no población total.",
   "fiction": "Es ficción interactiva. Un país no describe por completo a una persona. Las familias, culturas y oportunidades varían dentro de cada país. Una escena ficticia no demuestra cómo vive alguien real.",
   "independent": "Independiente, sin relación con los otros dos sitios · 1in8b.life / 1in8b.app.",
@@ -368,10 +368,10 @@
     "appPace": "Unos 60 minutos; opciones de 30 / 90, hasta 16×",
     "lifeBirth": "Nacimientos anuales o población, a elección del jugador",
     "appBirth": "Nacimientos mundiales de 2023; 194 lugares",
-    "ourBirth": "30 lugares; pesos de nacimientos de 2023",
-    "lifePrice": "No se observó un muro de acceso en la portada revisada",
+    "ourBirth": "172 países y territorios; nacimientos o población ONU",
+    "lifePrice": "Gratis en portada; sin muro de registro observado",
     "appPrice": "Vidas gratis, sin cuenta; recuerdo opcional US$3.99 (revisado 2026-11-04)",
-    "ourPrice": "Gratis, sin cuenta ni pago; guardado local",
+    "ourPrice": "Gratis, sin cuenta ni muro de pago · 6 tarjetas y copia local",
     "theirAge": "15+ según el sitio",
     "ourAge": "Historias ficticias; consulta el aviso de contenido",
     "relation": "Independiente, sin relación con los otros dos sitios",

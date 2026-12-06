@@ -57,7 +57,7 @@
     ],
     [
       "Can I choose my birthplace?",
-      "A country challenge link can preset one of the featured birthplaces. Otherwise, your birthplace is drawn using the featured birth weights."
+      "A country challenge link can preset one of the featured countries, or choose a starting country on the home page. Otherwise, your birthplace is drawn using the 172-country UN weights."
     ],
     [
       "Where is progress saved?",
@@ -368,10 +368,10 @@
     "appPace": "About 60 minutes; 30 / 90-minute options, up to 16×",
     "lifeBirth": "Annual births or population, chosen by the player",
     "appBirth": "2023 world births; 194 places",
-    "ourBirth": "30 featured birthplaces; 2023 birth weights",
-    "lifePrice": "No sign-in wall observed on the checked home page",
+    "ourBirth": "172 countries & territories; UN births or population",
+    "lifePrice": "Free on checked home page; no sign-in wall observed",
     "appPrice": "Free lives, no account; optional keepsake US$3.99 (checked 2026-11-04)",
-    "ourPrice": "Free; no account or payment UI; local saves",
+    "ourPrice": "Free; no account or paywall · 6 free share cards & offline archive",
     "theirAge": "15+ according to the site",
     "ourAge": "Fictional stories; see the content notice",
     "relation": "Independent; unrelated to the other two sites",

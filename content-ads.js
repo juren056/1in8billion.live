@@ -10,11 +10,12 @@ function loadSDK(publisher){
  return sdk;
 }
 function storedChoice(){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&['allow','deny'].includes(value.value)&&Number.isFinite(value.at)&&value.at<=Date.now()&&Date.now()-value.at<180*86400000?value.value:null;}catch{return null;}}
-// Auto ads need the shared AdSense code before a manual placement is visible.
-// Format, frequency and placement decisions are managed in the AdSense dashboard.
-export function startAutomaticAdvertising(publisher,policy){
- if(!policy?.allowed||location.search||location.hash||navigator.globalPrivacyControl===true||storedChoice()==='deny')return Promise.resolve(false);
- return loadSDK(publisher).then(()=>true).catch(()=>false);
+export function allowsAdPage(slot, url = new URL(location.href)) {
+ if (url.hash) return false;
+ if (!url.search) return true;
+ if (!slot.hasAttribute('data-ad-game-entry')) return false;
+ return [...url.searchParams].every(([name, value]) =>
+  (name === 'autostart' && value === '1') || (name === 'country' && /^[A-Z]{3}$/.test(value)));
 }
 export function installAdvertising(slot,policy){
  const zone=slot.closest('[data-ad-view]');let visible=false,loading=false,ready=false,submitted=false,failed=false;
@@ -22,7 +23,7 @@ export function installAdvertising(slot,policy){
  const active=()=>{if(!zone)return true;const view=document.querySelector('#view-'+zone.dataset.adView+'.active');return !zone.hidden&&!!view&&(zone.dataset.adView!=='life'||view.dataset.panel==='story')&&!document.querySelector('dialog[open],.modal:not([hidden])');};
  const denied=()=>storedChoice()==='deny';
  function sync(){
-  if(!policy?.allowed||location.search||location.hash||navigator.globalPrivacyControl===true){slot.hidden=true;if(zone){zone.dataset.adUnavailable='true';zone.hidden=true;}return;}
+  if(!policy?.allowed||!allowsAdPage(slot)||navigator.globalPrivacyControl===true){slot.hidden=true;if(zone){zone.dataset.adUnavailable='true';zone.hidden=true;}return;}
   if(denied()||failed){slot.hidden=true;return;}
   slot.hidden=false;if(!active()||!visible||document.visibilityState!=='visible'||submitted)return;
   if(!loading){loading=true;loadSDK(slot.dataset.publisher).then(()=>{ready=true;sync();}).catch(()=>{failed=true;slot.hidden=true;});}

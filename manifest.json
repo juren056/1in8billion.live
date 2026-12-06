@@ -4,8 +4,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#04060D",
-  "theme_color": "#04060D",
+  "background_color": "#8C1D35",
+  "theme_color": "#8C1D35",
   "icons": [
     {
       "src": "/public-assets/brand.svg",

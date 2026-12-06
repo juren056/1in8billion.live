@@ -248,7 +248,10 @@ main { max-width: 1220px; margin: 0 auto; padding: 8px 20px 68px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--c-line); }
 
-.ad-space { margin: 28px 0 8px; }
+.ad-space { margin: 24px auto; width: min(728px, calc(100% - 32px)); min-width: 0; }
+.ad-space:has([data-content-ad][hidden]) { display: none; }
+.ad-space .content-ad { margin: 0; }
+.ad-space .content-ad ins { height: 90px; }
 footer { max-width: 1220px; margin: 0 auto; padding: 24px 20px 44px; border-top: 1px solid var(--c-line); display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--c-mut); }
 
 .fallback-status, .notice { padding: 10px 14px; border-radius: var(--r-s); background: var(--c-card-soft); border: 1px solid var(--c-line); font-size: 13px; margin: 10px 0; }

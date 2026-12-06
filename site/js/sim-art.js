@@ -155,9 +155,11 @@ function inferSceneKey(life) {
 export function describeScene(life, locale = 'en') {
   const key = inferSceneKey(life || {});
   const row = ART?.labels?.[key];
-  if (!row) return { key, icon: '📌', label: key };
+  const icoPath = ART?.icons?.[row?.[0] || key] || '<circle cx="8" cy="8" r="5"/>';
+  const icon = `<svg class="sc-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icoPath}</svg>`;
+  if (!row) return { key, icon, label: key };
   const idx = locale === 'zh-tw' ? 3 : locale.startsWith('zh') ? 2 : 1;
-  return { key, icon: row[0], label: row[idx] };
+  return { key, icon, label: row[idx] };
 }
 
 export function drawScene(canvas, life, style = 'pixel') {
@@ -265,22 +267,31 @@ export function drawVillage(canvas, lives = [], state = { lantern: false, gather
   const night = !!state.lantern;
   paintLayer(ctx, ART?.village?.[night ? 'night' : 'day'] || { rects: [[0, 0, W, H, night ? '#24362f' : '#8cb87a']] }, 35);
 
-  const slots = [[42, 46], [140, 46], [344, 46], [42, 164], [344, 164], [430, 164]];
+  const slots = [[36, 48], [134, 48], [336, 48], [44, 174], [148, 174], [282, 174]];
   lives.slice(0, 6).forEach((l, idx) => {
     const [hx, hy] = slots[idx];
     const roof = l.grain?.color || SHIRTS[idx % SHIRTS.length];
-    bx(ctx, hx, hy + 18, 54, 40, '#f3ead8'); bx(ctx, hx - 4, hy + 8, 62, 12, roof);
-    bx(ctx, hx + 20, hy + 36, 14, 22, '#6f533c'); bx(ctx, hx + 6, hy + 26, 10, 10, night ? '#ffd66b' : '#9ed0db');
-    const vx = state.gather ? 224 + idx * 15 : hx + 27, vy = state.gather ? 156 : hy + 72;
+    const tall = l.urban && (l.quintile || 3) >= 4;
+    const hH = tall ? 46 : 38, hY = hy + (tall ? 10 : 18);
+    const trop = ['ssa', 'sa', 'lac', 'mena'].includes(l.region);
+    bx(ctx, hx + 40, hY - 14, 7, 10, '#6c635b');
+    if (!night) { cir(ctx, hx + 43, hY - 18, 3, 'rgba(255,255,255,0.45)'); cir(ctx, hx + 46, hY - 23, 2.5, 'rgba(255,255,255,0.32)'); }
+    bx(ctx, hx, hY, 54, hH, trop && !l.urban ? '#ebd5b8' : '#f3ead8');
+    bx(ctx, hx - 4, hY - 9, 62, 11, roof);
+    if (l.region === 'eap') { bx(ctx, hx - 7, hY - 6, 4, 4, roof); bx(ctx, hx + 57, hY - 6, 4, 4, roof); }
+    bx(ctx, hx + 20, hY + hH - 22, 14, 22, '#6f533c');
+    bx(ctx, hx + 6, hY + 8, 10, 10, night ? '#ffd66b' : '#9ed0db');
+    if (tall) bx(ctx, hx + 38, hY + 8, 10, 10, night ? '#ffd66b' : '#9ed0db');
+    if (l.badges?.includes('entrepreneur') || l.job?.id === 'merchant') {
+      bx(ctx, hx + 55, hY + hH - 18, 16, 18, '#7a583b'); bx(ctx, hx + 53, hY + hH - 22, 20, 6, '#C48A2B');
+    } else if (!l.urban || l.job?.id === 'farmer') {
+      for (let gx = 0; gx < 14; gx += 5) bx(ctx, hx - 14 + gx, hY + hH - 8, 3, 8, '#d9a441');
+    } else if (trop) drawTree(ctx, hx + 60, hY + hH, 10, night);
+    const vx = state.gather ? 208 + (idx % 3) * 34 : hx + 27;
+    const vy = state.gather ? 148 + Math.floor(idx / 3) * 26 : hY + hH + 14;
     drawPersonSprite(ctx, { seed: l.id || l.name, age: l.age || 60, sex: l.sex || 'M', x: vx, y: vy, s: 1.5, shadow: true });
+    if (l.pet) drawPetSprite(ctx, { x: vx + 15, y: vy + 2, s: 1.25, seed: l.pet.name, dog: l.pet.kind !== 'cat' });
   });
-
-  if (night) {
-    for (let i = 0; i < 12; i++) {
-      const lx = 40 + ((i * 41) % 440), ly = 16 + ((i * 23) % 90);
-      cir(ctx, lx + 3, ly + 4, 10, 'rgba(255,207,102,0.22)'); bx(ctx, lx, ly, 6, 8, '#ffcf66');
-    }
-  }
 }
 
 function wrapText(ctx, text, x, y, maxW, lh, maxLines = 4) {
@@ -320,46 +331,39 @@ export function renderShareCard(canvas, life, template = 'card', format = '4:5',
   ctx.strokeRect(22, 22, W - 44, H - 44);
   bx(ctx, 0, 0, W, 14, dark ? '#E2B45A' : accent);
 
-  ctx.fillStyle = ink; ctx.font = 'bold 28px Georgia, serif';
-  ctx.fillText(tx('1 in 8 Billion', '80 亿分之 1', '80 億分之 1'), 48, 68);
-  ctx.fillStyle = mut; ctx.font = '16px monospace'; ctx.textAlign = 'right';
-  ctx.fillText(life.serialId || '', W - 48, 66);
-  ctx.textAlign = 'left';
+  const tf = (s, x, y, c, f) => { ctx.fillStyle = c; ctx.font = f; ctx.fillText(s, x, y); };
+  tf(tx('1 in 8 Billion', '80 亿分之 1', '80 億分之 1'), 48, 68, ink, 'bold 28px Georgia, serif');
+  ctx.textAlign = 'right'; tf(life.serialId || '', W - 48, 66, mut, '16px monospace'); ctx.textAlign = 'left';
 
   if (template === 'quote') {
-    ctx.fillStyle = accent; ctx.font = 'bold 72px Georgia, serif'; ctx.fillText('“', 48, H * 0.32);
+    tf('“', 48, H * 0.32, accent, 'bold 72px Georgia, serif');
     ctx.fillStyle = ink; ctx.font = 'bold 34px Georgia, serif';
     const endY = wrapText(ctx, quote, 52, H * 0.39, W - 104, 52, 5);
     bx(ctx, 52, endY + 26, 64, 4, dark ? '#E2B45A' : accent);
-    ctx.fillStyle = mut; ctx.font = '22px sans-serif';
-    ctx.fillText(`${life.name} · ${cName} · ${life.birthYear}–${life.deathYear || life.birthYear + life.age} (${life.age})`, 52, endY + 72);
+    tf(`${life.name} · ${cName} · ${life.birthYear}–${life.deathYear || life.birthYear + life.age} (${life.age})`, 52, endY + 72, mut, '22px sans-serif');
   } else if (template === 'peers') {
-    ctx.fillStyle = ink; ctx.font = 'bold 34px Georgia, serif';
-    ctx.fillText(tx('Born the exact same second', '同一秒降生的世界同行者', '同一秒降生的世界同行者'), 48, 128);
-    ctx.fillStyle = mut; ctx.font = '20px sans-serif';
-    ctx.fillText(`${tx('You:', '你：', '你：')} ${life.name} · ${cName} (${life.age})`, 48, 166);
+    tf(tx('Born the exact same second', '同一秒降生的世界同行者'), 48, 128, ink, 'bold 34px Georgia, serif');
+    tf(`${tx('You:', '你：')} ${life.name} · ${cName} (${life.age})`, 48, 166, mut, '20px sans-serif');
     let y = 224;
     (life.peers || []).slice(0, 4).forEach(p => {
       const pn = isZh ? (p.country?.name_zh || p.country?.name_en) : p.country?.name_en;
       const st = isZh ? (p.status?.zh || p.status?.en) : p.status?.en;
       bx(ctx, 48, y - 34, W - 96, format === '1:1' ? 92 : 114, '#EFECE4');
       bx(ctx, 48, y - 34, 6, format === '1:1' ? 92 : 114, accent);
-      ctx.fillStyle = ink; ctx.font = 'bold 22px sans-serif'; ctx.fillText(`${p.name} · ${pn || ''}`, 70, y);
+      tf(`${p.name} · ${pn || ''}`, 70, y, ink, 'bold 22px sans-serif');
       ctx.fillStyle = mut; ctx.font = '19px sans-serif'; wrapText(ctx, st || '', 70, y + 32, W - 140, 26, 2);
       y += format === '1:1' ? 104 : 130;
     });
   } else {
-    ctx.fillStyle = ink; ctx.font = 'bold 44px Georgia, serif'; ctx.fillText(life.name, 48, 134);
-    ctx.fillStyle = mut; ctx.font = '22px sans-serif';
-    ctx.fillText(`${cName} · ${life.birthYear}–${life.deathYear || life.birthYear + life.age} · ${tx(`Age ${life.age}`, `享年 ${life.age} 岁`, `享年 ${life.age} 歲`)}`, 48, 174);
+    tf(life.name, 48, 134, ink, 'bold 44px Georgia, serif');
+    tf(`${cName} · ${life.birthYear}–${life.deathYear || life.birthYear + life.age} · ${tx(`Age ${life.age}`, `享年 ${life.age} 岁`, `享年 ${life.age} 歲`)}`, 48, 174, mut, '22px sans-serif');
 
     const tmp = document.createElement('canvas');
     drawPortrait(tmp, life, 'pixel');
     ctx.drawImage(tmp, 48, 206, 136, 136);
-    ctx.fillStyle = dark ? '#E2B45A' : accent; ctx.font = 'bold 26px Georgia, serif'; ctx.fillText(gTitle || '', 208, 248);
-    ctx.fillStyle = ink; ctx.font = '20px sans-serif'; ctx.fillText(`${jobTxt} · ${causeTxt}`, 208, 286);
-    ctx.fillStyle = mut; ctx.font = '19px sans-serif';
-    ctx.fillText(tx(`Outlived ${outlived}% of cohort · ${life.decisions?.length || 0} decisions`, `超过了同期 ${outlived}% 的人 · 做过 ${life.decisions?.length || 0} 次重大抉择`, `超過了同期 ${outlived}% 的人 · 做過 ${life.decisions?.length || 0} 次重大抉擇`), 208, 322);
+    tf(gTitle || '', 208, 248, dark ? '#E2B45A' : accent, 'bold 26px Georgia, serif');
+    tf(`${jobTxt} · ${causeTxt}`, 208, 286, ink, '20px sans-serif');
+    tf(tx(`Outlived ${outlived}% of cohort · ${life.decisions?.length || 0} decisions`, `超过了同期 ${outlived}% 的人 · 做过 ${life.decisions?.length || 0} 次重大抉择`, `超過了同期 ${outlived}% 的人 · 做過 ${life.decisions?.length || 0} 次重大抉擇`), 208, 322, mut, '19px sans-serif');
 
     const hist = life.statHistory || [];
     if (template === 'graph' && hist.length > 1) {
@@ -394,6 +398,5 @@ export function renderShareCard(canvas, life, template = 'card', format = '4:5',
     }
   }
 
-  ctx.fillStyle = mut; ctx.font = '16px monospace';
-  ctx.fillText(tx('1in8billion.live · Real UN statistics · Live the same start', '1in8billion.live · 基于真实联合国人口数据 · 点击同起点链接开启同一生', '1in8billion.live · 基於真實聯合國人口資料 · 點擊同起點連結開啟這一生'), 48, H - 44);
+  tf(tx('1in8billion.live · Real UN statistics · Live the same start', '1in8billion.live · 基于真实联合国人口数据 · 点击同起点链接开启同一生', '1in8billion.live · 基於真實聯合國人口資料 · 點擊同起點連結開啟這一生'), 48, H - 44, mut, '16px monospace');
 }

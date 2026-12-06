@@ -811,9 +811,9 @@ export async function mountGame(config) {
           <h3>${tx('Happiness, income & estate inheritance', '幸福条码、收入分位与遗产分配', '幸福條碼、收入分位與遺產分配')}</h3>
           ${renderFinancialChartsHtml(life.statHistory, locale)}
           <p class="inherit-line">${tx('Final net worth', '最终净资产', '最終淨資產')}: <b>${fmtMoney(life.inheritance.estate)}</b> · ${tx('Spouse', '配偶')}: ${fmtMoney(life.inheritance.spouseAmount)} · ${tx('Per child', '每位子女')}: ${fmtMoney(life.inheritance.perChildAmount)}</p>
-          <details class="stat-help" style="margin-top:8px">
+          <details class="stat-help rec-gap">
             <summary>${tx('See the numbers (5-year intervals)', '查看 5 年间隔详细数据', '查看 5 年間隔詳細數據')}</summary>
-            <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>${tx('Age', '年龄', '年齡')}</th><th>${tx('Health', '健康')}</th><th>${tx('Happiness', '幸福')}</th><th>${tx('World rank', '全球分位')}</th><th>${tx('Net worth', '净资产', '淨資產')}</th></tr></thead><tbody>
+            <div class="table-wrap rec-gap"><table><thead><tr><th>${tx('Age', '年龄', '年齡')}</th><th>${tx('Health', '健康')}</th><th>${tx('Happiness', '幸福')}</th><th>${tx('World rank', '全球分位')}</th><th>${tx('Net worth', '净资产', '淨資產')}</th></tr></thead><tbody>
               ${life.statHistory.filter((h, i) => h.age % 5 === 0 || i === life.statHistory.length - 1).map(h => `<tr><td>${h.age}</td><td>${h.health}</td><td>${h.happy}</td><td>${h.worldRank}%</td><td>${fmtMoney(h.netAssets)}</td></tr>`).join('')}
             </tbody></table></div>
           </details>
@@ -828,7 +828,7 @@ export async function mountGame(config) {
           </section>
           <section class="paper-card">
             <h3>${tx("The children's lives & memories", '子女去向与珍藏瞬间', '子女去向與珍藏瞬間')}</h3>
-            ${life.children.length ? `<ul class="rel-list" style="margin-bottom:10px">${life.children.map(ch => `<li><b>${esc(ch.name)}</b> · ${esc(locText(ch.outcome, locale) || '')}</li>`).join('')}</ul>` : `<p class="muted">${tx('No children in this life.', '这一生没有子女。', '這一生沒有子女。')}</p>`}
+            ${life.children.length ? `<ul class="rel-list share-tight">${life.children.map(ch => `<li><b>${esc(ch.name)}</b> · ${esc(locText(ch.outcome, locale) || '')}</li>`).join('')}</ul>` : `<p class="muted">${tx('No children in this life.', '这一生没有子女。', '這一生沒有子女。')}</p>`}
             ${life.bookmarks.length || life.thoughts.length ? `<ul class="rel-list">${life.thoughts.map(t => `<li>✎ Age ${t.age}: “${esc(t.text)}”</li>`).join('')}${life.bookmarks.slice(0, 4).map(b => `<li>★ Age ${b.age}: ${esc(b.text)}</li>`).join('')}</ul>` : ''}
           </section>
         </div>
@@ -847,7 +847,7 @@ export async function mountGame(config) {
           </div>
           <div class="share-layout">
             <div class="share-stage">
-              <div class="share-controls" style="margin-bottom:4px">
+              <div class="share-controls share-tight">
                 ${[['4:5', '4:5 ' + tx('Card', '竖卡', '豎卡')], ['1:1', '1:1 ' + tx('Square', '小红书方图', '方圖')], ['9:16', '9:16 Story']].map(([f, lbl]) => `<button class="chip${shareFmt === f ? ' active' : ''}" data-share-fmt="${f}">${lbl}</button>`).join('')}
               </div>
               <canvas id="share-preview" class="share-preview"></canvas>
@@ -859,7 +859,7 @@ export async function mountGame(config) {
               </div>
               <div>
                 <p class="share-sub">${tx('Ready-to-post caption (tap tone)', '打动人心的社媒配文（切换文案风格）', '打動人心的社媒配文（切換文案風格）')}</p>
-                <div class="share-controls" style="margin-bottom:8px">
+                <div class="share-controls share-tight">
                   ${[['story', tx('Storytelling', '故事共鸣', '故事共鳴')], ['odds', tx('Real odds', '概率反差', '機率反差')], ['challenge', tx('Invite friends', '同起点挑战', '同起點挑戰')]].map(([t, l]) => `<button class="chip${shareTone === t ? ' active' : ''}" data-share-tone="${t}">${l}</button>`).join('')}
                 </div>
                 <textarea id="share-post-text" class="share-textarea" rows="3">${esc(buildCaption(shareTone))}</textarea>
@@ -951,29 +951,17 @@ export async function mountGame(config) {
     const invId = e.target.closest('[data-invest]')?.dataset.invest;
     const wayId = e.target.closest('[data-way]')?.dataset.way;
     const roomProp = e.target.closest('[data-room]')?.dataset.room;
-    const nextShareTpl = e.target.closest('[data-share-tpl]')?.dataset.shareTpl;
-    if (nextShareTpl) {
-      shareTpl = nextShareTpl;
-      host.querySelectorAll('[data-share-tpl]').forEach(b => b.classList.toggle('active', b.dataset.shareTpl === shareTpl));
+    const pickToggle = (attr, setter) => {
+      const val = e.target.closest(`[data-${attr}]`)?.dataset[attr.replace(/-([a-z])/g, (_, c) => c.toUpperCase())];
+      if (!val) return false;
+      setter(val);
+      host.querySelectorAll(`[data-${attr}]`).forEach(b => b.classList.toggle('active', b.getAttribute(`data-${attr}`) === val));
       host._drawShareFn?.();
-      return;
-    }
-    const nextShareFmt = e.target.closest('[data-share-fmt]')?.dataset.shareFmt;
-    if (nextShareFmt) {
-      shareFmt = nextShareFmt;
-      host.querySelectorAll('[data-share-fmt]').forEach(b => b.classList.toggle('active', b.dataset.shareFmt === shareFmt));
-      host._drawShareFn?.();
-      return;
-    }
-    const nextTone = e.target.closest('[data-share-tone]')?.dataset.shareTone;
-    if (nextTone) {
-      shareTone = nextTone;
-      host.querySelectorAll('[data-share-tone]').forEach(b => b.classList.toggle('active', b.dataset.shareTone === shareTone));
-      const box = host.querySelector('#share-post-text');
-      if (box && host._shareCaptionFn) box.value = host._shareCaptionFn(shareTone);
-      host._drawShareFn?.();
-      return;
-    }
+      return true;
+    };
+    if (pickToggle('share-tpl', v => { shareTpl = v; })) return;
+    if (pickToggle('share-fmt', v => { shareFmt = v; })) return;
+    if (pickToggle('share-tone', v => { shareTone = v; const box = host.querySelector('#share-post-text'); if (box && host._shareCaptionFn) box.value = host._shareCaptionFn(shareTone); })) return;
 
     if (starIdx !== undefined) {
       e.stopPropagation();

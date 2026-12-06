@@ -29,4 +29,19 @@ test('edge ad eligibility fails closed for unknown location, protected regions, 
  assert.equal((await(await worker.fetch(request('JP'),{})).json()).allowed,false);
 });
 
-import{checks}from'./v2-contract.mjs';test('v2 ad inventory preserves legal exclusions, slot and startup',checks.ads);
+import{checks}from'./v2-contract.mjs';test('v2 keeps one standalone ad after the main content and excludes legal pages',checks.ads);
+
+test('ads load on ordinary game entry URLs but exclude replay and private parameters',async()=>{
+ const descriptor=Object.getOwnPropertyDescriptor(globalThis,'document');
+ Object.defineProperty(globalThis,'document',{configurable:true,value:{documentElement:{dataset:{},lang:'en'}}});
+ try{
+  const {allowsAdPage}=await import('../content-ads.js');
+  const check=(suffix,gameEntry=true)=>allowsAdPage({hasAttribute:()=>gameEntry},new URL('https://1in8billion.live/play/'+suffix));
+  for(const suffix of ['', '?autostart=1','?country=JPN&autostart=1'])assert.equal(check(suffix),true,suffix);
+  for(const suffix of ['?seed=example','?autostart=1&seed=example','?country=unknown','?autostart=0','#run=example'])assert.equal(check(suffix),false,suffix);
+  assert.equal(check('?autostart=1',false),false);
+ }finally{
+  if(descriptor)Object.defineProperty(globalThis,'document',descriptor);
+  else delete globalThis.document;
+ }
+});

@@ -57,7 +57,7 @@
     ],
     [
       "Puis-je choisir mon lieu de naissance ?",
-      "Un lien de défi peut fixer l’un des pays proposés. Sinon, le tirage utilise les poids des naissances."
+      "Un lien de défi ou l’accueil permet de choisir votre pays de départ. Sinon, le tirage suit les poids de l’ONU sur 172 pays."
     ],
     [
       "Où est enregistrée ma progression ?",
@@ -70,7 +70,7 @@
   ],
   "births": "Là où naissent de nouvelles vies",
   "sources": "Sources et méthode",
-  "dataIntro": "Cette version tire au sort parmi 172 pays représentant environ {coverage}% des naissances mondiales de 2023. Leurs nombres de naissances sont normalisés au sein de ce groupe. Les probabilités du jeu diffèrent donc de la part de chaque pays dans le total mondial.",
+  "dataIntro": "Les probabilités de naissance sont pondérées sur 172 pays et territoires à partir des naissances annuelles ou de la population totale de l’UN WPP 2024.",
   "dataMethod": "La part des naissances compte les bébés nés dans une année. La part de population compte les personnes vivantes à une date donnée. Le jeu utilise les naissances, pas la population totale.",
   "fiction": "Il s’agit de fiction interactive. Un pays ne résume jamais une personne. Familles, cultures et possibilités varient aussi au sein des pays. Une scène fictive ne prouve rien sur la vie d’une personne réelle.",
   "independent": "Indépendant, sans lien avec les deux autres sites · 1in8b.life / 1in8b.app.",
@@ -368,10 +368,10 @@
     "appPace": "Environ 60 minutes ; options 30 / 90, jusqu’à 16×",
     "lifeBirth": "Naissances annuelles ou population, au choix du joueur",
     "appBirth": "Naissances mondiales de 2023 ; 194 lieux",
-    "ourBirth": "30 lieux ; pondération par les naissances de 2023",
-    "lifePrice": "Aucun accès par connexion observé sur la page vérifiée",
+    "ourBirth": "172 pays et territoires ; naissances ou population ONU",
+    "lifePrice": "Gratuit en accueil ; sans mur de connexion constaté",
     "appPrice": "Vies gratuites, sans compte ; souvenir facultatif US$3.99 (vérifié le 2026-11-04)",
-    "ourPrice": "Gratuit, sans compte ni paiement ; sauvegarde locale",
+    "ourPrice": "Gratuit, sans compte ni paiement · 6 cartes et sauvegarde locale",
     "theirAge": "15+ selon le site",
     "ourAge": "Histoires fictives ; voir l’avertissement de contenu",
     "relation": "Indépendant, sans lien avec les deux autres sites",

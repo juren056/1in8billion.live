@@ -256,7 +256,7 @@ export function content({ type, row, c, lang }) {
           ${list(c, lang)}
         </details>
       </section>
-      <p class="muted">${esc(c.independent)} ${alt ? `<a href="${alt}">${esc(c.compare.label)}</a>` : ''}</p>
+      <p class="muted">${esc(c.independent)}${alt ? ` <a href="${alt}">${esc(tx(c.compare.label + ' (1in8b.life / 1in8.life) →', '本站与 1in8b.life / 1in8.life 及同类游戏对比 →', '本站與 1in8b.life / 1in8.life 及同類遊戲對比 →'))}</a>` : ''}</p>
     `;
   }
 
@@ -290,7 +290,7 @@ export function content({ type, row, c, lang }) {
         ${list(c, lang)}
         <p>${esc(c.fiction)}</p>
         ${faq(c)}
-        <p>${esc(c.independent)}</p>
+        <p>${esc(c.independent)}${alt ? ` <a href="${alt}">${esc(c.compare.label)} →</a>` : ''}</p>
         <h2>${esc(c.contact)}</h2>
         <a href="mailto:support@1in8billion.live">support@1in8billion.live</a>
       </article>
@@ -300,8 +300,19 @@ export function content({ type, row, c, lang }) {
   if (['codex', 'passport'].includes(type)) {
     return `
       <article class="content-section">
-        <h1>${esc(c.collectionTitles[type])}</h1>
-        <p class="muted">${esc(c[type + 'Intro'])}</p>
+        <header class="col-hero">
+          <p class="kicker">${esc(type === 'codex' ? tx('ATLAS & COLLECTION', '世界出生分布与收集图鉴', '世界出生分佈與收集圖鑑') : tx('LIFE PASSPORT · ARCHIVE', '本地个人档案与像素村落', '本地個人檔案與像素村落'))}</p>
+          <div class="col-hero-row">
+            <div>
+              <h1>${esc(c.collectionTitles[type])}</h1>
+              <p class="muted col-lead">${esc(c[type + 'Intro'])}</p>
+            </div>
+            <div class="col-hero-acts">
+              <a class="btn-crimson" href="${play}?autostart=1">${esc(c.start)}</a>
+              <a class="btn-ghost" href="${p}/${type === 'codex' ? 'passport' : 'codex'}/">${esc(type === 'codex' ? c.nav.passport : c.nav.codex)} →</a>
+            </div>
+          </div>
+        </header>
         <div id="collection"><p class="muted">${esc(c.empty)}</p></div>
         ${type === 'passport' ? `
           <details class="paper-card" id="passport-transfer">
@@ -335,9 +346,56 @@ export function content({ type, row, c, lang }) {
 
   if (type === 'alternatives') {
     const a = c.comparison;
+    const altPaceByLocale = {
+      en: 'Quick / Standard / Slow; 1×–64×; Auto inclinations',
+      'zh-cn': '快速/标准/慢读；1×–64×倍速；四种自动倾向',
+      'zh-tw': '快速/標準/慢讀；1×–64×倍速；四種自動傾向',
+      ja: '高速 / 標準 / じっくり；1×–64×倍速；4種の自動方針',
+      es: 'Rápido / Estándar / Lento; 1×–64×; Auto con 4 estilos',
+      'pt-br': 'Rápido / Padrão / Lento; 1×–64×; 4 estilos no Auto',
+      fr: 'Rapide / Standard / Lent ; 1×–64× ; 4 styles Auto',
+      de: 'Schnell / Standard / Langsam; 1×–64×; 4 Auto-Stile',
+      ru: 'Быстрый / Обычный / Медленный; 1×–64×; 4 стиля Авто'
+    };
+    const altGuideByLocale = {
+      en: {
+        heading: 'Looking for 1in8b.life, 1in8.life, or 1in8b.app?',
+        body: 'Many players searching for “1 in 8 Billion”, 1in8b.life, 1in8b.app, or the shorter spelling 1in8.life are looking for a browser-based birth lottery simulator. 1in8billion.live is an independent, 100% free edition: sample across 172 UN countries and territories, adjust pacing from 1× to 64×, build a pixel Village of Past Lives, save 6 free archival share cards, and transfer progress offline with no sign-up or paywall.'
+      },
+      'zh-cn': {
+        heading: '在找 1in8b.life、1in8.life 或《80亿分之一》网页版？',
+        body: '不少玩家在搜索 1in8b.life、1in8b.app 或简写 1in8.life 时，其实是在寻找《80亿分之一》随机投胎人生模拟器。1in8billion.live 是完全免费、独立开发的网页作品，无需注册即可基于联合国 172 个国家与地区真实统计体验 0 岁到终老，支持 1×–64× 倍速与自动倾向、前世像素村庄、6 款免费纪念分享卡，以及离线导出人生护照代码。'
+      },
+      ja: {
+        heading: '1in8b.life・1in8.life・1in8b.app をお探しの方へ',
+        body: '「80億分の1」や 1in8b.life、1in8b.app、短縮表記の 1in8.life などでブラウザ版出生ガチャを探している方も多いかもしれません。1in8billion.live は登録・課金なしで遊べる独立した無料エディションで、国連統計に基づく172の国・地域の出生確率、1×〜64×倍速進行、前世の村、6種の無料シェアカード、コードによるローカル保存に対応しています。'
+      },
+      es: {
+        heading: '¿Buscas 1in8b.life, 1in8.life o 1in8b.app?',
+        body: 'Quienes buscan 1in8b.life, 1in8b.app o la variante corta 1in8.life suelen buscar un simulador gratuito de lotería de nacimiento en el navegador. 1in8billion.live es una edición independiente y 100% gratuita con 172 países de la ONU, velocidad de 1× a 64×, aldea de vidas pasadas, 6 tarjetas gratis para compartir y exportación local sin cuenta.'
+      },
+      'pt-br': {
+        heading: 'Procurando 1in8b.life, 1in8.life ou 1in8b.app?',
+        body: 'Muitos jogadores que pesquisam 1in8b.life, 1in8b.app ou a grafia curta 1in8.life buscam um simulador de loteria de nascimento no navegador. O 1in8billion.live é uma edição independente e totalmente gratuita com 172 países da ONU, ritmo de 1× a 64×, vila de vidas passadas, 6 cartões grátis e backup local sem cadastro.'
+      },
+      fr: {
+        heading: 'Vous cherchez 1in8b.life, 1in8.life ou 1in8b.app ?',
+        body: 'Les joueurs qui recherchent 1in8b.life, 1in8b.app ou l’abréviation 1in8.life cherchent souvent un simulateur de loterie de naissance dans le navigateur. 1in8billion.live est une édition indépendante 100 % gratuite couvrant 172 pays de l’ONU, avec vitesse 1×–64×, village des vies passées, 6 cartes gratuites et sauvegarde locale sans compte.'
+      },
+      de: {
+        heading: 'Auf der Suche nach 1in8b.life, 1in8.life oder 1in8b.app?',
+        body: 'Wer nach 1in8b.life, 1in8b.app oder der Kurzform 1in8.life sucht, sucht meist eine kostenlose Browser-Geburtslotterie. 1in8billion.live ist eine eigenständige, komplett kostenlose Ausgabe mit 172 UN-Ländern, 1×–64×-Tempo, Dorf früherer Leben, 6 Gratis-Erinnerungskarten und lokalem Code-Backup ohne Konto.'
+      },
+      ru: {
+        heading: 'Ищете 1in8b.life, 1in8.life или 1in8b.app?',
+        body: 'По запросам 1in8b.life, 1in8b.app или сокращённому 1in8.life пользователи часто ищут браузерный симулятор случайного рождения. 1in8billion.live — независимая полностью бесплатная версия: 172 страны по данным ООН, скорость 1×–64×, деревня прошлых жизней, 6 бесплатных карточек и локальный код переноса без регистрации.'
+      }
+    };
+    const locKey = lang.prefix || 'en';
+    const guide = altGuideByLocale[locKey] || altGuideByLocale.en;
     const rows = [
-      [a.lifePace, a.appPace, tx('Quick / Standard / Slow; 1×–64×; Auto inclinations', '快速/标准/慢读；1×–64×倍速；四种自动倾向', '快速/標準/慢讀；1×–64×倍速；四種自動傾向')],
-      [a.lifeBirth, a.appBirth, tx('172 countries & territories; UN births or population', '172 个国家与地区；可选新生儿或全球人口权重', '172 個國家與地區；可選新生兒或全球人口權重')],
+      [a.lifePace, a.appPace, altPaceByLocale[locKey] || altPaceByLocale.en],
+      [a.lifeBirth, a.appBirth, a.ourBirth],
       ['UN WPP 2024 · UN IGME · World Bank · WHO · ILO', 'UN WPP 2024 · World Bank · ILO', 'UN WPP 2024 · WHO · World Bank · UNESCO'],
       [a.lifePrice, a.appPrice, a.ourPrice],
       ['19', '15', '11 UI languages'],
@@ -351,6 +409,12 @@ export function content({ type, row, c, lang }) {
         <div><a class="btn-crimson" href="${play}?autostart=1">${esc(c.start)}</a></div>
         <h2>${esc(c.compare.label)}</h2>
         <div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">${esc(c.compare.featureCol)}</th><th scope="col"><a href="https://1in8b.life/">1in8b.life</a></th><th scope="col"><a href="https://1in8b.app/en/">1in8b.app</a></th><th scope="col">${esc(brand(lang))}</th></tr></thead><tbody>${rows.map((r, i) => `<tr><th scope="row">${esc(a.labels[i])}</th>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+        <p class="muted" style="margin-top:8px">${esc(a.snapshot)}</p>
+        <section id="search-guide" class="paper-card" style="margin:18px 0;padding:18px">
+          <h2 style="margin-top:0">${esc(guide.heading)}</h2>
+          <p>${esc(guide.body)}</p>
+          <p style="margin-bottom:0"><a href="${p}/">${esc(brand(lang))}</a> · <a href="${p}/codex/">${esc(c.nav.codex)}</a> · <a href="${p}/passport/">${esc(c.nav.passport)}</a> · <a href="${p}/about/">${esc(c.nav.about)}</a></p>
+        </section>
         ${faq(c)}
         <section><h2>${esc(c.auditUI.whereQuestion)}</h2><p>${esc(c.auditUI.whereAnswer)}</p></section>
       </article>

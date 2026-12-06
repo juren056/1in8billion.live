@@ -15,7 +15,17 @@ export const checks={
  isolation(){assert(!fs.existsSync('dist/handoff'));assert(!fs.existsSync('dist/handoff-report'));assert(!fs.existsSync('dist/tests'));assert(!fs.existsSync('dist/node_modules'));assert(!fs.existsSync('dist/app.js'));assert(fs.readFileSync('dist/sw.js','utf8').includes('unregister'));assert(fs.readFileSync('dist/404.html','utf8').includes('noindex'));},
  dates(){assert.equal(JSON.parse(fs.readFileSync('dist/release.json')).version,'2.1.0');},
  assets(){for(const p of routes.newPages){const h=html(p);const local=[...h.matchAll(/(?:src|href)="(\/assets\/[^"?]+)"/g)].map(m=>m[1]);for(const f of local){assert(/\.[0-9a-f]{12}\.(js|css)$/.test(f));assert(fs.existsSync('dist'+f));}}const headers=fs.readFileSync('dist/_headers','utf8');assert(headers.includes('immutable'));assert(headers.includes('must-revalidate'));assert(headers.includes('nosniff'));},
- ads(){for(const p of routes.newPages){const h=html(p);assert(h.includes('google-adsense-account'));const legal=/\/(privacy|terms)\/$/.test(p);assert.equal(h.includes('src="/content-ads-bootstrap.js"'),!legal,p);if(!legal)assert(h.includes('data-slot="9459958473"'));}assert.equal(fs.readFileSync('dist/ads.txt','utf8').trim(),'google.com, pub-2031710024449901, DIRECT, f08c47fec0942fa0');assert(fs.readFileSync('dist/content-ads.js','utf8').includes('startAutomaticAdvertising'));},
+ ads(){
+  for(const p of routes.newPages){
+   const h=html(p),allowed=!['privacy','terms'].includes(meta.get(p).page);
+   assert(h.includes('google-adsense-account'),p);
+   assert.equal(h.includes('src="/content-ads-bootstrap.js"'),allowed,p);
+   assert.equal((h.match(/data-content-ad\b/g)||[]).length,Number(allowed),p);
+   if(allowed)assert.match(h,/<\/main><aside class="ad-space"[^>]*><div[^>]*data-slot="9459958473"[^>]*><\/div><\/aside>/);
+   assert.doesNotMatch(h,/<script\b[^>]+googlesyndication/,p);
+  }
+  assert.equal(fs.readFileSync('dist/ads.txt','utf8').trim(),'google.com, pub-2031710024449901, DIRECT, f08c47fec0942fa0');
+ },
  brand(){for(const p of routes.newPages){const h=html(p),b=p.startsWith('/zh-cn/')?'80亿分之一':p.startsWith('/zh-tw/')?'80億分之一':'in 8 Billion';assert(h.includes(b),p);}},
  languageKeys(){const all=languages.map(l=>JSON.parse(fs.readFileSync(`content/i18n/${l.prefix||'en'}.json`))),keys=Object.keys(all[0]).sort();for(const c of all)assert.deepEqual(Object.keys(c).sort(),keys);assert.equal(all.length,11);},
  checksums(){assert.equal(crypto.createHash('sha256').update(routes.newPages.join('\n')).digest('hex'),crypto.createHash('sha256').update(JSON.parse(fs.readFileSync('handoff/seo/redirects.json')).newPages.join('\n')).digest('hex'));}

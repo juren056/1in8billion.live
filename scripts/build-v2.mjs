@@ -72,12 +72,13 @@ for (const route of routes.newPages) {
   if (!row) throw Error('Missing metadata ' + route);
   const lang = languages.find(l => l.hreflang === row.lang);
   const c = structuredClone(copies[lang.prefix || 'en']);
-  let body = content({ type: row.page, row, c, lang });
-  if (!['privacy', 'terms'].includes(row.page)) {
-    const ad = `<aside class="ad-space" aria-label="${esc(c.advertisement)}"><div class="content-ad" role="group" style="min-height:90px" data-content-ad data-publisher="ca-pub-2031710024449901" data-slot="9459958473"></div></aside>`;
-    body += ad + '<script type="module" src="/content-ads-bootstrap.js"></script>';
-  }
-  write(route + 'index.html', page({ route, row, lang, c, body, assets, sprite }));
+  const body = content({ type: row.page, row, c, lang });
+  const showAd = ['home', 'play', 'codex', 'passport', 'about', 'alternatives'].includes(row.page);
+  const allowGameEntry = row.page === 'play' ? ' data-ad-game-entry' : '';
+  const advertising = showAd
+    ? `<aside class="ad-space" aria-label="${esc(c.advertisement)}"><div class="content-ad" role="group" data-content-ad${allowGameEntry} data-publisher="ca-pub-2031710024449901" data-slot="9459958473"></div></aside><script type="module" src="/content-ads-bootstrap.js"></script>`
+    : '';
+  write(route + 'index.html', page({ route, row, lang, c, body, advertising, assets, sprite }));
 }
 
 const en = languages.find(l => l.hreflang === 'en');

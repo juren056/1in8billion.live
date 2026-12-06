@@ -57,7 +57,7 @@
     ],
     [
       "Posso escolher onde nascer?",
-      "Um link de desafio pode definir um dos países incluídos. Nos outros casos, usamos o sorteio por nascimentos."
+      "Um link de desafio ou a página inicial pode definir seu país de início. Caso contrário, o sorteio usa os pesos da ONU entre 172 países."
     ],
     [
       "Onde o progresso fica salvo?",
@@ -70,7 +70,7 @@
   ],
   "births": "Onde novas vidas começam",
   "sources": "Fontes e método",
-  "dataIntro": "Esta versão sorteia entre 172 países, responsáveis por cerca de {coverage}% dos nascimentos mundiais em 2023. Os números são normalizados dentro desse grupo. Por isso, a chance no jogo é diferente da participação de cada país no total mundial.",
+  "dataIntro": "As probabilidades de nascimento são ponderadas entre 172 países e territórios com base nos nascimentos anuais ou na população total do UN WPP 2024.",
   "dataMethod": "A proporção de nascimentos conta bebês nascidos em um ano. A proporção populacional conta pessoas vivas em determinado momento. O jogo usa nascimentos, não população total.",
   "fiction": "Esta é uma ficção interativa. Um país não resume uma pessoa. Famílias, culturas e oportunidades variam também dentro de cada país. Uma cena fictícia não comprova como alguém real vive.",
   "independent": "Independente, sem relação com os outros dois sites · 1in8b.life / 1in8b.app.",
@@ -368,10 +368,10 @@
     "appPace": "Cerca de 60 minutos; opções de 30 / 90, até 16×",
     "lifeBirth": "Nascimentos anuais ou população, à escolha do jogador",
     "appBirth": "Nascimentos mundiais de 2023; 194 lugares",
-    "ourBirth": "30 locais; pesos de nascimentos de 2023",
-    "lifePrice": "Não foi observada barreira de login na página verificada",
+    "ourBirth": "172 países e territórios; nascimentos ou população da ONU",
+    "lifePrice": "Grátis na página inicial; sem barreira de login observada",
     "appPrice": "Vidas gratuitas, sem conta; lembrança opcional US$3.99 (verificado em 2026-11-04)",
-    "ourPrice": "Grátis, sem conta nem pagamento; salvamento local",
+    "ourPrice": "Grátis, sem conta nem paywall · 6 cartões grátis e backup local",
     "theirAge": "15+ segundo o site",
     "ourAge": "Histórias fictícias; veja o aviso de conteúdo",
     "relation": "Independente, sem relação com os outros dois sites",
