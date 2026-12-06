@@ -1,0 +1,17 @@
+{
+  "id": "739b066d-755e-4e57-b6d6-111c37f05abf",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "marcushuang4595@gmail.com",
+  "annotations": {
+    "workers/message": "Owner-approved tested audio playback release bf288ba",
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "acb5a983-4cc9-453b-9a58-def0e98ea082",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-12-06T12:48:44.765578Z"
+}
