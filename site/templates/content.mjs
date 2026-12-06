@@ -252,14 +252,6 @@ export function content({ type, row, c, lang }) {
           <a class="btn-crimson" href="${play}?autostart=1">${esc(c.start)}</a>
         </div>
       </section>
-      <section class="content-section">
-        ${how}
-        <h2>${esc(c.saving)}</h2><p>${esc(c.saveText)}</p>
-        <h2>${esc(c.sharing)}</h2><p>${esc(c.shareText)}</p>
-        <h2>${esc(c.sources)}</h2><p>${esc(c.dataMethod)}</p>
-        <p>${esc(c.dataIntro)}</p>
-        ${list(c, lang)}
-      </section>
     `;
   }
 

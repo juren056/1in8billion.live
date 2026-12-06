@@ -71,7 +71,7 @@ for (const p of routes.newPages) {
     assert(/\balt="[^"]*"/.test(tag), p + ' image alt');
     assert(/\bwidth="\d+"/.test(tag) && /\bheight="\d+"/.test(tag), p + ' image dimensions');
   }
-  if (meta.get(p).page === 'play') {
+  if (meta.get(p).page === 'about') {
     const cfg = JSON.parse(html.match(/<script id="page-config" type="application\/json">(.*?)<\/script>/s)[1]);
     assert(html.includes('<p>' + esc(cfg.copy.dataIntro) + '</p>'), p + ' visible conditional odds explanation');
   }
