@@ -1,0 +1,7 @@
+{
+  "source": "9cdced9c798cc2f7f04350090cc44406784039d2",
+  "date": "2026-12-06",
+  "verify": {"tests":182,"passed":182,"failed":0,"pages":85,"redirects":843,"countries":172,"seo":"pass","assetBudgets":"pass"},
+  "browser": {"engine":"Ego Lite Chromium","locale":"zh-cn","scope":"local preview","homeOddsRows":10,"birth":true,"lifeProgression":true,"automaticDecisions":true,"naturalDeathAge":75,"endingRecord":true,"passportPersistentLives":1},
+  "notes": "Initial browser navigation failed while the local preview server was stopped; restarted the server and verified the complete flow. Fast mode is functional testing, not human reading-time acceptance."
+}

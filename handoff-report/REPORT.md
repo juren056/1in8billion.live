@@ -1,6 +1,6 @@
 # Rewrite v2 local handoff report
 
-> **当前状态（2026-11-27）**：14项UI/UX修复已保留，本轮地球性能优化源dbf9b06已100%上线（Worker e210135a-a141-446a-9b5a-303aafcc6c8f）。85页/11份站点地图及中英日线上核心流程验收通过，12个绑定一致；跨引擎、键盘及真实GSC数据核验已完成。177项测试通过，TBT<200ms仍未稳定达到，人工验收仍待完成。详见 [REMAINING-20261127.md](REMAINING-20261127.md)。下方旧版本记录为历史证据。
+> **当前状态（2026-12-06）**：用户确认的本地预览版9cdced9已100%上线，Worker 3c966f5d-9b94-47b9-a864-ef8e0101f4d9，含172国人生模拟器。182项测试、85页/11份站点地图/14项核心资源匹配通过，12个绑定不变；线上键盘流程自然终章及护照持久化通过。第三方广告浮层拦截出生按钮鼠标点击仍待处理，未宣称鼠标流程全部通过。见 [RELEASE-9cdced9.md](RELEASE-9cdced9.md)。下方为历史记录。
 
 > 2026-11-05 09:30 Shanghai: audit repair source 6b7db85 is LIVE at 100%, Worker d2e6e603-cebd-4d0d-b597-a2047f35ba62, deployment 3608bd4d-055a-4b30-a68e-78484b353a8c. Fresh 158-test build and owner Chrome UI smoke passed; bindings unchanged. Production raw Cache-Control remains unverified because terminal HEADs returned 403. See [RELEASE-6b7db85.md](RELEASE-6b7db85.md). Prior not-deployed notes are historical.
 
