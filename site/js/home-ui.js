@@ -308,6 +308,7 @@ export function mountHome(config) {
       state[key] = b.dataset.val;
       sync();
       persistOpts();
+      window.Snd?.play('ui');
       if (key === 'birthMode') {
         renderOddsCard();
         if (mapCanvas && countries.length) drawWorldMap(mapCanvas, countries, { mode: state.birthMode });
@@ -359,6 +360,7 @@ export function mountHome(config) {
   document.querySelectorAll('[data-be-born]').forEach(btn => {
     btn.addEventListener('click', () => {
       persistOpts();
+      window.Snd?.play('wish');
       location.href = `${config.prefix}/play/?autostart=1`;
     });
   });

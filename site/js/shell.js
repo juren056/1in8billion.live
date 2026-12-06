@@ -11,7 +11,8 @@ const savedTheme = settings.theme || 'light';
 root.dataset.theme = savedTheme;
 
 const classroom = new URLSearchParams(location.search).get('edu') === '1';
-root.dataset.soft = classroom || settings.soft || reduced.matches ? '1' : '0';
+const initialSoft = classroom || (typeof settings.soft === 'boolean' ? settings.soft : reduced.matches);
+root.dataset.soft = initialSoft ? '1' : '0';
 if (classroom) document.querySelector('[data-classroom]')?.removeAttribute('hidden');
 
 function setSetting(key, val) {
@@ -52,35 +53,61 @@ if (softBtn) {
   };
   syncSoft();
   softBtn.addEventListener('click', () => {
-    const next = root.dataset.soft !== '1' || reduced.matches;
+    const next = root.dataset.soft !== '1';
     root.dataset.soft = next ? '1' : '0';
     setSetting('soft', next);
     window.Snd?.setSoft(next);
+    if (!next) window.ThisOneLifeAudio?.ready?.().then(s => s?.play('ui'));
     syncSoft();
+    syncAudio();
   });
 }
 
-// Deferred Web Audio engine
+// Synchronous AudioContext pre-unlock on real user gesture + deferred Web Audio engine
 let soundPromise;
+function preUnlockAudio() {
+  if (window.Snd) {
+    window.Snd.unlock();
+    return;
+  }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (AC && !window.__preAudioCtx) {
+    try {
+      const c = new AC({ latencyHint: 'interactive' });
+      c.resume?.().catch(() => {});
+      window.__preAudioCtx = c;
+    } catch {}
+  }
+}
+
 function sound() {
+  preUnlockAudio();
   return (soundPromise ??= import(config.assets.sound).then(() => {
     window.Snd?.setSoft(root.dataset.soft === '1');
-    if (!window.Snd?.state?.unlocked && navigator.userActivation?.hasBeenActive) {
-      document.dispatchEvent(new Event('touchend'));
+    window.Snd?.unlock();
+    if (!window.Snd?.phase) {
+      window.Snd?.music(root.dataset.page === 'passport' ? 'passport' : 'lobby');
     }
-    window.Snd?.music(root.dataset.page === 'passport' ? 'passport' : 'lobby');
     syncAudio();
     return window.Snd;
   }));
 }
 window.ThisOneLifeAudio = { ready: sound };
 
-async function firstGesture() {
+let playedIntroUi = false;
+async function onUserGesture() {
+  preUnlockAudio();
   const s = await sound();
-  s?.play('ui');
+  if (!s) return;
+  if (s.state?.ctxState !== 'running') s.unlock();
+  if (!playedIntroUi && s.state?.ctxState === 'running') {
+    playedIntroUi = true;
+    if (root.dataset.page !== 'play') s.play('ui');
+    ['pointerdown', 'keydown', 'click'].forEach(ev => document.removeEventListener(ev, onUserGesture, true));
+  }
 }
-document.addEventListener('pointerdown', firstGesture, { once: true });
-document.addEventListener('keydown', firstGesture, { once: true });
+['pointerdown', 'keydown', 'click'].forEach(ev => document.addEventListener(ev, onUserGesture, true));
+window.addEventListener('snd:change', syncAudio);
 
 function syncAudio() {
   const state = window.Snd?.state;
@@ -96,6 +123,12 @@ function syncAudio() {
     const st = b.querySelector('[data-audio-state]');
     if (st) st.textContent = copy[status];
   }
+  for (const inp of document.querySelectorAll('[data-volume]')) {
+    const k = inp.dataset.volume;
+    if (state && typeof state[k] === 'number' && document.activeElement !== inp) {
+      inp.value = String(Math.round(state[k] * 100));
+    }
+  }
   const summary = document.querySelector('.volume-tools > summary');
   if (summary) {
     const overall = statuses.includes('on') ? 'on' : 'off';
@@ -105,15 +138,18 @@ function syncAudio() {
 }
 document.querySelectorAll('[data-audio]').forEach(b =>
   b.addEventListener('click', async () => {
+    preUnlockAudio();
     const s = await sound();
     if (!s) return;
     const on = b.dataset.audio === 'music' ? s.toggleMusic() : s.toggleSfx();
     b.setAttribute('aria-pressed', String(on));
+    if (on && b.dataset.audio === 'sfx') s.play('ui');
     syncAudio();
   })
 );
 document.querySelectorAll('[data-volume]').forEach(inp =>
   inp.addEventListener('input', async () => {
+    preUnlockAudio();
     const s = await sound();
     s?.setVolume(inp.dataset.volume, Number(inp.value) / 100);
   })

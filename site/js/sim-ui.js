@@ -68,8 +68,18 @@ export async function mountGame(config) {
     return countries.find(c => c.id === savedOpts.homeCountryId) || null;
   }
 
-  function snd(cue) {
-    try { window.Snd?.play(cue); } catch {}
+  function snd(cue, opts) {
+    try {
+      if (window.Snd) window.Snd.play(cue, opts);
+      else window.ThisOneLifeAudio?.ready?.().then(s => s?.play(cue, opts));
+    } catch {}
+  }
+
+  function musicPhase(name, opts) {
+    try {
+      if (window.Snd) window.Snd.music(name, opts);
+      else window.ThisOneLifeAudio?.ready?.().then(s => s?.music(name, opts));
+    } catch {}
   }
 
   function stopLoop() {
@@ -122,10 +132,12 @@ export async function mountGame(config) {
     }
 
     phase = 'roll';
+    musicPhase('countdown');
     render();
     let step = 0;
     const rollIv = setInterval(() => {
       step++;
+      snd('tick');
       const sample = countries[Math.floor(Math.random() * countries.length)];
       const el = host.querySelector('[data-roll-country]');
       const odds = host.querySelector('[data-roll-odds]');
@@ -136,7 +148,7 @@ export async function mountGame(config) {
       if (step >= 10) {
         clearInterval(rollIv);
         phase = 'birth';
-        snd('unlock');
+        snd('reveal');
         render();
       }
     }, 110);
@@ -151,9 +163,12 @@ export async function mountGame(config) {
       slideStep = 0;
       phase = document.documentElement.dataset.soft === '1' ? 'end' : 'slideshow';
       snd('death');
+      musicPhase('ending');
       render();
       return;
     }
+
+    window.Snd?.setIntensity(Math.max(0.1, Math.min(0.95, (life.age || 0) / 80)));
 
     if (resYear.decision) {
       if (autoMode && !life.options.autoShowDecisions) {
@@ -162,6 +177,8 @@ export async function mountGame(config) {
       } else {
         pendingDecision = resYear.decision;
         stopLoop();
+        snd('crisis');
+        musicPhase('crisis');
         if (autoMode && life.options.autoShowDecisions) {
           const autoIdx = pickAutoOptionIndex(pendingDecision, life.options.autoLeaning);
           const autoDelay = speed >= 32 ? 350 : speed >= 8 ? 900 : 1800;
@@ -172,6 +189,7 @@ export async function mountGame(config) {
       }
     } else if (resYear.pause && life.options.autoShowDecisions && !autoMode && !life.options.skipPauses) {
       pendingPause = resYear.pause;
+      snd('page');
       stopLoop();
     }
     renderPlayBody();
@@ -186,15 +204,20 @@ export async function mountGame(config) {
         persistCompletedLife();
         slideStep = 0;
         phase = 'slideshow';
+        snd('death');
+        musicPhase('ending');
         render();
         return;
       }
       if (r.decision) {
         pendingDecision = r.decision;
+        snd('crisis');
+        musicPhase('crisis');
         break;
       }
       if (r.pause && !autoMode && !life.options.skipPauses) {
         pendingPause = r.pause;
+        snd('page');
         break;
       }
     }
@@ -208,6 +231,7 @@ export async function mountGame(config) {
     resolveDecision(life, pendingDecision, idx, locale, isAuto, inputText);
     pendingDecision = null;
     snd('commit');
+    musicPhase('life', { intensity: Math.max(0.15, Math.min(0.95, (life.age || 0) / 80)) });
     renderPlayBody();
     startLoop();
   }
@@ -968,7 +992,7 @@ export async function mountGame(config) {
       const idx = Number(starIdx);
       const exists = life.bookmarks.findIndex(b => b.idx === idx);
       if (exists >= 0) life.bookmarks.splice(exists, 1);
-      else if (life.log[idx]) life.bookmarks.push({ idx, age: life.log[idx].age, text: life.log[idx].text });
+      else if (life.log[idx]) { life.bookmarks.push({ idx, age: life.log[idx].age, text: life.log[idx].text }); snd('star'); }
       renderPlayBody();
       return;
     }
@@ -976,12 +1000,13 @@ export async function mountGame(config) {
       const idx = Number(logIdx);
       if (expandedLogIndices.has(idx)) expandedLogIndices.delete(idx);
       else expandedLogIndices.add(idx);
+      snd('ui');
       renderPlayBody();
       return;
     }
-    if (sp) { speed = Number(sp); host.querySelectorAll('.sp-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.speed) === speed)); startLoop(); return; }
-    if (foc) { life.focus = foc; renderPlayBody(); return; }
-    if (rtab) { rightTab = rtab; renderPlayBody(); return; }
+    if (sp) { speed = Number(sp); host.querySelectorAll('.sp-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.speed) === speed)); snd('ui'); startLoop(); return; }
+    if (foc) { life.focus = foc; snd('ui'); renderPlayBody(); return; }
+    if (rtab) { rightTab = rtab; snd('ui'); renderPlayBody(); return; }
     if (decIdx !== undefined) { chooseDecisionOption(Number(decIdx)); return; }
 
     if (spendId) {
@@ -1013,12 +1038,12 @@ export async function mountGame(config) {
 
     if (!act) return;
     if (act === 'roll') beginNewLife();
-    else if (act === 'begin-life') { phase = 'play'; paused = false; render(); }
-    else if (act === 'toggle-pause') { paused = !paused; renderPlayBody(); if (paused) stopLoop(); else startLoop(); }
-    else if (act === 'next-dec') skipToNextDecision();
-    else if (act === 'toggle-auto') { autoMode = !autoMode; host.querySelector('[data-act="toggle-auto"]')?.classList.toggle('active', autoMode); if (autoMode && pendingDecision) chooseDecisionOption(pickAutoOptionIndex(pendingDecision, life.options.autoLeaning), true); }
-    else if (act === 'open-spend') openSpendModal();
-    else if (act === 'open-thought') openThoughtModal();
+    else if (act === 'begin-life') { phase = 'play'; paused = false; snd('chime'); musicPhase('life', { intensity: 0.1 }); render(); }
+    else if (act === 'toggle-pause') { paused = !paused; snd('ui'); renderPlayBody(); if (paused) stopLoop(); else startLoop(); }
+    else if (act === 'next-dec') { snd('ui'); skipToNextDecision(); }
+    else if (act === 'toggle-auto') { autoMode = !autoMode; snd('ui'); host.querySelector('[data-act="toggle-auto"]')?.classList.toggle('active', autoMode); if (autoMode && pendingDecision) chooseDecisionOption(pickAutoOptionIndex(pendingDecision, life.options.autoLeaning), true); }
+    else if (act === 'open-spend') { snd('ui'); openSpendModal(); }
+    else if (act === 'open-thought') { snd('ui'); openThoughtModal(); }
     else if (act === 'close-modal') { host.querySelector('[data-modal-layer]').innerHTML = ''; paused = false; renderPlayBody(); startLoop(); }
     else if (act === 'save-thought') {
       const txt = host.querySelector('#thought-input')?.value?.trim();
@@ -1038,11 +1063,11 @@ export async function mountGame(config) {
     else if (act === 'skip-pause') { life.askedPauses.push(pendingPause.age); pendingPause = null; renderPlayBody(); startLoop(); }
     else if (act === 'no-more-pauses') { life.options.skipPauses = true; life.askedPauses.push(pendingPause.age); pendingPause = null; renderPlayBody(); startLoop(); }
     else if (act === 'dl-birth') { const cv = document.createElement('canvas'); renderShareCard(cv, life, 'card', '4:5', locale); const a = document.createElement('a'); a.download = `${life.rawCountryId}-${life.birthYear}-birth.png`; a.href = cv.toDataURL('image/png'); a.click(); }
-    else if (act === 'exit-life') { finishLife(life, makeRng(life.seed + life.age), locale); stopLoop(); persistCompletedLife(); slideStep = 0; phase = 'slideshow'; render(); }
-    else if (act === 'slide-next') { slideStep = Math.min(2, slideStep + 1); render(); }
-    else if (act === 'slide-prev') { slideStep = Math.max(0, slideStep - 1); render(); }
-    else if (act === 'to-record') { phase = 'end'; render(); }
-    else if (act === 'flip-card') { cardFlipped = !cardFlipped; host.querySelector('.flippable-card')?.classList.toggle('is-flipped', cardFlipped); }
+    else if (act === 'exit-life') { finishLife(life, makeRng(life.seed + life.age), locale); stopLoop(); persistCompletedLife(); slideStep = 0; phase = 'slideshow'; snd('death'); musicPhase('ending'); render(); }
+    else if (act === 'slide-next') { slideStep = Math.min(2, slideStep + 1); snd('page'); render(); }
+    else if (act === 'slide-prev') { slideStep = Math.max(0, slideStep - 1); snd('page'); render(); }
+    else if (act === 'to-record') { phase = 'end'; snd('constellation'); musicPhase('ending'); render(); }
+    else if (act === 'flip-card') { cardFlipped = !cardFlipped; snd('flip'); host.querySelector('.flippable-card')?.classList.toggle('is-flipped', cardFlipped); }
     else if (act === 'dl-share') { const a = document.createElement('a'); a.download = `${life.serialId || 'life'}-${shareTpl}.png`; a.href = host.querySelector('#share-preview').toDataURL('image/png'); a.click(); }
     else if (act === 'copy-img') {
       const cv = host.querySelector('#share-preview');
@@ -1079,8 +1104,8 @@ export async function mountGame(config) {
       const s = host.querySelector('[data-seed-msg]');
       if (s) s.textContent = tx('Caption copied & PNG downloaded — ready for Xiaohongshu or Moments!', '已复制小红书/朋友圈配文并保存高清海报，打开 App 选图粘贴文字即可发帖！', '已複製小紅書/貼文配文並儲存海報，打開 App 選圖貼上即可發佈！');
     }
-    else if (act === 'v-gather') { villageState.gather = !villageState.gather; drawVillage(host.querySelector('#village-canvas'), readArchive().lives, villageState); }
-    else if (act === 'v-lantern') { villageState.lantern = !villageState.lantern; drawVillage(host.querySelector('#village-canvas'), readArchive().lives, villageState); }
+    else if (act === 'v-gather') { villageState.gather = !villageState.gather; snd('chime'); drawVillage(host.querySelector('#village-canvas'), readArchive().lives, villageState); }
+    else if (act === 'v-lantern') { villageState.lantern = !villageState.lantern; snd('star'); drawVillage(host.querySelector('#village-canvas'), readArchive().lives, villageState); }
     else if (act === 'v-photo') { const a = document.createElement('a'); a.download = 'village-of-past-lives.png'; a.href = host.querySelector('#village-canvas').toDataURL('image/png'); a.click(); }
     else if (act === 'copy-seed') {
       const url = e.target.closest('[data-url]').dataset.url;

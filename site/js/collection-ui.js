@@ -277,6 +277,7 @@ export async function mountCollection(config) {
     if (act === 'v-gather' || act === 'v-lantern') {
       if (act === 'v-gather') vState.gather = !vState.gather;
       else vState.lantern = !vState.lantern;
+      window.Snd?.play(act === 'v-lantern' ? 'star' : 'chime');
       const btn = e.target.closest('button');
       const on = act === 'v-gather' ? vState.gather : vState.lantern;
       btn?.classList.toggle('active', on);

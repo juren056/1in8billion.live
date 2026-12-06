@@ -100,8 +100,8 @@ function thump(G, bus, t, g, o = {}) {
 /* ---------------- 音效（cue） ---------------- */
 // 每个 cue：(G, bus, t, opts) => 可选返回句柄
 const CUES = {
-  tick(G, B, t) { voice(G, B, { t, f: 2200, g: 0.035, a: 0.001, decay: 0.03, wet: 0.05 }); noise(G, B, { t, len: 0.006, g: 0.03, type: 'highpass', f: 5000, r: 0.01, wet: 0 }); },
-  ui(G, B, t) { voice(G, B, { t, f: 1320, g: 0.03, a: 0.002, decay: 0.05, wet: 0.08 }); voice(G, B, { t, f: 660, type: 'triangle', g: 0.025, a: 0.002, decay: 0.06, wet: 0.05 }); },
+  tick(G, B, t) { voice(G, B, { t, f: 1850, g: 0.16, a: 0.001, decay: 0.055, wet: 0.1 }); noise(G, B, { t, len: 0.01, g: 0.11, type: 'highpass', f: 3800, r: 0.02, wet: 0 }); },
+  ui(G, B, t) { voice(G, B, { t, f: 1180, g: 0.16, a: 0.002, decay: 0.085, wet: 0.14 }); voice(G, B, { t, f: 590, type: 'triangle', g: 0.13, a: 0.002, decay: 0.1, wet: 0.1 }); },
   whoosh(G, B, t, o = {}) { const d = o.dur || 1.1; noise(G, B, { t, a: d * 0.55, len: d * 0.55, r: d * 0.45, g: 0.22, type: 'bandpass', f: 280, f2: 3600, fglide: d * 0.7, q: 1.1, wet: 0.35, curve: 'exp' }); },
   heartbeat(G, B, t, o = {}) { const bpm = o.bpm || 64, s = o.g ?? 1, gap = 0.26 * 64 / bpm; thump(G, B, t, 0.55 * s, { f: 80, f2: 38, dec: 0.3 }); thump(G, B, t + gap, 0.38 * s, { f: 70, f2: 36, dec: 0.34 }); },
   flip(G, B, t) { noise(G, B, { t, len: 0.05, g: 0.2, type: 'bandpass', f: 2600, q: 0.9, r: 0.06, wet: 0.08 }); voice(G, B, { t: t + 0.01, f: 900, f2: 520, g: 0.03, a: 0.002, decay: 0.08, wet: 0.05 }); },
@@ -182,43 +182,43 @@ const PENTA = [74, 77, 79, 81, 84, 86, 89, 91];
 const PHASES = {
   // 首页：80 亿光点，神秘、缓慢、远处偶尔一声心跳
   lobby: { bpm: 60, bar(G, B, t, n, I, L) { const ch = CH[['Dm', 'Bb', 'Dm', 'C'][n % 4]], r = rng(100 + n);
-    pad(G, B, t, L, ch[1], { a: 1.6, r: 2.4, g: 0.034, lp: 560 + 120 * Math.sin(n), wet: 0.6 }); voice(G, B, { t, f: mtof(ch[0]), type: 'triangle', g: 0.05, a: 1, len: L, r: 2, lp: 300, wet: 0.3 });
-    const k = 2 + (r() * 2 | 0); for (let i = 0; i < k; i++) bell(G, B, t + r() * L, PENTA[r() * PENTA.length | 0] + 12, 0.018, 2.2, { pan: r() - 0.5, wet: 0.8 });
-    if (n % 2 === 1) thump(G, B, t + L * 0.5, 0.12, { f: 70, f2: 36, dec: 0.4, wet: 0.3 }); } },
+    pad(G, B, t, L, ch[1], { a: 1.2, r: 2.4, g: 0.095, lp: 780 + 180 * Math.sin(n), wet: 0.6 }); voice(G, B, { t, f: mtof(ch[0]), type: 'triangle', g: 0.13, a: 0.6, len: L, r: 2, lp: 400, wet: 0.3 });
+    const k = 2 + (r() * 2 | 0); for (let i = 0; i < k; i++) bell(G, B, t + r() * L, PENTA[r() * PENTA.length | 0] + 12, 0.055, 2.4, { pan: r() - 0.5, wet: 0.8 });
+    if (n % 2 === 1) thump(G, B, t + L * 0.5, 0.24, { f: 70, f2: 36, dec: 0.4, wet: 0.3 }); } },
   // 出生倒计时：钟表声 + 心跳 + 越开越亮的不协和垫音
   countdown: { bpm: 100, bar(G, B, t, n, I, L) { const e = L / 8, pat = [50, 50, 53, 50, 51, 50, 57, 50];
-    pad(G, B, t, L, [38, 50, 57, 62, 63], { a: 0.3, r: 0.8, g: 0.03, lp: Math.min(700 + n * 700, 4500), lp2: Math.min(1300 + n * 700, 5000), wet: 0.4 });
-    for (let i = 0; i < 8; i++) { pluck(G, B, t + i * e, pat[i] + (n % 2 ? 12 : 0), 0.06, 0.25, { lp: 1600 }); CUES.tick(G, B, t + i * e); }
-    for (let b = 0; b < 4; b++) thump(G, B, t + b * 2 * e, 0.3 + 0.05 * Math.min(n, 4), { f: 85, f2: 40, dec: 0.25 });
-    voice(G, B, { t, f: mtof(69), type: 'sawtooth', unison: 6, g: 0.012, a: L * 0.8, len: L, r: 0.4, lp: 3000, wet: 0.5 }); voice(G, B, { t, f: mtof(70), type: 'sawtooth', g: 0.008, a: L * 0.8, len: L, r: 0.4, lp: 3000, wet: 0.5 }); } },
+    pad(G, B, t, L, [38, 50, 57, 62, 63], { a: 0.3, r: 0.8, g: 0.045, lp: Math.min(800 + n * 700, 4500), lp2: Math.min(1400 + n * 700, 5000), wet: 0.4 });
+    for (let i = 0; i < 8; i++) { pluck(G, B, t + i * e, pat[i] + (n % 2 ? 12 : 0), 0.085, 0.25, { lp: 1800 }); CUES.tick(G, B, t + i * e); }
+    for (let b = 0; b < 4; b++) thump(G, B, t + b * 2 * e, 0.35 + 0.05 * Math.min(n, 4), { f: 85, f2: 40, dec: 0.25 });
+    voice(G, B, { t, f: mtof(69), type: 'sawtooth', unison: 6, g: 0.018, a: L * 0.8, len: L, r: 0.4, lp: 3000, wet: 0.5 }); voice(G, B, { t, f: mtof(70), type: 'sawtooth', g: 0.012, a: L * 0.8, len: L, r: 0.4, lp: 3000, wet: 0.5 }); } },
   // 人生进行中：i–VI–III–VII 推进；intensity 0→1 = 童年 → 成年高潮（分层加入）
   life: { bpm: 76, bar(G, B, t, n, I, L) { const name = ['Dm', 'Bb', 'F', 'C'][n % 4], ch = CH[name], q = L / 4, r = rng(300 + n);
-    pad(G, B, t, L, ch[1], { a: 0.9, r: 1.6, g: 0.02 + 0.014 * I, lp: 600 + 1800 * I, wet: 0.55 });
-    voice(G, B, { t, f: mtof(ch[0]), type: 'triangle', g: 0.06 + 0.04 * I, a: 0.02, len: L * (I > 0.4 ? 0.48 : 0.95), r: 0.4, lp: 320, wet: 0.15 });
-    if (I > 0.4) voice(G, B, { t: t + 2 * q, f: mtof(ch[0]), type: 'triangle', g: 0.07, a: 0.02, len: L * 0.45, r: 0.4, lp: 320, wet: 0.15 });
+    pad(G, B, t, L, ch[1], { a: 0.8, r: 1.6, g: 0.065 + 0.035 * I, lp: 780 + 1800 * I, wet: 0.55 });
+    voice(G, B, { t, f: mtof(ch[0]), type: 'triangle', g: 0.14 + 0.06 * I, a: 0.02, len: L * (I > 0.4 ? 0.48 : 0.95), r: 0.4, lp: 400, wet: 0.15 });
+    if (I > 0.4) voice(G, B, { t: t + 2 * q, f: mtof(ch[0]), type: 'triangle', g: 0.14, a: 0.02, len: L * 0.45, r: 0.4, lp: 400, wet: 0.15 });
     const step = I < 0.3 ? 4 : I < 0.7 ? 8 : 16, arp = ch[2];
-    for (let i = 0; i < step; i++) { if (step === 16 && i % 4 === 3 && r() < 0.5) continue; const m = arp[(i + (i >> 2)) % 4] + (step === 16 && i % 2 ? 12 : 0); pluck(G, B, t + i * L / step, m, (i % (step / 4) === 0 ? 0.055 : 0.035) * (0.55 + 0.8 * I), step === 4 ? 0.8 : 0.35, { lp: 1400 + 2200 * I, pan: (i % 2 ? 0.25 : -0.25) }); }
-    if (I > 0.5) { thump(G, B, t, 0.3 * I, { f: 80, f2: 40 }); thump(G, B, t + 2 * q, 0.24 * I, { f: 80, f2: 40 }); }
-    if (I > 0.75) for (let i = 0; i < 8; i++) noise(G, B, { t: t + i * L / 8, len: 0.012, g: i % 2 ? 0.018 : 0.03, type: 'highpass', f: 7000, r: 0.04, wet: 0.1 });
-    if (I > 0.6) { const mel = [[69, 0, 74, 72], [70, 0, 69, 65], [69, 0, 72, 67], [67, 64, 0, 0]][n % 4]; mel.forEach((m, i) => m && bell(G, B, t + i * q, m + 12, 0.045 * I, 2.2, { wet: 0.55 })); }
-    if (I < 0.35 && r() < 0.7) bell(G, B, t + r() * L, PENTA[r() * PENTA.length | 0] + 12, 0.016, 2, { wet: 0.8, pan: r() - 0.5 }); } },
+    for (let i = 0; i < step; i++) { if (step === 16 && i % 4 === 3 && r() < 0.5) continue; const m = arp[(i + (i >> 2)) % 4] + (step === 16 && i % 2 ? 12 : 0); pluck(G, B, t + i * L / step, m, (i % (step / 4) === 0 ? 0.12 : 0.08) * (0.7 + 0.65 * I), step === 4 ? 0.85 : 0.4, { lp: 1800 + 2200 * I, pan: (i % 2 ? 0.25 : -0.25) }); }
+    if (I > 0.5) { thump(G, B, t, 0.36 * I, { f: 80, f2: 40 }); thump(G, B, t + 2 * q, 0.28 * I, { f: 80, f2: 40 }); }
+    if (I > 0.75) for (let i = 0; i < 8; i++) noise(G, B, { t: t + i * L / 8, len: 0.012, g: i % 2 ? 0.022 : 0.036, type: 'highpass', f: 7000, r: 0.04, wet: 0.1 });
+    if (I > 0.6) { const mel = [[69, 0, 74, 72], [70, 0, 69, 65], [69, 0, 72, 67], [67, 64, 0, 0]][n % 4]; mel.forEach((m, i) => m && bell(G, B, t + i * q, m + 12, 0.06 * I, 2.2, { wet: 0.55 })); }
+    if (I < 0.35 && r() < 0.7) bell(G, B, t + r() * L, PENTA[r() * PENTA.length | 0] + 12, 0.032, 2.2, { wet: 0.8, pan: r() - 0.5 }); } },
   // 关键抉择：小二度/三全音和声 + 心跳 + 低音 16 分音符驱动 + 高音弦乐簇
   crisis: { bpm: 92, bar(G, B, t, n, I, L) { const s = L / 16, A = n % 2 === 0;
-    pad(G, B, t, L, A ? [38, 50, 51, 57] : [34, 46, 52, 58], { a: 0.4, r: 0.8, g: 0.03, lp: 900 + 300 * (n % 4), wet: 0.4 });
+    pad(G, B, t, L, A ? [38, 50, 51, 57] : [34, 46, 52, 58], { a: 0.4, r: 0.8, g: 0.045, lp: 1000 + 300 * (n % 4), wet: 0.4 });
     const pat = A ? [38, 38, 50, 38, 38, 50, 38, 51] : [34, 34, 46, 34, 34, 46, 34, 40];
-    for (let i = 0; i < 16; i++) pluck(G, B, t + i * s, pat[i % 8], i % 4 === 0 ? 0.08 : 0.045, 0.16, { lp: 900, wet: 0.1 });
+    for (let i = 0; i < 16; i++) pluck(G, B, t + i * s, pat[i % 8], i % 4 === 0 ? 0.1 : 0.06, 0.18, { lp: 1100, wet: 0.12 });
     for (let i = 0; i < 8; i++) CUES.tick(G, B, t + i * 2 * s);
-    [0, 8].forEach(b => CUES.heartbeat(G, B, t + b * s, { bpm: 92, g: 0.75 }));
-    voice(G, B, { t, f: mtof(69), type: 'sawtooth', unison: 8, g: 0.014, a: L * 0.6, len: L, r: 0.5, lp: 3200, vib: 8, wet: 0.6 }); voice(G, B, { t, f: mtof(70), type: 'sawtooth', g: 0.01, a: L * 0.6, len: L, r: 0.5, lp: 3200, vib: 8, wet: 0.6 }); } },
+    [0, 8].forEach(b => CUES.heartbeat(G, B, t + b * s, { bpm: 92, g: 0.8 }));
+    voice(G, B, { t, f: mtof(69), type: 'sawtooth', unison: 8, g: 0.02, a: L * 0.6, len: L, r: 0.5, lp: 3200, vib: 8, wet: 0.6 }); voice(G, B, { t, f: mtof(70), type: 'sawtooth', g: 0.015, a: L * 0.6, len: L, r: 0.5, lp: 3200, vib: 8, wet: 0.6 }); } },
   // 结局：Bb–F–C–D（大调收束），慢钟旋律，释然而苦涩
   ending: { bpm: 54, bar(G, B, t, n, I, L) { const name = ['Bb', 'F', 'C', 'D'][n % 4], ch = CH[name], q = L / 4;
-    pad(G, B, t, L, ch[1], { a: 1.4, r: 2.6, g: 0.03, lp: 1300, wet: 0.65, type: n % 4 === 3 ? 'triangle' : 'sawtooth' }); voice(G, B, { t, f: mtof(ch[0]), type: 'triangle', g: 0.07, a: 0.8, len: L, r: 2, lp: 300, wet: 0.3 });
-    const mel = [[74, 0, 70, 0], [72, 0, 69, 0], [67, 0, 72, 0], [74, 0, 78, 0]][n % 4]; mel.forEach((m, i) => m && bell(G, B, t + i * q, m, 0.05, 3.2, { wet: 0.7 }));
-    ch[2].forEach((m, i) => pluck(G, B, t + q * (0.5 + i * 0.75), m + 12, 0.02, 1.2, { lp: 2600, wet: 0.6, pan: (i - 1.5) * 0.3 })); } },
+    pad(G, B, t, L, ch[1], { a: 1.2, r: 2.6, g: 0.052, lp: 1500, wet: 0.65, type: n % 4 === 3 ? 'triangle' : 'sawtooth' }); voice(G, B, { t, f: mtof(ch[0]), type: 'triangle', g: 0.095, a: 0.8, len: L, r: 2, lp: 340, wet: 0.3 });
+    const mel = [[74, 0, 70, 0], [72, 0, 69, 0], [67, 0, 72, 0], [74, 0, 78, 0]][n % 4]; mel.forEach((m, i) => m && bell(G, B, t + i * q, m, 0.075, 3.2, { wet: 0.7 }));
+    ch[2].forEach((m, i) => pluck(G, B, t + q * (0.5 + i * 0.75), m + 12, 0.036, 1.3, { lp: 2600, wet: 0.6, pan: (i - 1.5) * 0.3 })); } },
   // 护照夹：F–C–Dm–Bb 八音盒，温暖怀旧
   passport: { bpm: 66, bar(G, B, t, n, I, L) { const ch = CH[['F', 'C', 'Dm', 'Bb'][n % 4]], q = L / 4;
-    pad(G, B, t, L, ch[1], { a: 1.2, r: 2, g: 0.032, lp: 900, wet: 0.6, type: 'triangle' });
-    for (let i = 0; i < 8; i++) { const m = ch[2][[0, 2, 1, 3, 2, 1, 3, 0][i]] + 12; voice(G, B, { t: t + i * q / 2, f: mtof(m), g: 0.055, a: 0.002, decay: 0.9, wet: 0.5, pan: i % 2 ? 0.3 : -0.3 }); voice(G, B, { t: t + i * q / 2, f: mtof(m) * 4.01, g: 0.006, a: 0.002, decay: 0.3, wet: 0.5 }); } } }
+    pad(G, B, t, L, ch[1], { a: 1.2, r: 2, g: 0.052, lp: 1050, wet: 0.6, type: 'triangle' });
+    for (let i = 0; i < 8; i++) { const m = ch[2][[0, 2, 1, 3, 2, 1, 3, 0][i]] + 12; voice(G, B, { t: t + i * q / 2, f: mtof(m), g: 0.085, a: 0.002, decay: 0.95, wet: 0.5, pan: i % 2 ? 0.3 : -0.3 }); voice(G, B, { t: t + i * q / 2, f: mtof(m) * 4.01, g: 0.012, a: 0.002, decay: 0.35, wet: 0.5 }); } } }
 };
 Object.values(PHASES).forEach(p => p.L = 240 / p.bpm);
 const GENTLE_PHASE = { countdown: 'lobby', crisis: 'life' };
@@ -246,14 +246,26 @@ const effSfx = () => (silentAll() || !S.sfxOn) ? 0 : S.sfx * (soft ? 0.5 : 1);
 function ensure() {
   if (G) return G; const AC = root.AudioContext || root.webkitAudioContext; if (!AC) return null;
   try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { } // iOS：尊重静音键
-  const c = new AC({ latencyHint: 'interactive' }); G = buildGraph(c, { sfx: effSfx(), music: effMusic(), lowPower: lowPower() });
+  const c = root.__preAudioCtx || new AC({ latencyHint: 'interactive' });
+  try { delete root.__preAudioCtx; } catch (e) { }
+  G = buildGraph(c, { sfx: effSfx(), music: effMusic(), lowPower: lowPower() });
+  c.onstatechange = () => { if (c.state === 'running') { unlocked = true; syncMusic(); emit(); } };
   return G;
 }
 function applyVol() { if (!G) return; setBusVol(G, G.sfx, effSfx()); setBusVol(G, G.music, effMusic()); syncMusic(); }
-function unlock() { const g = ensure(); if (!g) return false; if (g.ctx.state !== 'running') g.ctx.resume(); unlocked = true; syncMusic(); return true; }
+function unlock() {
+  const g = ensure(); if (!g) return false;
+  if (g.ctx.state !== 'running') {
+    Promise.resolve(g.ctx.resume()).then(() => { if (g.ctx.state === 'running') { unlocked = true; syncMusic(); emit(); } }).catch(() => {});
+  } else {
+    unlocked = true;
+    syncMusic();
+  }
+  return g.ctx.state === 'running';
+}
 let unlocked = false;
 function syncMusic() {
-  if (!G || !unlocked) return;
+  if (!G || (!unlocked && G.ctx.state !== 'running')) return;
   const name = want && (soft && S.softMode === 'gentle' ? (GENTLE_PHASE[want] || want) : want);
   const active = name && effMusic() > 0;
   const now = G.ctx.currentTime;
@@ -267,13 +279,15 @@ function startTimer() { if (timer) return; timer = setInterval(() => { if (!G ||
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 function play(name, opts) {
   let n = name; if (soft && S.softMode === 'gentle' && n in GENTLE) n = GENTLE[n];
-  if (!n || !CUES[n] || effSfx() <= 0) return null; const g = ensure(); if (!g || !unlocked) return null;
-  if (g.ctx.state !== 'running') g.ctx.resume();
+  if (!n || !CUES[n] || effSfx() <= 0) return null; const g = ensure(); if (!g || (!unlocked && g.ctx.state !== 'running')) return null;
+  if (g.ctx.state !== 'running') g.ctx.resume().catch(() => {});
   return CUES[n](g, g.sfx, g.ctx.currentTime + 0.01, opts || {}) || null;
 }
 if (root.document) {
-  const once = () => { unlock(); ['pointerdown', 'keydown', 'touchend'].forEach(e => root.document.removeEventListener(e, once, true)); };
-  ['pointerdown', 'keydown', 'touchend'].forEach(e => root.document.addEventListener(e, once, true));
+  const tryUnlock = () => {
+    if (unlock()) ['pointerdown', 'keydown', 'touchend', 'click'].forEach(e => root.document.removeEventListener(e, tryUnlock, true));
+  };
+  ['pointerdown', 'keydown', 'touchend', 'click'].forEach(e => root.document.addEventListener(e, tryUnlock, true));
   root.document.addEventListener('visibilitychange', () => { if (!G) return; if (root.document.hidden) { wasRunning = G.ctx.state === 'running'; G.ctx.suspend(); } else if (wasRunning) G.ctx.resume(); });
   try { const mq = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)'); if (mq && mq.matches) soft = true; } catch (e) { }
 }
@@ -316,7 +330,7 @@ const api = {
   setSoft(v) { soft = !!v; applyVol(); emit(); },
   config(o) { if (o && o.softMode) S.softMode = o.softMode === 'gentle' ? 'gentle' : 'mute'; applyVol(); },
   onChange(f) { listeners.add(f); return () => listeners.delete(f); },
-  get state() { return { on: master, soft, music: S.music, sfx: S.sfx, musicOn: S.musicOn, sfxOn: S.sfxOn, phase: want, intensity: wantI, unlocked, lowPower: !!(G && G.low) }; },
+  get state() { return { on: master, soft, music: S.music, sfx: S.sfx, musicOn: S.musicOn, sfxOn: S.sfxOn, phase: want, intensity: wantI, unlocked, ctxState: G ? G.ctx.state : 'uncreated', lowPower: !!(G && G.low) }; },
   get _track() { return track && { name: track.name, bars: track.n, I: track.I }; },
   cues: Object.keys(CUES), phases: Object.keys(PHASES),
   renderOffline, _CUES: CUES, _PHASES: PHASES
