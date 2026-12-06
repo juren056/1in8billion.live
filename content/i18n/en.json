@@ -85,7 +85,7 @@
   "shareText": "Every birth generates a deterministic challenge seed link so friends can live from the exact same birthplace, parents, and peers.",
   "fallback": "This story is not yet translated into this language; showing the complete English story.",
   "codexIntro": "Track which of the 172 countries you have lived in, unlock all 16 Life Grains, and collect milestone badges. Saved locally in your browser.",
-  "passportIntro": "Revisit every completed life in your Past Lives Shelf, wander your Village of Past Lives, or export/import your backup code.",
+  "passportIntro": "Revisit your completed lives, wander your Village of Past Lives, or export a local backup code.",
   "empty": "No completed lives yet. The first blank page is yours.",
   "privacyText": [
     "Game progress is stored only in this browser under cisheng.v1. Audio preferences are stored separately under cisheng:audio-v2. We do not create a game account or upload your progress. Export codes contain your fictional game history and should be kept by you. Clearing browser storage deletes the local copy.",
@@ -323,7 +323,7 @@
   },
   "collectionTitles": {
     "codex": "172-Country Atlas & Grains Codex",
-    "passport": "Past Lives Archive & Village"
+    "passport": "Life Passport · Personal Archive"
   },
   "countForms": {
     "books": {
@@ -433,5 +433,19 @@
     "nextLife": "Begin another life",
     "shareSave": "Save and share",
     "compareScroll": "Scroll sideways to compare. The first column stays in view."
+  },
+  "homeArchive": {
+    "featuredTitle": "Featured Life Stories",
+    "featuredBtn": "Browse sample lives",
+    "archiveTitle": "Life Passport · Personal Archive",
+    "archiveBtn": "Open archive →",
+    "archiveEmpty": "No saved lives yet — complete your first life to unlock your timeline and village.",
+    "metrics": [
+      "Lives",
+      "Avg age",
+      "Longest",
+      "Countries"
+    ],
+    "latest": "Latest life"
   }
 }

@@ -7,8 +7,8 @@ import {
   performSpendAction, countryDisplayName, fiveYearDelta,
   serializeLifeSummary, readArchive, saveArchive, finishLife, makeRng, setStoryPack
 } from './sim-engine.js';
-import { locText, buildBigDecisions, buildMilestonePause } from './sim-events.js';
-import { drawPortrait, drawScene, drawFuneral, drawRoom, drawVillage, renderShareCard } from './sim-art.js';
+import { locText, buildBigDecisions, buildMilestonePause, getShareCaption } from './sim-events.js';
+import { setArtPack, drawPortrait, drawScene, describeScene, drawFuneral, drawRoom, drawVillage, renderShareCard } from './sim-art.js';
 import {
   drawWorldMap, renderLifeMapHtml, renderSurvivalCurveSvg,
   renderSparklineSvg, renderGrainRadarSvg, renderFinancialChartsHtml
@@ -28,7 +28,7 @@ export async function mountGame(config) {
     config.assets.storyPack ? fetch(config.assets.storyPack).then(r => r.json()).catch(() => null) : Promise.resolve(null)
   ]);
   const { countries } = await res.json();
-  if (spPack) setStoryPack(spPack);
+  if (spPack) { setStoryPack(spPack); setArtPack(spPack); }
 
   const archive = readArchive();
   const savedOpts = archive.settings?.simOptions || {};
@@ -50,6 +50,8 @@ export async function mountGame(config) {
   let cardFlipped = false;
   let slideStep = 0;
   let shareTpl = 'card';
+  let shareFmt = '4:5';
+  let shareTone = 'story';
 
   const lengthMsMap = { quick: 1800, '30min': 4000, '1hr': 6500 };
   const baseTickMs = () => lengthMsMap[savedOpts.length] || 4000;
@@ -219,7 +221,7 @@ export async function mountGame(config) {
           <p class="kicker">${tx('172 COUNTRIES · REAL DEMOGRAPHICS', '172 个国家与地区 · 真实统计数据', '172 個國家與地區 · 真實統計資料')}</p>
           <h2>${tx('Ready to be born?', '准备好降生了吗？', '準備好降生了嗎？')}</h2>
           <p>${tx('Your birthplace, family income, and peers are drawn by real UN population & birth probabilities.', '你的出生地、家庭收入与同秒同伴，将按真实的联合国人口与出生概率抽取。', '你的出生地、家庭收入與同秒同伴，將按真實的聯合國人口與出生機率抽取。')}</p>
-          <button class="btn-crimson" data-act="roll">${tx('Be born', '立即出生', '立即出生')}</button>
+          <button class="btn-crimson" data-act="roll">${tx('Be born', '立即出生')}</button>
         </div>
       `;
       return;
@@ -228,7 +230,7 @@ export async function mountGame(config) {
     if (phase === 'roll') {
       host.innerHTML = `
         <div class="sim-roll paper-card">
-          <p class="kicker">${tx('CHOOSING YOUR BIRTHPLACE', '正在抽取你的出生地', '正在抽取你的出生地')}</p>
+          <p class="kicker">${tx('CHOOSING YOUR BIRTHPLACE', '正在抽取你的出生地')}</p>
           <h2 class="roll-country" data-roll-country>...</h2>
           <p class="roll-odds" data-roll-odds>${tx('Sampling 172 countries...', '正在按真实出生权重抽样...', '正在按真實出生權重抽樣...')}</p>
           <canvas id="roll-map" class="roll-map"></canvas>
@@ -255,8 +257,8 @@ export async function mountGame(config) {
               <canvas id="birth-portrait" class="portrait-box"></canvas>
               <div>
                 <h2>${esc(life.name)}</h2>
-                <p class="birth-loc">${esc(cName)} · ${life.urban ? tx('City', '城市', '城市') : tx('Countryside', '乡村', '鄉村')} · ${life.birthMonth}/${life.birthYear}</p>
-                <p class="birth-meta">${life.sex === 'M' ? tx('Male', '男', '男') : tx('Female', '女', '女')} · ${esc(locText(life.religion, locale))} · ${tx('Income', '家境', '家境')} ${qDots}</p>
+                <p class="birth-loc">${esc(cName)} · ${life.urban ? tx('City', '城市') : tx('Countryside', '乡村', '鄉村')} · ${life.birthMonth}/${life.birthYear}</p>
+                <p class="birth-meta">${life.sex === 'M' ? tx('Male', '男') : tx('Female', '女')} · ${esc(locText(life.religion, locale))} · ${tx('Income', '家境')} ${qDots}</p>
               </div>
             </div>
             <div class="birth-grid">
@@ -280,14 +282,14 @@ export async function mountGame(config) {
               </div>
             ` : ''}
             <div class="birth-peers">
-              <h4>${tx('4 babies born in the exact same second', '同一秒降生的 4 位同行者', '同一秒降生的 4 位同行者')}</h4>
+              <h4>${tx('4 babies born in the exact same second', '同一秒降生的 4 位同行者')}</h4>
               <ul>${life.peers.map(p => `<li><b>${esc(p.name)}</b> · ${esc(countryDisplayName(p.country, locale))} (${p.sex})</li>`).join('')}</ul>
             </div>
             <div class="birth-actions">
               <button class="btn-crimson" data-act="begin-life">${tx('Begin this life', '开启这一生', '開啟這一生')}</button>
               <button class="btn-ghost" data-act="dl-birth">${tx('Share birth card', '保存出生卡', '儲存出生卡')}</button>
               <button class="btn-ghost" data-act="copy-seed" data-url="${esc(shareUrl)}">${tx('Copy same-start link', '复制同起点分享链接', '複製同起點分享連結')}</button>
-              <button class="btn-ghost" data-act="roll">${tx('Re-roll', '重新投胎', '重新投胎')}</button>
+              <button class="btn-ghost" data-act="roll">${tx('Re-roll', '重新投胎')}</button>
             </div>
             <p class="seed-status" data-seed-msg></p>
           </div>
@@ -313,28 +315,28 @@ export async function mountGame(config) {
       const slideHtml = slideStep === 0 ? `
         <p class="kicker">${tx('CHAPTER OVERVIEW', '人生终章 · 旅程总览', '人生終章 · 旅程總覽')} · 1 / 3</p>
         <h2>${esc(life.name)} · ${life.birthYear}–${life.deathYear}</h2>
-        <p class="slide-cause">${esc(cName)} · ${tx('Lived', '享年', '享年')} <b>${life.age}</b> ${tx('years', '岁', '歲')} · ${esc(rel)}</p>
+        <p class="slide-cause">${esc(cName)} · ${tx('Lived', '享年')} <b>${life.age}</b> ${tx('years', '岁', '歲')} · ${esc(rel)}</p>
         <p class="muted">${tx('Outlived', '超过了该国同性别出生者的', '超過了該國同性別出生者的')} <b>${100 - life.survivalPct}%</b> · ${esc(locText(life.grain, locale))}</p>
-        <div class="modal-foot" style="justify-content:center;margin-top:20px">
+        <div class="modal-foot">
           <button class="btn-crimson" data-act="slide-next">${tx('Next: Highlights →', '下一页：高光片段 →', '下一頁：高光片段 →')}</button>
           <button class="btn-ghost" data-act="to-record">${tx('Skip to record', '直达档案', '直達檔案')}</button>
         </div>` : slideStep === 1 ? `
         <p class="kicker">${tx('CARRIED MEMORIES', '携带着的记忆与印记', '攜帶著的記憶與印記')} · 2 / 3</p>
         <h2>${esc(life.name)} · ${tx('Remembered moments', '那些留在时间里的事', '那些留在時間裡的事')}</h2>
-        <ul class="rel-list" style="text-align:left;max-width:480px;margin:16px auto">
+        <ul class="rel-list slide-list">
           ${highlights.map(h => `<li>${esc(h)}</li>`).join('')}
         </ul>
         <p class="muted">${tx('Estate left behind', '身后留下的净资产', '身後留下的淨資產')}: <b>${fmtMoney(life.inheritance?.estate || life.stats.netAssets)}</b></p>
-        <div class="modal-foot" style="justify-content:center;margin-top:20px">
+        <div class="modal-foot">
           <button class="btn-ghost" data-act="slide-prev">← ${tx('Back', '上一页', '上一頁')}</button>
           <button class="btn-crimson" data-act="slide-next">${tx('Next: Farewell →', '下一页：告别仪式 →', '下一頁：告別儀式 →')}</button>
         </div>` : `
         <p class="kicker">${tx('THE LAST MOMENTS', '最后的告别', '最後的告別')} · 3 / 3</p>
         <h2>${esc(life.name)} · ${life.birthYear}–${life.deathYear}</h2>
         <canvas id="funeral-canvas" class="funeral-canvas"></canvas>
-        ${life.funeralText ? `<p class="muted" style="max-width:480px;margin:0 auto 12px;color:#D4CFC3">${esc(life.funeralText)}</p>` : ''}
+        ${life.funeralText ? `<p class="slide-funeral-note">${esc(life.funeralText)}</p>` : ''}
         ${quote ? `<blockquote class="slide-quote">“${esc(quote)}”</blockquote>` : ''}
-        <div class="modal-foot" style="justify-content:center;margin-top:16px">
+        <div class="modal-foot">
           <button class="btn-ghost" data-act="slide-prev">← ${tx('Back', '上一页', '上一頁')}</button>
           <button class="btn-crimson" data-act="to-record">${tx('See the record of death', '查看人生档案与墓志铭', '查看人生檔案與墓誌銘')}</button>
         </div>`;
@@ -373,7 +375,7 @@ export async function mountGame(config) {
             <option value="watercolor"${artStyle === 'watercolor' ? ' selected' : ''}>Watercolor</option>
             <option value="ink"${artStyle === 'ink' ? ' selected' : ''}>Ink</option>
           </select>
-          <button class="ctl-btn" data-act="open-thought">✎ ${tx('Thought', '感想', '感想')}</button>
+          <button class="ctl-btn" data-act="open-thought">✎ ${tx('Thought', '感想')}</button>
           <button class="ctl-btn" data-act="exit-life">${tx('Exit', '结束', '結束')}</button>
         </div>
         <div class="walk-wrap" aria-hidden="true">
@@ -399,8 +401,8 @@ export async function mountGame(config) {
         </section>
         <aside class="col-right">
           <div class="right-tabs" role="tablist">
-            <button role="tab" data-rtab="family" aria-selected="true">${tx('Family', '家人', '家人')}</button>
-            <button role="tab" data-rtab="peers" aria-selected="false">${tx('Peers', '同秒者', '同秒者')}</button>
+            <button role="tab" data-rtab="family" aria-selected="true">${tx('Family', '家人')}</button>
+            <button role="tab" data-rtab="peers" aria-selected="false">${tx('Peers', '同秒者')}</button>
             <button role="tab" data-rtab="country" aria-selected="false">${tx('Country', '国情', '國情')}</button>
             <button role="tab" data-rtab="map" aria-selected="false">${tx('Life map', '轨迹', '軌跡')}</button>
           </div>
@@ -439,23 +441,24 @@ export async function mountGame(config) {
           <canvas id="play-portrait" class="portrait-sm"></canvas>
           <div>
             <h3>${esc(life.name)}</h3>
-            <p>${esc(cName)} · ${life.urban ? tx('City', '城市', '城市') : tx('Rural', '乡村', '鄉村')}</p>
+            <p>${esc(cName)} · ${life.urban ? tx('City', '城市') : tx('Rural', '乡村', '鄉村')}</p>
             <p>${esc(locText(life.religion, locale))}</p>
           </div>
         </div>
         <dl class="id-list">
           <div><dt>${tx('Education', '学历', '學歷')}</dt><dd>${eduLabels[life.education] || eduLabels[0]}</dd></div>
-          <div><dt>${tx('Job', '职业', '職業')}</dt><dd>${life.retired ? tx('Retired', '已退休', '已退休') : life.job ? esc(locText(life.job, locale)) : tx('Too young', '年幼', '年幼')}</dd></div>
-          <div><dt>${tx('Temperament', '性格', '性格')}</dt><dd>${life.temperamentSettled ? `${esc(locText(life.temperament, locale))} (${life.temperament.mbti})` : tx('Forming...', '养成中...', '養成中...')}</dd></div>
+          <div><dt>${tx('Job', '职业', '職業')}</dt><dd>${life.retired ? tx('Retired', '已退休') : life.job ? esc(locText(life.job, locale)) : tx('Too young', '年幼')}</dd></div>
+          <div><dt>${tx('Temperament', '性格')}</dt><dd>${life.temperamentSettled ? `${esc(locText(life.temperament, locale))} (${life.temperament.mbti})` : tx('Forming...', '养成中...', '養成中...')}</dd></div>
           <div><dt>${tx('Hobby', '兴趣', '興趣')}</dt><dd>${esc(locText(life.hobby, locale))} Lv.${life.hobby.level}</dd></div>
         </dl>
         <div class="belongings-row">
           ${[
             life.age >= 6 && life.education >= 1 && life.age < 23 ? tx('School satchel', '书包与课本', '書包與課本') : null,
             curYear >= 2008 && life.country.net >= 25 && life.age >= 13 ? tx('Smartphone', '随身手机', '隨身手機') : null,
-            life.businessOwner ? tx('Own workshop', '自有小店', '自有小店') : null,
+            life.businessOwner ? tx('Own workshop', '自有小店') : null,
             life.stats.netAssets >= 12000 ? tx('Savings nest egg', '家庭积蓄', '家庭積蓄') : life.age >= 9 && life.stats.netAssets >= 200 ? tx('Used bicycle', '二手单车', '二手單車') : null,
             life.hobby.level >= 2 ? tx('Craft kit', '爱好工具箱', '愛好工具箱') : null,
+            life.pet?.alive ? `🐾 ${life.pet.name}` : null,
             life.age >= 56 ? tx('Reading glasses', '老花镜', '老花鏡') : null
           ].filter(Boolean).slice(0, 4).map(b => `<span class="belong-pill">${esc(b)}</span>`).join('')}
         </div>
@@ -468,8 +471,8 @@ export async function mountGame(config) {
     const statsCard = host.querySelector('[data-stats-card]');
     if (statsCard) {
       const bars = [
-        { k: 'health', label: tx('Health', '健康', '健康'), col: '#2E8B57' },
-        { k: 'happy', label: tx('Happiness', '幸福', '幸福'), col: '#C48A2B' },
+        { k: 'health', label: tx('Health', '健康'), col: '#2E8B57' },
+        { k: 'happy', label: tx('Happiness', '幸福'), col: '#C48A2B' },
         { k: 'knowledge', label: tx('Knowledge', '知识', '知識'), col: '#1D6F63' },
         { k: 'social', label: tx('Relationships', '人际', '人際'), col: '#8C1D35' }
       ];
@@ -496,18 +499,21 @@ export async function mountGame(config) {
       moneyCard.innerHTML = `
         <div class="money-grid">
           <div><small>${tx('Net worth', '净资产', '淨資產')}</small><b>${fmtMoney(life.stats.netAssets)}</b></div>
-          <div><small>${tx('Yearly income', '年收入', '年收入')}</small><b>${life.annualIncome ? fmtMoney(life.annualIncome) : '—'}</b></div>
+          <div><small>${tx('Yearly income', '年收入')}</small><b>${life.annualIncome ? fmtMoney(life.annualIncome) : '—'}</b></div>
         </div>
-        ${life.annualIncome ? `<p class="muted">${tx('World rank', '全球分位', '全球分位')}: Top ${Math.max(1, 100 - (rank || 50))}% · ${tx('Budget ~45% food/housing', '约45%用于食宿', '約45%用於食宿')}</p>` : ''}
+        ${life.annualIncome ? `<p class="muted">${tx('World rank', '全球分位')}: Top ${Math.max(1, 100 - (rank || 50))}% · ${tx('Budget ~45% food/housing', '约45%用于食宿', '約45%用於食宿')}</p>` : ''}
         <p class="muted">${tx('Strategy', '理财', '理財')}: ${esc(locText(inv, locale))}</p>
       `;
     }
 
-    // Center: Scene Canvas
+    // Center: Scene Canvas & Narrative Sync
     drawScene(host.querySelector('#scene-canvas'), life, artStyle);
     const sceneCap = host.querySelector('[data-scene-cap]');
     if (sceneCap) {
-      sceneCap.innerHTML = `<span>${esc(cName)} · ${esc(locText(life.aroundYou, locale))}</span>`;
+      const sm = describeScene(life, locale);
+      const latest = life.log.at(-1);
+      const headline = latest && latest.age === life.age ? latest.text : '';
+      sceneCap.innerHTML = `<div class="scene-head"><span class="scene-tag">${sm.icon} ${esc(sm.label)}</span>${headline ? `<span class="scene-headline">${esc(headline)}</span>` : ''}</div><span class="scene-ambient">${esc(cName)} · ${esc(locText(life.aroundYou, locale))}</span>`;
     }
 
     // Center: This Year's Focus + Spend & Invest button
@@ -515,10 +521,10 @@ export async function mountGame(config) {
     if (focusCard) {
       const avail = FOCUS_OPTIONS.filter(f => life.age >= f.minAge && life.age <= f.maxAge);
       const curF = FOCUS_OPTIONS.find(f => f.id === life.focus) || avail[0];
-      const fMap = { health: tx('Health', '健康', '健康'), happy: tx('Happy', '幸福', '幸福'), knowledge: tx('Knowledge', '知识', '知識'), social: tx('Social', '人际', '人際') };
+      const fMap = { health: tx('Health', '健康'), happy: tx('Happy', '幸福'), knowledge: tx('Knowledge', '知识', '知識'), social: tx('Social', '人际', '人際') };
       const fHint = curF ? [
         ...Object.entries(curF.delta || {}).map(([k, v]) => `${fMap[k] || k} ${v > 0 ? `+${v}` : v}`),
-        curF.incomeMul ? tx('Income +16%', '收入 +16%', '收入 +16%') : '',
+        curF.incomeMul ? tx('Income +16%', '收入 +16%') : '',
         curF.saveBoost ? tx('Savings +15%', '储蓄率 +15%', '儲蓄率 +15%') : '',
         curF.hobby ? tx('Hobby XP ↑', '兴趣经验 ↑', '興趣經驗 ↑') : ''
       ].filter(Boolean).join(' · ') : '';
@@ -533,7 +539,7 @@ export async function mountGame(config) {
             : avail.map(f => `<button class="chip${life.focus === f.id ? ' active' : ''}" data-focus="${f.id}">${esc(locText(f, locale))}</button>`).join('')
           }
         </div>
-        ${life.age >= 5 && fHint ? `<p class="focus-hint">${esc(fHint)} / ${tx('yr', '年', '年')}</p>` : ''}
+        ${life.age >= 5 && fHint ? `<p class="focus-hint">${esc(fHint)} / ${tx('yr', '年')}</p>` : ''}
       `;
     }
 
@@ -577,18 +583,18 @@ export async function mountGame(config) {
         rPanel.innerHTML = `
           <h4>${tx('Family & close circle', '家人与亲友', '家人與親友')}</h4>
           <ul class="rel-list">
-            <li><b>${esc(life.mother.name)}</b> · ${tx('Mother', '母亲', '母親')} (${life.mother.alive ? `${life.mother.age}` : tx('passed', '已故', '已故')})${bar(bond(84, life.mother.alive))}</li>
-            <li><b>${esc(life.father.name)}</b> · ${tx('Father', '父亲', '父親')} (${life.father.alive ? `${life.father.age}` : tx('passed', '已故', '已故')})${bar(bond(76, life.father.alive))}</li>
-            ${life.spouse ? `<li><b>${esc(life.spouse.name)}</b> · ${tx('Partner', '伴侣', '伴侶')} (${life.spouse.alive ? life.spouse.age : tx('passed', '已故', '已故')})${bar(bond(88, life.spouse.alive))}</li>` : ''}
-            ${life.children.map(ch => `<li><b>${esc(ch.name)}</b> · ${tx('Child', '子女', '子女')} (${ch.age})${bar(bond(90, true))}</li>`).join('')}
-            ${life.siblings.map(sb => `<li><b>${esc(sb.name)}</b> · ${tx('Sibling', '兄姐', '兄姐')} (${sb.age + life.age})${bar(bond(68, true))}</li>`).join('')}
+            <li><b>${esc(life.mother.name)}</b> · ${tx('Mother', '母亲', '母親')} (${life.mother.alive ? `${life.mother.age}` : tx('passed', '已故')})${bar(bond(84, life.mother.alive))}</li>
+            <li><b>${esc(life.father.name)}</b> · ${tx('Father', '父亲', '父親')} (${life.father.alive ? `${life.father.age}` : tx('passed', '已故')})${bar(bond(76, life.father.alive))}</li>
+            ${life.spouse ? `<li><b>${esc(life.spouse.name)}</b> · ${tx('Partner', '伴侣', '伴侶')} (${life.spouse.alive ? life.spouse.age : tx('passed', '已故')})${bar(bond(88, life.spouse.alive))}</li>` : ''}
+            ${life.children.map(ch => `<li><b>${esc(ch.name)}</b> · ${tx('Child', '子女')} (${ch.age})${bar(bond(90, true))}</li>`).join('')}
+            ${life.siblings.map(sb => `<li><b>${esc(sb.name)}</b> · ${tx('Sibling', '兄姐')} (${sb.age + life.age})${bar(bond(68, true))}</li>`).join('')}
             ${life.friends?.[0] ? `<li><b>${esc(life.friends[0].name)}</b> · ${tx('Friend', '挚友', '摯友')}${bar(life.friends[0].closeness || 68)}</li>` : ''}
-            ${life.pet ? `<li><b>${esc(life.pet.name)}</b> · ${tx('Companion', '宠物', '寵物')} (${life.pet.alive ? `${life.pet.age}` : tx('passed', '已故', '已故')})${bar(life.pet.alive ? 94 : 25)}</li>` : ''}
+            ${life.pet ? `<li><b>${esc(life.pet.name)}</b> · ${tx('Companion', '宠物', '寵物')} (${life.pet.alive ? `${life.pet.age}` : tx('passed', '已故')})${bar(life.pet.alive ? 94 : 25)}</li>` : ''}
           </ul>
         `;
       } else if (rightTab === 'peers') {
         rPanel.innerHTML = `
-          <h4>${tx('Born in the same second', '同一秒出生的人', '同一秒出生的人')}</h4>
+          <h4>${tx('Born in the same second', '同一秒出生的人')}</h4>
           <ul class="peer-list">
             ${life.peers.map(p => `<li>
               <div class="peer-top"><b>${esc(p.name)}</b><span>${esc(countryDisplayName(p.country, locale))}</span></div>
@@ -629,13 +635,13 @@ export async function mountGame(config) {
               <div class="modal-top"><span>${tx('A big decision', '重要抉择', '重要抉擇')} · ${tx('Age', '年龄', '年齡')} ${life.age}</span><button class="btn-link" data-act="defer-dec">${tx('Put aside', '先跳过', '先跳過')}</button></div>
               <h3>${esc(pendingDecision.title)}</h3>
               <p>${esc(pendingDecision.prompt)}</p>
-              ${pendingDecision.input ? `<div style="margin:10px 0"><label for="dec-input" style="display:block;font-size:12px;color:var(--c-mut);margin-bottom:4px">${esc(pendingDecision.input.label)}</label><input id="dec-input" type="text" value="${esc(pendingDecision.input.defaultValue)}" maxlength="20" style="width:100%;padding:8px 10px;border:1px solid var(--c-line);border-radius:var(--r-s);background:var(--c-bg);color:var(--c-ink)" /></div>` : ''}
+              ${pendingDecision.input ? `<div class="dec-input-wrap"><label for="dec-input">${esc(pendingDecision.input.label)}</label><input id="dec-input" type="text" value="${esc(pendingDecision.input.defaultValue)}" maxlength="20" /></div>` : ''}
               <div class="dec-opts">
                 ${pendingDecision.options.map((o, i) => {
                   const suits = o.suit?.includes(life.temperament.id);
                   return `<button class="dec-btn" data-dec-idx="${i}">
                     <span class="dec-num">${i + 1}</span>
-                    <div><b>${esc(o.label)}</b><small>${esc(o.hint)}${suits ? ` · <em>${tx('Suits you', '契合你的性格', '契合你的性格')}</em>` : ''}</small></div>
+                    <div><b>${esc(o.label)}</b><small>${esc(o.hint)}${suits ? ` · <em>${tx('Suits you', '契合你的性格')}</em>` : ''}</small></div>
                   </button>`;
                 }).join('')}
               </div>
@@ -681,7 +687,7 @@ export async function mountGame(config) {
     modalLayer.innerHTML = `
       <div class="modal-backdrop">
         <div class="modal-box modal-wide">
-          <div class="modal-top"><span>${tx('Spend & invest', '消费与投资', '消費與投資')} · ${tx('Savings', '可用储蓄', '可用儲蓄')}: <b>${fmtMoney(life.stats.netAssets)}</b></span><button class="btn-ghost" data-act="close-modal">${tx('Done', '完成', '完成')}</button></div>
+          <div class="modal-top"><span>${tx('Spend & invest', '消费与投资', '消費與投資')} · ${tx('Savings', '可用储蓄', '可用儲蓄')}: <b>${fmtMoney(life.stats.netAssets)}</b></span><button class="btn-ghost" data-act="close-modal">${tx('Done', '完成')}</button></div>
           <h4>${tx('One-off actions', '当下行动', '當下行動')}</h4>
           <div class="spend-grid">
             ${availActions.map(a => {
@@ -716,7 +722,7 @@ export async function mountGame(config) {
           <textarea id="thought-input" rows="3" placeholder="${tx('Write a reflection for this moment...', '写下此刻的想法，结局时将重现...', '寫下此刻的想法，結局時將重現...')}"></textarea>
           <div class="modal-foot">
             <button class="btn-crimson" data-act="save-thought">${tx('Save thought', '保存感想', '儲存感想')}</button>
-            <button class="btn-ghost" data-act="close-modal">${tx('Cancel', '取消', '取消')}</button>
+            <button class="btn-ghost" data-act="close-modal">${tx('Cancel', '取消')}</button>
           </div>
         </div>
       </div>
@@ -730,13 +736,28 @@ export async function mountGame(config) {
     const shareUrl = `${location.origin}${config.prefix}/play/?seed=${encodeURIComponent(life.seedCode)}`;
     const lives = readArchive().lives;
 
+    const buildCaption = tone => getShareCaption(tone, {
+      pct: life.country?.birthShare || '0.1',
+      age: life.age,
+      name: life.name,
+      cName,
+      job: life.job ? locText(life.job, locale) : tx('a quiet citizen', '平凡之人'),
+      grain: grainName,
+      birthYear: life.birthYear,
+      deathYear: life.deathYear,
+      outlived: 100 - life.survivalPct,
+      serialId: life.serialId,
+      url: shareUrl
+    }, locale);
+    const defaultQuote = life.thoughts.at(-1)?.text || life.bookmarks.at(-1)?.text || '';
+
     host.innerHTML = `
       <div class="record-death">
         <div class="rec-header paper-card">
           <div>
             <p class="kicker">${tx('RECORD OF DEATH', '人生终章档案', '人生終章檔案')} · ${esc(life.serialId)}</p>
             <h2>${esc(life.name)} · ${life.birthYear}–${life.deathYear}</h2>
-            <p>${esc(cName)} · ${tx('Lived', '享年', '享年')} <b>${life.age}</b> ${tx('years', '岁', '歲')} · ${esc(causeName)} (${life.cause?.regionSharePct}% ${tx('regional share', '地区占比', '地區佔比')})</p>
+            <p>${esc(cName)} · ${tx('Lived', '享年')} <b>${life.age}</b> ${tx('years', '岁', '歲')} · ${esc(causeName)} (${life.cause?.regionSharePct}% ${tx('regional share', '地区占比', '地區佔比')})</p>
             <p class="muted">${tx('Outlived', '超过了该国同性别出生者的', '超過了該國同性別出生者的')} <b>${100 - life.survivalPct}%</b></p>
           </div>
           <div class="flippable-card${cardFlipped ? ' is-flipped' : ''}" data-act="flip-card" tabindex="0" role="button" aria-label="Flip life card">
@@ -761,8 +782,8 @@ export async function mountGame(config) {
             `${life.name}于 ${life.birthYear} 年降生在${cName}的一处${life.urban ? '城市' : '乡村'}家庭（第 ${life.quintile}/5 收入阶层）。这一生里，${life.job ? `主要从事${locText(life.job, locale)}` : '在岁月里安身立命'}${life.businessOwner ? '并尝试过自主创业' : ''}，${life.spouse ? `曾与 ${life.spouse.name} 相伴` : '独自走过漫长四季'}${life.children.length ? `、养育了 ${life.children.length} 个孩子` : ''}；业余常伴的是${locText(life.hobby, locale)}（Lv.${life.hobby.level}），最终以“${grainName}”的底色在 ${life.deathYear} 年谢幕。`,
             `${life.name}於 ${life.birthYear} 年降生在${cName}的一處${life.urban ? '城市' : '鄉村'}家庭（第 ${life.quintile}/5 收入階層）。這一生裡，${life.job ? `主要從事${locText(life.job, locale)}` : '在歲月裡安身立命'}${life.businessOwner ? '並嘗試過自主創業' : ''}，${life.spouse ? `曾與 ${life.spouse.name} 相伴` : '獨自走過漫長四季'}${life.children.length ? `、養育了 ${life.children.length} 個孩子` : ''}；業餘常伴的是${locText(life.hobby, locale)}（Lv.${life.hobby.level}），最終以「${grainName}」的底色在 ${life.deathYear} 年謝幕。`
           ))}</p>
-          ${life.funeralText ? `<p class="muted" style="margin:6px 0 0;font-size:13px">${esc(life.funeralText)}</p>` : ''}
-          ${life.dailyTheme ? `<p class="muted" style="margin:4px 0 0;font-size:12px">${tx(`Today's theme (${locText(life.dailyTheme, locale)}) touched ${life.themeYears || 0} years of this life.`, `今日主题「${locText(life.dailyTheme, locale)}」在这段人生中伴随了约 ${life.themeYears || 0} 年。`, `今日主題「${locText(life.dailyTheme, locale)}」在這段人生中伴隨了約 ${life.themeYears || 0} 年。`)}</p>` : ''}
+          ${life.funeralText ? `<p class="bio-note">${esc(life.funeralText)}</p>` : ''}
+          ${life.dailyTheme ? `<p class="bio-note">${tx(`Today's theme (${locText(life.dailyTheme, locale)}) touched ${life.themeYears || 0} years of this life.`, `今日主题「${locText(life.dailyTheme, locale)}」在这段人生中伴随了约 ${life.themeYears || 0} 年。`, `今日主題「${locText(life.dailyTheme, locale)}」在這段人生中伴隨了約 ${life.themeYears || 0} 年。`)}</p>` : ''}
         </section>
 
         <div class="rec-grid">
@@ -789,10 +810,10 @@ export async function mountGame(config) {
         <section class="paper-card">
           <h3>${tx('Happiness, income & estate inheritance', '幸福条码、收入分位与遗产分配', '幸福條碼、收入分位與遺產分配')}</h3>
           ${renderFinancialChartsHtml(life.statHistory, locale)}
-          <p class="inherit-line">${tx('Final net worth', '最终净资产', '最終淨資產')}: <b>${fmtMoney(life.inheritance.estate)}</b> · ${tx('Spouse', '配偶', '配偶')}: ${fmtMoney(life.inheritance.spouseAmount)} · ${tx('Per child', '每位子女', '每位子女')}: ${fmtMoney(life.inheritance.perChildAmount)}</p>
+          <p class="inherit-line">${tx('Final net worth', '最终净资产', '最終淨資產')}: <b>${fmtMoney(life.inheritance.estate)}</b> · ${tx('Spouse', '配偶')}: ${fmtMoney(life.inheritance.spouseAmount)} · ${tx('Per child', '每位子女')}: ${fmtMoney(life.inheritance.perChildAmount)}</p>
           <details class="stat-help" style="margin-top:8px">
             <summary>${tx('See the numbers (5-year intervals)', '查看 5 年间隔详细数据', '查看 5 年間隔詳細數據')}</summary>
-            <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>${tx('Age', '年龄', '年齡')}</th><th>${tx('Health', '健康', '健康')}</th><th>${tx('Happiness', '幸福', '幸福')}</th><th>${tx('World rank', '全球分位', '全球分位')}</th><th>${tx('Net worth', '净资产', '淨資產')}</th></tr></thead><tbody>
+            <div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>${tx('Age', '年龄', '年齡')}</th><th>${tx('Health', '健康')}</th><th>${tx('Happiness', '幸福')}</th><th>${tx('World rank', '全球分位')}</th><th>${tx('Net worth', '净资产', '淨資產')}</th></tr></thead><tbody>
               ${life.statHistory.filter((h, i) => h.age % 5 === 0 || i === life.statHistory.length - 1).map(h => `<tr><td>${h.age}</td><td>${h.health}</td><td>${h.happy}</td><td>${h.worldRank}%</td><td>${fmtMoney(h.netAssets)}</td></tr>`).join('')}
             </tbody></table></div>
           </details>
@@ -813,29 +834,57 @@ export async function mountGame(config) {
         </div>
 
         <section class="paper-card share-studio">
-          <h3>${tx('Share this life (6 free cards)', '分享这一生（6 款免费纪念卡）', '分享這一生（6 款免費紀念卡）')}</h3>
+          <h3>${tx('Share this life across platforms', '分享这一生 · 全平台纪念卡与配文', '分享這一生 · 全平台紀念卡與配文')}</h3>
           <div class="share-controls">
             ${[
-              ['card', tx('Life card', '生命主卡', '生命主卡')],
-              ['strip', tx('Contact sheet', '回忆相纸条', '回憶相紙條')],
-              ['peers', tx('Same second', '同秒同行者', '同秒同行者')],
-              ['quote', tx('One line', '一句留白', '一句留白')],
+              ['card', tx('Life card', '生命主卡')],
+              ['strip', tx('Contact sheet', '回忆相纸', '回憶相紙')],
+              ['peers', tx('Same second', '同秒同行者')],
+              ['quote', tx('One line', '金句留白')],
               ['graph', tx('Happiness graph', '幸福曲线', '幸福曲線')],
-              ['signature', tx('Signature epitaph', '黑金墓志铭', '黑金墓誌銘')]
+              ['signature', tx('Black & gold', '黑金墓志铭', '黑金墓誌銘')]
             ].map(([id, label]) => `<button class="chip${shareTpl === id ? ' active' : ''}" data-share-tpl="${id}">${esc(label)}</button>`).join('')}
           </div>
-          <div class="share-controls">
-            <select id="share-fmt"><option value="4:5">4:5 Card</option><option value="9:16">9:16 Story</option></select>
-            <button class="btn-crimson" data-act="dl-share">${tx('Download PNG', '下载图片', '下載圖片')}</button>
-            <button class="btn-ghost" data-act="copy-seed" data-url="${esc(shareUrl)}">${tx('Copy challenge seed', '复制同起点链接', '複製同起點連結')}</button>
+          <div class="share-layout">
+            <div class="share-stage">
+              <div class="share-controls" style="margin-bottom:4px">
+                ${[['4:5', '4:5 ' + tx('Card', '竖卡', '豎卡')], ['1:1', '1:1 ' + tx('Square', '小红书方图', '方圖')], ['9:16', '9:16 Story']].map(([f, lbl]) => `<button class="chip${shareFmt === f ? ' active' : ''}" data-share-fmt="${f}">${lbl}</button>`).join('')}
+              </div>
+              <canvas id="share-preview" class="share-preview"></canvas>
+            </div>
+            <div class="share-panel">
+              <div>
+                <p class="share-sub">${tx('Custom line printed on image (live)', '卡片专属签名留白（实时印在海报上）', '卡片專屬簽名留白（即時印在海報上）')}</p>
+                <input id="share-custom-quote" class="share-input" maxlength="90" value="${esc(defaultQuote)}" placeholder="${tx('Write one sentence to leave on this card...', '写下最想印在这张图上的一句话...', '寫下最想印在這張圖上的一句話...')}" />
+              </div>
+              <div>
+                <p class="share-sub">${tx('Ready-to-post caption (tap tone)', '打动人心的社媒配文（切换文案风格）', '打動人心的社媒配文（切換文案風格）')}</p>
+                <div class="share-controls" style="margin-bottom:8px">
+                  ${[['story', tx('Storytelling', '故事共鸣', '故事共鳴')], ['odds', tx('Real odds', '概率反差', '機率反差')], ['challenge', tx('Invite friends', '同起点挑战', '同起點挑戰')]].map(([t, l]) => `<button class="chip${shareTone === t ? ' active' : ''}" data-share-tone="${t}">${l}</button>`).join('')}
+                </div>
+                <textarea id="share-post-text" class="share-textarea" rows="3">${esc(buildCaption(shareTone))}</textarea>
+              </div>
+              <div class="share-btns">
+                <button class="btn-crimson" data-act="native-share">${tx('Share image & text', '系统一键图文分享', '系統一鍵圖文分享')}</button>
+                <button class="btn-teal-sm" data-act="copy-img">${tx('Copy image', '复制高清图', '複製高清圖')}</button>
+                <button class="btn-ghost" data-act="dl-share">${tx('Download PNG', '保存 PNG', '儲存 PNG')}</button>
+              </div>
+              <div class="plat-grid">
+                <a class="plat-btn" data-plat="x" target="_blank" rel="noopener">𝕏 X / Twitter</a>
+                <a class="plat-btn" data-plat="weibo" target="_blank" rel="noopener">${tx('Weibo', '微博')}</a>
+                <a class="plat-btn" data-plat="threads" target="_blank" rel="noopener">Threads</a>
+                <a class="plat-btn" data-plat="fb" target="_blank" rel="noopener">Facebook</a>
+                <button class="plat-btn" data-act="copy-xhs">${tx('Xiaohongshu / WeChat Pack', '小红书 / 朋友圈一键备图+配文', '小紅書 / 朋友圈一鍵備圖+配文')}</button>
+                <button class="plat-btn" data-act="copy-seed" data-url="${esc(shareUrl)}">${tx('Copy same-start link', '复制同起点链接', '複製同起點連結')}</button>
+              </div>
+              <p class="seed-status" data-seed-msg></p>
+            </div>
           </div>
-          <canvas id="share-preview" class="share-preview"></canvas>
-          <p class="seed-status" data-seed-msg></p>
         </section>
 
         <div class="rec-grid">
           <section class="paper-card">
-            <h3>${tx('House of Past Lives', '前世小屋', '前世小屋')}</h3>
+            <h3>${tx('House of Past Lives', '前世小屋')}</h3>
             <canvas id="room-canvas" class="room-canvas"></canvas>
             <div class="room-btns">
               <button class="chip" data-room="wall">${tx('Wallpaper', '换墙纸', '換壁紙')}</button>
@@ -846,7 +895,7 @@ export async function mountGame(config) {
             </div>
           </section>
           <section class="paper-card">
-            <h3>${tx('Village of Past Lives', '前世村落', '前世村落')}</h3>
+            <h3>${tx('Village of Past Lives', '前世村落')}</h3>
             <canvas id="village-canvas" class="village-canvas"></canvas>
             <div class="room-btns">
               <button class="chip" data-act="v-gather">${tx('Gather', '聚到广场', '聚到廣場')}</button>
@@ -857,8 +906,8 @@ export async function mountGame(config) {
         </div>
 
         <div class="end-cta-bar">
-          <button class="btn-crimson" data-act="roll">${tx('Be born again', '再次投胎', '再次投胎')}</button>
-          <a class="btn-ghost" href="${config.prefix}/passport/">${tx('Past lives archive', '查看前世档案', '查看前世檔案')}</a>
+          <button class="btn-crimson" data-act="roll">${tx('Be born again', '再次投胎')}</button>
+          <a class="btn-ghost" href="${config.prefix}/passport/">${tx('Life Passport · Save', '人生护照 · 个人存档', '人生護照 · 個人存檔')}</a>
           <a class="btn-ghost" href="${config.prefix}/">${tx('← First screen', '← 返回首页', '← 返回首頁')}</a>
         </div>
       </div>
@@ -866,9 +915,23 @@ export async function mountGame(config) {
 
     drawPortrait(host.querySelector('#end-portrait'), life, artStyle);
     const shareCv = host.querySelector('#share-preview');
-    const drawShare = () => renderShareCard(shareCv, life, shareTpl, host.querySelector('#share-fmt')?.value || '4:5', locale);
+    const qInput = host.querySelector('#share-custom-quote');
+    const postBox = host.querySelector('#share-post-text');
+    const syncLinks = () => {
+      const txt = encodeURIComponent(postBox?.value || '');
+      const u = encodeURIComponent(shareUrl);
+      const setH = (s, url) => { const el = host.querySelector(`[data-plat="${s}"]`); if (el) el.href = url; };
+      setH('x', `https://twitter.com/intent/tweet?text=${txt}`);
+      setH('threads', `https://www.threads.net/intent/post?text=${txt}`);
+      setH('weibo', `https://service.weibo.com/share/share.php?url=${u}&title=${txt}`);
+      setH('fb', `https://www.facebook.com/sharer/sharer.php?u=${u}&quote=${txt}`);
+    };
+    const drawShare = () => { renderShareCard(shareCv, life, shareTpl, shareFmt, locale, qInput?.value || ''); syncLinks(); };
     drawShare();
-    host.querySelector('#share-fmt')?.addEventListener('change', drawShare);
+    qInput?.addEventListener('input', drawShare);
+    postBox?.addEventListener('input', syncLinks);
+    host._shareCaptionFn = buildCaption;
+    host._drawShareFn = drawShare;
 
     life.room = life.room || { wall: 'warm', floor: 'oak', window: 'day', pet: false, plant: true, easel: life.hobby.id === 'drawing' };
     drawRoom(host.querySelector('#room-canvas'), life.room, life);
@@ -892,7 +955,23 @@ export async function mountGame(config) {
     if (nextShareTpl) {
       shareTpl = nextShareTpl;
       host.querySelectorAll('[data-share-tpl]').forEach(b => b.classList.toggle('active', b.dataset.shareTpl === shareTpl));
-      renderShareCard(host.querySelector('#share-preview'), life, shareTpl, host.querySelector('#share-fmt')?.value || '4:5', locale);
+      host._drawShareFn?.();
+      return;
+    }
+    const nextShareFmt = e.target.closest('[data-share-fmt]')?.dataset.shareFmt;
+    if (nextShareFmt) {
+      shareFmt = nextShareFmt;
+      host.querySelectorAll('[data-share-fmt]').forEach(b => b.classList.toggle('active', b.dataset.shareFmt === shareFmt));
+      host._drawShareFn?.();
+      return;
+    }
+    const nextTone = e.target.closest('[data-share-tone]')?.dataset.shareTone;
+    if (nextTone) {
+      shareTone = nextTone;
+      host.querySelectorAll('[data-share-tone]').forEach(b => b.classList.toggle('active', b.dataset.shareTone === shareTone));
+      const box = host.querySelector('#share-post-text');
+      if (box && host._shareCaptionFn) box.value = host._shareCaptionFn(shareTone);
+      host._drawShareFn?.();
       return;
     }
 
@@ -976,7 +1055,42 @@ export async function mountGame(config) {
     else if (act === 'slide-prev') { slideStep = Math.max(0, slideStep - 1); render(); }
     else if (act === 'to-record') { phase = 'end'; render(); }
     else if (act === 'flip-card') { cardFlipped = !cardFlipped; host.querySelector('.flippable-card')?.classList.toggle('is-flipped', cardFlipped); }
-    else if (act === 'dl-share') { const a = document.createElement('a'); a.download = `${life.serialId || 'life'}.png`; a.href = host.querySelector('#share-preview').toDataURL('image/png'); a.click(); }
+    else if (act === 'dl-share') { const a = document.createElement('a'); a.download = `${life.serialId || 'life'}-${shareTpl}.png`; a.href = host.querySelector('#share-preview').toDataURL('image/png'); a.click(); }
+    else if (act === 'copy-img') {
+      const cv = host.querySelector('#share-preview');
+      const s = host.querySelector('[data-seed-msg]');
+      try {
+        const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        if (s) s.textContent = tx('High-res image copied! Paste (Ctrl+V) into WeChat, Discord or X.', '高清海报已复制到剪贴板，可直接 Ctrl+V 粘贴发到微信、QQ 或社区！', '高畫質海報已複製到剪貼簿，可直接貼到微信、LINE 或社群！');
+      } catch {
+        const a = document.createElement('a'); a.download = `${life.serialId || 'life'}.png`; a.href = cv.toDataURL('image/png'); a.click();
+        if (s) s.textContent = tx('Downloaded PNG image cleanly.', '当前浏览器限制剪贴板写入，已直接为你保存高清 PNG！', '已直接為你儲存高畫質 PNG！');
+      }
+    }
+    else if (act === 'native-share') {
+      const cv = host.querySelector('#share-preview');
+      const txt = host.querySelector('#share-post-text')?.value || '';
+      const s = host.querySelector('[data-seed-msg]');
+      try {
+        const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+        const file = new File([blob], `${life.serialId || 'life'}.png`, { type: 'image/png' });
+        if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: life.name, text: txt });
+        else if (navigator.share) await navigator.share({ title: life.name, text: txt });
+        else throw Error('unsupported');
+      } catch {
+        try { await navigator.clipboard.writeText(txt); } catch {}
+        if (s) s.textContent = tx('Caption copied! Use Copy Image or platform buttons alongside.', '已为你复制配文；可用右侧复制图片或平台按钮直接发布。', '已為你複製配文；可用複製圖片或平台按鈕直接發佈。');
+      }
+    }
+    else if (act === 'copy-xhs') {
+      const cv = host.querySelector('#share-preview');
+      const txt = host.querySelector('#share-post-text')?.value || '';
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      const a = document.createElement('a'); a.download = `${life.serialId || 'life'}-${shareFmt.replace(':', 'x')}.png`; a.href = cv.toDataURL('image/png'); a.click();
+      const s = host.querySelector('[data-seed-msg]');
+      if (s) s.textContent = tx('Caption copied & PNG downloaded — ready for Xiaohongshu or Moments!', '已复制小红书/朋友圈配文并保存高清海报，打开 App 选图粘贴文字即可发帖！', '已複製小紅書/貼文配文並儲存海報，打開 App 選圖貼上即可發佈！');
+    }
     else if (act === 'v-gather') { villageState.gather = !villageState.gather; drawVillage(host.querySelector('#village-canvas'), readArchive().lives, villageState); }
     else if (act === 'v-lantern') { villageState.lantern = !villageState.lantern; drawVillage(host.querySelector('#village-canvas'), readArchive().lives, villageState); }
     else if (act === 'v-photo') { const a = document.createElement('a'); a.download = 'village-of-past-lives.png'; a.href = host.querySelector('#village-canvas').toDataURL('image/png'); a.click(); }

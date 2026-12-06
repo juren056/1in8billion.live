@@ -49,7 +49,7 @@ export function content({ type, row, c, lang }) {
             <p class="live-ticker"><span class="pulse-dot" aria-hidden="true"></span><span data-live-birth>${tx('Sampling global birth weights...', '正在实时采样全球出生权重...', '正在即時取樣全球出生權重...')}</span></p>
             <div class="hero-actions">
               <button class="btn-crimson" type="button" data-be-born>${esc(c.start)}</button>
-              <a class="btn-ghost" href="#memorial-hall">${tx('Explore Memorial Hall', '参观前世纪念馆', '參觀前世紀念館')}</a>
+              <a class="btn-ghost" href="#memorial-hall">${esc(c.homeArchive.featuredBtn)}</a>
             </div>
             <div class="hero-presets">
               <span class="presets-lbl">${tx('Or jump directly to:', '或直接降生在：', '或直接降生在：')}</span>
@@ -64,6 +64,20 @@ export function content({ type, row, c, lang }) {
               <div class="digest-item"><b>53–86</b><span>${tx('Life expectancy range (yrs)', '各国预期寿命跨度（岁）', '各國預期壽命跨度（歲）')}</span></div>
               <div class="digest-item"><b>6</b><span>${tx('Free archival share cards', '款免费终章纪念分享卡', '款免費終章紀念分享卡')}</span></div>
             </div>
+            <section class="paper-card hero-archive" data-archive-bar data-lbl-latest="${esc(c.homeArchive.latest)}">
+              <div class="archive-head">
+                <span class="archive-badge">${esc(c.homeArchive.archiveTitle)}</span>
+                <a class="btn-link" href="${p}/passport/">${esc(c.homeArchive.archiveBtn)}</a>
+              </div>
+              <p class="archive-empty" data-archive-empty>${esc(c.homeArchive.archiveEmpty)}</p>
+              <div class="archive-grid" data-archive-grid hidden>
+                <div><b data-arch-lives>0</b><span>${esc(c.homeArchive.metrics[0])}</span></div>
+                <div><b data-arch-avg>—</b><span>${esc(c.homeArchive.metrics[1])}</span></div>
+                <div><b data-arch-max>—</b><span>${esc(c.homeArchive.metrics[2])}</span></div>
+                <div><b data-arch-cnt>0/172</b><span>${esc(c.homeArchive.metrics[3])}</span></div>
+              </div>
+              <p class="archive-latest" data-archive-latest hidden></p>
+            </section>
           </div>
 
           <div class="hero-right">
@@ -79,8 +93,6 @@ export function content({ type, row, c, lang }) {
             </div>
           </div>
         </section>
-
-        <section class="paper-card archive-bar" data-archive-bar hidden></section>
 
         <section class="prebirth-studio" aria-label="${tx('Customize your birth', '定制你的模拟人生参数', '自訂你的模擬人生參數')}">
           <div class="setup-head">
@@ -168,26 +180,26 @@ export function content({ type, row, c, lang }) {
 
         <section id="memorial-hall" class="content-section">
           <div class="section-head">
-            <h2>${tx('Lives kept in the memorial', '前世纪念馆 · 真实模拟样本', '前世紀念館 · 真實模擬樣本')}</h2>
-            <a class="btn-link" href="${p}/passport/">${tx('Visit your Village of Past Lives →', '进入我的前世村庄 →', '進入我的前世村莊 →')}</a>
+            <h2>${esc(c.homeArchive.featuredTitle)}</h2>
+            <a class="btn-link" href="${p}/passport/">${esc(c.homeArchive.archiveBtn)}</a>
           </div>
           <div class="memorial-grid">
             <article class="paper-card memorial-card">
-              <canvas class="mem-room" data-mem-room data-wall="#f0e6d2" data-floor="#b5895a" data-accent="#8C1D35" data-pet="1"></canvas>
+              <canvas class="mem-room" data-mem-room data-variant="shop" data-wall="#f2e9d6" data-floor="#b5895a" data-accent="#8C1D35" data-pet="1"></canvas>
               <div class="mem-meta"><span>ETH · 2026–2104</span><span>${tx('Age 78 · Quintile 3', '享年 78 岁 · 中等收入', '享年 78 歲 · 中等收入')}</span></div>
               <h3 style="margin:0;font-family:var(--f-display)">Sherif Musa · ${tx('Addis Ababa', '亚的斯亚贝巴', '阿迪斯阿貝巴')}</h3>
               <p class="mem-quote">“${tx('Walked across the city every dawn to keep the family shop open.', '每天清晨走过整座城去开店，只为让一家人吃上热饭。', '每天清晨走過整座城去開店，只為讓一家人吃上熱飯。')}”</p>
               <a class="btn-link" href="${p}/play/?country=ETH&autostart=1">${tx('Live in Ethiopia →', '在埃塞俄比亚降生 →', '在衣索比亞降生 →')}</a>
             </article>
             <article class="paper-card memorial-card">
-              <canvas class="mem-room" data-mem-room data-wall="#dde6dc" data-floor="#785538" data-accent="#1D6F63" data-night="1"></canvas>
+              <canvas class="mem-room" data-mem-room data-variant="study" data-wall="#dce5db" data-floor="#765338" data-accent="#1D6F63" data-night="1"></canvas>
               <div class="mem-meta"><span>CHN · 1980–2056</span><span>${tx('Age 76 · Rural → City', '享年 76 岁 · 乡村进城', '享年 76 歲 · 鄉村進城')}</span></div>
               <h3 style="margin:0;font-family:var(--f-display)">${tx('Lin Mei · Henan', '林梅 · 河南', '林梅 · 河南')}</h3>
               <p class="mem-quote">“${tx('Saved every winter coin so both children could reach university.', '攒下每个冬天的工钱，终于送两个孩子走进了大学校门。', '存下每個冬天的工錢，終於送兩個孩子走進了大學校門。')}”</p>
               <a class="btn-link" href="${p}/play/?country=CHN&autostart=1">${tx('Live in China →', '在中国降生 →', '在中國降生 →')}</a>
             </article>
             <article class="paper-card memorial-card">
-              <canvas class="mem-room" data-mem-room data-wall="#dce3eb" data-floor="#c4bfb4" data-accent="#C48A2B" data-pet="1"></canvas>
+              <canvas class="mem-room" data-mem-room data-variant="choir" data-wall="#dde5ee" data-floor="#c4beb2" data-accent="#C48A2B" data-pet="1"></canvas>
               <div class="mem-meta"><span>BRA · 2002–2081</span><span>${tx('Age 79 · Quintile 4', '享年 79 岁 · 中高收入', '享年 79 歲 · 中高收入')}</span></div>
               <h3 style="margin:0;font-family:var(--f-display)">Sofia Silva · ${tx('São Paulo', '圣保罗', '聖保羅')}</h3>
               <p class="mem-quote">“${tx('Kept singing in the neighborhood choir until eighty.', '一直唱到八十岁，街坊邻居都记得她窗台上的盆栽。', '一直唱到八十歲，街坊鄰居都記得她窗台上的盆栽。')}”</p>
@@ -198,26 +210,25 @@ export function content({ type, row, c, lang }) {
 
         <section class="content-section">
           <div class="section-head">
-            <h2>${tx('What comes from real data', '真实统计底座与模拟边界', '真實統計底座與模擬邊界')}</h2>
-            <a class="btn-link" href="${p}/about/">${tx('Read methodology →', '查看完整数据说明 →', '查看完整資料說明 →')}</a>
+            <h2>${esc(c.how)}</h2>
+            <a class="btn-link" href="${p}/about/">${tx('Methodology & 172 countries →', '数据说明与全部国家 →', '資料說明與全部國家 →')}</a>
           </div>
-          <div class="data-bento">
-            <article class="paper-card bento-card"><div class="bento-top"><span class="bento-badge">Sourced</span><small class="muted">UN WPP 2024</small></div><h3>${tx('172 Birth Weights', '172 国真实出生权重', '172 國真實出生權重')}</h3><p>${tx('Your birth odds mirror annual newborn counts or total living population across 172 countries and territories.', '按联合国 172 个国家与地区真实年新生儿数或总人口分布进行概率抽取。', '依聯合國 172 個國家與地區真實年新生兒數或總人口分佈進行機率抽取。')}</p></article>
-            <article class="paper-card bento-card"><div class="bento-top"><span class="bento-badge">Sourced</span><small class="muted">UN IGME & Gompertz</small></div><h3>${tx('Age-Specific Survival', '分年龄生命表与存活率')}</h3><p>${tx('Infant mortality, under-5 risk, and gender-adjusted Gompertz hazards govern every simulated year.', '婴儿死亡率、五岁前风险与分性别 Gompertz 衰老曲线共同决定每一年存活率。', '嬰兒死亡率、五歲前風險與分性別 Gompertz 衰老曲線共同決定每一年存活率。')}</p></article>
-            <article class="paper-card bento-card"><div class="bento-top"><span class="bento-badge">Sourced</span><small class="muted">WHO Mortality</small></div><h3>${tx('Regional Causes of Death', '地区化死因分布')}</h3><p>${tx('Road safety, cardiovascular risk, infectious burden, and conflict rates shift cause-of-death weights.', '结合各国道路死亡率、传染病负担、吸烟率与老龄结构计算死因分布。', '結合各國道路死亡率、傳染病負擔、吸菸率與老齡結構計算死因分佈。')}</p></article>
-            <article class="paper-card bento-card"><div class="bento-top"><span class="bento-badge">Sourced</span><small class="muted">World Bank & UNESCO</small></div><h3>${tx('Income & Schooling', '购买力平价与教育年限')}</h3><p>${tx('Family quintile, expected schooling years, urbanization, and internet access shape early life.', '家庭五分位收入、预期受教育年限、城镇化率与互联网普及率决定童年起点。', '家庭五分位收入、預期受教育年限、城鎮化率與網際網路普及率決定童年起點。')}</p></article>
-            <article class="paper-card bento-card"><div class="bento-top"><span class="bento-badge is-sim">Simulated</span><small class="muted">MBTI & Focus</small></div><h3>${tx('Agency, Finance & Craft', '自由度、理财与天赋成长')}</h3><p>${tx('Choose annual priorities, invest savings across 6 strategies, level hobbies, and answer turning points.', '自由安排每年重心、配置 6 种复利投资、打磨兴趣等级并应对重大转折。', '自由安排每年重心、配置 6 種複利投資、打磨興趣等級並應對重大轉折。')}</p></article>
-            <article class="paper-card bento-card"><div class="bento-top"><span class="bento-badge is-sim">Simulated</span><small class="muted">16 Grains</small></div><h3>${tx('Same-Second Peers & Village', '同秒同行者与像素村庄')}</h3><p>${tx('Four peers born the exact same second grow beside you; every completed life moves into your village.', '4 位同一秒出生的全球同伴与你同步成长，每段走完的人生都会住进像素村庄。', '4 位同一秒出生的全球同伴與你同步成長，每段走完的人生都會住進像素村莊。')}</p></article>
-          </div>
-        </section>
-
-        <section class="content-section">
-          <h2>${tx('How a birth changes across eras', '不同年代出生，意味着什么？', '不同年代出生，意味著什麼？')}</h2>
-          <div class="era-strip">
-            <div class="era-tile"><b>1950</b><span>${tx('Post-war world', '战后年代', '戰後年代')}</span><small>${tx('Global life expectancy ~46 yrs; high childhood risk and rural work.', '全球平均预期寿命约 46 岁，婴幼儿风险高、农业人口占主流。', '全球平均預期壽命約 46 歲，嬰幼兒風險高、農業人口佔主流。')}</small></div>
-            <div class="era-tile"><b>1980</b><span>${tx('Industrial shift', '转型年代', '轉型年代')}</span><small>${tx('Life expectancy ~61 yrs; rapid urbanization and expanding primary schools.', '预期寿命升至约 61 岁，城市化提速、基础教育逐步普及。', '預期壽命升至約 61 歲，城市化提速、基礎教育逐步普及。')}</small></div>
-            <div class="era-tile"><b>2026</b><span>${tx('Today', '此刻当代', '此刻當代')}</span><small>${tx('Global life expectancy ~73 yrs; wide gaps remain between income quintiles.', '全球预期寿命约 73 岁，但国家与贫富五分位之间依然存在巨大鸿沟。', '全球預期壽命約 73 歲，但國家與貧富五分位之間依然存在巨大鴻溝。')}</small></div>
-            <div class="era-tile"><b>2060</b><span>${tx('Future projection', '未来推演', '未來推演')}</span><small>${tx('Projected ~78+ yrs; climate heatwaves, longevity and shifting work.', '预期寿命迈向 78+ 岁，老龄化、气候热浪与新型职业成为常态。', '預期壽命邁向 78+ 歲，老齡化、氣候熱浪與新型職業成為常態。')}</small></div>
+          <div class="bento-3">
+            <article class="paper-card bento-card">
+              <div class="bento-top"><span class="bento-badge">UN WPP 2024</span><small class="muted">01</small></div>
+              <h3>${esc(c.steps[0][0])}</h3>
+              <p>${esc(c.steps[0][1])}</p>
+            </article>
+            <article class="paper-card bento-card">
+              <div class="bento-top"><span class="bento-badge">WHO · World Bank</span><small class="muted">02</small></div>
+              <h3>${esc(c.steps[1][0])}</h3>
+              <p>${esc(c.steps[1][1])}</p>
+            </article>
+            <article class="paper-card bento-card">
+              <div class="bento-top"><span class="bento-badge is-sim">16 Grains</span><small class="muted">03</small></div>
+              <h3>${esc(c.steps[2][0])}</h3>
+              <p>${esc(c.steps[2][1])}</p>
+            </article>
           </div>
         </section>
 
@@ -229,13 +240,22 @@ export function content({ type, row, c, lang }) {
         </div>
       </div>
 
-      ${how}
       <section class="content-section">
-        <h2>${esc(c.births)}</h2>
-        <p>${esc(c.dataIntro)}</p>
-        ${list(c, lang)}
+        <h2>${esc(c.faqTitle)}</h2>
+        ${c.faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+        <details class="faq"><summary>${tx('How birth shifts across eras (1950 – 2060)', '不同年代出生对比（1950 – 2060）', '不同年代出生對比（1950 – 2060）')}</summary>
+          <div class="era-strip" style="margin-top:12px">
+            <div class="era-tile"><b>1950</b><span>${tx('Post-war (~46 yrs)', '战后年代 (~46岁)', '戰後年代 (~46歲)')}</span><small>${tx('Higher childhood risk and rural agriculture.', '婴幼儿风险较高，农业人口为主。', '嬰幼兒風險較高，農業人口為主。')}</small></div>
+            <div class="era-tile"><b>1980</b><span>${tx('Industrial (~61 yrs)', '转型年代 (~61岁)', '轉型年代 (~61歲)')}</span><small>${tx('Rapid urbanization and primary schools.', '城镇化提速，基础教育普及。', '城鎮化提速，基礎教育普及。')}</small></div>
+            <div class="era-tile"><b>2026</b><span>${tx('Today (~73 yrs)', '此刻当代 (~73岁)', '此刻當代 (~73歲)')}</span><small>${tx('Wide inequality remains across quintiles.', '国家与贫富阶层差距仍显著。', '國家與貧富階層差距仍顯著。')}</small></div>
+            <div class="era-tile"><b>2060</b><span>${tx('Future (~78+ yrs)', '未来推演 (~78+岁)', '未來推演 (~78+歲)')}</span><small>${tx('Longevity, heatwaves & AI work shifts.', '高龄化、气候热浪与工作变革。', '高齡化、氣候熱浪與工作變革。')}</small></div>
+          </div>
+        </details>
+        <details class="faq"><summary>${esc(c.births)} — ${tx('Top 42 countries & territories table', '全球前 42 国出生概率明细表', '全球前 42 國出生機率明細表')}</summary>
+          <p class="muted" style="margin:10px 0 8px">${esc(c.dataIntro)}</p>
+          ${list(c, lang)}
+        </details>
       </section>
-      ${faq(c)}
       <p class="muted">${esc(c.independent)} ${alt ? `<a href="${alt}">${esc(c.compare.label)}</a>` : ''}</p>
     `;
   }

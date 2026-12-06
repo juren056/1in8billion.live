@@ -85,7 +85,7 @@
   "shareText": "Un lien de défi contient une courte graine. La même graine valide lance la même vie fictive ; les mêmes choix reproduisent son parcours. D’autres décisions peuvent mener à une autre fin. Le lien ne contient ni notes privées, ni passeport, ni historique de navigation. L’affiche finale est créée localement à partir de l’histoire terminée.",
   "fallback": "L’histoire n’est pas encore traduite en français. La version intégrale en anglais est affichée.",
   "codexIntro": "Chaque vie terminée ajoute une fin à votre collection. Les pages verrouillées conservent des indices sur les décisions possibles. Explorez les fins, les rencontres, les fils de mémoire et les lieux de naissance. Un indice invite à essayer un autre chemin ; il ne prédit pas une vie réelle.",
-  "passportIntro": "Votre passeport conserve les vies fictives terminées sur cet appareil. Exportez un code de sauvegarde ou importez celui d’un autre navigateur. Vérifiez l’aperçu avant de fusionner les données ou de remplacer votre progression actuelle.",
+  "passportIntro": "Retrouvez vos vies achevées sur cet appareil, parcourez votre village ou exportez votre code de sauvegarde.",
   "empty": "Aucune vie terminée pour le moment. La première page blanche vous appartient.",
   "privacyText": [
     "La progression est enregistrée uniquement dans ce navigateur, sous cisheng.v1. Les préférences audio sont séparées, sous cisheng:audio-v2. Nous ne créons pas de compte et n’envoyons pas vos parties sur un serveur. Le code exporté contient votre historique fictif : conservez-le. Effacer le stockage supprime la copie locale.",
@@ -323,7 +323,7 @@
   },
   "collectionTitles": {
     "codex": "Codex des fins",
-    "passport": "Passeport de vies"
+    "passport": "Passeport de vie · Archives personnelles"
   },
   "countForms": {
     "books": {
@@ -433,5 +433,19 @@
     "nextLife": "Commencer une autre vie",
     "shareSave": "Enregistrer et partager",
     "compareScroll": "Faites défiler horizontalement pour comparer. La première colonne reste visible."
+  },
+  "homeArchive": {
+    "featuredTitle": "Portraits de vie choisis",
+    "featuredBtn": "Découvrir des exemples",
+    "archiveTitle": "Passeport · Vos archives",
+    "archiveBtn": "Ouvrir l’archive →",
+    "archiveEmpty": "Aucune vie enregistrée pour l’instant ; terminez votre première vie pour l’afficher ici.",
+    "metrics": [
+      "Vies",
+      "Âge moyen",
+      "Record",
+      "Pays"
+    ],
+    "latest": "Dernière"
   }
 }

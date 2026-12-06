@@ -85,7 +85,7 @@
   "shareText": "El enlace de desafío contiene una semilla breve. La misma semilla válida inicia la misma vida ficticia; las mismas decisiones reproducen su recorrido. Otras decisiones pueden cambiar el final. El enlace no incluye notas privadas, pasaporte ni historial del navegador. El cartel final se genera en tu dispositivo y recoge la historia que terminaste.",
   "fallback": "La historia todavía no está traducida al español. Mostramos la versión completa en inglés.",
   "codexIntro": "Cada vida terminada añade un final a tu colección. Las entradas bloqueadas conservan pistas sobre otras decisiones. Explora finales, personas conocidas, hilos de memoria y lugares de nacimiento. Una pista invita a probar otra ruta; no promete que una vida real siga ese camino.",
-  "passportIntro": "Tu pasaporte reúne las vidas ficticias terminadas en este dispositivo. Exporta un código de respaldo o importa uno de otro navegador. Revisa la vista previa antes de combinar los registros o sustituir el progreso actual.",
+  "passportIntro": "Repasa las vidas que completaste en este dispositivo, recorre tu aldea o guarda tu código de respaldo.",
   "empty": "Aún no has terminado ninguna vida. La primera página en blanco es tuya.",
   "privacyText": [
     "El progreso se guarda solo en este navegador bajo cisheng.v1. Las preferencias de audio se guardan aparte bajo cisheng:audio-v2. No creamos cuentas ni subimos partidas. Los códigos exportados contienen tu historial ficticio y debes conservarlos. Borrar el almacenamiento elimina la copia local.",
@@ -323,7 +323,7 @@
   },
   "collectionTitles": {
     "codex": "Catálogo de finales",
-    "passport": "Pasaporte de vidas"
+    "passport": "Pasaporte de vidas · Archivo personal"
   },
   "countForms": {
     "books": {
@@ -433,5 +433,19 @@
     "nextLife": "Comenzar otra vida",
     "shareSave": "Guardar y compartir",
     "compareScroll": "Desliza de lado para comparar. La primera columna permanece visible."
+  },
+  "homeArchive": {
+    "featuredTitle": "Historias de vida destacadas",
+    "featuredBtn": "Ver vidas de ejemplo",
+    "archiveTitle": "Pasaporte · Archivo local",
+    "archiveBtn": "Abrir archivo →",
+    "archiveEmpty": "Aún no tienes vidas guardadas; al terminar tu primera historia aparecerá aquí.",
+    "metrics": [
+      "Vidas",
+      "Edad media",
+      "Máxima",
+      "Países"
+    ],
+    "latest": "Última"
   }
 }

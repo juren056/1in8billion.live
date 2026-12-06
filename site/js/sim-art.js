@@ -1,4 +1,7 @@
-// Multi-style Canvas art engine: Pixel, Watercolor, and Ink + Room, Village & 6 Share Card Templates.
+// Data-driven multi-style Canvas art engine: Portraits, 13 Plot-Synced Scenes, Funerals, Room, Village & Share Cards.
+
+let ART = null;
+export function setArtPack(pack) { ART = pack?.art || pack || null; }
 
 function hash(s) {
   let h = 2166136261 >>> 0;
@@ -11,489 +14,386 @@ function hash(s) {
 
 const SKINS = ['#f4d2b5', '#dfb18d', '#b8825d', '#86583d', '#5c3b28'];
 const SHIRTS = ['#8C1D35', '#1D6F63', '#2E5A88', '#C26D3B', '#5C6F68', '#6B4C7A'];
+const bx = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const cir = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
+const grad = (c, x0, y0, x1, y1, stops) => {
+  const g = c.createLinearGradient(x0, y0, x1, y1);
+  stops.forEach(([p, col]) => g.addColorStop(p, col));
+  return g;
+};
 
 function applyStyleFilter(ctx, w, h, style) {
   if (style === 'ink') {
-    ctx.save();
-    ctx.globalCompositeOperation = 'saturation';
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, w, h);
-    ctx.restore();
-    ctx.save();
-    ctx.fillStyle = 'rgba(244, 239, 228, 0.14)';
-    ctx.fillRect(0, 0, w, h);
-    ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'saturation'; bx(ctx, 0, 0, w, h, '#000'); ctx.restore();
+    bx(ctx, 0, 0, w, h, 'rgba(244,239,228,0.14)');
   } else if (style === 'watercolor') {
-    ctx.save();
-    const g = ctx.createRadialGradient(w * 0.5, h * 0.4, 10, w * 0.5, h * 0.5, w * 0.7);
-    g.addColorStop(0, 'rgba(255,250,240,0.08)');
-    g.addColorStop(1, 'rgba(240,225,205,0.22)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-    ctx.restore();
+    const g = ctx.createRadialGradient(w * 0.5, h * 0.4, 10, w * 0.5, h * 0.5, w * 0.72);
+    g.addColorStop(0, 'rgba(255,250,240,0.06)'); g.addColorStop(1, 'rgba(232,214,190,0.22)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   }
 }
 
-function drawPersonSprite(ctx, { seed, age = 25, sex = 'M', x, y, s = 2, style = 'pixel' }) {
+function drawTree(c, x, baseY, lat, dark = false) {
+  const trop = Math.abs(lat || 20) < 24, cold = Math.abs(lat || 20) > 48;
+  if (trop) {
+    bx(c, x - 2, baseY - 30, 4, 30, '#6a4c36');
+    bx(c, x - 14, baseY - 34, 28, 5, dark ? '#2d533d' : '#4a8552');
+    bx(c, x - 10, baseY - 39, 20, 5, dark ? '#366349' : '#5ca363');
+  } else if (cold) {
+    bx(c, x - 2, baseY - 12, 4, 12, '#5a4130');
+    c.fillStyle = dark ? '#233b32' : '#355e4a';
+    c.beginPath(); c.moveTo(x, baseY - 40); c.lineTo(x - 13, baseY - 10); c.lineTo(x + 13, baseY - 10); c.fill();
+  } else {
+    bx(c, x - 2, baseY - 14, 4, 14, '#6e4e37');
+    cir(c, x, baseY - 22, 11, dark ? '#2f523a' : '#4f8656');
+    cir(c, x - 6, baseY - 19, 7, dark ? '#3b6447' : '#639e68');
+  }
+}
+
+function paintLayer(ctx, layer, lat = 20) {
+  if (!layer) return;
+  (layer.rects || []).forEach(r => bx(ctx, r[0], r[1], r[2], r[3], r[4]));
+  (layer.trees || []).forEach(t => drawTree(ctx, t[0], t[1], t[2] ? 48 : lat, t[2]));
+  (layer.circs || []).forEach(c => cir(ctx, c[0], c[1], c[2], c[3]));
+}
+
+function drawPetSprite(ctx, { x, y, s = 2, seed = 'pet', dog = true }) {
+  const fur = (hash(seed) % 2) ? '#d6a16b' : '#ebe3d5';
+  const bxS = (dx, dy, w, h, col) => bx(ctx, x + dx * s, y + dy * s, w * s, h * s, col);
+  bxS(-5, -2, 10, 2, 'rgba(0,0,0,0.14)');
+  bxS(-5, -7, 9, 5, fur); bxS(-6, -9, 2, 3, fur);
+  bxS(-4, -3, 2, 3, fur); bxS(1, -3, 2, 3, fur);
+  bxS(2, -11, 5, 5, fur);
+  bxS(2, -13, 2, 2, '#9e6c3f'); if (dog) bxS(5, -12, 2, 3, '#9e6c3f'); else bxS(5, -13, 2, 2, '#9e6c3f');
+  bxS(2, -7, 4, 1.4, '#8C1D35'); bxS(5, -10, 1.2, 1.2, '#222');
+}
+
+function drawPersonSprite(ctx, { seed, age = 25, sex = 'M', x, y, s = 2, style = 'pixel', prop = null, shadow = false }) {
   const h = hash(seed);
   const skin = SKINS[h % SKINS.length];
-  const shirt = SHIRTS[(h >> 3) % SHIRTS.length];
+  const shirt = prop === 'clinic' ? '#eef3f5' : SHIRTS[(h >> 3) % SHIRTS.length];
   const elder = age >= 62;
-  const hair = elder ? '#d4d0c8' : ['#2a211c', '#4a3525', '#1d1d24', '#6d4726'][(h >> 5) % 4];
+  const hair = elder ? '#d8d4cc' : ['#261d18', '#4a3525', '#1b1c24', '#6d4726'][(h >> 5) % 4];
   const r = (dx, dy, w, z, col) => {
-    ctx.fillStyle = col;
     if (style === 'watercolor') {
-      ctx.beginPath();
-      ctx.roundRect(x + dx * s, y + dy * s, w * s, z * s, s * 0.6);
-      ctx.fill();
-    } else {
-      ctx.fillRect(Math.round(x + dx * s), Math.round(y + dy * s), Math.round(w * s), Math.round(z * s));
-    }
+      ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(x + dx * s, y + dy * s, w * s, z * s, s * 0.6); ctx.fill();
+    } else bx(ctx, x + dx * s, y + dy * s, w * s, z * s, col);
   };
 
+  if (shadow) r(-6, 1, 12, 2.5, 'rgba(15,20,30,0.16)');
   if (age < 2) {
-    // Swaddled baby
-    r(-5, -14, 10, 9, skin);
-    r(-5, -15, 10, 3, hair);
-    r(-3, -10, 1.5, 1.5, '#222');
-    r(1.5, -10, 1.5, 1.5, '#222');
-    r(-6, -5, 12, 9, '#f2eee6');
-    r(-5, -4, 10, 7, shirt);
+    r(-5, -14, 10, 9, skin); r(-5, -15, 10, 3, hair);
+    r(-3, -10, 1.5, 1.5, '#222'); r(1.5, -10, 1.5, 1.5, '#222');
+    r(-6, -5, 12, 9, '#f2eee6'); r(-5, -4, 10, 7, shirt);
     return;
   }
 
   const body = age < 6 ? 7 : age < 14 ? 10 : 14;
-  // Head
   r(-5, -body - 11, 10, 10, skin);
-  r(-5, -body - 12, 10, 4, hair);
+  r(-5, -body - 13, 10, 4, hair);
+  if ((h >> 7) % 3 === 0) r(-6, -body - 14, 12, 3, hair);
   if (sex === 'F') {
-    r(-6, -body - 10, 2, 9, hair);
-    r(4, -body - 10, 2, 9, hair);
+    r(-6, -body - 10, 2, 9, hair); r(4, -body - 10, 2, 9, hair);
+    if ((h >> 9) % 2) r(-3, -body - 15, 6, 2.5, hair);
   }
-  // Eyes & smile
-  r(-3, -body - 7, 1.5, 1.8, '#202226');
-  r(1.5, -body - 7, 1.5, 1.8, '#202226');
+  r(-3, -body - 7, 1.5, 1.8, '#202226'); r(1.5, -body - 7, 1.5, 1.8, '#202226');
+  r(-4, -body - 5, 1.5, 1, 'rgba(215,115,105,0.3)'); r(2.5, -body - 5, 1.5, 1, 'rgba(215,115,105,0.3)');
   r(-1, -body - 4, 3, 1, '#a76a58');
-  if (elder) {
-    r(-4, -body - 8, 3, 3, 'rgba(220,235,240,0.45)');
-    r(1, -body - 8, 3, 3, 'rgba(220,235,240,0.45)');
+  if (elder) { r(-4, -body - 8, 3, 3, 'rgba(220,235,240,0.45)'); r(1, -body - 8, 3, 3, 'rgba(220,235,240,0.45)'); }
+
+  r(-5, -body, 10, body - 2, shirt); r(-2, -body, 4, 2, '#f5efe4');
+  if (prop === 'bag') r(4, -body + 2, 3.5, 7, '#a87143');
+  r(-8, -body + 1, 3, Math.max(4, body - 5), shirt); r(5, -body + 1, 3, Math.max(4, body - 5), shirt);
+  r(-8, -body + Math.max(5, body - 4), 3, 2, skin); r(5, -body + Math.max(5, body - 4), 3, 2, skin);
+  r(-4, -2, 3.5, 4, '#2d3748'); r(0.5, -2, 3.5, 4, '#2d3748');
+  if (prop === 'umb') {
+    r(6, -body - 16, 1.4, body + 12, '#3d342d');
+    ctx.fillStyle = ['#8C1D35', '#1D6F63', '#C48A2B'][h % 3];
+    ctx.beginPath(); ctx.arc(x + 6.5 * s, y + (-body - 15) * s, 11 * s, Math.PI, 0); ctx.fill();
   }
-  // Torso & limbs
-  r(-5, -body, 10, body - 2, shirt);
-  r(-8, -body + 1, 3, Math.max(4, body - 5), shirt);
-  r(5, -body + 1, 3, Math.max(4, body - 5), shirt);
-  r(-8, -body + Math.max(5, body - 4), 3, 2, skin);
-  r(5, -body + Math.max(5, body - 4), 3, 2, skin);
-  r(-4, -2, 3.5, 4, '#334155');
-  r(0.5, -2, 3.5, 4, '#334155');
 }
 
 export function drawPortrait(canvas, life, style = 'pixel') {
   if (!canvas || !life) return;
-  canvas.width = 96;
-  canvas.height = 96;
+  canvas.width = 96; canvas.height = 96;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = style !== 'pixel';
   const h = hash(life.id || life.name);
-  const bgs = ['#dfe8e4', '#ece5d8', '#dde4ec', '#ebdcdc'];
-  ctx.fillStyle = style === 'ink' ? '#f3efe6' : bgs[h % bgs.length];
-  ctx.fillRect(0, 0, 96, 96);
+  const bgs = ['#dde8e4', '#ece4d5', '#dbe3ed', '#ebdbdc'];
+  bx(ctx, 0, 0, 96, 96, style === 'ink' ? '#f3efe6' : bgs[h % bgs.length]);
 
-  // Subtle passport guilloche arch
-  ctx.strokeStyle = 'rgba(140, 29, 53, 0.14)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.arc(48, 52, 36, Math.PI, 0);
-  ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.arc(48, 56, 36, 0, Math.PI * 2); ctx.clip();
+  bx(ctx, 10, 62, 76, 30, 'rgba(20,33,43,0.06)');
+  if (life.urban) [18, 28, 38, 60, 70].forEach((x, i) => bx(ctx, x, 46 + (i % 2) * 8, 8, 30, 'rgba(29,111,99,0.12)'));
+  else { ctx.fillStyle = 'rgba(29,111,99,0.12)'; ctx.beginPath(); ctx.moveTo(10, 72); ctx.lineTo(36, 52); ctx.lineTo(62, 66); ctx.lineTo(88, 54); ctx.lineTo(88, 92); ctx.lineTo(10, 92); ctx.fill(); }
+  ctx.restore();
 
-  drawPersonSprite(ctx, { seed: life.id || life.name, age: life.age, sex: life.sex, x: 48, y: 84, s: 2.6, style });
+  ctx.strokeStyle = 'rgba(140, 29, 53, 0.22)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(48, 54, 37, Math.PI * 0.92, Math.PI * 0.08); ctx.stroke();
+  drawPersonSprite(ctx, { seed: life.id || life.name, age: life.age, sex: life.sex, x: 48, y: 85, s: 2.6, style });
   applyStyleFilter(ctx, 96, 96, style);
+}
+
+function inferSceneKey(life) {
+  const last = life.log?.at(-1);
+  const recentTxt = (last && (life.age - (last.age ?? life.age) <= 1) ? `${last.text || ''} ${last.source || ''}` : '').toLowerCase();
+  const around = (life.aroundYou?.en || '').toLowerCase();
+  const rules = ART?.rules || [];
+  for (const txt of [recentTxt, around]) {
+    for (const [k, pat] of rules) if (new RegExp(pat).test(txt)) return k;
+  }
+  const age = life.age || 0;
+  if (age < 5) return 'nursery';
+  if (age < 18 && life.inSchool) return 'school';
+  if (age >= 63 || life.retired) return 'elder';
+  if (life.businessOwner || ['merchant', 'chef', 'shopkeeper'].includes(life.job?.id)) return 'market';
+  if (!life.urban && ['farmer', 'fisher'].includes(life.job?.id)) return 'farm';
+  if (age % 2 === 1 && !/street|road|wind|heat/.test(around)) return 'home';
+  return life.urban ? 'street' : 'village';
+}
+
+export function describeScene(life, locale = 'en') {
+  const key = inferSceneKey(life || {});
+  const row = ART?.labels?.[key];
+  if (!row) return { key, icon: '📌', label: key };
+  const idx = locale === 'zh-tw' ? 3 : locale.startsWith('zh') ? 2 : 1;
+  return { key, icon: row[0], label: row[idx] };
 }
 
 export function drawScene(canvas, life, style = 'pixel') {
   if (!canvas || !life) return;
   const W = 480, H = 200;
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = style !== 'pixel';
 
+  const key = inferSceneKey(life);
   const year = life.birthYear + life.age;
-  const future = year >= 2045;
-  const urban = life.urban;
-  const age = life.age || 0;
+  const sc = ART?.scenes?.[key] || { sky: [[0, '#d8e9f1'], [1, '#eff4f2']], ground: ['#737d85', '#9ba4ab'], city: life.urban, hills: !life.urban };
+  const lat = life.country?.lat ?? 20;
+  const h = hash(life.rawCountryId || 'ETH');
 
-  if (age < 5) {
-    // Cozy nursery / family interior
-    ctx.fillStyle = '#f2ead8';
-    ctx.fillRect(0, 0, W, 148);
-    ctx.fillStyle = '#c49d71';
-    ctx.fillRect(0, 148, W, 52);
-    // Window showing city or hills
-    ctx.fillStyle = '#7e6652';
-    ctx.fillRect(42, 26, 94, 72);
-    ctx.fillStyle = '#a7d6de';
-    ctx.fillRect(47, 31, 84, 62);
-    ctx.fillStyle = '#f8f5ee';
-    ctx.fillRect(87, 31, 4, 62);
-    ctx.fillRect(47, 60, 84, 4);
-    // Crib & warm rug
-    ctx.fillStyle = '#b48a62';
-    ctx.fillRect(320, 114, 76, 36);
-    ctx.fillStyle = '#fdfaf2';
-    ctx.fillRect(326, 120, 64, 18);
-    ctx.fillStyle = 'rgba(140, 29, 53, 0.16)';
-    ctx.fillRect(150, 162, 180, 24);
-  } else if (age < 18 && life.inSchool) {
-    // Classroom with chalkboard & desks
-    ctx.fillStyle = '#ece6d8';
-    ctx.fillRect(0, 0, W, 148);
-    ctx.fillStyle = '#b9936c';
-    ctx.fillRect(0, 148, W, 52);
-    ctx.fillStyle = '#705842';
-    ctx.fillRect(130, 24, 220, 82);
-    ctx.fillStyle = '#254f41';
-    ctx.fillRect(136, 30, 208, 70);
-    ctx.fillStyle = 'rgba(255,255,255,0.65)';
-    ctx.fillRect(156, 46, 84, 3);
-    ctx.fillRect(156, 58, 120, 3);
-    ctx.fillStyle = '#8b6845';
-    ctx.fillRect(88, 128, 46, 20);
-    ctx.fillRect(346, 128, 46, 20);
-  } else if (age >= 63 || life.retired) {
-    // Peaceful elder living room with warm lamp & framed life memento
-    ctx.fillStyle = '#eae2d2';
-    ctx.fillRect(0, 0, W, 148);
-    ctx.fillStyle = '#9e7750';
-    ctx.fillRect(0, 148, W, 52);
-    ctx.fillStyle = '#7e6652';
-    ctx.fillRect(44, 28, 92, 72);
-    ctx.fillStyle = '#e8c488';
-    ctx.fillRect(49, 33, 82, 62);
-    ctx.fillStyle = '#7a614a';
-    ctx.fillRect(320, 38, 44, 50);
-    ctx.fillStyle = life.grain?.color || '#1D6F63';
-    ctx.fillRect(325, 43, 34, 40);
-    ctx.fillStyle = '#d9b56e';
-    ctx.fillRect(408, 92, 26, 18);
-    ctx.fillStyle = '#6c5a48';
-    ctx.fillRect(419, 110, 4, 40);
-  } else {
-    // Outdoor neighborhood (urban vs rural)
-    ctx.fillStyle = future ? '#d9e7ee' : '#e6eff2';
-    ctx.fillRect(0, 0, W, 148);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(58, 22, 42, 10);
-    ctx.fillRect(68, 16, 22, 8);
-    ctx.fillRect(320, 28, 48, 10);
-
-    if (urban) {
-      const h = hash(life.rawCountryId || 'ETH');
-      for (let x = 0; x < W; x += 44) {
-        const bh = 42 + ((h + x * 17) % 62);
-        ctx.fillStyle = (x / 44) % 2 ? '#b6c5ce' : '#9fb1bd';
-        ctx.fillRect(x + 2, 148 - bh, 38, bh);
-        ctx.fillStyle = '#e7f1f4';
-        for (let wy = 154 - bh; wy < 140; wy += 12) {
-          ctx.fillRect(x + 8, wy, 6, 6);
-          ctx.fillRect(x + 22, wy, 6, 6);
-        }
-      }
-      if (future) {
-        ctx.fillStyle = '#5c7382';
-        ctx.fillRect(0, 74, W, 5);
-        ctx.fillStyle = '#1D6F63';
-        ctx.fillRect(190, 64, 72, 10);
-      }
-    } else {
-      ctx.fillStyle = '#b4c9a8';
-      ctx.beginPath();
-      ctx.moveTo(0, 148); ctx.lineTo(140, 104); ctx.lineTo(290, 132); ctx.lineTo(480, 98); ctx.lineTo(480, 148);
-      ctx.fill();
-      ctx.fillStyle = '#e6d6bc';
-      ctx.fillRect(338, 100, 76, 48);
-      ctx.fillStyle = '#9c5243';
-      ctx.fillRect(330, 92, 92, 12);
-      ctx.fillStyle = '#735743';
-      ctx.fillRect(368, 120, 16, 28);
-      ctx.fillStyle = '#9fd1d8';
-      ctx.fillRect(346, 112, 14, 14);
+  bx(ctx, 0, 0, W, 148, grad(ctx, 0, 0, 0, 148, sc.sky || [[0, '#e6eff2'], [1, '#f4f1ea']]));
+  if (sc.stars) for (let i = 0; i < 12; i++) cir(ctx, (i * 53 + 22) % W, 14 + (i * 19) % 42, 1.3, 'rgba(255,244,205,0.65)');
+  if (sc.clouds) { bx(ctx, 58, 22, 42, 10, '#fff'); bx(ctx, 68, 16, 22, 8, '#fff'); bx(ctx, 320, 28, 48, 10, '#fff'); }
+  if (sc.hills) { ctx.fillStyle = '#a8c29d'; ctx.beginPath(); ctx.moveTo(0, 148); ctx.lineTo(135, 98); ctx.lineTo(290, 128); ctx.lineTo(480, 94); ctx.lineTo(480, 148); ctx.fill(); }
+  if (sc.city) {
+    for (let x = 0; x < W; x += 44) {
+      const bh = 42 + ((h + x * 17) % 62);
+      bx(ctx, x + 2, 148 - bh, 38, bh, sc.rain ? '#2d3748' : (x / 44) % 2 ? '#b6c5ce' : '#9fb1bd');
+      for (let wy = 154 - bh; wy < 140; wy += 12) { bx(ctx, x + 8, wy, 6, 6, sc.rain ? '#f5d27a' : '#e7f1f4'); bx(ctx, x + 22, wy, 6, 6, '#e7f1f4'); }
     }
-
-    ctx.fillStyle = urban ? '#6b757d' : '#c9b38c';
-    ctx.fillRect(0, 148, W, 52);
-    ctx.fillStyle = urban ? '#9ba4ab' : '#9eb887';
-    ctx.fillRect(0, 148, W, 8);
+    if (year >= 2045 && !sc.rain) { bx(ctx, 0, 74, W, 5, '#5c7382'); bx(ctx, 190, 64, 72, 10, '#1D6F63'); }
+  }
+  if (sc.ground) { bx(ctx, 0, 148, W, 52, sc.ground[0]); bx(ctx, 0, 148, W, 7, sc.ground[1]); }
+  paintLayer(ctx, sc, lat);
+  if (sc.grain) bx(ctx, sc.grain[0], sc.grain[1], sc.grain[2], sc.grain[3], life.grain?.color || '#1D6F63');
+  if (sc.rain) {
+    ctx.strokeStyle = 'rgba(210,232,248,0.45)'; ctx.lineWidth = 1.2;
+    for (let i = 0; i < 38; i++) { const rx = (i * 37) % W, ry = (i * 53) % 165; ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 5, ry + 14); ctx.stroke(); }
   }
 
-  // Cast members standing together
-  const actors = [{ seed: life.id, age: life.age, sex: life.sex }];
+  const actors = [{ seed: life.id, age: life.age, sex: life.sex, prop: sc.prop || null }];
   if (life.age < 18) {
     if (life.mother?.alive) actors.push({ seed: life.mother.name, age: life.mother.age, sex: 'F' });
     if (life.father?.alive) actors.push({ seed: life.father.name, age: life.father.age, sex: 'M' });
   } else {
     if (life.spouse?.alive) actors.push({ seed: life.spouse.name, age: life.spouse.age, sex: life.spouse.sex });
-    life.children.slice(0, 3).forEach(ch => {
-      if (ch.alive) actors.push({ seed: ch.name, age: ch.age, sex: ch.sex });
-    });
+    life.children.slice(0, 3).forEach(ch => { if (ch.alive) actors.push({ seed: ch.name, age: ch.age, sex: ch.sex }); });
   }
-
   const startX = 240 - ((actors.length - 1) * 34) / 2;
-  actors.forEach((a, i) => {
-    drawPersonSprite(ctx, { ...a, x: startX + i * 34, y: 176, s: 2.1, style });
-  });
-
+  actors.forEach((a, i) => drawPersonSprite(ctx, { ...a, x: startX + i * 34, y: 176, s: 2.1, style, shadow: true }));
+  if (life.pet?.alive) drawPetSprite(ctx, { x: startX + actors.length * 34 - 4, y: 180, s: 1.9, seed: life.pet.name, dog: life.pet.kind !== 'cat' });
   applyStyleFilter(ctx, W, H, style);
 }
 
 export function drawFuneral(canvas, life, style = 'pixel') {
   if (!canvas || !life) return;
   const W = 480, H = 220;
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = style !== 'pixel';
 
-  ctx.fillStyle = '#181c26';
-  ctx.fillRect(0, 0, W, 155);
-  ctx.fillStyle = '#2b3340';
-  ctx.fillRect(0, 155, W, 65);
-
-  // Stars
-  ctx.fillStyle = 'rgba(255,244,214,0.6)';
-  for (let i = 0; i < 24; i++) {
-    ctx.fillRect((i * 73) % W, (i * 29) % 100, 2, 2);
-  }
+  bx(ctx, 0, 0, W, 155, grad(ctx, 0, 0, 0, 155, [[0, '#131826'], [1, '#263044']]));
+  bx(ctx, 0, 155, W, 65, '#2b3340');
+  for (let i = 0; i < 28; i++) bx(ctx, (i * 73) % W, (i * 29) % 100, 2, 2, 'rgba(255,244,214,0.65)');
 
   const rel = (life.religion?.en || '').toLowerCase();
-  if (rel.includes('islam')) {
-    // Sunset crescent & white shroud procession
-    ctx.fillStyle = '#e8c47a';
-    ctx.beginPath(); ctx.arc(410, 48, 16, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#181c26';
-    ctx.beginPath(); ctx.arc(416, 44, 14, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#f2eee6';
-    ctx.fillRect(205, 160, 70, 14);
-  } else if (['CHN', 'TWN', 'HKG', 'JPN', 'KOR'].includes(life.rawCountryId) || rel.includes('buddh')) {
-    // White mourning lanterns & incense
-    ctx.fillStyle = '#e8e5dc';
-    ctx.fillRect(140, 72, 18, 24);
-    ctx.fillRect(322, 72, 18, 24);
-    ctx.fillStyle = '#8b7355';
-    ctx.fillRect(216, 134, 48, 22);
-    ctx.fillStyle = '#f2b84b';
-    ctx.fillRect(239, 124, 3, 6);
-  } else {
-    // Cypress trees & quiet stone memorial
-    ctx.fillStyle = '#2d4739';
-    ctx.fillRect(88, 92, 16, 63);
-    ctx.fillRect(376, 92, 16, 63);
-    ctx.fillStyle = '#9aa3ad';
-    ctx.fillRect(224, 118, 32, 37);
-  }
+  const rKey = rel.includes('islam') ? 'islam'
+    : rel.includes('hindu') ? 'hindu'
+    : (['CHN', 'TWN', 'HKG', 'JPN', 'KOR'].includes(life.rawCountryId) || rel.includes('buddh')) ? 'east'
+    : rel.includes('christ') ? 'christ' : 'folk';
+  paintLayer(ctx, ART?.funerals?.[rKey] || { rects: [[224, 118, 32, 37, '#9aa3ad']] });
 
-  // Mourners
   const count = Math.min(4, 1 + (life.children?.length || 0) + (life.spouse ? 1 : 0));
-  for (let i = 0; i < count; i++) {
-    drawPersonSprite(ctx, { seed: `${life.id}-m-${i}`, age: 34, sex: i % 2 ? 'F' : 'M', x: 140 + i * 30, y: 184, s: 1.9, style });
-  }
+  for (let i = 0; i < count; i++) drawPersonSprite(ctx, { seed: `${life.id}-m-${i}`, age: 34, sex: i % 2 ? 'F' : 'M', x: 140 + i * 32, y: 186, s: 1.9, style });
+  if (life.pet) drawPetSprite(ctx, { x: 140 + count * 32, y: 188, s: 1.6, seed: life.pet.name });
 }
 
 export function drawRoom(canvas, room = {}, life = {}) {
   if (!canvas) return;
   const W = 420, H = 220;
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
 
-  const walls = { warm: '#f0e6d2', sage: '#dde6dc', slate: '#dce3eb', dusk: '#333a4a' };
+  const walls = { warm: '#f0e6d2', sage: '#dde6dc', slate: '#dce3eb', dusk: '#2f3646' };
   const floors = { oak: '#b5895a', walnut: '#785538', tile: '#c4bfb4' };
-  ctx.fillStyle = walls[room.wall] || walls.warm;
-  ctx.fillRect(0, 0, W, 160);
-  ctx.fillStyle = floors[room.floor] || floors.oak;
-  ctx.fillRect(0, 160, W, 60);
-  for (let y = 165; y < 220; y += 12) {
-    ctx.fillStyle = 'rgba(0,0,0,0.08)';
-    ctx.fillRect(0, y, W, 2);
-  }
+  bx(ctx, 0, 0, W, 160, walls[room.wall] || walls.warm); bx(ctx, 0, 156, W, 4, 'rgba(0,0,0,0.08)');
+  bx(ctx, 0, 160, W, 60, floors[room.floor] || floors.oak);
+  for (let y = 166; y < 220; y += 12) bx(ctx, 0, y, W, 2, 'rgba(0,0,0,0.07)');
 
-  // Window
-  ctx.fillStyle = '#7c6550';
-  ctx.fillRect(32, 32, 98, 78);
-  ctx.fillStyle = room.window === 'night' ? '#1f2b44' : '#9ecfd8';
-  ctx.fillRect(38, 38, 86, 66);
-  ctx.fillStyle = '#f7f4ec';
-  ctx.fillRect(79, 38, 4, 66);
-  ctx.fillRect(38, 69, 86, 4);
+  const winNight = room.window === 'night';
+  bx(ctx, 38, 38, 86, 66, winNight ? '#1b263d' : '#9ecfd8');
+  if (winNight) cir(ctx, 104, 52, 7, '#f6d884');
+  paintLayer(ctx, ART?.room);
+  bx(ctx, 180, 48, 16, 20, life.grain?.color || '#8C1D35');
 
-  // Framed wall mementos
-  ctx.fillStyle = '#6d5846';
-  ctx.fillRect(170, 38, 36, 40);
-  ctx.fillStyle = '#faf5ea';
-  ctx.fillRect(174, 42, 28, 32);
-  ctx.fillStyle = life.grain?.color || '#8C1D35';
-  ctx.fillRect(180, 48, 16, 20);
-
-  // Table & tea
-  ctx.fillStyle = '#8b633f';
-  ctx.fillRect(150, 148, 88, 8);
-  ctx.fillRect(158, 156, 6, 22);
-  ctx.fillRect(224, 156, 6, 22);
-  ctx.fillStyle = '#f2eee6';
-  ctx.fillRect(184, 138, 16, 10);
-
-  if (room.plant !== false) {
-    ctx.fillStyle = '#b46c4e';
-    ctx.fillRect(344, 140, 22, 24);
-    ctx.fillStyle = '#4e835c';
-    ctx.fillRect(342, 114, 26, 26);
-  }
-  if (room.easel) {
-    ctx.fillStyle = '#6f533b';
-    ctx.fillRect(284, 102, 4, 66);
-    ctx.fillRect(312, 102, 4, 66);
-    ctx.fillStyle = '#faf4e6';
-    ctx.fillRect(282, 92, 36, 32);
-    ctx.fillStyle = '#3b828e';
-    ctx.fillRect(286, 96, 28, 14);
-  }
-  if (room.pet) {
-    ctx.fillStyle = '#c89b6d';
-    ctx.fillRect(114, 168, 18, 10);
-    ctx.fillRect(128, 162, 8, 8);
-  }
-
-  drawPersonSprite(ctx, { seed: life.id || life.name || 'room', age: life.age || 60, sex: life.sex || 'M', x: 256, y: 184, s: 2.1 });
+  if (room.plant !== false) { bx(ctx, 294, 138, 22, 24, '#b46c4e'); bx(ctx, 290, 112, 30, 26, '#4e835c'); }
+  if (room.easel) { bx(ctx, 264, 98, 4, 66, '#6f533b'); bx(ctx, 290, 98, 4, 66, '#6f533b'); bx(ctx, 260, 88, 38, 32, '#faf4e6'); bx(ctx, 264, 92, 30, 16, '#3b828e'); }
+  if (room.pet) drawPetSprite(ctx, { x: 118, y: 174, s: 1.8, seed: life.pet?.name || 'pet' });
+  drawPersonSprite(ctx, { seed: life.id || life.name || 'room', age: life.age || 60, sex: life.sex || 'M', x: 248, y: 184, s: 2.1, shadow: true });
 }
 
 export function drawVillage(canvas, lives = [], state = { lantern: false, gather: false }) {
   if (!canvas) return;
   const W = 520, H = 280;
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
 
-  // Meadow & paths
-  ctx.fillStyle = state.lantern ? '#24342e' : '#8cb87a';
-  ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#dfd0ad';
-  ctx.fillRect(0, 126, W, 26);
-  ctx.fillRect(246, 0, 28, H);
+  const night = !!state.lantern;
+  paintLayer(ctx, ART?.village?.[night ? 'night' : 'day'] || { rects: [[0, 0, W, H, night ? '#24362f' : '#8cb87a']] }, 35);
 
-  // Town square & well
-  ctx.fillStyle = '#cfc9bc';
-  ctx.fillRect(204, 100, 112, 78);
-  ctx.fillStyle = '#6d7a84';
-  ctx.fillRect(248, 128, 24, 20);
-  ctx.fillStyle = '#8C1D35';
-  ctx.fillRect(244, 114, 32, 8);
-
-  // Pond
-  ctx.fillStyle = '#5da4bd';
-  ctx.fillRect(26, 194, 78, 54);
-
-  // Houses for past lives (up to 6 visible plots)
-  const slots = [
-    [42, 34], [140, 34], [344, 34],
-    [42, 164], [344, 164], [430, 164]
-  ];
+  const slots = [[42, 46], [140, 46], [344, 46], [42, 164], [344, 164], [430, 164]];
   lives.slice(0, 6).forEach((l, idx) => {
     const [hx, hy] = slots[idx];
     const roof = l.grain?.color || SHIRTS[idx % SHIRTS.length];
-    ctx.fillStyle = '#f3ead8';
-    ctx.fillRect(hx, hy + 18, 54, 40);
-    ctx.fillStyle = roof;
-    ctx.fillRect(hx - 4, hy + 8, 62, 12);
-    ctx.fillStyle = '#6f533c';
-    ctx.fillRect(hx + 20, hy + 36, 14, 22);
-    // Resident villager
-    const vx = state.gather ? 226 + idx * 14 : hx + 27;
-    const vy = state.gather ? 154 : hy + 72;
-    drawPersonSprite(ctx, { seed: l.id || l.name, age: l.age || 60, sex: l.sex || 'M', x: vx, y: vy, s: 1.5 });
+    bx(ctx, hx, hy + 18, 54, 40, '#f3ead8'); bx(ctx, hx - 4, hy + 8, 62, 12, roof);
+    bx(ctx, hx + 20, hy + 36, 14, 22, '#6f533c'); bx(ctx, hx + 6, hy + 26, 10, 10, night ? '#ffd66b' : '#9ed0db');
+    const vx = state.gather ? 224 + idx * 15 : hx + 27, vy = state.gather ? 156 : hy + 72;
+    drawPersonSprite(ctx, { seed: l.id || l.name, age: l.age || 60, sex: l.sex || 'M', x: vx, y: vy, s: 1.5, shadow: true });
   });
 
-  if (state.lantern) {
-    ctx.fillStyle = '#ffcf66';
+  if (night) {
     for (let i = 0; i < 12; i++) {
-      ctx.fillRect(40 + ((i * 41) % 440), 18 + ((i * 23) % 90), 6, 8);
+      const lx = 40 + ((i * 41) % 440), ly = 16 + ((i * 23) % 90);
+      cir(ctx, lx + 3, ly + 4, 10, 'rgba(255,207,102,0.22)'); bx(ctx, lx, ly, 6, 8, '#ffcf66');
     }
   }
 }
 
-export function renderShareCard(canvas, life, template = 'card', format = '4:5', locale = 'en') {
+function wrapText(ctx, text, x, y, maxW, lh, maxLines = 4) {
+  const chars = [...String(text || '')];
+  let line = '', row = 0;
+  for (let i = 0; i < chars.length; i++) {
+    const test = line + chars[i];
+    if (ctx.measureText(test).width > maxW && line && !/^[”"'.,。，！？]$/.test(chars[i])) {
+      ctx.fillText(line, x, y + row * lh);
+      row++;
+      if (row >= maxLines) return y + row * lh;
+      line = chars[i] === ' ' ? '' : chars[i];
+    } else line = test;
+  }
+  if (line && row < maxLines) { ctx.fillText(line, x, y + row * lh); row++; }
+  return y + row * lh;
+}
+
+export function renderShareCard(canvas, life, template = 'card', format = '4:5', locale = 'en', customQuote = '') {
   if (!canvas || !life) return;
-  const W = 720;
-  const H = format === '9:16' ? 1280 : 900;
-  canvas.width = W;
-  canvas.height = H;
+  const W = 720, H = format === '9:16' ? 1280 : format === '1:1' ? 720 : 900;
+  canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
-
-  // Background
-  ctx.fillStyle = template === 'signature' ? '#141720' : '#F7F5F0';
-  ctx.fillRect(0, 0, W, H);
-  const dark = template === 'signature';
-  const ink = dark ? '#F2EEE6' : '#14212B';
-  const mut = dark ? '#9AA3B5' : '#5B6770';
+  const isZh = locale.startsWith('zh'), dark = template === 'signature';
+  const ink = dark ? '#F2EEE6' : '#14212B', mut = dark ? '#9AA3B5' : '#5B6770';
   const accent = life.grain?.color || '#8C1D35';
+  const tx = (en, zh, tw) => (locale === 'zh-tw' ? (tw || zh) : isZh ? zh : en);
+  const cName = isZh ? (life.countryNameZh || life.country?.name_zh) : (life.countryNameEn || life.country?.name_en);
+  const gTitle = locale === 'zh-cn' ? life.grain?.zh : locale === 'zh-tw' ? life.grain?.tw : life.grain?.en;
+  const causeTxt = life.cause?.labels ? (locale === 'zh-cn' ? life.cause.labels.zh : locale === 'zh-tw' ? life.cause.labels.tw : life.cause.labels.en) : '';
+  const jobTxt = life.job ? (locale === 'zh-cn' ? life.job.zh : locale === 'zh-tw' ? life.job.tw : life.job.en) : tx('Youth', '年少时光', '年少時光');
+  const outlived = 100 - (life.survivalPct ?? 50);
+  const quote = customQuote?.trim() || life.thoughts?.at(-1)?.text || life.bookmarks?.at(-1)?.text || tx('Ordinary days stayed bright long after they passed.', '寻常岁月走过以后，依然在记忆里发着光。', '尋常歲月走過以後，依然在記憶裡發著光。');
 
-  // Top band
-  ctx.fillStyle = accent;
-  ctx.fillRect(0, 0, W, 18);
+  bx(ctx, 0, 0, W, H, dark ? '#12151E' : '#F7F5F0');
+  ctx.strokeStyle = dark ? 'rgba(226,180,90,0.28)' : 'rgba(20,33,43,0.12)'; ctx.lineWidth = 2;
+  ctx.strokeRect(22, 22, W - 44, H - 44);
+  bx(ctx, 0, 0, W, 14, dark ? '#E2B45A' : accent);
 
-  ctx.fillStyle = ink;
-  ctx.font = 'bold 34px Georgia, serif';
-  ctx.fillText('1 in 8 Billion', 48, 78);
-  ctx.fillStyle = mut;
-  ctx.font = '18px monospace';
-  ctx.fillText(life.serialId || '', W - 240, 76);
+  ctx.fillStyle = ink; ctx.font = 'bold 28px Georgia, serif';
+  ctx.fillText(tx('1 in 8 Billion', '80 亿分之 1', '80 億分之 1'), 48, 68);
+  ctx.fillStyle = mut; ctx.font = '16px monospace'; ctx.textAlign = 'right';
+  ctx.fillText(life.serialId || '', W - 48, 66);
+  ctx.textAlign = 'left';
 
-  ctx.fillStyle = ink;
-  ctx.font = 'bold 46px Georgia, serif';
-  ctx.fillText(life.name, 48, 152);
-  ctx.fillStyle = mut;
-  ctx.font = '24px sans-serif';
-  const cName = locale.startsWith('zh') ? (life.countryNameZh || life.country?.name_zh) : (life.countryNameEn || life.country?.name_en);
-  ctx.fillText(`${cName} · ${life.birthYear}–${life.deathYear || life.birthYear + life.age} (${life.age})`, 48, 194);
+  if (template === 'quote') {
+    ctx.fillStyle = accent; ctx.font = 'bold 72px Georgia, serif'; ctx.fillText('“', 48, H * 0.32);
+    ctx.fillStyle = ink; ctx.font = 'bold 34px Georgia, serif';
+    const endY = wrapText(ctx, quote, 52, H * 0.39, W - 104, 52, 5);
+    bx(ctx, 52, endY + 26, 64, 4, dark ? '#E2B45A' : accent);
+    ctx.fillStyle = mut; ctx.font = '22px sans-serif';
+    ctx.fillText(`${life.name} · ${cName} · ${life.birthYear}–${life.deathYear || life.birthYear + life.age} (${life.age})`, 52, endY + 72);
+  } else if (template === 'peers') {
+    ctx.fillStyle = ink; ctx.font = 'bold 34px Georgia, serif';
+    ctx.fillText(tx('Born the exact same second', '同一秒降生的世界同行者', '同一秒降生的世界同行者'), 48, 128);
+    ctx.fillStyle = mut; ctx.font = '20px sans-serif';
+    ctx.fillText(`${tx('You:', '你：', '你：')} ${life.name} · ${cName} (${life.age})`, 48, 166);
+    let y = 224;
+    (life.peers || []).slice(0, 4).forEach(p => {
+      const pn = isZh ? (p.country?.name_zh || p.country?.name_en) : p.country?.name_en;
+      const st = isZh ? (p.status?.zh || p.status?.en) : p.status?.en;
+      bx(ctx, 48, y - 34, W - 96, format === '1:1' ? 92 : 114, '#EFECE4');
+      bx(ctx, 48, y - 34, 6, format === '1:1' ? 92 : 114, accent);
+      ctx.fillStyle = ink; ctx.font = 'bold 22px sans-serif'; ctx.fillText(`${p.name} · ${pn || ''}`, 70, y);
+      ctx.fillStyle = mut; ctx.font = '19px sans-serif'; wrapText(ctx, st || '', 70, y + 32, W - 140, 26, 2);
+      y += format === '1:1' ? 104 : 130;
+    });
+  } else {
+    ctx.fillStyle = ink; ctx.font = 'bold 44px Georgia, serif'; ctx.fillText(life.name, 48, 134);
+    ctx.fillStyle = mut; ctx.font = '22px sans-serif';
+    ctx.fillText(`${cName} · ${life.birthYear}–${life.deathYear || life.birthYear + life.age} · ${tx(`Age ${life.age}`, `享年 ${life.age} 岁`, `享年 ${life.age} 歲`)}`, 48, 174);
 
-  if (template === 'card' || template === 'strip') {
     const tmp = document.createElement('canvas');
     drawPortrait(tmp, life, 'pixel');
-    ctx.drawImage(tmp, 48, 232, 160, 160);
-    ctx.fillStyle = ink;
-    ctx.font = 'bold 28px Georgia, serif';
-    const gTitle = locale === 'zh-cn' ? life.grain?.zh : locale === 'zh-tw' ? life.grain?.tw : life.grain?.en;
-    ctx.fillText(gTitle || '', 232, 282);
-    ctx.fillStyle = mut;
-    ctx.font = '22px sans-serif';
-    ctx.fillText(life.cause?.labels ? (locale === 'zh-cn' ? life.cause.labels.zh : locale === 'zh-tw' ? life.cause.labels.tw : life.cause.labels.en) : '', 232, 326);
-    ctx.fillText(`Survival percentile: ${life.survivalPct ?? 50}%`, 232, 364);
+    ctx.drawImage(tmp, 48, 206, 136, 136);
+    ctx.fillStyle = dark ? '#E2B45A' : accent; ctx.font = 'bold 26px Georgia, serif'; ctx.fillText(gTitle || '', 208, 248);
+    ctx.fillStyle = ink; ctx.font = '20px sans-serif'; ctx.fillText(`${jobTxt} · ${causeTxt}`, 208, 286);
+    ctx.fillStyle = mut; ctx.font = '19px sans-serif';
+    ctx.fillText(tx(`Outlived ${outlived}% of cohort · ${life.decisions?.length || 0} decisions`, `超过了同期 ${outlived}% 的人 · 做过 ${life.decisions?.length || 0} 次重大抉择`, `超過了同期 ${outlived}% 的人 · 做過 ${life.decisions?.length || 0} 次重大抉擇`), 208, 322);
+
+    const hist = life.statHistory || [];
+    if (template === 'graph' && hist.length > 1) {
+      const gx = 48, gy = 374, gw = W - 96, gh = 130;
+      bx(ctx, gx, gy, gw, gh, 'rgba(29,111,99,0.08)');
+      ctx.strokeStyle = '#1D6F63'; ctx.lineWidth = 4; ctx.beginPath();
+      hist.forEach((pt, i) => {
+        const px = gx + (i / (hist.length - 1)) * gw, py = gy + gh - (pt.happy / 100) * gh;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+    } else if (hist.length) {
+      const bw = (W - 96) / Math.max(1, hist.length);
+      hist.forEach((pt, i) => bx(ctx, 48 + i * bw, 376, Math.max(2, bw - 1), 46, pt.happy > 72 ? '#1D6F63' : pt.happy > 48 ? '#72A898' : '#C96A4A'));
+    }
+
+    const qY = template === 'graph' ? 548 : 472;
+    bx(ctx, 48, qY - 22, 4, 72, dark ? '#E2B45A' : accent);
+    ctx.fillStyle = ink; ctx.font = 'italic 24px Georgia, serif';
+    const nextY = wrapText(ctx, `“${quote}”`, 68, qY, W - 120, 34, 3);
+
+    if (format !== '1:1') {
+      const rows = template === 'strip'
+        ? (life.bookmarks?.length ? life.bookmarks : (life.log || []).filter(l => l.kind !== 'life')).slice(-3).map(b => `★ ${b.age}: ${b.text}`)
+        : [
+            tx(`Birth share: ${life.country?.birthShare || '—'}% · Estate: $${(life.inheritance?.estate || 0).toLocaleString()}`, `出生概率权重 ${life.country?.birthShare || '—'}% · 身后留存 $${(life.inheritance?.estate || 0).toLocaleString()}`, `出生機率權重 ${life.country?.birthShare || '—'}% · 身後留存 $${(life.inheritance?.estate || 0).toLocaleString()}`),
+            life.funeralText || ''
+          ].filter(Boolean);
+      ctx.fillStyle = mut; ctx.font = '19px sans-serif';
+      let ly = Math.max(nextY + 34, 595);
+      rows.forEach(r => { ly = wrapText(ctx, r, 48, ly, W - 96, 28, 2) + 14; });
+    }
   }
 
-  // Happiness barcode strip
-  const hist = life.statHistory || [];
-  if (hist.length) {
-    const bw = (W - 96) / Math.max(1, hist.length);
-    hist.forEach((pt, idx) => {
-      const v = pt.happy || 50;
-      ctx.fillStyle = v > 72 ? '#1D6F63' : v > 48 ? '#72A898' : '#C96A4A';
-      ctx.fillRect(48 + idx * bw, 430, Math.max(2, bw - 1), 64);
-    });
-  }
-
-  // Bookmarked / key lines
-  ctx.fillStyle = ink;
-  ctx.font = '22px sans-serif';
-  const lines = (life.thoughts?.length ? life.thoughts.map(t => `"${t.text}"`) : (life.bookmarks?.length ? life.bookmarks : (life.log || []).slice(-4))).slice(0, 5);
-  let y = 550;
-  for (const item of lines) {
-    const txt = typeof item === 'string' ? item : `Age ${item.age}: ${item.text}`;
-    ctx.fillText(txt.slice(0, 54), 48, y);
-    y += 46;
-  }
-
-  ctx.fillStyle = mut;
-  ctx.font = '18px monospace';
-  ctx.fillText('1in8billion.live · Free real-statistics life simulation', 48, H - 46);
+  ctx.fillStyle = mut; ctx.font = '16px monospace';
+  ctx.fillText(tx('1in8billion.live · Real UN statistics · Live the same start', '1in8billion.live · 基于真实联合国人口数据 · 点击同起点链接开启同一生', '1in8billion.live · 基於真實聯合國人口資料 · 點擊同起點連結開啟這一生'), 48, H - 44);
 }

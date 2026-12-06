@@ -85,7 +85,7 @@
   "shareText": "Ein Herausforderungslink enthält einen kurzen Startcode. Derselbe gültige Code startet dasselbe erfundene Leben; gleiche Entscheidungen wiederholen dessen Weg. Andere Entscheidungen können andere Enden ergeben. Der Link enthält keine privaten Notizen, keinen Lebenspass und keinen Browserverlauf. Das Poster entsteht lokal aus der abgeschlossenen Geschichte auf deinem Gerät.",
   "fallback": "Die Geschichte ist noch nicht auf Deutsch verfügbar. Du siehst die vollständige englische Fassung.",
   "codexIntro": "Jedes abgeschlossene Leben ergänzt deine Sammlung um ein Ende. Gesperrte Seiten geben Hinweise auf mögliche Entscheidungen. Entdecke Enden, vertraute Menschen, Erinnerungsfäden und Geburtsorte. Ein Hinweis lädt zu einem anderen Weg ein und verspricht nichts über das wirkliche Leben.",
-  "passportIntro": "Dein Lebenspass bewahrt die erfundenen Leben auf, die du auf diesem Gerät abgeschlossen hast. Exportiere einen Sicherungscode oder importiere einen aus einem anderen Browser. Prüfe die Vorschau, bevor du zusammenführst oder den aktuellen Fortschritt ersetzt.",
+  "passportIntro": "Sieh dir deine abgeschlossenen Leben auf diesem Gerät an, besuche dein Dorf oder sichere deinen Speicherstand.",
   "empty": "Noch kein abgeschlossenes Leben. Die erste leere Seite gehört dir.",
   "privacyText": [
     "Der Spielstand liegt nur in diesem Browser unter cisheng.v1. Audioeinstellungen werden getrennt unter cisheng:audio-v2 gespeichert. Wir erstellen kein Konto und übertragen keine Spielstände. Exportcodes enthalten deine erfundene Spielgeschichte; bewahre sie selbst auf. Das Löschen des Browserspeichers entfernt die lokale Kopie.",
@@ -323,7 +323,7 @@
   },
   "collectionTitles": {
     "codex": "Enden-Kodex",
-    "passport": "Lebenspass"
+    "passport": "Lebenspass · Persönliches Archiv"
   },
   "countForms": {
     "books": {
@@ -433,5 +433,19 @@
     "nextLife": "Ein weiteres Leben beginnen",
     "shareSave": "Speichern und teilen",
     "compareScroll": "Zum Vergleichen seitlich scrollen. Die erste Spalte bleibt sichtbar."
+  },
+  "homeArchive": {
+    "featuredTitle": "Ausgewählte Lebensläufe",
+    "featuredBtn": "Beispiel-Leben ansehen",
+    "archiveTitle": "Lebenspass · Spielstand",
+    "archiveBtn": "Archiv öffnen →",
+    "archiveEmpty": "Noch keine gespeicherten Leben – beende dein erstes Leben, um dein Archiv zu füllen.",
+    "metrics": [
+      "Leben",
+      "Ø Alter",
+      "Älteste",
+      "Länder"
+    ],
+    "latest": "Zuletzt"
   }
 }

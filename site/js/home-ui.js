@@ -40,21 +40,26 @@ export function mountHome(config) {
     const avg = (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1);
     const max = Math.max(...ages);
     const uniq = new Set(archive.lives.map(l => l.countryId)).size;
-    archiveBar.hidden = false;
-    archiveBar.innerHTML = `
-      <div class="arch-pills">
-        <span><b>${archive.lives.length}</b> ${tx('lives lived', '段人生', '段人生')}</span>
-        <span><b>${avg}</b> ${tx('avg age', '平均寿命', '平均壽命')}</span>
-        <span><b>${max}</b> ${tx('longest', '最长寿', '最長壽')}</span>
-        <span><b>${uniq}/172</b> ${tx('countries', '国家已解锁', '國家已解鎖')}</span>
-      </div>
-      <a class="pill" href="${config.prefix}/passport/">${tx('Past lives & village →', '前世档案馆与村庄 →', '前世檔案館與村莊 →')}</a>
-    `;
+    const setTxt = (sel, v) => { const el = archiveBar.querySelector(sel); if (el) el.textContent = v; };
+    setTxt('[data-arch-lives]', String(archive.lives.length));
+    setTxt('[data-arch-avg]', avg);
+    setTxt('[data-arch-max]', String(max));
+    setTxt('[data-arch-cnt]', `${uniq}/172`);
+    archiveBar.querySelector('[data-archive-empty]')?.setAttribute('hidden', '');
+    archiveBar.querySelector('[data-archive-grid]')?.removeAttribute('hidden');
+    const last = archive.lives.at(-1);
+    const ltEl = archiveBar.querySelector('[data-archive-latest]');
+    if (last && ltEl) {
+      const cLbl = isZh ? (last.countryNameZh || last.countryNameEn) : last.countryNameEn;
+      ltEl.textContent = `${archiveBar.dataset.lblLatest || 'Latest'}: ${last.name} · ${cLbl} (${last.age})`;
+      ltEl.hidden = false;
+    }
   }
 
   // Render 3 curated Memorial Hall room canvases
   document.querySelectorAll('[data-mem-room]').forEach(cv => {
     drawMiniRoom(cv, {
+      variant: cv.dataset.variant,
       wall: cv.dataset.wall,
       floor: cv.dataset.floor,
       accent: cv.dataset.accent,

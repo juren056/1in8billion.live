@@ -1,7 +1,7 @@
 import { SIXTEEN_GRAINS, BADGES } from './sim-data.js';
 import { countryDisplayName, readArchive, saveArchive, drawWorldMap } from './sim-shared.js';
 import { locText } from './sim-events.js';
-import { drawPortrait, drawVillage } from './sim-art.js';
+import { setArtPack, drawPortrait, drawVillage } from './sim-art.js';
 
 export async function mountCollection(config) {
   const host = document.querySelector('#collection');
@@ -13,8 +13,12 @@ export async function mountCollection(config) {
   const tx = (en, zh, twStr) => (tw ? (twStr || zh) : isZh ? zh : en);
   const esc = s => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-  const res = await fetch(config.assets.countries);
+  const [res, spPack] = await Promise.all([
+    fetch(config.assets.countries),
+    config.assets.storyPack ? fetch(config.assets.storyPack).then(r => r.json()).catch(() => null) : Promise.resolve(null)
+  ]);
   const { countries } = await res.json();
+  if (spPack) setArtPack(spPack);
   const archive = readArchive();
   const lives = archive.lives || [];
 

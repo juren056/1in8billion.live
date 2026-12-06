@@ -194,3 +194,9 @@ export function getFuneralText(life, locale) {
 export function getThemeMoment(themeId, locale) {
   return PACK?.themeMoments?.[themeId] ? locText(PACK.themeMoments[themeId], locale) : '';
 }
+
+export function getShareCaption(tone, vars, locale) {
+  let tpl = PACK?.captions?.[tone] ? locText(PACK.captions[tone], locale) : '{name} · {cName} ({age}) {url}';
+  for (const [k, v] of Object.entries(vars || {})) tpl = tpl.replaceAll(`{${k}}`, String(v ?? ''));
+  return tpl;
+}

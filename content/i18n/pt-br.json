@@ -85,7 +85,7 @@
   "shareText": "O link de desafio contém uma semente curta. A mesma semente válida inicia a mesma vida fictícia; as mesmas escolhas reproduzem o caminho. Decisões diferentes podem levar a outros finais. O link não inclui suas notas particulares, passaporte ou histórico de navegação. O pôster da história concluída é criado no próprio dispositivo.",
   "fallback": "A história ainda não está traduzida para português. A versão completa em inglês será exibida.",
   "codexIntro": "Cada vida concluída acrescenta um final à coleção. Entradas bloqueadas mostram pistas sobre outras escolhas. Explore finais, pessoas conhecidas, fios de memória e lugares de nascimento. Uma pista convida a experimentar outra rota; não garante que uma vida real siga esse caminho.",
-  "passportIntro": "Seu passaporte reúne as vidas fictícias concluídas neste dispositivo. Exporte um código de backup ou importe o de outro navegador. Confira a prévia antes de mesclar os registros ou substituir seu progresso atual.",
+  "passportIntro": "Reveja as vidas que você completou neste aparelho, visite sua vila ou salve seu código de backup.",
   "empty": "Nenhuma vida concluída ainda. A primeira página em branco é sua.",
   "privacyText": [
     "O progresso fica apenas neste navegador, em cisheng.v1. As preferências de áudio ficam separadas, em cisheng:audio-v2. Não criamos conta nem enviamos partidas a um servidor. O código exportado contém seu histórico fictício; guarde-o com cuidado. Limpar o armazenamento apaga a cópia local.",
@@ -323,7 +323,7 @@
   },
   "collectionTitles": {
     "codex": "Catálogo de finais",
-    "passport": "Passaporte de vidas"
+    "passport": "Passaporte de vidas · Arquivo pessoal"
   },
   "countForms": {
     "books": {
@@ -433,5 +433,19 @@
     "nextLife": "Começar outra vida",
     "shareSave": "Salvar e compartilhar",
     "compareScroll": "Role para os lados para comparar. A primeira coluna fica visível."
+  },
+  "homeArchive": {
+    "featuredTitle": "Histórias de vida em destaque",
+    "featuredBtn": "Ver exemplos de vida",
+    "archiveTitle": "Passaporte · Seu arquivo",
+    "archiveBtn": "Abrir arquivo →",
+    "archiveEmpty": "Nenhuma vida salva ainda; conclua sua primeira jornada para vê-la aqui.",
+    "metrics": [
+      "Vidas",
+      "Idade média",
+      "Maior",
+      "Países"
+    ],
+    "latest": "Última"
   }
 }

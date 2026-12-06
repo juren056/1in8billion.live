@@ -24,11 +24,13 @@ function setSetting(key, val) {
 // Theme toggle button
 const themeBtn = document.querySelector('[data-theme-toggle]');
 if (themeBtn) {
+  const loc = config.locale || 'en';
+  const tNames = loc === 'zh-cn' ? ['浅色', '深色'] : loc === 'zh-tw' ? ['淺色', '深色'] : loc === 'ja' ? ['ライト', 'ダーク'] : loc === 'ko' ? ['라이트', '다크'] : ['Light', 'Dark'];
   const syncTheme = () => {
     const dark = root.dataset.theme === 'dark';
     themeBtn.setAttribute('aria-pressed', String(dark));
     const lbl = themeBtn.querySelector('[data-theme-state]');
-    if (lbl) lbl.textContent = dark ? 'Dark' : 'Light';
+    if (lbl) lbl.textContent = dark ? tNames[1] : tNames[0];
   };
   syncTheme();
   themeBtn.addEventListener('click', () => {

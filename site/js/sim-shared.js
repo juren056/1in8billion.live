@@ -126,50 +126,103 @@ export function drawWorldMap(canvas, countries = [], { mode = 'baby', highlightI
   }
 }
 
-export function drawMiniRoom(canvas, { wall = '#f0e6d2', floor = '#b5895a', accent = '#8C1D35', pet = false, night = false } = {}) {
+export function drawMiniRoom(canvas, { variant = 'shop', wall = '#f0e6d2', floor = '#b5895a', accent = '#8C1D35', pet = false, night = false } = {}) {
   if (!canvas) return;
-  const W = 280, H = 136;
+  const W = 320, H = 160;
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
-  ctx.fillStyle = wall;
-  ctx.fillRect(0, 0, W, 96);
-  ctx.fillStyle = floor;
-  ctx.fillRect(0, 96, W, 40);
-  // Window
-  ctx.fillStyle = '#7b6450';
-  ctx.fillRect(20, 18, 62, 50);
-  ctx.fillStyle = night ? '#24324d' : '#9ed0db';
-  ctx.fillRect(24, 22, 54, 42);
-  ctx.fillStyle = '#f8f5ee';
-  ctx.fillRect(50, 22, 2, 42);
-  ctx.fillRect(24, 42, 54, 2);
-  // Wall frame & table
-  ctx.fillStyle = '#6d5846';
-  ctx.fillRect(114, 24, 26, 28);
-  ctx.fillStyle = accent;
-  ctx.fillRect(118, 28, 18, 20);
-  ctx.fillStyle = '#8b633f';
-  ctx.fillRect(102, 86, 56, 6);
-  ctx.fillRect(108, 92, 4, 16);
-  ctx.fillRect(148, 92, 4, 16);
-  // Plant
-  ctx.fillStyle = '#b46c4e';
-  ctx.fillRect(228, 82, 16, 18);
-  ctx.fillStyle = '#4e835c';
-  ctx.fillRect(226, 64, 20, 18);
-  // Person silhouette
-  ctx.fillStyle = '#dfc09f';
-  ctx.fillRect(178, 68, 14, 14);
-  ctx.fillStyle = accent;
-  ctx.fillRect(176, 82, 18, 18);
-  ctx.fillStyle = '#334155';
-  ctx.fillRect(178, 100, 6, 8);
-  ctx.fillRect(186, 100, 6, 8);
-  if (pet) {
-    ctx.fillStyle = '#c89b6d';
-    ctx.fillRect(72, 98, 14, 8);
-    ctx.fillRect(82, 93, 6, 6);
+  const rc = (x, y, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+
+  // Wall, baseboard & floor planks
+  rc(0, 0, W, 112, wall);
+  rc(0, 108, W, 4, 'rgba(0,0,0,0.08)');
+  rc(0, 112, W, 48, floor);
+  for (let y = 124; y < H; y += 12) rc(0, y, W, 1, 'rgba(0,0,0,0.08)');
+
+  const drawChar = (cx, cy, skin, hair, outfit, glasses = false) => {
+    rc(cx - 6, cy - 30, 12, 12, skin);
+    rc(cx - 7, cy - 32, 14, 5, hair);
+    if (variant === 'choir') { rc(cx - 8, cy - 28, 3, 12, hair); rc(cx + 5, cy - 28, 3, 12, hair); }
+    rc(cx - 3, cy - 25, 2, 2, '#1f2328');
+    rc(cx + 2, cy - 25, 2, 2, '#1f2328');
+    if (glasses) { rc(cx - 4, cy - 26, 4, 3, 'rgba(220,240,245,0.45)'); rc(cx + 1, cy - 26, 4, 3, 'rgba(220,240,245,0.45)'); }
+    rc(cx - 6, cy - 18, 12, 18, outfit);
+    rc(cx - 9, cy - 16, 3, 10, outfit);
+    rc(cx + 6, cy - 16, 3, 10, outfit);
+    rc(cx - 5, cy, 4, 10, '#2c3645');
+    rc(cx + 1, cy, 4, 10, '#2c3645');
+  };
+
+  if (variant === 'study') {
+    // CHN night study: starry night window, glowing desk lamp, books & teacup
+    rc(198, 18, 86, 58, '#6a5340');
+    rc(203, 23, 76, 48, '#17233a');
+    rc(212, 30, 2, 2, '#f8e6a0'); rc(258, 28, 2, 2, '#f8e6a0'); rc(236, 42, 2, 2, '#f8e6a0');
+    rc(252, 32, 8, 8, '#f5d782'); rc(255, 31, 6, 7, '#17233a');
+    rc(203, 55, 76, 16, '#0f1829');
+    rc(240, 23, 2, 48, '#e8e0cf'); rc(203, 47, 76, 2, '#e8e0cf');
+    // Hanging ink scroll & calendar on left
+    rc(32, 18, 34, 52, '#624f3e');
+    rc(36, 22, 26, 44, '#f5efe2');
+    rc(42, 30, 14, 20, accent);
+    rc(84, 24, 22, 26, '#f6efe4');
+    rc(84, 24, 22, 7, '#b43b3b');
+    // Study desk & warm lamp glow
+    ctx.fillStyle = 'rgba(245, 208, 110, 0.16)';
+    ctx.beginPath(); ctx.moveTo(126, 76); ctx.lineTo(94, 108); ctx.lineTo(166, 108); ctx.fill();
+    rc(86, 94, 88, 6, '#5e432c'); rc(92, 100, 5, 24, '#4e3724'); rc(163, 100, 5, 24, '#4e3724');
+    rc(120, 74, 16, 10, '#e6b85c'); rc(127, 84, 3, 10, '#444');
+    rc(96, 86, 18, 4, '#2E5A88'); rc(98, 82, 14, 4, '#8C1D35'); // stacked books
+    rc(144, 86, 8, 8, '#ebe6dc'); // tea mug
+    // Bamboo plant on right
+    rc(282, 104, 18, 18, '#a65e40'); rc(287, 74, 3, 30, '#4a7a4d'); rc(293, 80, 3, 24, '#5a8f5d');
+    rc(282, 76, 16, 8, '#6da36f');
+    drawChar(148, 114, '#e7c19e', '#d3cec4', accent, true);
+  } else if (variant === 'choir') {
+    // BRA coastal balcony/living room: sunny palm window, guitar, pendant lamp, patterned rug
+    rc(22, 16, 106, 72, '#806954');
+    rc(27, 21, 96, 62, '#99d5e8');
+    rc(27, 68, 96, 15, '#3b8da3'); // coastal sea
+    rc(96, 42, 4, 41, '#7a593d'); rc(86, 36, 22, 6, '#4c8c53'); rc(90, 31, 14, 6, '#5ca363'); // palm
+    rc(74, 21, 3, 62, '#f8f5ee');
+    // Sunlit floor beam + patterned rug
+    rc(46, 126, 146, 24, '#e6b85c');
+    rc(54, 130, 130, 16, '#2a6b7c');
+    rc(62, 134, 114, 8, '#f0d88b');
+    // Pendant lamp & framed sheet music
+    rc(212, 0, 2, 24, '#444'); rc(202, 24, 22, 10, '#e3a842');
+    rc(154, 22, 34, 40, '#6a5543'); rc(158, 26, 26, 32, '#f9f5eb');
+    rc(162, 34, 18, 2, '#555'); rc(162, 40, 14, 2, '#555'); rc(162, 46, 16, 2, '#555');
+    // Acoustic guitar leaning right & lush plants
+    rc(274, 70, 6, 24, '#6e492c'); rc(268, 92, 18, 24, '#c47b3b'); rc(274, 98, 6, 6, '#3e2918');
+    rc(236, 102, 18, 18, '#b86c4e'); rc(230, 82, 30, 20, '#448255');
+    drawChar(194, 114, '#c68d65', '#422d1f', accent, false);
+    if (pet) { rc(88, 122, 16, 10, '#e3b27d'); rc(100, 116, 7, 7, '#e3b27d'); rc(100, 113, 2, 3, '#c8925a'); rc(105, 113, 2, 3, '#c8925a'); }
+  } else {
+    // ETH cozy shopkeeper room: highland acacia window, woven crimson rug, coffee pot & bookshelf
+    rc(20, 18, 78, 56, '#765f4b');
+    rc(25, 23, 68, 46, '#9ed0db');
+    rc(25, 53, 68, 16, '#96af78'); // highland hills
+    rc(66, 40, 4, 22, '#694e36'); rc(54, 34, 26, 7, '#58824c'); // acacia outside
+    rc(58, 23, 3, 46, '#f8f5ee'); rc(25, 45, 68, 3, '#f8f5ee');
+    // Woven rug
+    rc(64, 126, 166, 24, '#8C1D35');
+    rc(72, 130, 150, 16, '#d6a456');
+    rc(80, 134, 134, 8, '#1D6F63');
+    // Coffee table + Ethiopian jebena clay pot + lamp
+    rc(104, 96, 66, 6, '#7e5838'); rc(110, 102, 4, 20, '#6a482c'); rc(160, 102, 4, 20, '#6a482c');
+    rc(126, 82, 10, 14, '#7c3f2e'); rc(129, 76, 4, 6, '#7c3f2e'); // clay pot
+    rc(150, 82, 12, 10, '#f2d080'); rc(155, 92, 2, 4, '#555');
+    // Tall bookshelf on right
+    rc(248, 34, 52, 82, '#735035');
+    rc(252, 40, 44, 18, '#543a25'); rc(252, 64, 44, 18, '#543a25'); rc(252, 88, 44, 18, '#543a25');
+    rc(256, 44, 7, 14, '#8C1D35'); rc(265, 46, 6, 12, '#1D6F63'); rc(273, 45, 8, 13, '#C48A2B');
+    rc(258, 68, 9, 14, '#2E5A88'); rc(270, 70, 12, 12, '#4e835c');
+    // Wall art
+    rc(136, 24, 34, 28, '#66513f'); rc(140, 28, 26, 20, accent);
+    drawChar(198, 114, '#8a5d41', '#1f1b18', accent, false);
+    if (pet) { rc(76, 118, 16, 9, '#c89b6d'); rc(88, 112, 7, 7, '#c89b6d'); }
   }
 }
