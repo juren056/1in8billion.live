@@ -1,0 +1,38 @@
+[
+  {
+    "width": 320,
+    "left": 24,
+    "right": 296,
+    "bottom": 311.4750061035156,
+    "screen": 320,
+    "clipped": false,
+    "controls": true
+  },
+  {
+    "width": 360,
+    "left": 24,
+    "right": 336,
+    "bottom": 311.4750061035156,
+    "screen": 360,
+    "clipped": false,
+    "controls": true
+  },
+  {
+    "width": 390,
+    "left": 24,
+    "right": 366.3999938964844,
+    "bottom": 279.4749984741211,
+    "screen": 390,
+    "clipped": false,
+    "controls": true
+  },
+  {
+    "width": 430,
+    "left": 35.20000076293945,
+    "right": 395.20000076293945,
+    "bottom": 281.0750045776367,
+    "screen": 430,
+    "clipped": false,
+    "controls": true
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "id": "d87ba51c-5e1c-4900-b63f-613003149a18",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "marcushuang4595@gmail.com",
+  "annotations": {
+    "workers/message": "Owner-approved tested mobile sound popup repair 9e696cd",
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "669c78b9-ade6-4017-ae1a-43512feefa71",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-12-07T08:24:19.060614Z"
+}
