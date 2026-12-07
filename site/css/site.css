@@ -458,4 +458,13 @@ footer { max-width: 1220px; margin: 0 auto; padding: 24px 20px 44px; border-top:
   }
   .soft-wrap:hover .soft-tip, .soft-wrap:focus-within .soft-tip { transform: translateX(-50%) translateY(0); }
   .soft-tip::before { display: none; }
+  .volume-tools { position: static; }
+  .volume-tools > .vol-pop {
+    left: 50%; right: auto; transform: translateX(-50%);
+    width: min(360px, calc(100vw - 48px)); min-width: 0;
+    box-sizing: border-box; animation: none;
+  }
+  .vol-pop .vol-channel { min-width: 0; }
+  .vol-pop .vol-toggle { white-space: normal; overflow-wrap: anywhere; }
+  .vol-pop .vol-slider-row input[type="range"] { min-width: 0; width: 0; }
 }
