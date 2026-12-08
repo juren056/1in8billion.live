@@ -18,11 +18,13 @@ export const checks={
  ads(){
   for(const p of routes.newPages){
    const h=html(p),type=meta.get(p).page,allowed=!['privacy','terms'].includes(type);
-   const contentBreak=['home','about','alternatives'].includes(type);
+   const contentBreak=type==='home';
+   const earlyBreak=['home','codex','passport','about','alternatives'].includes(type);
    assert(h.includes('google-adsense-account'),p);
    assert.equal(h.includes('src="/content-ads-bootstrap.js"'),allowed,p);
-   assert.equal((h.match(/data-content-ad\b/g)||[]).length,Number(allowed)+Number(contentBreak),p);
+   assert.equal((h.match(/data-content-ad\b/g)||[]).length,Number(allowed)+Number(contentBreak)+Number(earlyBreak),p);
    assert.equal(h.includes('data-ad-placement="content-break"'),contentBreak,p);
+   assert.equal(h.includes('data-ad-placement="early-break"'),earlyBreak,p);
    if(allowed)assert.match(h,/<\/main><aside class="ad-space" data-ad-placement="footer"[^>]*><div[^>]*data-slot="9459958473"[^>]*><\/div><\/aside>/);
    assert.doesNotMatch(h,/<script\b[^>]+googlesyndication/,p);
   }

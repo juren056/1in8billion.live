@@ -75,8 +75,10 @@ for (const route of routes.newPages) {
   const showAd = ['home', 'play', 'codex', 'passport', 'about', 'alternatives'].includes(row.page);
   const allowGameEntry = row.page === 'play' ? ' data-ad-game-entry' : '';
   const adSlot = (placement, options = '') => `<aside class="ad-space" data-ad-placement="${placement}" aria-label="${esc(c.advertisement)}"><div class="content-ad" role="group" data-content-ad${options} data-publisher="ca-pub-2031710024449901" data-slot="9459958473"></div></aside>`;
-  const contentBreakAd = ['home', 'about', 'alternatives'].includes(row.page) ? adSlot('content-break', ' data-ad-prefetch') : '';
-  const body = content({ type: row.page, row, c, lang, contentBreakAd });
+  const contentBreakAd = row.page === 'home' ? adSlot('content-break', ' data-ad-prefetch') : '';
+  const earlyBreakAd = ['home', 'codex', 'passport', 'about', 'alternatives'].includes(row.page)
+    ? adSlot('early-break', ' data-ad-prefetch') : '';
+  const body = content({ type: row.page, row, c, lang, contentBreakAd, earlyBreakAd });
   const advertising = showAd
     ? adSlot('footer', allowGameEntry) + '<script type="module" src="/content-ads-bootstrap.js"></script>'
     : '';

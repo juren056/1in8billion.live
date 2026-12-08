@@ -17,7 +17,7 @@ const countryName = (country, l) => {
 
 const list = (c, l) => `<p class="muted">${esc(c.sourceYear)}</p><ul class="country-list">${topCountries.map(x => `<li><a href="${prefix(l)}/play/?country=${x.id}&autostart=1">${esc(countryName(x, l))}</a><span>${x.birthShare}% <small>LE ${x.le}</small></span></li>`).join('')}</ul><p><a href="https://population.un.org/wpp/">UN DESA · World Population Prospects 2024</a></p>`;
 
-export function content({ type, row, c, lang, contentBreakAd = '' }) {
+export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd = '' }) {
   const p = prefix(lang);
   const play = p + '/play/';
   const isZh = (lang.prefix || '').startsWith('zh');
@@ -182,6 +182,7 @@ export function content({ type, row, c, lang, contentBreakAd = '' }) {
           </div>
         </section>
 
+        ${earlyBreakAd}
         <section id="memorial-hall" class="content-section">
           <div class="section-head">
             <h2>${esc(c.homeArchive.featuredTitle)}</h2>
@@ -314,6 +315,7 @@ export function content({ type, row, c, lang, contentBreakAd = '' }) {
         <p>${esc(c.aboutIntro)}</p>
         <div><a class="btn-crimson" href="${play}?autostart=1">${esc(c.start)}</a></div>
         ${how}
+        ${earlyBreakAd}
         <h2>${esc(c.sources)}</h2>
         <p>${esc(c.dataIntro)}</p>
         <p>${esc(c.dataMethod)}</p>
@@ -345,6 +347,7 @@ export function content({ type, row, c, lang, contentBreakAd = '' }) {
             </div>
           </div>
         </header>
+        ${earlyBreakAd}
         <div id="collection"><p class="muted">${esc(c.empty)}</p></div>
         ${type === 'passport' ? `
           <details class="paper-card" id="passport-transfer">
@@ -442,6 +445,7 @@ export function content({ type, row, c, lang, contentBreakAd = '' }) {
         <h2>${esc(c.compare.label)}</h2>
         <div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">${esc(c.compare.featureCol)}</th><th scope="col"><a href="https://1in8b.life/">1in8b.life</a></th><th scope="col"><a href="https://1in8b.app/en/">1in8b.app</a></th><th scope="col">${esc(brand(lang))}</th></tr></thead><tbody>${rows.map((r, i) => `<tr><th scope="row">${esc(a.labels[i])}</th>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
         <p class="muted" style="margin-top:8px">${esc(a.snapshot)}</p>
+        ${earlyBreakAd}
         <section id="search-guide" class="paper-card" style="margin:18px 0;padding:18px">
           <h2 style="margin-top:0">${esc(guide.heading)}</h2>
           <p>${esc(guide.body)}</p>
