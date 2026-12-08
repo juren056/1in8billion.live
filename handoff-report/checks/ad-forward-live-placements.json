@@ -1,0 +1,38 @@
+[
+  {
+    "path": "/zh-cn/",
+    "status": 200,
+    "slots": 3,
+    "early": true
+  },
+  {
+    "path": "/zh-cn/codex/",
+    "status": 200,
+    "slots": 2,
+    "early": true
+  },
+  {
+    "path": "/zh-cn/passport/",
+    "status": 200,
+    "slots": 2,
+    "early": true
+  },
+  {
+    "path": "/zh-cn/play/",
+    "status": 200,
+    "slots": 1,
+    "early": false
+  },
+  {
+    "path": "/zh-cn/about/",
+    "status": 200,
+    "slots": 2,
+    "early": true
+  },
+  {
+    "path": "/zh-cn/alternatives/1in8b/",
+    "status": 200,
+    "slots": 2,
+    "early": true
+  }
+]
