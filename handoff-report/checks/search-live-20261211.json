@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-11T14:23:42.434Z",
+  "indexStatus": 200,
+  "robots": "User-agent: *\nAllow: /\n\nSitemap: https://1in8billion.live/sitemap.xml\n",
+  "maps": [
+    {
+      "url": "https://1in8billion.live/sitemap-en.xml",
+      "status": 200,
+      "count": 8
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-zh-cn.xml",
+      "status": 200,
+      "count": 8
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-zh-tw.xml",
+      "status": 200,
+      "count": 7
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-ja.xml",
+      "status": 200,
+      "count": 8
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-ko.xml",
+      "status": 200,
+      "count": 7
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-es.xml",
+      "status": 200,
+      "count": 8
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-pt-br.xml",
+      "status": 200,
+      "count": 8
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-fr.xml",
+      "status": 200,
+      "count": 8
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-de.xml",
+      "status": 200,
+      "count": 8
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-ru.xml",
+      "status": 200,
+      "count": 8
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-th.xml",
+      "status": 200,
+      "count": 7
+    }
+  ],
+  "pages": 85,
+  "failures": []
+}

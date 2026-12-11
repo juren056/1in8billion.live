@@ -1,0 +1,128 @@
+help_outline
+帮助
+manage_accounts
+用户设置
+	
+notifications
+留言
+7
+
+home
+概述
+lightbulb_2
+数据洞见
+trending_up
+效果
+keyboard_arrow_down
+search
+网址检查
+编制索引
+keyboard_arrow_up
+file_copy
+网页
+account_tree
+站点地图
+visibility_off
+移除
+体验
+keyboard_arrow_up
+speed
+核心网页指标
+lock
+HTTPS
+增强功能
+keyboard_arrow_up
+layers
+路径
+安全问题和人工处置措施
+keyboard_arrow_down
+link_2
+链接数量
+trophy
+成就
+settings
+设置
+feedback
+提交反馈
+info
+Search Console 简介
+隐私权条款
+网页索引编制
+
+已抓取 - 尚未编入索引
+
+导出
+
+分享
+所有已知网页
+所有已提交的网页
+仅未提交的网页
+https://1in8billion.live/sitemap.xml
+上次更新日期：2026/12/7
+info
+已抓取 - 尚未编入索引
+此类网页未编入索引或不会显示在 Google 搜索结果中
+了解详情
+首次检测到此任务时的日期：2026/11/7
+解决了？
+验证修正情况
+受影响的网页数
+53
+2026/9/12
+2026/9/23
+2026/10/4
+2026/10/15
+2026/10/26
+2026/11/6
+2026/11/17
+2026/11/28
+60
+40
+20
+0
+示例
+
+
+网址
+	
+上次抓取日期
+
+https://1in8billion.live/pt-br/play/
+	2026年12月9日
+
+https://1in8billion.live/zh-cn/
+	2026年12月8日
+
+https://1in8billion.live/th/
+	2026年12月8日
+
+https://1in8billion.live/pt-br/
+	2026年12月8日
+
+https://1in8billion.live/pt-br/about/
+	2026年12月8日
+
+https://1in8billion.live/ja/about/
+	2026年12月8日
+
+https://1in8billion.live/pt-br/passport/
+	2026年12月3日
+
+https://1in8billion.live/pt-br/alternatives/1in8b/
+	2026年11月28日
+
+https://1in8billion.live/de/alternatives/1in8b/
+	2026年11月28日
+
+https://1in8billion.live/de/play/
+	2026年11月27日
+每页行数：
+5
+10
+25
+50
+100
+250
+500
+第 1-10 行，共 53 行
+

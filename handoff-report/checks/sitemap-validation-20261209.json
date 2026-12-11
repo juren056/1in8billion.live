@@ -1,0 +1,141 @@
+{
+  "files": [
+    {
+      "url": "https://1in8billion.live/sitemap.xml",
+      "status": 200,
+      "kind": "sitemapindex",
+      "urls": 0,
+      "bytes": 1371,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 11,
+      "robotsAllowed": true
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-en.xml",
+      "status": 200,
+      "kind": "urlset",
+      "urls": 8,
+      "bytes": 9075,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 8,
+      "robotsAllowed": true
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-zh-cn.xml",
+      "status": 200,
+      "kind": "urlset",
+      "urls": 8,
+      "bytes": 9123,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 8,
+      "robotsAllowed": true
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-zh-tw.xml",
+      "status": 200,
+      "kind": "urlset",
+      "urls": 7,
+      "bytes": 8118,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 7,
+      "robotsAllowed": true
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-ja.xml",
+      "status": 200,
+      "kind": "urlset",
+      "urls": 8,
+      "bytes": 9093,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 8,
+      "robotsAllowed": true
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-ko.xml",
+      "status": 200,
+      "kind": "urlset",
+      "urls": 7,
+      "bytes": 8097,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 7,
+      "robotsAllowed": true
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-es.xml",
+      "status": 200,
+      "kind": "urlset",
+      "urls": 8,
+      "bytes": 9099,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 8,
+      "robotsAllowed": true
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-pt-br.xml",
+      "status": 200,
+      "kind": "urlset",
+      "urls": 8,
+      "bytes": 9123,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 8,
+      "robotsAllowed": true
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-fr.xml",
+      "status": 200,
+      "kind": "urlset",
+      "urls": 8,
+      "bytes": 9099,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 8,
+      "robotsAllowed": true
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-de.xml",
+      "status": 200,
+      "kind": "urlset",
+      "urls": 8,
+      "bytes": 9099,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 8,
+      "robotsAllowed": true
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-ru.xml",
+      "status": 200,
+      "kind": "urlset",
+      "urls": 8,
+      "bytes": 9099,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 8,
+      "robotsAllowed": true
+    },
+    {
+      "url": "https://1in8billion.live/sitemap-th.xml",
+      "status": 200,
+      "kind": "urlset",
+      "urls": 7,
+      "bytes": 8097,
+      "mime": "application/xml",
+      "xRobotsTag": null,
+      "lastmodCount": 7,
+      "robotsAllowed": true
+    }
+  ],
+  "totalUrls": 85,
+  "uniqueUrls": 85,
+  "botFetches": 24,
+  "issues": [],
+  "robots": "User-agent: *\nAllow: /\n\nSitemap: https://1in8billion.live/sitemap.xml\n"
+}

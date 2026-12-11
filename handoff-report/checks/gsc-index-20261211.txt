@@ -1,0 +1,277 @@
+[p1 "网页索引编制" | space "Check GSC and Bing sitemap indexing"(2): 2 managed, 0 untracked — p1* "网页索引编制", p2 "登录 - Google 账号"]
+root
+  container
+    container
+      banner
+        container
+          button "主菜单" [ref=1, loc=role:button[name="主菜单"]]
+            svg_root
+          anchor "Google Search Console" [ref=2, loc=role:link[name="Google Search Console"], url=https://search.google.com/search-console?resource_id=sc-domain%3A1in8billion.live]
+            image
+        container
+          search
+            container
+              textbox [ref=3]
+                text "检查“1in8billion.live”中的任何网址"
+              comboboxgrouping "检查 1in8billion.live 中的任何网址" [ref=4, loc=css:input[aria-label="检查 1in8billion.live 中的任何网址"]]
+            button "搜索" [ref=5, loc=css:button[aria-label="搜索"]]
+              svg_root
+          table
+            table_row
+              table_cell
+                container
+                  button "帮助" [ref=6, loc=css:button[aria-label="帮助"]]
+                    text "help_outline"
+                  tooltip
+                    text "帮助"
+                container
+                  button "用户设置" [ref=7, loc=css:button[aria-label="用户设置"]]
+                    text "manage_accounts"
+                  tooltip
+                    text "用户设置"
+              table_cell
+                container
+                  button "未读消息：7 条" [ref=8, loc=css:button[aria-label="未读消息：7 条"]]
+                    text "notifications"
+                  tooltip
+                    text "留言"
+                text "7"
+        container
+          button "Google 应用" [ref=9, loc=css:a[aria-label="Google 应用"], url=https://www.google.co.jp/intl/zh-CN/about/products]
+            svg_root
+          button "Google 账号： [account name redacted] ([account redacted])" [ref=10, loc=role:button[name="Google 账号： [account name redacted] ([account redacted])"], url=https://accounts.google.com/SignOutOptions?hl=zh-CN&continue=https://search.google.com/search-console/sitemaps%3Fresource_id%3Dsc-domain:1in8billion.live&ec=GBRA1AI]
+            image
+      dialog "navigational drawer"
+        container "主要"
+          button "搜索资源" [ref=11, loc=role:button[name="搜索资源"]]
+            image "网站图标"
+            container
+              textbox [ref=64]
+              comboboxgrouping "1in8billion.live" [ref=12, loc=css:input[aria-label="1in8billion.live"]]
+                text "1in8billion.live"
+            text ""
+          container [ref=13]
+            container
+              container
+                link [ref=14, url=https://search.google.com/search-console?resource_id=sc-domain%3A1in8billion.live]
+                  text "home"
+                  text "概述"
+                link [ref=15, loc=href:/search-console/performance/insights?resource_id=sc-domain%3A1in8billion.live, url=https://search.google.com/search-console/performance/insights?resource_id=sc-domain%3A1in8billion.live]
+                  text "lightbulb_2"
+                  text "数据洞见"
+                container
+                  link [ref=16, url=https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3A1in8billion.live]
+                    text "trending_up"
+                    text "效果"
+                  button "“效果”报告部分" [ref=17, loc=role:button[name="“效果”报告部分"]]
+                    text "keyboard_arrow_down"
+                button [ref=18]
+                  text "search"
+                  text "网址检查"
+              container
+                container
+                  text "编制索引"
+                  button "“编制索引”报告部分" [ref=19, loc=role:button[name="“编制索引”报告部分"]]
+                    text "keyboard_arrow_up"
+                container
+                  link [ref=20, loc=href:/search-console/index?resource_id=sc-domain%3A1in8billion.live, url=https://search.google.com/search-console/index?resource_id=sc-domain%3A1in8billion.live]
+                    text "file_copy"
+                    text "网页"
+                  link [ref=21, url=https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3A1in8billion.live]
+                    text "account_tree"
+                    text "站点地图"
+                  link [ref=22, loc=href:/search-console/removals?resource_id=sc-domain%3A1in8billion.live, url=https://search.google.com/search-console/removals?resource_id=sc-domain%3A1in8billion.live]
+                    text "visibility_off"
+                    text "移除"
+              container
+                container
+                  text "体验"
+                  button "“体验”报告部分" [ref=23, loc=role:button[name="“体验”报告部分"]]
+                    text "keyboard_arrow_up"
+                container
+                  link [ref=24, loc=href:/search-console/core-web-vitals?resource_id=sc-domain%3A1in8billion.live, url=https://search.google.com/search-console/core-web-vitals?resource_id=sc-domain%3A1in8billion.live]
+                    text "speed"
+                    text "核心网页指标"
+                  link [ref=25, loc=href:/search-console/https?resource_id=sc-domain%3A1in8billion.live, url=https://search.google.com/search-console/https?resource_id=sc-domain%3A1in8billion.live]
+                    text "lock"
+                    text "HTTPS"
+              container
+                container
+                  text "增强功能"
+                  button "“增强功能”报告部分" [ref=26, loc=role:button[name="“增强功能”报告部分"]]
+                    text "keyboard_arrow_up"
+                link [ref=27, loc=href:/search-console/r/breadcrumbs?resource_id=sc-domain%3A1in8billion.live, url=https://search.google.com/search-console/r/breadcrumbs?resource_id=sc-domain%3A1in8billion.live]
+                  text "layers"
+                  text "路径"
+              container
+                text "安全问题和人工处置措施"
+                button "“安全问题和人工处置措施”报告部分" [ref=28, loc=role:button[name="“安全问题和人工处置措施”报告部分"]]
+                  text "keyboard_arrow_down"
+              container
+                link "“链接”报告" [ref=29, loc=css:a[aria-label="“链接”报告"], url=https://search.google.com/search-console/links?resource_id=sc-domain%3A1in8billion.live]
+                  text "link_2"
+                  text "链接数量"
+                link [ref=30, loc=href:/search-console/achievements?resource_id=sc-domain%3A1in8billion.live, url=https://search.google.com/search-console/achievements?resource_id=sc-domain%3A1in8billion.live]
+                  text "trophy"
+                  text "成就"
+                link [ref=31, loc=href:/search-console/settings?resource_id=sc-domain%3A1in8billion.live, url=https://search.google.com/search-console/settings?resource_id=sc-domain%3A1in8billion.live]
+                  text "settings"
+                  text "设置"
+            container
+              container
+                button [ref=32]
+                  text "feedback"
+                  text "提交反馈"
+                button [ref=65]
+                  text "info"
+                  text "Search Console 简介"
+              anchor [ref=66, loc=href:https://myaccount.google.com/privacypolicy?hl=zh-CN, url=https://myaccount.google.com/privacypolicy?hl=zh-CN]
+                text "隐私权"
+              anchor [ref=67, loc=href:https://myaccount.google.com/termsofservice?hl=zh-CN, url=https://myaccount.google.com/termsofservice?hl=zh-CN]
+                text "条款"
+      container
+        container
+          navigation "路径"
+            heading
+              text "网页索引编制"
+          button "导出" [ref=78, loc=role:button[name="导出"]]
+            text ""
+            text "导出"
+        container [ref=79]
+          container
+            listbox
+              container
+                text "所有已知网页"
+                text "所有已提交的网页"
+                text "仅未提交的网页"
+                listboxoption [ref=80, loc=role:option[name="https://1in8billion.live/sitemap.xml"]]
+                  text "https://1in8billion.live/sitemap.xml"
+            container
+              text "上次更新日期："
+              text "2026/12/7"
+          main
+            container
+              container
+                container
+                  container
+                    button [ref=81]
+                      container
+                        container "未编入索引"
+                          text ""
+                          text "未编入索引"
+                        container "66"
+                          text "66"
+                        text "2 个原因"
+                    button "null" [ref=82, url=https://search.google.com/#]
+                      text ""
+                  container
+                    button [ref=83]
+                      container
+                        container "已编入索引"
+                          text ""
+                          text "已编入索引"
+                        container "19"
+                          text "19"
+                    button "null" [ref=84, url=https://search.google.com/#]
+                      text ""
+                container
+                  checkbox "展示" [ref=85, loc=role:checkbox[name="展示"]]
+                  text "展示"
+                container
+                  text "网页"
+                  svg_root "2026/9/12 2026/9/23 2026/10/4 2026/10/15 2026/10/26 2026/11/6 2026/11/17 2026/11/28 240 160 80 0 2"
+                    text "2026/9/12"
+                    text "2026/9/23"
+                    text "2026/10/4"
+                    text "2026/10/15"
+                    text "2026/10/26"
+                    text "2026/11/6"
+                    text "2026/11/17"
+                    text "2026/11/28"
+                    text "240"
+                    text "160"
+                    text "80"
+                    text "0"
+                    text "2"
+              anchor [ref=86, url=https://search.google.com/search-console/index/drilldown?resource_id=sc-domain%3A1in8billion.live&pages=SITEMAP&sitemap=https%3A%2F%2F1in8billion.live%2Fsitemap.xml]
+                container
+                  text "check_circle"
+                  text "查看关于已编入索引网页的数据"
+                  text ""
+            container
+              container
+                container
+                  text "info_filled"
+                  container
+                    text "网页未被编入索引的原因"
+                    text "未编入索引的网页无法显示在 Google 中"
+                button "过滤表格行" [ref=87, loc=role:button[name="过滤表格行"]]
+                  text ""
+              table
+                table_row
+                  table_cell [ref=88]
+                    text "原因"
+                    svg_root
+                  table_cell [ref=89]
+                    text "来源"
+                    button "null" [ref=90, url=https://search.google.com/#]
+                      text ""
+                    svg_root
+                  table_cell [ref=91]
+                    text "验证"
+                    svg_root
+                  table_cell
+                    text "趋势"
+                  table_cell [ref=92]
+                    svg_root
+                    text "网页"
+                table_row
+                  table_cell
+                    text "已抓取 - 尚未编入索引"
+                  table_cell
+                    text "Google 系统"
+                  table_cell
+                    text ""
+                    text "未启动"
+                  table_cell
+                    svg_root
+                  table_cell
+                    text "53"
+                table_row
+                  table_cell
+                    text "已发现 - 尚未编入索引"
+                  table_cell
+                    text "Google 系统"
+                  table_cell
+                    text ""
+                    text "未启动"
+                  table_cell
+                    svg_root
+                  table_cell
+                    text "13"
+              text "每页行数："
+              listbox "每页行数"
+                container
+                  listboxoption [ref=93, loc=role:option[name="5"]]
+                    text "5"
+                  listboxoption [ref=94, loc=role:option[name="10"]]
+                    text "10"
+                  listboxoption [ref=95, loc=role:option[name="25"]]
+                    text "25"
+                  listboxoption [ref=96, loc=role:option[name="50"]]
+                    text "50"
+                  listboxoption [ref=97, loc=role:option[name="100"]]
+                    text "100"
+                  listboxoption [ref=98, loc=role:option[name="250"]]
+                    text "250"
+                  listboxoption [ref=99, loc=role:option[name="500"]]
+                    text "500"
+              text "第 1-2 行，共 2 行"
+              text ""
+              text ""
+    text "网页索引编制"
+  svg_root
+  svg_root
+  svg_root
+  svg_root
+  svg_root
