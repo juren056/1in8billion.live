@@ -54,7 +54,7 @@ Build: `npm run build`; output: `dist/` only. Historical zu-pu and internal repo
 
 ## Deployment
 
-Existing Cloudflare Worker: `1in8billion-live`; domain: https://1in8billion.live/ . Git production branch: main. Deploy command: `npx wrangler deploy`; wrangler.jsonc runs `npm run verify` before deploying assets. No framework migration or account backend is needed.
+Existing Cloudflare Worker: `1in8billion-live`; domain: https://1in8billion.live/ . Current source branch: `rewrite/v2`. Deploy command: `npm run deploy`; the release script preserves production bindings, runs `npm run verify`, activates the verified version and automatically submits only changed IndexNow URLs. Direct dashboard/`wrangler deploy` calls bypass this hook. No framework migration or account backend is needed.
 
 Optional build variables: GA4_MEASUREMENT_ID (real G- ID), GSC_VERIFICATION (real HTML verification value). Analytics loads automatically on page load. Never put secrets in browser code. GSC/GA4 external setup and reception require their own verification.
 

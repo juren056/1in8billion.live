@@ -1,3 +1,4 @@
+import {ensureIndexNowBaseline,submitIndexNowChanges} from './indexnow-core.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -27,8 +28,10 @@ if(phase==='prepare'){
  const after=bindings(version);assert.deepEqual(after,before.bindings,'Bindings changed; do not activate');write('upload',{version,bindings:after});console.log(JSON.stringify({version,bindingsUnchanged:true,buildOutput:output.slice(-2300)}));
 }else if(phase==='activate'){
  const before=read('before'),upload=read('upload');assert.equal(deployments().at(-1).id,before.deployment.id,'Production changed before activation');assert.deepEqual(bindings(upload.version),before.bindings);
+ await ensureIndexNowBaseline();
  const output=run(['versions','deploy',upload.version+'@100','-c',config,'--message','Owner-approved tested audio playback release '+before.revision.slice(0,7),'--yes'],false);fs.writeFileSync(base+'-activate.log',output);
  const current=deployments().at(-1);assert.equal(current.versions[0].version_id,upload.version);assert.equal(current.versions[0].percentage,100);write('after',current);console.log(JSON.stringify(current));
+ await submitIndexNowChanges(before.revision);
 }else if(phase==='cleanup'){
  // Only remove this task's literal temporary file; the repository config is unchanged.
  if(fs.existsSync(config))fs.unlinkSync(config);
