@@ -1,0 +1,17 @@
+{
+  "id": "8f515c27-bbfe-4ba9-9cf7-9c9a77b575d2",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "marcushuang4595@gmail.com",
+  "annotations": {
+    "workers/message": "Owner-approved tested IndexNow key integration a1deb70",
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "d64366ee-7d88-47d8-84e2-b206028984fd",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-12-11T14:30:36.060779Z"
+}
