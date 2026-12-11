@@ -1,0 +1,1320 @@
+{
+  "locale": "en",
+  "ui": {
+    "c0001": "Age",
+    "c0002": "Lived",
+    "c0003": "Outlived",
+    "c0004": "Life expectancy",
+    "c0005": "Net worth",
+    "c0006": "Pop. share",
+    "c0007": "Birth odds",
+    "c0008": "Quick",
+    "c0009": "Standard",
+    "c0010": "Slow",
+    "c0011": "Future",
+    "c0012": "Any",
+    "c0013": "8B alive",
+    "c0014": "Newborns",
+    "c0015": "Gentler",
+    "c0016": "Classroom",
+    "c0017": "172 COUNTRIES · REAL DEMOGRAPHICS",
+    "c0018": "Ready to be born?",
+    "c0019": "Your birthplace, family income, and peers are drawn by real UN population & birth probabilities.",
+    "c0020": "Continue · {v0}, Age {v1}",
+    "c0021": "Be born",
+    "c0022": "Today’s same start · Practice",
+    "c0023": "Today’s global same start",
+    "c0024": "Same starting life for everyone. Only your first manually completed life counts.",
+    "c0025": "Days completed",
+    "c0026": "UTC reset in",
+    "c0027": "Today’s official result is saved; practice will not replace it.",
+    "c0028": "CHOOSING YOUR BIRTHPLACE",
+    "c0029": "Sampling 172 countries...",
+    "c0030": "BIRTH REGISTRATION",
+    "c0031": "City",
+    "c0032": "Countryside",
+    "c0033": "Male",
+    "c0034": "Female",
+    "c0035": "Income",
+    "c0036": "Mother",
+    "c0037": "Father",
+    "c0038": "yrs",
+    "c0039": "Under-5 mort.",
+    "c0040": "Born here vs. your actual country",
+    "c0041": "Under-5 mortality",
+    "c0042": "Expected schooling",
+    "c0043": "4 babies born in the exact same second",
+    "c0044": "Begin this life",
+    "c0045": "Share birth card",
+    "c0046": "Copy same-start link",
+    "c0047": "Re-roll",
+    "c0048": "Back",
+    "c0049": "CHAPTER OVERVIEW",
+    "c0050": "years",
+    "c0051": "Next: Highlights →",
+    "c0052": "Skip to record",
+    "c0053": "CARRIED MEMORIES",
+    "c0054": "Remembered moments",
+    "c0055": "Estate left behind",
+    "c0056": "Next: Farewell →",
+    "c0057": "THE LAST MOMENTS",
+    "c0058": "See the record of death",
+    "c0059": "Next decision »",
+    "c0060": "Auto",
+    "c0061": "Thought",
+    "c0062": "Exit",
+    "c0063": "Family",
+    "c0064": "Peers",
+    "c0065": "Country",
+    "c0066": "Life map",
+    "c0067": "LE",
+    "c0068": "Not in school yet",
+    "c0069": "Primary school",
+    "c0070": "Secondary school",
+    "c0071": "University",
+    "c0072": "IDENTITY RECORD",
+    "c0073": "City",
+    "c0074": "Rural",
+    "c0075": "Gen {v0}",
+    "c0076": "Education",
+    "c0077": "Job",
+    "c0078": "Retired",
+    "c0079": "Too young",
+    "c0080": "Temperament",
+    "c0081": "Forming...",
+    "c0082": "Hobby",
+    "c0083": "School satchel",
+    "c0084": "Smartphone",
+    "c0085": "Own workshop",
+    "c0086": "Savings nest egg",
+    "c0087": "Used bicycle",
+    "c0088": "Craft kit",
+    "c0089": "Reading glasses",
+    "c0090": "Health",
+    "c0091": "Happiness",
+    "c0092": "Knowledge",
+    "c0093": "Relationships",
+    "c0094": "Status (0–100)",
+    "c0095": "What do these mean?",
+    "c0096": "Higher values improve life opportunities and longevity odds rather than guaranteeing outcomes.",
+    "c0097": "Yearly income",
+    "c0098": "World rank",
+    "c0099": "Budget ~45% food/housing",
+    "c0100": "Strategy",
+    "c0101": "Health",
+    "c0102": "Happy",
+    "c0103": "Knowledge",
+    "c0104": "Social",
+    "c0105": "Income +16%",
+    "c0106": "Savings +15%",
+    "c0107": "Hobby XP ↑",
+    "c0108": "This year's focus",
+    "c0109": "Spend & invest",
+    "c0110": "Early childhood — cared for by family. Focus choices unlock at age 5.",
+    "c0111": "yr",
+    "c0112": "Life record",
+    "c0113": "Tap line for details · ☆ to keep",
+    "c0114": "Other paths:",
+    "c0115": "passed",
+    "c0116": "Mother",
+    "c0117": "Father",
+    "c0118": "Partner",
+    "c0119": "Child",
+    "c0120": "Sibling",
+    "c0121": "Friend",
+    "c0122": "Companion",
+    "c0123": "Family & close circle",
+    "c0124": "Born in the same second",
+    "c0125": "vs World avg",
+    "c0126": "Urbanization",
+    "c0127": "Internet access",
+    "c0128": "Schooling years",
+    "c0129": "Road deaths / 100k",
+    "c0130": "Life map & survival odds",
+    "bigDecision": "A big decision",
+    "c0131": "Put aside",
+    "c0132": "⏳ Life echo · {v0} years ago (age {v1})",
+    "suitsYou": "Suits you",
+    "c0133": "Let Auto decide from now on",
+    "c0134": "A pause",
+    "c0135": "Skip",
+    "c0136": "Two people born alongside you, on different paths.",
+    "c0137": "Optional — stays in your life record...",
+    "c0138": "Write & continue",
+    "c0139": "Don't show pauses again",
+    "c0140": "Spend & invest",
+    "c0141": "Done",
+    "c0142": "One-off actions",
+    "c0143": "Investment strategy (yearly)",
+    "c0144": "Ways of living",
+    "c0145": "Write a thought",
+    "c0146": "Write a reflection for this moment...",
+    "c0147": "Save thought",
+    "c0148": "Cancel",
+    "c0149": "Continue the family",
+    "c0150": "Close",
+    "c0151": "Choose a living child to continue. Time moves forward; inherited savings arrive in adulthood.",
+    "c0152": "Female",
+    "c0153": "Male",
+    "c0154": "Expected inheritance",
+    "c0155": "a quiet citizen",
+    "c0156": "RECORD OF DEATH",
+    "c0157": "years",
+    "c0158": "regional share",
+    "c0159": "KEY MOMENTS",
+    "c0160": "Tap to flip back",
+    "c0161": "Today’s parallel possibilities",
+    "c0162": "Auto-play · not an official check-in",
+    "c0163": "Compared with 60 local simulations of this same start, not real players.",
+    "c0164": "Lifespan exceeded",
+    "c0165": "Lifespan percentile",
+    "c0166": "Net assets in the top",
+    "c0167": "Asset percentile",
+    "c0168": "AUTO-GENERATED BIOGRAPHY",
+    "c0169": "a city",
+    "c0170": "the countryside",
+    "c0171": "Today's theme ({v0}) touched {v1} years of this life.",
+    "c0172": "Life Echoes",
+    "c0173": "Earlier choices returned in later years.",
+    "c0174": "{v0}: choice → {v1}: echo",
+    "c0175": "The color & grain of this life",
+    "c0176": "Your choices across family, work, roots and change shaped this pattern.",
+    "c0177": "Eight innate aptitudes & hobbies",
+    "c0178": "Happiness, income & estate inheritance",
+    "c0179": "Final net worth",
+    "c0180": "Spouse",
+    "c0181": "Per child",
+    "c0182": "See the numbers (5-year intervals)",
+    "c0183": "Health",
+    "c0184": "Happiness",
+    "c0185": "World rank",
+    "c0186": "Born in the same second",
+    "c0187": "The children's lives & memories",
+    "c0188": "No children in this life.",
+    "c0189": "Share this life across platforms",
+    "c0190": "Life card",
+    "c0191": "Contact sheet",
+    "c0192": "Same second",
+    "c0193": "One line",
+    "c0194": "Happiness graph",
+    "c0195": "Black & gold",
+    "c0196": "Card",
+    "c0197": "Square",
+    "c0198": "Custom line printed on image (live)",
+    "c0199": "Write one sentence to leave on this card...",
+    "c0200": "Ready-to-post caption (tap tone)",
+    "c0201": "Storytelling",
+    "c0202": "Real odds",
+    "c0203": "Invite friends",
+    "c0204": "Share image & text",
+    "c0205": "Copy image",
+    "c0206": "Download PNG",
+    "c0207": "Weibo",
+    "c0208": "Xiaohongshu / WeChat Pack",
+    "c0209": "Copy same-start link",
+    "c0210": "House of Past Lives",
+    "c0211": "Village of Past Lives",
+    "c0212": "Continue as a child · Gen {v0}",
+    "c0213": "Be born again",
+    "c0214": "Life Passport · Save",
+    "c0215": "← First screen",
+    "c0216": "Image copied to clipboard!",
+    "c0217": "Saved PNG image.",
+    "c0218": "Caption copied! Tap Copy Image or share buttons.",
+    "c0219": "Caption copied & PNG downloaded!",
+    "c0220": "Same-start link copied!",
+    "c0221": "{v0} grew old and passed away peacefully in a sunny corner.",
+    "c0222": "{v0} still waited by the gate every evening you came home.",
+    "c0223": "Cleared the final student loan installment and breathed free.",
+    "c0224": "Word of mouth filled your small shop; regulars began bringing kin.",
+    "c0225": "Your workshop weathered slow seasons and stood firmly on its own feet.",
+    "c0226": "Stairs and damp mornings brought unfamiliar breathlessness that lingered for weeks.",
+    "c0227": "Met childhood friend {v0} for dinner and realized neither of you felt grown up inside.",
+    "c0263": "Left two notebooks of family recipes and youth stories.",
+    "c0264": "In {v0}, ~{v1}% of children die before turning five; {v2} reached age 5 (vs {v3}% in {v4}).",
+    "c0265": "Expected schooling averages {v0} years here vs {v1} in {v2}.",
+    "c0266": "Mean GDP/PPP is ${v0} vs ${v1} in {v2}.",
+    "c0267": "Life expectancy here is {v0} yrs vs {v1} in {v2}.",
+    "c0268": "{v0}, age {v1}",
+    "c0269": "What would {v0}-year-old {v1} write down for later?",
+    "c0270": "Curfews and sirens kept neighborhoods indoors.",
+    "c0271": "Family cheered as you grew steadier.",
+    "c0272": "An honest year folded into daily work and home.",
+    "c0273": "Morning sun, warm tea, and quiet afternoons.",
+    "c0369": "Youth",
+    "c0370": "Ordinary days stayed bright long after they passed.",
+    "c0371": "1 in 8 Billion",
+    "c0372": "GEN {v0}",
+    "c0373": "Born the exact same second",
+    "c0374": "You:",
+    "c0375": "Age {v0}",
+    "c0376": "Outlived {v0}% of cohort · {v1} decisions",
+    "c0377": "Birth share: {v0}% · Estate: ${v1}",
+    "c0378": "1in8billion.live · Real UN statistics · Live the same start",
+    "c0379": "Countries lived",
+    "c0380": "Life grains",
+    "c0381": "Badges earned",
+    "c0382": "The 16 Life Grains",
+    "c0383": "Each grain reflects your choices across family, travel, enterprise, and risk.",
+    "c0384": "Trophy Badges",
+    "c0385": "Unlocked",
+    "c0386": "172 Countries & Birth Odds",
+    "c0387": "Search country...",
+    "c0388": "All regions",
+    "c0389": "East Asia & Pacific",
+    "c0390": "South Asia",
+    "c0391": "Sub-Saharan Africa",
+    "c0392": "Middle East & N. Africa",
+    "c0393": "Europe & Central Asia",
+    "c0394": "Latin America",
+    "c0395": "High-income West",
+    "c0396": "Country",
+    "c0397": "Birth share",
+    "c0398": "Life exp.",
+    "c0399": "Live here →",
+    "c0400": "Shop",
+    "c0401": "Townhouse",
+    "c0402": "Countryside",
+    "c0403": "Cottage",
+    "c0404": "Lives lived",
+    "c0405": "Recorded",
+    "c0406": "Average age",
+    "c0407": "Global LE ~73",
+    "c0408": "Longest / shortest",
+    "c0409": "Countries unlocked",
+    "c0410": "Village of Past Lives",
+    "c0411": "Each house matches its resident’s region, livelihood, and companions.",
+    "c0412": "Gather",
+    "c0413": "Lanterns",
+    "c0414": "Save village photo",
+    "c0415": "Past Lives Shelf",
+    "c0416": "No completed lives yet.",
+    "c0417": "Be born",
+    "c0418": "Replay same seed →",
+    "c0419": "Exported backup code!",
+    "c0420": "Import backup",
+    "c0421": "Merge keeps your current lives. Replace uses the backup. Existing daily results stay unchanged.",
+    "c0422": "Merge",
+    "c0423": "Replace",
+    "c0424": "Cancel",
+    "c0425": "Could not save. Your archive is unchanged.",
+    "c0426": "Invalid backup code.",
+    "c0427": "Checked in today · Practice",
+    "c0428": "Today’s global same start",
+    "c0429": "If you were one of the 8 billion alive now",
+    "c0430": "If you were a baby born right now",
+    "c0431": "163 other countries & territories",
+    "c0432": "Future",
+    "c0433": "Any era",
+    "c0434": "8B alive pool",
+    "c0435": "Newborn pool",
+    "c0436": "Quick",
+    "c0437": "Standard",
+    "c0438": "Slow",
+    "c0439": "Standard",
+    "c0440": "vs",
+    "c0441": "Gentler",
+    "c0442": "Classroom",
+    "c0443": "Historical life tables, fertility & incomes from your selected past decade.",
+    "c0444": "2026 baseline using the latest UN & World Bank tables.",
+    "c0445": "Projected higher longevity alongside climate & automation shifts.",
+    "c0446": "Draws randomly across past, present, and future eras each run.",
+    "c0447": "I'd rather not say",
+    "c0448": "Remembered",
+    "c0449": "Remember",
+    "c0450": "You & {v0} travelers remembered this",
+    "c0451": "{v0} travelers remembered this",
+    "c0452": "Noted",
+    "c0453": "Noted",
+    "c0454": "Continue · {v0}, Age {v1}",
+    "lockStat": "Requires {stat} ≥ {req} (now {cur})",
+    "lockHobby": "Requires {hobby} Lv.{req} (now Lv.{cur})",
+    "lockTrack": "Requires {track} path",
+    "stat_health": "Health",
+    "stat_happy": "Happiness",
+    "stat_knowledge": "Knowledge",
+    "stat_social": "Relationships",
+    "checkChance": "Success odds {pct}%",
+    "unlockedSpecial": "✦ Unlocked",
+    "trackBadge": "Path: {track}",
+    "crisisBadge": "Turning Crisis",
+    "checkPassToast": "Succeeded ({pct}% odds)",
+    "checkFailToast": "Fell short ({pct}% odds)",
+    "biography": "{name} was born in {year} in {place}, {country} (income tier {tier}/5). {partner} Children: {children}. Work: {job}. {hobby} Lv.{level}. In {deathYear}, this life ended with “{grain}”.",
+    "partnerBio": "Shared life with {name}.",
+    "independentBio": "Walked independently.",
+    "dailyWork": "Everyday life",
+    "enterpriseBio": "Small enterprise",
+    "birthSummary": "Born in {month}/{year} in {place}, {country} (income quintile {tier}/5), joining parents and {siblings} older sibling(s).",
+    "urbanHome": "an urban home",
+    "ruralHome": "a rural village",
+    "retired": "You stepped back from full-time work and entered retirement.",
+    "inheritanceArrived": "The savings left by {name} reached you in adulthood.",
+    "childBorn": "Your child {name} was born.",
+    "notEnoughSavings": "Not enough savings for this expense yet.",
+    "deathLog": "{name} passed away at age {age} ({cause}).",
+    "mother": "Your mother",
+    "father": "Your father",
+    "parentDeath": "{who}, {name}, passed away at age {age}.",
+    "spouseDeath": "Your partner {name} passed away at age {age}.",
+    "lifeMapLegend": "1 square = 1 year · darker = happier · outlined = life expectancy ({le})",
+    "ageTitle": "Age {age}",
+    "happyTitle": "Happiness {happy}",
+    "survival": "Alive at age {age}",
+    "radarGroup": "Together/Work",
+    "radarRoots": "Roots/Wind",
+    "radarStill": "Still/Waves",
+    "radarToday": "Today/Tomorrow",
+    "chart0": "Survival curve",
+    "chart1": "Life grain radar",
+    "chart2": "Net assets",
+    "chart3": "World rank",
+    "chart4": "Happiness",
+    "barcode": "Happiness barcode across life",
+    "financialTitle": "World income percentile & net worth",
+    "incomeRank": "World income rank",
+    "netWorth": "Net worth",
+    "artStyle": "Art style",
+    "bookmark": "Bookmark",
+    "flipCard": "Flip life card",
+    "stat_netAssets": "Net assets",
+    "stat_income": "Income",
+    "style_pixel": "Pixel",
+    "style_sketch": "Sketch",
+    "style_paper": "Paper",
+    "style_stitch": "Stitch",
+    "worker": "Worker",
+    "movedCity": " · moved to a nearby city",
+    "style_watercolor": "Watercolor",
+    "style_ink": "Ink",
+    "shareAge": "{age} yrs",
+    "birthTicker": "just now · Someone was born in {country}",
+    "topPercent": "Top {pct}%",
+    "storyFormat": "9:16 Story"
+  },
+  "data": {
+    "c0228": "Perinatal complications",
+    "c0229": "Congenital condition",
+    "c0230": "Infectious disease",
+    "c0231": "Road / accidental injury",
+    "c0232": "Malaria",
+    "c0233": "Cancer",
+    "c0234": "Ischaemic heart disease",
+    "c0235": "Stroke",
+    "c0236": "Chronic respiratory disease (COPD)",
+    "c0237": "Diabetes & kidney complications",
+    "c0238": "Conflict & violence",
+    "c0239": "Natural frailty in old age",
+    "c0240": "Christianity",
+    "c0241": "Islam",
+    "c0242": "Hinduism",
+    "c0243": "Buddhism",
+    "c0244": "No religion / secular",
+    "c0245": "Local / folk traditions",
+    "c0246": "early childhood",
+    "c0247": "Mild season. Local prices steady.",
+    "c0248": "Passed away at {v0} ({v1})",
+    "c0249": "Learning words and exploring the yard",
+    "c0250": "Helping around home while neighbors start school",
+    "c0251": "Started primary school nearby with a worn satchel",
+    "c0252": "Preparing exams and spending weekends with friends",
+    "c0253": "Apprenticing and balancing study with chores",
+    "c0254": "Boarded a long bus to a bigger city looking for work",
+    "c0255": "Entered trade college or started local apprenticeship",
+    "c0256": "Earned first steady paycheck as a {v0}",
+    "c0257": "Settled into family life and welcomed a first child",
+    "c0258": "Midlife routine as {v0}, guiding teenage kids",
+    "c0259": "Sending elder children off into adulthood, pacing health",
+    "c0260": "Stepping back into slower mornings and porch tea",
+    "c0261": "Still growing up (age {v0})",
+    "c0262": "{v0}{v1}",
+    "c0274": "Mild season. Local prices steady.",
+    "c0275": "Bank savings",
+    "c0276": "Government bonds",
+    "c0277": "60/40 balanced fund",
+    "c0278": "Domestic stock index",
+    "c0279": "Global equity index",
+    "c0280": "Active stock picking",
+    "c0281": "Frugal living",
+    "c0282": "Comfortable home",
+    "c0283": "Preventive health cover",
+    "c0284": "Daily exercise",
+    "c0285": "Auto-socialize & gifts",
+    "c0286": "Smoking habit",
+    "c0287": "Health check-up",
+    "c0288": "Dinner out & gifts",
+    "c0289": "Take a certificate / course",
+    "c0290": "Look for a better job",
+    "c0291": "Start a small business",
+    "c0292": "Meet someone special",
+    "c0293": "Plan for a child",
+    "c0294": "Take a long trip",
+    "c0295": "Give to local community",
+    "c0296": "Balance",
+    "c0297": "Help at home",
+    "c0298": "Friends & play",
+    "c0299": "Study & school",
+    "c0300": "Exercise",
+    "c0301": "Hobbies & craft",
+    "c0302": "Focus on work",
+    "c0303": "Family & friends",
+    "c0304": "Health care",
+    "c0305": "Save carefully",
+    "c0306": "Faith & service",
+    "c0307": "Quiet rest",
+    "c0308": "Curious & reflective",
+    "c0309": "Steady & practical",
+    "c0310": "Bold & restless",
+    "c0311": "Warm & devoted",
+    "c0312": "Gentle & observant",
+    "c0313": "Body",
+    "c0314": "Language",
+    "c0315": "Spatial",
+    "c0316": "Creativity",
+    "c0317": "Reasoning",
+    "c0318": "Music",
+    "c0319": "Empathy",
+    "c0320": "Persistence",
+    "c0321": "Drawing & painting",
+    "c0322": "Singing",
+    "c0323": "Football / athletics",
+    "c0324": "Reading & writing",
+    "c0325": "Home cooking",
+    "c0326": "Woodwork & repair",
+    "c0327": "The Quiet Hearth",
+    "c0328": "The Patient Gardener",
+    "c0329": "The Warm Host",
+    "c0330": "The Family Weaver",
+    "c0331": "The Gentle Witness",
+    "c0332": "The Letter Carrier",
+    "c0333": "The Open Road",
+    "c0334": "The Bridge Maker",
+    "c0335": "The Steady Hands",
+    "c0336": "The Keeper of Craft",
+    "c0337": "The Breadwinner",
+    "c0338": "The Builder of Houses",
+    "c0339": "The Lone Lantern",
+    "c0340": "The Quiet Scholar",
+    "c0341": "The Starter of New Things",
+    "c0342": "The Pathfinder",
+    "c0343": "Border Crosser",
+    "c0344": "Build a life in another country.",
+    "c0345": "Three Generations",
+    "c0346": "Continue a family into its third generation.",
+    "c0347": "First Breath",
+    "c0348": "Centenarian (95+)",
+    "c0349": "Five Regions",
+    "c0350": "University Degree",
+    "c0351": "Small Business",
+    "c0352": "Three Generations",
+    "c0353": "Craft Master (Lv.7+)",
+    "c0354": "Thoughtful Soul",
+    "c0355": "Farmhand",
+    "c0356": "Construction worker",
+    "c0357": "Market vendor",
+    "c0358": "Factory technician",
+    "c0359": "Delivery driver",
+    "c0360": "Shop clerk",
+    "c0361": "Homemaker",
+    "c0362": "Nurse",
+    "c0363": "School teacher",
+    "c0364": "Mechanic",
+    "c0365": "Accountant",
+    "c0366": "Software engineer",
+    "c0367": "Physician",
+    "c0368": "Small business owner",
+    "tracks": {
+      "academic": "Scholar",
+      "hustle": "Hustle & Enterprise",
+      "craft": "Craft & Calling",
+      "family": "Family Pillar",
+      "wander": "Far Horizons",
+      "risk": "High Stakes"
+    },
+    "themes": {
+      "poverty": "Poverty",
+      "family": "Family",
+      "education": "First classroom",
+      "water": "Clean water",
+      "roads": "Safe roads",
+      "kindness": "Small acts of kindness",
+      "health": "Longer mornings",
+      "work": "Dignified work",
+      "memory": "What stays behind"
+    },
+    "badgeHints": {
+      "border_crosser": "Build a life abroad",
+      "three_generations": "Continue to generation 3",
+      "first_life": "Complete your 1st life",
+      "centenarian": "Live to age 95+",
+      "five_continents": "Born in 5 world regions",
+      "scholar": "Earn a university degree",
+      "entrepreneur": "Start your own workshop",
+      "grandparent": "See 3 generations",
+      "hobby_master": "Reach hobby Lv.7+",
+      "thoughtful": "Write personal thoughts"
+    }
+  },
+  "events": {
+    "inf_steps": "You steadied your small hands against the table and took wobbly steps while family cheered.",
+    "inf_fever": "A high seasonal fever brought anxious nights, damp towels and relief when your breath cooled.",
+    "inf_vaccine": "A local nurse stamped your immunization card; one sharp pinch brought brief tears and safer years ahead.",
+    "inf_neighbor": "A neighbor came by with fresh bread and taught you clapping rhymes on the doorstep.",
+    "inf_water_walk": "You carried a small tin bucket behind older relatives to fetch morning water along the dusty track.",
+    "inf_radio_lullaby": "Rain tapped the roof while the kitchen radio crackled warm evening songs across the room.",
+    "ch_classroom_question": "You raised your hand with a quiet question, and the teacher wrote your idea across the whole blackboard.",
+    "ch_shared_book": "Textbooks were shared three to a desk; you memorized the ink smudges of whoever owned yours last term.",
+    "ch_evening_hobby": "Every free afternoon folded into {hobby}, long after streetlamps flickered awake outside.",
+    "ch_walk_home": "Walking the long way home with {friend}, you traded wild promises about where life might carry you both.",
+    "ch_lamp_outage": "Evening power cuts forced homework onto a low stool beside a candle and battery lantern.",
+    "ch_street_match": "Sweat, scraped knees, and breathless laughter lasted until dusk in an alley or dusty field game.",
+    "ch_library_card": "Stepping into the quiet reading room felt like discovering doors hidden behind every shelf.",
+    "ch_market_errands": "Running market errands taught you coin arithmetic, seasonal prices, and how adults bargain gently.",
+    "ch_holiday_feast": "New clothes, sweet festival food, and crowded voices around the table made the whole week shine.",
+    "ch_first_screen": "A glowing screen connected your small room to distant voices, maps and unfamiliar slang.",
+    "th_poverty_child": "Outgrown shoes pinched before harvest; you hid your heels so your parents would not worry.",
+    "y_exam_cram": "Months of mock exams and cold tea boiled down to one crowded testing hall and hopeful silence.",
+    "y_night_bus": "An overnight train or intercity bus dropped you at dawn with one suitcase and a hand-drawn street map.",
+    "y_shared_dorm": "Cramped walls meant sharing a stove and midnight noodles with roommates from three different towns.",
+    "y_first_paycheck": "Holding your very first wages, you sent a third home and bought everyone a real dinner.",
+    "y_mentor_word": "An older coworker stayed late to show you a trick of the trade nobody puts in manuals.",
+    "y_traffic_scare": "Slick roads and a sudden swerve left bruised ribs and a quiet oath never to rush past dusk again.",
+    "y_city_commute": "Standing shoulder-to-shoulder on packed morning transit, you listened to podcasts and counted stops.",
+    "y_remittance": "You wired savings home before the new school term so younger kin would not drop out.",
+    "y_friend_drift": "A close friend moved far away; messages slowed from every week to holiday greetings.",
+    "ad_child_bike": "Letting go of the saddle in the courtyard while your child wobbled upright felt like letting them grow wings.",
+    "ad_midnight_clinic": "A child's midnight cough meant rushing to the clinic queue until sunrise and paying the pharmacy bill out of pocket.",
+    "ad_couple_walk": "After the dishes dried, you and {spouse} walked slowly around the block, solving nothing yet feeling lighter.",
+    "ad_couple_quarrel": "Bills and exhaustion turned a small misunderstanding with {spouse} into two silent days before an awkward apology.",
+    "ad_work_overtime": "A grueling busy season paid an extra bonus—though your lower back remembered every late shift.",
+    "ad_hobby_respect": "Years with {hobby} showed: neighbors began asking your advice or displaying what you made.",
+    "ad_roof_repair": "A leaking roof and broken pump forced a sudden dip into savings right before winter.",
+    "ad_harvest_good": "Timely rains brought a clean harvest; sacks filled the shed and creditors left smiling.",
+    "ad_drought_squeeze": "Weeks without rain dried nearby wells and sent fodder and vegetable prices climbing.",
+    "ad_reunion_night": "An unexpected reunion with old classmates turned into hours of comparing graying hair and old jokes.",
+    "ad_checkup_relief": "A routine blood test flagged borderline numbers early enough for simple diet changes to steady them.",
+    "ad_promotion_step": "Your steady hand through a messy project earned responsibility—and a firmer footing in pay.",
+    "ad_parent_clinic": "You took a morning off to carry bags and queue at the hospital window with an aging parent.",
+    "ad_community_aid": "Helping a newly arrived family haul furniture forged a friendship that lasted a decade.",
+    "ad_skill_cert": "Weekend classes tired your eyes, yet holding a new qualification opened quieter confidence.",
+    "sen_window_tea": "Warm sun across the windowsill, a kettle humming, and nowhere you have to hurry before noon.",
+    "sen_park_walk": "Morning walks under neighborhood trees turned familiar faces into an unspoken check-in club.",
+    "sen_grandchild": "Smaller shoes piled in the entryway for the weekend, filling quiet rooms with spilled juice and laughter.",
+    "sen_photo_album": "Sorting faded photographs, you penciled dates and names on the backs before anyone could forget.",
+    "sen_damp_knees": "Damp winter air made knees ache before rain fell; a wool scarf and slower stairs helped.",
+    "sen_friend_farewell": "Someone who remembered your teenage voice passed away quietly; you brewed two cups out of habit.",
+    "sen_teach_youth": "Showing a neighborhood teenager the patience behind {hobby} made decades of practice feel passed along."
+  },
+  "decisions": {
+    "age2": {
+      "title": "Toddler years at home",
+      "prompt": "{name} is learning words and reaching for everything. What fills the days most?",
+      "options": [
+        {
+          "label": "Picture books, songs and bedtime stories",
+          "hint": "Knowledge+ · Happiness+"
+        },
+        {
+          "label": "Running barefoot outside with neighborhood kids",
+          "hint": "Health+ · Relationships+"
+        },
+        {
+          "label": "Staying close to family chores and errands",
+          "hint": "Relationships+ · Steady temperament"
+        }
+      ]
+    },
+    "age6_low": {
+      "title": "School age arrives",
+      "prompt": "Primary school opens nearby, though fees and lost help at home weigh heavily on a {quintile}/5 income household.",
+      "options": [
+        {
+          "label": "Go to school every morning and sit near the front",
+          "hint": "Knowledge++ · Formal schooling"
+        },
+        {
+          "label": "Attend classes when possible, help at home after",
+          "hint": "Knowledge+ · Relationships+"
+        },
+        {
+          "label": "Stay back to help earn food and care for siblings",
+          "hint": "Household relief · Missed school"
+        }
+      ]
+    },
+    "age6_std": {
+      "title": "School age arrives",
+      "prompt": "{name} reaches school age in {country}. How do you step into this new world?",
+      "options": [
+        {
+          "label": "Go to school every morning and sit near the front",
+          "hint": "Knowledge++ · Formal schooling"
+        },
+        {
+          "label": "Attend classes and help parents with evening chores",
+          "hint": "Knowledge+ · Relationships+"
+        },
+        {
+          "label": "Spend free hours learning hands-on craft outdoors",
+          "hint": "Craft & earnings · Knowledge-"
+        }
+      ]
+    },
+    "age9_miss": {
+      "title": "A second chance at school",
+      "prompt": "Watching friends carry slates stings. You ask your parents once more to let you enter primary school.",
+      "options": [
+        {
+          "label": "Work mornings and attend afternoon school classes",
+          "hint": "Knowledge++ · Late enrollment"
+        },
+        {
+          "label": "Keep helping at the stall and learn mental math",
+          "hint": "Savings+ · Practical grit"
+        },
+        {
+          "label": "Borrow worn primers and study by evening lamp",
+          "hint": "Knowledge+ · Self-taught"
+        }
+      ]
+    },
+    "age9_pet": {
+      "title": "A stray followed you home",
+      "prompt": "On a rainy walk home with {friend}, a shivering puppy trots at your heels right to the doorway.",
+      "inputLabel": "Give your companion a name (optional)",
+      "inputDefault": "Bini",
+      "options": [
+        {
+          "label": "Promise extra chores to keep the puppy in a dry corner",
+          "hint": "Companion pet · Happiness++"
+        },
+        {
+          "label": "Feed it warm leftovers and find a kindly neighbor",
+          "hint": "Kindness · Relationships+"
+        },
+        {
+          "label": "Shoo it gently away since budgets are already tight",
+          "hint": "Prudent · Happiness-"
+        }
+      ]
+    },
+    "age12": {
+      "title": "Twelve: finding your own voice",
+      "prompt": "{friend} dares you to slip away to explore the river bank just when you planned to practice {hobby}.",
+      "options": [
+        {
+          "label": "Stay focused and sharpen {hobby} seriously for weeks",
+          "hint": "Hobby Lv+2 · Knowledge+"
+        },
+        {
+          "label": "Run off with {friend} and keep a sunlit childhood afternoon",
+          "hint": "Friend bond++ · Happiness+"
+        },
+        {
+          "label": "Spend the afternoon quietly reading beside elders",
+          "hint": "Knowledge+ · Family+"
+        }
+      ]
+    },
+    "age15": {
+      "title": "Crossroads at fifteen",
+      "prompt": "Teenage years bring sharper choices. Schooling, trade skills and friendship pull in different directions.",
+      "options": [
+        {
+          "label": "Push hard for upper secondary school & entrance exams",
+          "hint": "Knowledge++ · Future income+"
+        },
+        {
+          "label": "Start an apprenticeship or practical technical course",
+          "hint": "Early earnings · Trade tier 2"
+        },
+        {
+          "label": "Pour your heart into close friends and {hobby}",
+          "hint": "Happiness++ · Hobby Lv+2"
+        }
+      ]
+    },
+    "age18": {
+      "title": "Coming of age",
+      "prompt": "You are legally an adult in {country}. Higher education, a major city, or staying near home?",
+      "options": [
+        {
+          "label": "Enter university (or take student loans for evening classes)",
+          "hint": "Knowledge++ · Loan/Tuition · Higher ceiling"
+        },
+        {
+          "label": "Pack a bag and migrate to a major city for opportunity",
+          "hint": "City shift · Income+ · Homesick"
+        },
+        {
+          "label": "Take a steady job nearby and lift burden off parents",
+          "hint": "Savings+ · Family closeness+"
+        }
+      ]
+    },
+    "age21_debt": {
+      "title": "Bills pile up mid-degree",
+      "prompt": "Tuition balances and rent tighten before graduation. Classmates debate night shifts vs cutting expenses.",
+      "options": [
+        {
+          "label": "Take night tutoring shifts and finish the degree intact",
+          "hint": "Income+10% · Health-"
+        },
+        {
+          "label": "Accept modest help from family and guard your sleep",
+          "hint": "Health+ · Relationships+"
+        },
+        {
+          "label": "Switch to paid studio projects using {hobby}",
+          "hint": "Hobby+ · Independent"
+        }
+      ]
+    },
+    "age21_other": {
+      "title": "First real footing in adulthood",
+      "prompt": "Holidays arrive in an unfamiliar schedule. Will you hustle harder, lean toward home, or switch lanes?",
+      "options": [
+        {
+          "label": "Stay late mastering the core trade everyone relies on",
+          "hint": "Income+10% · Knowledge+"
+        },
+        {
+          "label": "Call parents weekly and keep Sundays quiet",
+          "hint": "Health+ · Relationships+"
+        },
+        {
+          "label": "Follow curiosity—join a local club or side workshop",
+          "hint": "Happiness+ · Hobby+"
+        }
+      ]
+    },
+    "love": {
+      "title": "Love came along",
+      "prompt": "Someone steady who remembered to bring warm soup when you fell ill shares your quiet evenings. How do you answer talk of a future?",
+      "options": [
+        {
+          "label": "Commit and celebrate a shared household together",
+          "hint": "Partner joined · Happiness++ · Wedding cost"
+        },
+        {
+          "label": "Stay close, but save a cushion first before setting dates",
+          "hint": "Savings safe · Steady"
+        },
+        {
+          "label": "Keep your independence and walk your own solo path",
+          "hint": "Freedom · Knowledge+"
+        }
+      ]
+    },
+    "parenthood": {
+      "title": "A table for two, or three?",
+      "prompt": "Late at night you and {spouse} look at household savings and talk about welcoming a child.",
+      "options": [
+        {
+          "label": "Clear a sunny corner and welcome a child into the home",
+          "hint": "Child born · Happiness+ · Expenses"
+        },
+        {
+          "label": "Give yourselves two calm years first to pay bills",
+          "hint": "Savings+ · Unhurried"
+        },
+        {
+          "label": "Embrace a smaller household focused on travel and care",
+          "hint": "Net assets+ · Travel freedom"
+        }
+      ]
+    },
+    "midcareer_edu0": {
+      "title": "A night school certificate opens",
+      "prompt": "Missed schooling once held pay down. An evening adult trade class just opened near the bus depot.",
+      "options": [
+        {
+          "label": "Work days, study nights, and sit the qualification exam",
+          "hint": "Education up · Income+25%"
+        },
+        {
+          "label": "Stick with trusted crews and deepen practical reliability",
+          "hint": "Income+18% · Health kept"
+        },
+        {
+          "label": "Keep evenings for rest, home meals and {hobby}",
+          "hint": "Health+ · Happiness+"
+        }
+      ]
+    },
+    "midcareer_std": {
+      "title": "Mid-career turning point",
+      "prompt": "Years of experience give you leverage. One turning point could reshape the next decade.",
+      "options": [
+        {
+          "label": "Take a leap and launch a small neighborhood shop or venture",
+          "hint": "High risk/reward · Venture arc"
+        },
+        {
+          "label": "Deepen your craft and step into a steadier senior post",
+          "hint": "Income+18% · Stability+"
+        },
+        {
+          "label": "Turn down endless overtime to stay present for loved ones",
+          "hint": "Health+ · Relationships++"
+        }
+      ]
+    },
+    "filial_care": {
+      "title": "Parents are slowing down",
+      "prompt": "Your parents pause to catch their breath halfway up stairs. How do you arrange their care?",
+      "options": [
+        {
+          "label": "Invite them closer or set aside a quiet ground-floor room",
+          "hint": "Family closeness++ · Costs"
+        },
+        {
+          "label": "Share clinic shifts with siblings and send steady monthly help",
+          "hint": "Balanced care · Moderate cost"
+        },
+        {
+          "label": "Keep working extra shifts to cover any sudden hospital bill",
+          "hint": "Savings protected · Tired"
+        }
+      ]
+    },
+    "age50": {
+      "title": "Autumn balance",
+      "prompt": "Half a century has passed. Your body speaks plainly now while younger hands watch your example.",
+      "options": [
+        {
+          "label": "Walk every evening, ease salt and stay loyal to check-ups",
+          "hint": "Health++ · Longer vitality"
+        },
+        {
+          "label": "Share lessons and steady craft with younger apprentices",
+          "hint": "Relationships++ · Happiness+"
+        },
+        {
+          "label": "Pick up the delayed creative wish you left aside in your 20s",
+          "hint": "Happiness++ · Hobby Lv+2"
+        }
+      ]
+    },
+    "retire_plan": {
+      "title": "Stepping back from the clock",
+      "prompt": "The alarm clock no longer needs to rule every dawn. How do you begin your sixties?",
+      "options": [
+        {
+          "label": "Step back cleanly into unhurried mornings, pots and reading",
+          "hint": "Health+ · Retired peace"
+        },
+        {
+          "label": "Help out part-time twice a week to keep minds & hands sharp",
+          "hint": "Knowledge+ · Extra savings"
+        },
+        {
+          "label": "Take one long train or coastal trip while knees hold up",
+          "hint": "Happiness++ · Memory"
+        }
+      ]
+    },
+    "elder_days": {
+      "title": "Sunlight on the porch",
+      "prompt": "{friend} suggests a monthly teahouse circle, while family asks you to record memories before they fade.",
+      "options": [
+        {
+          "label": "Meet {friend} and old neighbors at the corner table every month",
+          "hint": "Relationships++ · Joy"
+        },
+        {
+          "label": "Fill two notebooks with family names, recipes and youth stories",
+          "hint": "Saved quote · Legacy"
+        },
+        {
+          "label": "Keep days spare, simple and warmed by afternoon light",
+          "hint": "Health+ · Calm"
+        }
+      ]
+    },
+    "will_letter": {
+      "title": "What stays behind",
+      "prompt": "In a wooden drawer sit old deeds, photographs and savings. What final wish feels truest to you?",
+      "options": [
+        {
+          "label": "Divide everything calmly and fairly for household peace",
+          "hint": "Family harmony+"
+        },
+        {
+          "label": "Leave a share to build schoolbooks or clean water nearby",
+          "hint": "Community legacy"
+        },
+        {
+          "label": "Label your {hobby} keepsakes so a young relative keeps creating",
+          "hint": "Craft passed down"
+        }
+      ]
+    },
+    "emigrate_chance": {
+      "title": "A chance to move abroad",
+      "prompt": "A path overseas opens. Moving costs savings and familiar company.",
+      "options": [
+        {
+          "label": "Move overseas",
+          "hint": "Spend savings; learn a new way of life."
+        },
+        {
+          "label": "Keep building here",
+          "hint": "Stay near familiar people."
+        }
+      ]
+    },
+    "echo_friend_loan": {
+      "title": "An old friend needs help",
+      "prompt": "The friend you once stood beside asks for a small loan.",
+      "options": [
+        {
+          "label": "Lend what you can",
+          "hint": "Savings fall; your friendship grows."
+        },
+        {
+          "label": "Decline with care",
+          "hint": "Protect your savings; accept some distance."
+        }
+      ]
+    },
+    "echo_venture_crossroads": {
+      "title": "The shop reaches a crossroads",
+      "prompt": "Your earlier venture can expand, or stay small enough to leave time for life.",
+      "options": [
+        {
+          "label": "Expand the shop",
+          "hint": "Invest more and work harder."
+        },
+        {
+          "label": "Keep it steady",
+          "hint": "Make room for rest."
+        }
+      ]
+    },
+    "echo_overseas_roots": {
+      "title": "Roots across borders",
+      "prompt": "Years after moving, you choose how to keep your family close.",
+      "options": [
+        {
+          "label": "Invite family to visit",
+          "hint": "Spend savings to share everyday life."
+        },
+        {
+          "label": "Send support home",
+          "hint": "Stay connected from afar."
+        }
+      ]
+    },
+    "age2_urban_affluent": {
+      "title": "A city childhood",
+      "prompt": "Your family can choose how to fill your first days of learning.",
+      "options": [
+        {
+          "label": "Try bilingual play",
+          "hint": "Build early knowledge."
+        },
+        {
+          "label": "Explore the park",
+          "hint": "Grow through movement and company."
+        },
+        {
+          "label": "Play with rhythm and blocks",
+          "hint": "Nurture a small creative interest."
+        }
+      ]
+    },
+    "age2_rural_hearth": {
+      "title": "Growing up by the courtyard",
+      "prompt": "Home and the village become your first classroom.",
+      "options": [
+        {
+          "label": "Play in the courtyard",
+          "hint": "Move freely in familiar surroundings."
+        },
+        {
+          "label": "Follow family to market",
+          "hint": "Learn through people and daily errands."
+        },
+        {
+          "label": "Listen to elders’ stories",
+          "hint": "Find curiosity in familiar tales."
+        }
+      ]
+    },
+    "age12_digital": {
+      "title": "A screen opens a new world",
+      "prompt": "The internet reaches your everyday life. Where will you spend your attention?",
+      "options": [
+        {
+          "label": "Teach yourself to code",
+          "hint": "Learn more; spend less time outdoors."
+        },
+        {
+          "label": "Find an online circle",
+          "hint": "Build friendships around shared interests."
+        },
+        {
+          "label": "Set a screen-time limit",
+          "hint": "Leave room for health and close company."
+        }
+      ]
+    },
+    "track_academic_olympiad": {
+      "title": "A scholarship worth trying for",
+      "prompt": "A competition could open the door to further study, but the result is uncertain.",
+      "options": [
+        {
+          "label": "Compete for the scholarship",
+          "hint": "Knowledge and study experience improve your odds.",
+          "successText": "Your effort opened the next door.",
+          "failText": "It did not work out this time; the experience stays with you."
+        },
+        {
+          "label": "Study at a steady pace",
+          "hint": "Keep learning without the extra pressure."
+        }
+      ]
+    },
+    "track_academic_grant": {
+      "title": "An offer from a research team",
+      "prompt": "Your earlier effort brings a choice between research and paid industry work.",
+      "options": [
+        {
+          "label": "Accept the research fellowship",
+          "hint": "Requires enough knowledge for deeper study."
+        },
+        {
+          "label": "Take a job in industry",
+          "hint": "Turn your learning into steady income."
+        }
+      ]
+    },
+    "track_hustle_stall": {
+      "title": "A chance to start a small shop",
+      "prompt": "Someone offers to work with you. A shop could grow, or cost your savings.",
+      "options": [
+        {
+          "label": "Pitch a shop partnership",
+          "hint": "People skills and knowledge help; loss is possible.",
+          "successText": "Your effort opened the next door.",
+          "failText": "It did not work out this time; the experience stays with you."
+        },
+        {
+          "label": "Keep your regular job",
+          "hint": "Choose steadier income and breathing room."
+        }
+      ]
+    },
+    "track_craft_commission": {
+      "title": "Your craft finds a customer",
+      "prompt": "A paid commission could turn your pastime into a calling.",
+      "options": [
+        {
+          "label": "Accept the professional order",
+          "hint": "Requires hobby level three."
+        },
+        {
+          "label": "Keep it as a joyful pastime",
+          "hint": "Create for yourself without commercial pressure."
+        }
+      ]
+    },
+    "track_craft_exhibit": {
+      "title": "Years of practice find an audience",
+      "prompt": "Your earlier commission has opened another door. Share your craft or keep creating quietly.",
+      "options": [
+        {
+          "label": "Open a small studio class",
+          "hint": "Share what years of practice taught you."
+        },
+        {
+          "label": "Make a quiet personal work",
+          "hint": "Keep time for a work that matters to you."
+        }
+      ]
+    },
+    "track_family_pillar": {
+      "title": "Someone at home needs support",
+      "prompt": "Your household asks you to share the cost of a younger relative’s education.",
+      "options": [
+        {
+          "label": "Help pay the tuition",
+          "hint": "Spend savings to support a relative’s future."
+        },
+        {
+          "label": "Share a smaller part of the cost",
+          "hint": "Offer help within your means."
+        }
+      ]
+    },
+    "track_family_repay": {
+      "title": "A kindness comes back home",
+      "prompt": "The relative you helped years ago returns with thanks and an offer of support.",
+      "options": [
+        {
+          "label": "Accept your relative’s support",
+          "hint": "Let an old kindness support you now."
+        },
+        {
+          "label": "Thank them without taking money",
+          "hint": "Keep the bond without accepting payment."
+        }
+      ]
+    },
+    "track_wander_visa": {
+      "title": "An application for a new home",
+      "prompt": "You have enough knowledge and savings to apply, but approval is uncertain.",
+      "options": [
+        {
+          "label": "Apply for an overseas visa",
+          "hint": "Knowledge and travel experience improve your odds.",
+          "successText": "Your effort opened the next door.",
+          "failText": "It did not work out this time; the experience stays with you."
+        },
+        {
+          "label": "Put down roots here",
+          "hint": "Stay close to familiar people."
+        }
+      ]
+    },
+    "track_risk_shortcut": {
+      "title": "An offer that seems too easy",
+      "prompt": "A lucrative informal job has unclear rules. Will you take the risk?",
+      "options": [
+        {
+          "label": "Take the risky side job",
+          "hint": "Earn more now; consequences may return later."
+        },
+        {
+          "label": "Decline and stay clear",
+          "hint": "Choose less income and fewer hidden obligations."
+        }
+      ]
+    },
+    "track_risk_crackdown": {
+      "title": "The rules catch up",
+      "prompt": "Your earlier side job is under scrutiny. You must choose how to respond.",
+      "options": [
+        {
+          "label": "Try to make the business legitimate",
+          "hint": "Knowledge and relationships help you respond.",
+          "successText": "Your effort opened the next door.",
+          "failText": "It did not work out this time; the experience stays with you."
+        },
+        {
+          "label": "Pay the fine and step away",
+          "hint": "Accept a fixed financial cost."
+        }
+      ]
+    },
+    "crisis_debt": {
+      "title": "Debt reaches the doorstep",
+      "prompt": "Your savings have fallen below zero. Something has to change.",
+      "options": [
+        {
+          "label": "Sell belongings and cut costs",
+          "hint": "Recover cash at a personal cost."
+        },
+        {
+          "label": "Ask relatives for a loan",
+          "hint": "Requires relationships strong enough to ask."
+        },
+        {
+          "label": "Work extra shifts",
+          "hint": "More income, less health and rest."
+        }
+      ]
+    },
+    "crisis_burnout": {
+      "title": "Your body asks for a pause",
+      "prompt": "Your health is running low. Rest costs money, but pushing on has a cost too.",
+      "options": [
+        {
+          "label": "Take a month to recover",
+          "hint": "Spend savings to recover health."
+        },
+        {
+          "label": "Treat the symptoms and keep working",
+          "hint": "Keep earning while health declines."
+        }
+      ]
+    }
+  },
+  "text": {},
+  "sources": {
+    "Wallpaper": "Wallpaper",
+    "Floor": "Floor",
+    "Pet": "Pet",
+    "Plant": "Plant",
+    "Day / night": "Day / night",
+    "Gather": "Gather",
+    "Send up a lantern": "Send up a lantern",
+    "Village photo": "Village photo",
+    "Clinic & Care": "Clinic & Care",
+    "Rainy Evening": "Rainy Evening",
+    "Market Corner": "Market Corner",
+    "On the Road": "On the Road",
+    "Celebration": "Celebration",
+    "Fields & Harvest": "Fields & Harvest",
+    "Remembrance": "Remembrance",
+    "Nursery & Home": "Nursery & Home",
+    "School Days": "School Days",
+    "Evening Porch": "Evening Porch",
+    "Family Hearth": "Family Hearth",
+    "Neighborhood": "Neighborhood",
+    "Countryside": "Countryside",
+    "A clinic check diagnosed borderline blood pressure, well controlled with routine pills.": "A clinic check diagnosed borderline blood pressure, well controlled with routine pills.",
+    "A chronic heart/lung condition forced slower afternoons and daily prescriptions.": "A chronic heart/lung condition forced slower afternoons and daily prescriptions."
+  },
+  "historical": {
+    "hist_radio_60s": "Small battery radios brought distant music and market broadcasts right onto wooden porch tables.",
+    "hist_chn_1983": "Courtyard radio speakers announced reform-era grain quotas and small family workshops opening down the lane.",
+    "hist_1991_world": "World maps inside classrooms changed borders overnight as the Cold War ended across evening headlines.",
+    "hist_net_2000": "Dial-up tones and tiny SMS screens suddenly made faraway cities feel one message away.",
+    "hist_2008_shock": "Global credit turmoil cooled orders and raised prices on everyday flour, oil and transit.",
+    "hist_2020_pandemic": "Empty streets, cloth masks, and quiet months indoors turned family video calls into an anchor.",
+    "hist_2027_ai": "Automated tools reshaped clinic queues and office desks alike, rewarding hands-on craft and calm judgment.",
+    "hist_2045_heat": "Record summer heatwaves shifted markets and outdoor labor to pre-dawn hours under solar shade roofs."
+  },
+  "aroundPulses": {
+    "rural": [
+      "Cool morning mist over fields; market stalls stacked early.",
+      "Diesel pump hummed along the canal; grain prices held steady.",
+      "Locals repaired the dirt culvert together before monsoon season."
+    ],
+    "urban": [
+      "Busy streetcars and café steam; apartment rents nudged higher.",
+      "New clinics and evening night-markets lit up the avenue.",
+      "Delivery scooters hummed past scaffolding across three avenues."
+    ],
+    "future": [
+      "Solar microgrids kept clinics cool through mid-afternoon peak heat.",
+      "Quiet electric buses glided down tree-lined lanes at dawn."
+    ]
+  },
+  "themeMoments": {
+    "poverty": "Counting every coin before winter reminded you how thin the margin between calm and crisis can be.",
+    "water": "Carrying or boiling safe water every morning never stopped feeling like a quiet blessing.",
+    "education": "A borrowed book and one patient teacher bent the trajectory of your whole adult household.",
+    "roads": "Every safe arrival home from the highway felt earned only after lights finally shone on the porch.",
+    "family": "An extra bowl of warm soup kept waiting on the table held more care than any long speech.",
+    "kindness": "A small favor from a stranger years ago returned to your mind when you held the door open for someone else.",
+    "health": "Listening to your breath on early morning walks taught you that ordinary health is quiet wealth.",
+    "work": "Calluses or tired eyes after honest work carried a dignity no ledger number quite measured.",
+    "memory": "You kept a small tin of ticket stubs and handwritten notes so ordinary days would not vanish."
+  },
+  "funerals": {
+    "M": "Wrapped in simple white cloth and laid to rest before sunset the same day, with quiet prayers from neighbors.",
+    "C": "Candles flickered beside familiar hymns; kin laid white flowers and lingered outside sharing stories over bread.",
+    "H": "Marigold garlands, warm incense, and prayers by quiet water marked a gentle farewell surrounded by kin.",
+    "B": "Oil lamps burned softly beside low wooden chanting while relatives released wishes for peaceful stillness.",
+    "N": "Relatives and old friends gathered in plain clothes with tea and photographs, promising to keep visiting.",
+    "O": "Elders burned cedar smoke and poured a libation onto the doorway earth to honor a life well walked."
+  },
+  "captions": {
+    "story": "At birth there was a {pct}% chance I would land in {cName}. I lived as {name} ({birthYear}–{deathYear}), aged {age}, spending my days as a {job}. They remembered me as \"{grain}\". Try your own 1-in-8-billion roll: {url}",
+    "odds": "Outlived {outlived}% of my global cohort. Born in {cName} with {pct}% birth odds, died at {age} ({serialId}). Same-second seed — see what life the real UN data deals you: {url}",
+    "challenge": "If you rolled {cName} ({pct}% odds), could you live past {age}? My {name} lived from {birthYear} to {deathYear} — \"{grain}\". Take the exact same starting seed and try another path: {url}"
+  }
+}

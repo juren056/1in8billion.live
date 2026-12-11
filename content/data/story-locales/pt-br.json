@@ -1,0 +1,1320 @@
+{
+  "locale": "pt-br",
+  "ui": {
+    "c0001": "Idade",
+    "c0002": "Viveu",
+    "c0003": "Sobreviveu",
+    "c0004": "Expectativa de vida",
+    "c0005": "Patrimônio líquido",
+    "c0006": "Pop. compartilhar",
+    "c0007": "Probabilidades de nascimento",
+    "c0008": "Rápido",
+    "c0009": "Padrão",
+    "c0010": "Lento",
+    "c0011": "Futuro",
+    "c0012": "Qualquer",
+    "c0013": "8B vivo",
+    "c0014": "Recém-nascidos",
+    "c0015": "Mais suave",
+    "c0016": "Sala de aula",
+    "c0017": "172 PAÍSES · DEMOGRÁFICA REAL",
+    "c0018": "Pronto para nascer?",
+    "c0019": "Seu local de nascimento, renda familiar e pares são determinados pela população real da ONU e pelas probabilidades de nascimento.",
+    "c0020": "Continuar · {v0}, Idade {v1}",
+    "c0021": "Nascer",
+    "c0022": "O mesmo início de hoje · Prática",
+    "c0023": "O mesmo começo global de hoje",
+    "c0024": "O mesmo início de vida para todos. Apenas a sua primeira vida concluída manualmente conta.",
+    "c0025": "Dias concluídos",
+    "c0026": "UTC redefinido em",
+    "c0027": "O resultado oficial de hoje foi salvo; a prática não irá substituí-lo.",
+    "c0028": "ESCOLHENDO SEU LOCAL DE NASCIMENTO",
+    "c0029": "Amostragem de 172 países...",
+    "c0030": "REGISTRO DE NASCIMENTO",
+    "c0031": "Cidade",
+    "c0032": "Campo",
+    "c0033": "Masculino",
+    "c0034": "Feminino",
+    "c0035": "Renda",
+    "c0036": "Mãe",
+    "c0037": "Pai",
+    "c0038": "anos",
+    "c0039": "Menores de 5 anos mort.",
+    "c0040": "Nasceu aqui versus seu país real",
+    "c0041": "Mortalidade de menores de 5 anos",
+    "c0042": "Escolaridade esperada",
+    "c0043": "4 bebês nascidos exatamente no mesmo segundo",
+    "c0044": "Comece esta vida",
+    "c0045": "Compartilhe cartão de nascimento",
+    "c0046": "Copiar link de mesmo início",
+    "c0047": "Re-rolar",
+    "c0048": "Voltar",
+    "c0049": "VISÃO GERAL DO CAPÍTULO",
+    "c0050": "anos",
+    "c0051": "Próximo: Destaques →",
+    "c0052": "Pular para gravação",
+    "c0053": "MEMÓRIAS TRANSPORTADAS",
+    "c0054": "Momentos lembrados",
+    "c0055": "Propriedade deixada para trás",
+    "c0056": "Próximo: Adeus →",
+    "c0057": "OS ÚLTIMOS MOMENTOS",
+    "c0058": "Veja o registro do óbito",
+    "c0059": "Próxima decisão »",
+    "c0060": "Automóvel",
+    "c0061": "Pensamento",
+    "c0062": "Sair",
+    "c0063": "Família",
+    "c0064": "Pares",
+    "c0065": "País",
+    "c0066": "Mapa da vida",
+    "c0067": "LE",
+    "c0068": "Ainda não estou na escola",
+    "c0069": "Escola primária",
+    "c0070": "Escola secundária",
+    "c0071": "Universidade",
+    "c0072": "REGISTRO DE IDENTIDADE",
+    "c0073": "Cidade",
+    "c0074": "Rural",
+    "c0075": "Geração {v0}",
+    "c0076": "Educação",
+    "c0077": "Trabalho",
+    "c0078": "Aposentado",
+    "c0079": "Muito jovem",
+    "c0080": "Temperamento",
+    "c0081": "Formando...",
+    "c0082": "Passatempo",
+    "c0083": "Mochila escolar",
+    "c0084": "Smartphone",
+    "c0085": "Oficina própria",
+    "c0086": "Poupança de pé de meia",
+    "c0087": "Bicicleta usada",
+    "c0088": "Kit de artesanato",
+    "c0089": "Óculos de leitura",
+    "c0090": "Saúde",
+    "c0091": "Felicidade",
+    "c0092": "Conhecimento",
+    "c0093": "Relacionamentos",
+    "c0094": "Status (0–100)",
+    "c0095": "O que isso significa?",
+    "c0096": "Valores mais elevados melhoram as oportunidades de vida e as probabilidades de longevidade, em vez de garantir resultados.",
+    "c0097": "Renda anual",
+    "c0098": "Classificação mundial",
+    "c0099": "Orçamento ~45% alimentação/habitação",
+    "c0100": "Estratégia",
+    "c0101": "Saúde",
+    "c0102": "Feliz",
+    "c0103": "Conhecimento",
+    "c0104": "Sociais",
+    "c0105": "Renda +16%",
+    "c0106": "Economia +15%",
+    "c0107": "Passatempo XP ↑",
+    "c0108": "O foco deste ano",
+    "c0109": "Gaste e invista",
+    "c0110": "Primeira infância — cuidado pela família. As opções de foco são desbloqueadas aos 5 anos.",
+    "c0111": "ano",
+    "c0112": "Registro de vida",
+    "c0113": "Toque na linha para obter detalhes · ☆ para manter",
+    "c0114": "Outros caminhos:",
+    "c0115": "aprovado",
+    "c0116": "Mãe",
+    "c0117": "Pai",
+    "c0118": "Parceiro",
+    "c0119": "Criança",
+    "c0120": "Irmão",
+    "c0121": "Amigo",
+    "c0122": "Companheiro",
+    "c0123": "Família e círculo próximo",
+    "c0124": "Nasceu no mesmo segundo",
+    "c0125": "vs Média mundial",
+    "c0126": "Urbanização",
+    "c0127": "Acesso à Internet",
+    "c0128": "Anos de escolaridade",
+    "c0129": "Mortes no trânsito / 100k",
+    "c0130": "Mapa de vida e probabilidades de sobrevivência",
+    "bigDecision": "Uma grande decisão",
+    "c0131": "Deixe de lado",
+    "c0132": "⏳ Eco de vida · {v0} anos atrás (idade {v1})",
+    "suitsYou": "Combina com você",
+    "c0133": "Deixe Auto decidir a partir de agora",
+    "c0134": "Uma pausa",
+    "c0135": "Pular",
+    "c0136": "Duas pessoas que nasceram ao seu lado, em caminhos diferentes.",
+    "c0137": "Opcional — permanece no registro de sua vida...",
+    "c0138": "Escreva e continue",
+    "c0139": "Não mostrar pausas novamente",
+    "c0140": "Gaste e invista",
+    "c0141": "Concluído",
+    "c0142": "Ações pontuais",
+    "c0143": "Estratégia de investimento (anual)",
+    "c0144": "Modos de viver",
+    "c0145": "Escreva um pensamento",
+    "c0146": "Escreva uma reflexão para esse momento...",
+    "c0147": "Salve o pensamento",
+    "c0148": "Cancelar",
+    "c0149": "Continuar a família",
+    "c0150": "Fechar",
+    "c0151": "Escolha uma criança viva para continuar. O tempo avança; as poupanças herdadas chegam na idade adulta.",
+    "c0152": "Feminino",
+    "c0153": "Masculino",
+    "c0154": "Herança esperada",
+    "c0155": "um cidadão tranquilo",
+    "c0156": "REGISTRO DE MORTE",
+    "c0157": "anos",
+    "c0158": "participação regional",
+    "c0159": "MOMENTOS CHAVE",
+    "c0160": "Toque para voltar",
+    "c0161": "Possibilidades paralelas de hoje",
+    "c0162": "Reprodução automática · não é um check-in oficial",
+    "c0163": "Comparado com 60 simulações locais deste mesmo início, não jogadores reais.",
+    "c0164": "Vida útil excedida",
+    "c0165": "Percentil de vida útil",
+    "c0166": "Ativos líquidos no topo",
+    "c0167": "Percentil de ativos",
+    "c0168": "BIOGRAFIA AUTOGERADA",
+    "c0169": "uma cidade",
+    "c0170": "o campo",
+    "c0171": "O tema de hoje ({v0}) tocou {v1} anos desta vida.",
+    "c0172": "Ecos de Vida",
+    "c0173": "Escolhas anteriores retornaram em anos posteriores.",
+    "c0174": "{v0}: escolha → {v1}: eco",
+    "c0175": "A cor e o grão desta vida",
+    "c0176": "Suas escolhas em relação à família, ao trabalho, às raízes e à mudança moldaram esse padrão.",
+    "c0177": "Oito aptidões e hobbies inatos",
+    "c0178": "Felicidade, renda e herança patrimonial",
+    "c0179": "Patrimônio líquido final",
+    "c0180": "Cônjuge",
+    "c0181": "Por criança",
+    "c0182": "Veja os números (intervalos de 5 anos)",
+    "c0183": "Saúde",
+    "c0184": "Felicidade",
+    "c0185": "Classificação mundial",
+    "c0186": "Nasceu no mesmo segundo",
+    "c0187": "A vida e as memórias das crianças",
+    "c0188": "Não há filhos nesta vida.",
+    "c0189": "Compartilhe esta vida entre plataformas",
+    "c0190": "Cartão de vida",
+    "c0191": "Folha de contato",
+    "c0192": "Mesmo segundo",
+    "c0193": "Uma linha",
+    "c0194": "Gráfico de felicidade",
+    "c0195": "Preto e dourado",
+    "c0196": "Cartão",
+    "c0197": "Quadrado",
+    "c0198": "Linha personalizada impressa na imagem (ao vivo)",
+    "c0199": "Escreva uma frase para deixar neste cartão...",
+    "c0200": "Legenda pronta para postar (tom de toque)",
+    "c0201": "Contação de histórias",
+    "c0202": "Probabilidades reais",
+    "c0203": "Convide amigos",
+    "c0204": "Compartilhe imagem e texto",
+    "c0205": "Copiar imagem",
+    "c0206": "Baixar PNG",
+    "c0207": "Weibo",
+    "c0208": "Pacote Xiaohongshu/WeChat",
+    "c0209": "Copiar link de mesmo início",
+    "c0210": "Casa das Vidas Passadas",
+    "c0211": "Aldeia de Vidas Passadas",
+    "c0212": "Continuar como criança · Gen {v0}",
+    "c0213": "Nascer de novo",
+    "c0214": "Passaporte Vitalício · Salvar",
+    "c0215": "← Primeira tela",
+    "c0216": "Imagem copiada para a área de transferência!",
+    "c0217": "Imagem PNG salva.",
+    "c0218": "Legenda copiada! Toque em Copiar imagem ou botões de compartilhamento.",
+    "c0219": "Legenda copiada e PNG baixado!",
+    "c0220": "Link de mesmo início copiado!",
+    "c0221": "{v0} envelheceu e faleceu pacificamente em um canto ensolarado.",
+    "c0222": "{v0} ainda esperava no portão todas as noites em que você voltava para casa.",
+    "c0223": "Liquidei a última parcela do empréstimo estudantil e respirei livremente.",
+    "c0224": "O boca a boca encheu sua pequena loja; regulares começaram a trazer parentes.",
+    "c0225": "Sua oficina resistiu às estações lentas e manteve-se firme e independente.",
+    "c0226": "Escadas e manhãs úmidas trouxeram uma falta de ar desconhecida que durou semanas.",
+    "c0227": "Encontrei um amigo de infância {v0} para jantar e percebi que nenhum de vocês se sentia adulto por dentro.",
+    "c0263": "Deixou dois cadernos com receitas de família e histórias de jovens.",
+    "c0264": "Em {v0}, ~{v1}% das crianças morrem antes de completar cinco anos; {v2} atingiu 5 anos (vs {v3}% em {v4}).",
+    "c0265": "Médias de escolaridade esperadas {v0} anos aqui vs {v1} em {v2}.",
+    "c0266": "O PIB/PPP médio é de $ {v0} vs $ {v1} em {v2}.",
+    "c0267": "A expectativa de vida aqui é de {v0} anos vs {v1} em {v2}.",
+    "c0268": "{v0}, idade {v1}",
+    "c0269": "O que {v0}, {v1} anos, escreveria para mais tarde?",
+    "c0270": "Toques de recolher e sirenes mantiveram os bairros dentro de casa.",
+    "c0271": "A família aplaudiu quando você ficou mais estável.",
+    "c0272": "Um ano honesto, dividido em trabalho diário e em casa.",
+    "c0273": "Sol da manhã, chá quente e tardes tranquilas.",
+    "c0369": "Juventude",
+    "c0370": "Os dias comuns permaneciam claros muito depois de terem passado.",
+    "c0371": "1 em 8 bilhões",
+    "c0372": "GER {v0}",
+    "c0373": "Nasceu exatamente no mesmo segundo",
+    "c0374": "Você:",
+    "c0375": "Idade {v0}",
+    "c0376": "Sobreviveu a {v0}% da coorte · {v1} decisões",
+    "c0377": "Parcela de nascimento: {v0}% · Patrimônio: ${v1}",
+    "c0378": "1in8billion.live · Estatísticas reais da ONU · Viva o mesmo começo",
+    "c0379": "Países vividos",
+    "c0380": "Grãos de vida",
+    "c0381": "Emblemas ganhos",
+    "c0382": "Os 16 grãos de vida",
+    "c0383": "Cada grão reflete suas escolhas em relação à família, viagens, empreendimentos e riscos.",
+    "c0384": "Emblemas de troféu",
+    "c0385": "Desbloqueado",
+    "c0386": "172 países e probabilidades de nascimento",
+    "c0387": "Pesquisar país...",
+    "c0388": "Todas as regiões",
+    "c0389": "Leste Asiático e Pacífico",
+    "c0390": "Sul da Ásia",
+    "c0391": "África Subsaariana",
+    "c0392": "Oriente Médio e Norte da África",
+    "c0393": "Europa e Ásia Central",
+    "c0394": "América Latina",
+    "c0395": "Oeste de alta renda",
+    "c0396": "País",
+    "c0397": "Compartilhamento de nascimento",
+    "c0398": "Exp. de vida.",
+    "c0399": "Ao vivo aqui →",
+    "c0400": "Loja",
+    "c0401": "Moradia geminada",
+    "c0402": "Campo",
+    "c0403": "Chalé",
+    "c0404": "Vidas vividas",
+    "c0405": "Gravado",
+    "c0406": "Idade média",
+    "c0407": "LE Global ~73",
+    "c0408": "Mais longo/mais curto",
+    "c0409": "Países desbloqueados",
+    "c0410": "Aldeia de Vidas Passadas",
+    "c0411": "Cada casa corresponde à região, meio de subsistência e companheiros de seu morador.",
+    "c0412": "Reúna",
+    "c0413": "Lanternas",
+    "c0414": "Salvar foto da vila",
+    "c0415": "Prateleira de Vidas Passadas",
+    "c0416": "Nenhuma vida concluída ainda.",
+    "c0417": "Nascer",
+    "c0418": "Reproduzir a mesma semente →",
+    "c0419": "Código de backup exportado!",
+    "c0420": "Importar backup",
+    "c0421": "A mesclagem mantém suas vidas atuais. Substituir usa o backup. Os resultados diários existentes permanecem inalterados.",
+    "c0422": "Mesclar",
+    "c0423": "Substituir",
+    "c0424": "Cancelar",
+    "c0425": "Não foi possível salvar. Seu arquivo permanece inalterado.",
+    "c0426": "Código de backup inválido.",
+    "c0427": "Check-in hoje · Prática",
+    "c0428": "O mesmo começo global de hoje",
+    "c0429": "Se você fosse um dos 8 bilhões vivos agora",
+    "c0430": "Se você fosse um bebê nascido agora",
+    "c0431": "163 outros países e territórios",
+    "c0432": "Futuro",
+    "c0433": "Qualquer época",
+    "c0434": "Reserva viva 8B",
+    "c0435": "Piscina para recém-nascidos",
+    "c0436": "Rápido",
+    "c0437": "Padrão",
+    "c0438": "Lento",
+    "c0439": "Padrão",
+    "c0440": "versus",
+    "c0441": "Mais suave",
+    "c0442": "Sala de aula",
+    "c0443": "Tábuas históricas de vida, fertilidade e rendimentos da última década selecionada.",
+    "c0444": "Linha de base de 2026 usando as tabelas mais recentes da ONU e do Banco Mundial.",
+    "c0445": "Maior longevidade projetada juntamente com mudanças climáticas e de automação.",
+    "c0446": "Desenha aleatoriamente em eras passadas, presentes e futuras em cada execução.",
+    "c0447": "Prefiro não dizer",
+    "c0448": "Lembrado",
+    "c0449": "Lembre-se",
+    "c0450": "Você e {v0} viajantes se lembraram disso",
+    "c0451": "{v0} viajantes se lembraram disso",
+    "c0452": "Anotado",
+    "c0453": "Anotado",
+    "c0454": "Continuar · {v0}, Idade {v1}",
+    "lockStat": "Requer {stat} ≥ {req} (agora {cur})",
+    "lockHobby": "Requer {hobby} Nv.{req} (agora Nv.{cur})",
+    "lockTrack": "Requer caminho {track}",
+    "stat_health": "Saúde",
+    "stat_happy": "Felicidade",
+    "stat_knowledge": "Conhecimento",
+    "stat_social": "Relacionamentos",
+    "checkChance": "Probabilidades de sucesso {pct}%",
+    "unlockedSpecial": "✦ Desbloqueado",
+    "trackBadge": "Caminho: {track}",
+    "crisisBadge": "Virando a crise",
+    "checkPassToast": "Sucesso ({pct}% probabilidades)",
+    "checkFailToast": "Ficou aquém ({pct}% de probabilidade)",
+    "biography": "{name} nasceu em {year} em {place}, {country} (nível de renda {tier}/5). {partner} Crianças: {children}. Trabalho: {job}. {hobby} Nv.{level}. Em {deathYear}, esta vida terminou com “{grain}”.",
+    "partnerBio": "Vida compartilhada com {name}.",
+    "independentBio": "Caminhou de forma independente.",
+    "dailyWork": "Vida cotidiana",
+    "enterpriseBio": "Pequena empresa",
+    "birthSummary": "Nascido em {month}/{year} em {place}, {country} (quintil de renda {tier}/5), juntando-se aos pais e {siblings} irmão(s) mais velho(s).",
+    "urbanHome": "uma casa urbana",
+    "ruralHome": "uma vila rural",
+    "retired": "Você deixou de trabalhar em período integral e se aposentou.",
+    "inheritanceArrived": "As economias deixadas por {name} chegaram até você na idade adulta.",
+    "childBorn": "Seu filho {name} nasceu.",
+    "notEnoughSavings": "Ainda não há poupanças suficientes para esta despesa.",
+    "deathLog": "{name} faleceu aos {age} ({cause}).",
+    "mother": "Sua mãe",
+    "father": "Seu pai",
+    "parentDeath": "{who}, {name}, faleceu aos {age}.",
+    "spouseDeath": "Seu parceiro {name} faleceu aos {age} anos.",
+    "lifeMapLegend": "1 quadrado = 1 ano · mais escuro = mais feliz · delineado = expectativa de vida ({le})",
+    "ageTitle": "Idade {age}",
+    "happyTitle": "Felicidade {happy}",
+    "survival": "Vivo aos {age}",
+    "radarGroup": "Juntos/Trabalhar",
+    "radarRoots": "Raízes/Vento",
+    "radarStill": "Parado/Ondas",
+    "radarToday": "Hoje/Amanhã",
+    "chart0": "Curva de sobrevivência",
+    "chart1": "Radar de grãos de vida",
+    "chart2": "Ativos líquidos",
+    "chart3": "Classificação mundial",
+    "chart4": "Felicidade",
+    "barcode": "Código de barras da felicidade ao longo da vida",
+    "financialTitle": "Percentil da renda mundial e patrimônio líquido",
+    "incomeRank": "Classificação de renda mundial",
+    "netWorth": "Patrimônio líquido",
+    "artStyle": "Estilo artístico",
+    "bookmark": "Marcador",
+    "flipCard": "Virar cartão de vida",
+    "stat_netAssets": "Ativos líquidos",
+    "stat_income": "Renda",
+    "style_pixel": "Pixel",
+    "style_sketch": "Esboço",
+    "style_paper": "Papel",
+    "style_stitch": "Ponto",
+    "worker": "Trabalhador",
+    "movedCity": "· mudou-se para uma cidade próxima",
+    "style_watercolor": "Aquarela",
+    "style_ink": "Tinta",
+    "shareAge": "{age} anos",
+    "birthTicker": "agora mesmo · Alguém nasceu em {country}",
+    "topPercent": "Superior {pct}%",
+    "storyFormat": "9:16 História"
+  },
+  "data": {
+    "c0228": "Complicações perinatais",
+    "c0229": "Condição congênita",
+    "c0230": "Doença infecciosa",
+    "c0231": "Lesões na estrada/acidentes",
+    "c0232": "Malária",
+    "c0233": "Câncer",
+    "c0234": "Doença cardíaca isquêmica",
+    "c0235": "Acidente vascular cerebral",
+    "c0236": "Doença respiratória crônica (DPOC)",
+    "c0237": "Diabetes e complicações renais",
+    "c0238": "Conflito e violência",
+    "c0239": "Fragilidade natural na velhice",
+    "c0240": "Cristianismo",
+    "c0241": "Islã",
+    "c0242": "Hinduísmo",
+    "c0243": "Budismo",
+    "c0244": "Sem religião/secular",
+    "c0245": "Tradições locais/folclóricas",
+    "c0246": "primeira infância",
+    "c0247": "Temporada amena. Preços locais estáveis.",
+    "c0248": "Faleceu em {v0} ({v1})",
+    "c0249": "Aprendendo palavras e explorando o quintal",
+    "c0250": "Ajudar em casa enquanto os vizinhos começam a estudar",
+    "c0251": "Iniciei a escola primária nas proximidades com uma mochila surrada",
+    "c0252": "Preparando exames e passando fins de semana com amigos",
+    "c0253": "Aprendizagem e equilíbrio entre estudo e tarefas",
+    "c0254": "Embarcou em um longo ônibus para uma cidade maior em busca de trabalho",
+    "c0255": "Ingressou na faculdade de comércio ou iniciou um aprendizado local",
+    "c0256": "Ganhou o primeiro salário fixo como {v0}",
+    "c0257": "Adaptou-se à vida familiar e deu as boas-vindas ao primeiro filho",
+    "c0258": "Rotina de meia-idade como {v0}, orientando crianças adolescentes",
+    "c0259": "Enviar crianças mais velhas para a idade adulta, estimulando a saúde",
+    "c0260": "Voltando às manhãs mais lentas e ao chá na varanda",
+    "c0261": "Ainda crescendo (idade {v0})",
+    "c0262": "{v0}{v1}",
+    "c0274": "Temporada amena. Preços locais estáveis.",
+    "c0275": "Poupança bancária",
+    "c0276": "Títulos governamentais",
+    "c0277": "Fundo balanceado 60/40",
+    "c0278": "Índice de ações domésticas",
+    "c0279": "Índice global de ações",
+    "c0280": "Seleção ativa de estoque",
+    "c0281": "Vida frugal",
+    "c0282": "Casa confortável",
+    "c0283": "Cobertura de saúde preventiva",
+    "c0284": "Exercício diário",
+    "c0285": "Socialização automática e presentes",
+    "c0286": "Hábito de fumar",
+    "c0287": "Exame de saúde",
+    "c0288": "Jantar fora e presentes",
+    "c0289": "Faça um certificado/curso",
+    "c0290": "Procure um emprego melhor",
+    "c0291": "Comece um pequeno negócio",
+    "c0292": "Conheça alguém especial",
+    "c0293": "Plano para uma criança",
+    "c0294": "Faça uma longa viagem",
+    "c0295": "Doe para a comunidade local",
+    "c0296": "Saldo",
+    "c0297": "Ajuda em casa",
+    "c0298": "Amigos e brincadeiras",
+    "c0299": "Estudo e escola",
+    "c0300": "Exercício",
+    "c0301": "Hobbies e artesanato",
+    "c0302": "Foco no trabalho",
+    "c0303": "Família e amigos",
+    "c0304": "Cuidados de saúde",
+    "c0305": "Salve com cuidado",
+    "c0306": "Fé e serviço",
+    "c0307": "Descanso tranquilo",
+    "c0308": "Curioso e reflexivo",
+    "c0309": "Estável e prático",
+    "c0310": "Ousado e inquieto",
+    "c0311": "Caloroso e dedicado",
+    "c0312": "Gentil e observador",
+    "c0313": "Corpo",
+    "c0314": "Idioma",
+    "c0315": "Espacial",
+    "c0316": "Criatividade",
+    "c0317": "Raciocínio",
+    "c0318": "Música",
+    "c0319": "Empatia",
+    "c0320": "Persistência",
+    "c0321": "Desenho e pintura",
+    "c0322": "Cantando",
+    "c0323": "Futebol/atletismo",
+    "c0324": "Ler e escrever",
+    "c0325": "Comida caseira",
+    "c0326": "Carpintaria e reparos",
+    "c0327": "A lareira silenciosa",
+    "c0328": "O Jardineiro Paciente",
+    "c0329": "O anfitrião caloroso",
+    "c0330": "O tecelão da família",
+    "c0331": "A Testemunha Gentil",
+    "c0332": "O carteiro",
+    "c0333": "A estrada aberta",
+    "c0334": "O Criador de Pontes",
+    "c0335": "As mãos firmes",
+    "c0336": "O Guardião da Arte",
+    "c0337": "O ganha-pão",
+    "c0338": "O Construtor de Casas",
+    "c0339": "A Lanterna Solitária",
+    "c0340": "O Erudito Silencioso",
+    "c0341": "O início de coisas novas",
+    "c0342": "O Desbravador",
+    "c0343": "Cruzador de fronteira",
+    "c0344": "Construir uma vida em outro país.",
+    "c0345": "Três Gerações",
+    "c0346": "Continuar uma família até a terceira geração.",
+    "c0347": "Primeira Respiração",
+    "c0348": "Centenário (95+)",
+    "c0349": "Cinco regiões",
+    "c0350": "Diploma universitário",
+    "c0351": "Pequenas Empresas",
+    "c0352": "Três Gerações",
+    "c0353": "Mestre Artesanal (Nv.7+)",
+    "c0354": "Alma Pensativa",
+    "c0355": "Lavrador",
+    "c0356": "Trabalhador da construção civil",
+    "c0357": "Vendedor de mercado",
+    "c0358": "Técnico de fábrica",
+    "c0359": "Motorista de entrega",
+    "c0360": "Balconista",
+    "c0361": "Dona de casa",
+    "c0362": "Enfermeira",
+    "c0363": "Professora",
+    "c0364": "Mecânico",
+    "c0365": "Contador",
+    "c0366": "Engenheiro de software",
+    "c0367": "Médico",
+    "c0368": "Proprietário de pequena empresa",
+    "tracks": {
+      "academic": "Acadêmico",
+      "hustle": "Agitação e Empreendimento",
+      "craft": "Criação e chamada",
+      "family": "Pilar Família",
+      "wander": "Horizontes Distantes",
+      "risk": "Apostas altas"
+    },
+    "themes": {
+      "poverty": "Pobreza",
+      "family": "Família",
+      "education": "Primeira sala de aula",
+      "water": "Água limpa",
+      "roads": "Estradas seguras",
+      "kindness": "Pequenos atos de gentileza",
+      "health": "Manhãs mais longas",
+      "work": "Trabalho digno",
+      "memory": "O que fica para trás"
+    },
+    "badgeHints": {
+      "border_crosser": "Construa uma vida no exterior",
+      "three_generations": "Continuar para a geração 3",
+      "first_life": "Complete sua primeira vida",
+      "centenarian": "Viver até os 95 anos ou mais",
+      "five_continents": "Nasceu em 5 regiões do mundo",
+      "scholar": "Obtenha um diploma universitário",
+      "entrepreneur": "Comece sua própria oficina",
+      "grandparent": "Veja 3 gerações",
+      "hobby_master": "Alcance o hobby Lv.7+",
+      "thoughtful": "Escreva pensamentos pessoais"
+    }
+  },
+  "events": {
+    "inf_steps": "Você apoiou suas mãozinhas na mesa e deu passos vacilantes enquanto a família aplaudia.",
+    "inf_fever": "Uma febre alta sazonal trazia noites de ansiedade, toalhas úmidas e alívio quando o hálito esfriava.",
+    "inf_vaccine": "Uma enfermeira local carimbou seu cartão de vacinação; uma pitada afiada trouxe breves lágrimas e anos mais seguros pela frente.",
+    "inf_neighbor": "Um vizinho passou com pão fresco e te ensinou a bater palmas na porta.",
+    "inf_water_walk": "Você carregava um pequeno balde de lata atrás de parentes mais velhos para buscar água pela manhã ao longo da trilha empoeirada.",
+    "inf_radio_lullaby": "A chuva batia no telhado enquanto o rádio da cozinha tocava músicas quentes da noite por toda a sala.",
+    "ch_classroom_question": "Você levantou a mão com uma pergunta silenciosa e o professor escreveu sua ideia no quadro inteiro.",
+    "ch_shared_book": "Os livros didáticos foram compartilhados em três por mesa; você memorizou as manchas de tinta de quem foi o dono do seu no último semestre.",
+    "ch_evening_hobby": "Cada tarde livre se transformava em {hobby}, muito depois de as luzes da rua piscarem lá fora.",
+    "ch_walk_home": "Caminhando pelo longo caminho para casa com {friend}, vocês trocaram promessas malucas sobre onde a vida poderia levar vocês dois.",
+    "ch_lamp_outage": "Os cortes de energia à noite forçaram os trabalhos de casa a serem colocados num banco baixo ao lado de uma vela e de uma lanterna.",
+    "ch_street_match": "Suor, joelhos arranhados e risadas ofegantes duravam até o anoitecer em um beco ou em um jogo de campo empoeirado.",
+    "ch_library_card": "Entrar na silenciosa sala de leitura foi como descobrir portas escondidas atrás de cada prateleira.",
+    "ch_market_errands": "Fazer tarefas no mercado lhe ensinou aritmética das moedas, preços sazonais e como os adultos negociam com delicadeza.",
+    "ch_holiday_feast": "Roupas novas, comida doce de festival e vozes aglomeradas ao redor da mesa fizeram a semana brilhar.",
+    "ch_first_screen": "Uma tela brilhante conectava sua pequena sala a vozes distantes, mapas e gírias desconhecidas.",
+    "th_poverty_child": "Sapatos crescidos, beliscados antes da colheita; você escondeu os calcanhares para que seus pais não se preocupassem.",
+    "y_exam_cram": "Meses de exames simulados e chá frio se resumiram a uma sala de testes lotada e a um silêncio esperançoso.",
+    "y_night_bus": "Um trem noturno ou ônibus intermunicipal deixa você de madrugada com uma mala e um mapa de ruas desenhado à mão.",
+    "y_shared_dorm": "Paredes apertadas significavam compartilhar um fogão e macarrão noturno com colegas de quarto de três cidades diferentes.",
+    "y_first_paycheck": "Mantendo seu primeiro salário, você mandou um terceiro para casa e comprou um jantar de verdade para todos.",
+    "y_mentor_word": "Um colega de trabalho mais velho ficou até tarde para lhe mostrar um truque que ninguém coloca nos manuais.",
+    "y_traffic_scare": "Estradas escorregadias e uma guinada repentina deixaram costelas machucadas e um juramento silencioso de nunca mais passar do anoitecer.",
+    "y_city_commute": "Ombro a ombro no trânsito matinal lotado, você ouvia podcasts e contava paradas.",
+    "y_remittance": "Você transferiu poupanças para casa antes do novo período escolar para que os parentes mais jovens não abandonassem os estudos.",
+    "y_friend_drift": "Um amigo próximo mudou-se para longe; as mensagens diminuíram de todas as semanas para saudações de feriado.",
+    "ad_child_bike": "Soltar a sela no pátio enquanto seu filho balançava na vertical era como deixá-lo criar asas.",
+    "ad_midnight_clinic": "A tosse noturna de uma criança significava correr para a fila da clínica até o amanhecer e pagar a conta da farmácia do próprio bolso.",
+    "ad_couple_walk": "Depois que a louça secou, ​​você e {spouse} caminharam lentamente ao redor do quarteirão, sem resolver nada, mas se sentindo mais leves.",
+    "ad_couple_quarrel": "Contas e exaustão transformaram um pequeno mal-entendido com {spouse} em dois dias de silêncio antes de um pedido de desculpas estranho.",
+    "ad_work_overtime": "Uma temporada cansativa e movimentada rendeu um bônus extra – embora sua região lombar se lembrasse de cada turno tardio.",
+    "ad_hobby_respect": "Anos com {hobby} mostraram: os vizinhos começaram a pedir seus conselhos ou a mostrar o que você fazia.",
+    "ad_roof_repair": "Um telhado com goteiras e uma bomba quebrada forçaram uma queda repentina nas economias pouco antes do inverno.",
+    "ad_harvest_good": "As chuvas oportunas trouxeram uma colheita limpa; sacos encheram o galpão e os credores saíram sorrindo.",
+    "ad_drought_squeeze": "Semanas sem chuva secaram poços próximos e fizeram subir os preços das forragens e dos vegetais.",
+    "ad_reunion_night": "Um reencontro inesperado com antigos colegas de classe se transformou em horas de comparação de cabelos grisalhos e piadas antigas.",
+    "ad_checkup_relief": "Um exame de sangue de rotina sinalizou números limítrofes com antecedência suficiente para que simples mudanças na dieta os estabilizassem.",
+    "ad_promotion_step": "Sua mão firme em um projeto complicado conquistou responsabilidades — e uma base salarial mais sólida.",
+    "ad_parent_clinic": "Você tirou uma manhã de folga para carregar malas e fazer fila na janela do hospital com um pai idoso.",
+    "ad_community_aid": "Ajudar uma família recém-chegada a transportar móveis criou uma amizade que durou uma década.",
+    "ad_skill_cert": "As aulas de fim de semana cansam seus olhos, mas possuir uma nova qualificação abriu uma confiança mais tranquila.",
+    "sen_window_tea": "Sol quente no parapeito da janela, uma chaleira zumbindo e nenhum lugar onde você precise se apressar antes do meio-dia.",
+    "sen_park_walk": "Caminhadas matinais sob as árvores da vizinhança transformaram rostos familiares em um clube tácito de check-in.",
+    "sen_grandchild": "Sapatos menores empilhados na entrada para o fim de semana, enchendo salas silenciosas com suco derramado e risadas.",
+    "sen_photo_album": "Classificando as fotografias desbotadas, você escreveu datas e nomes no verso antes que alguém pudesse esquecer.",
+    "sen_damp_knees": "O ar úmido do inverno fazia os joelhos doerem antes da chuva cair; um lenço de lã e escadas mais lentas ajudaram.",
+    "sen_friend_farewell": "Alguém que se lembrou da sua voz adolescente faleceu silenciosamente; você preparou duas xícaras por hábito.",
+    "sen_teach_youth": "Mostrar a um adolescente da vizinhança a paciência por trás de {hobby} fez com que décadas de prática parecessem passadas adiante."
+  },
+  "decisions": {
+    "age2": {
+      "title": "Anos infantis em casa",
+      "prompt": "{name} está aprendendo palavras e alcançando tudo. O que mais preenche os dias?",
+      "options": [
+        {
+          "label": "Livros ilustrados, músicas e histórias para dormir",
+          "hint": "Conhecimento+ · Felicidade+"
+        },
+        {
+          "label": "Correr descalço lá fora com as crianças da vizinhança",
+          "hint": "Saúde+ · Relacionamentos+"
+        },
+        {
+          "label": "Ficar perto das tarefas e recados familiares",
+          "hint": "Relacionamentos+ · Temperamento estável"
+        }
+      ]
+    },
+    "age6_low": {
+      "title": "Chega a idade escolar",
+      "prompt": "A escola primária abre nas proximidades, embora as propinas e a perda de ajuda em casa pesem fortemente para um agregado familiar com rendimentos de {quintile}/5.",
+      "options": [
+        {
+          "label": "Vá para a escola todas as manhãs e sente-se perto da frente",
+          "hint": "Conhecimento++ · Escolaridade formal"
+        },
+        {
+          "label": "Assistir às aulas quando possível, ajudar em casa depois",
+          "hint": "Conhecimento+ · Relacionamentos+"
+        },
+        {
+          "label": "Fique para ajudar a ganhar comida e cuidar dos irmãos",
+          "hint": "Ajuda doméstica · Falta à escola"
+        }
+      ]
+    },
+    "age6_std": {
+      "title": "Chega a idade escolar",
+      "prompt": "{name} atinge a idade escolar em {country}. Como você entra neste novo mundo?",
+      "options": [
+        {
+          "label": "Vá para a escola todas as manhãs e sente-se perto da frente",
+          "hint": "Conhecimento++ · Escolaridade formal"
+        },
+        {
+          "label": "Assistir às aulas e ajudar os pais nas tarefas noturnas",
+          "hint": "Conhecimento+ · Relacionamentos+"
+        },
+        {
+          "label": "Passe horas livres aprendendo artesanato ao ar livre",
+          "hint": "Artesanato e ganhos · Conhecimento-"
+        }
+      ]
+    },
+    "age9_miss": {
+      "title": "Uma segunda chance na escola",
+      "prompt": "Observar amigos carregando ferrões de ardósia. Você pede mais uma vez aos seus pais que o deixem entrar na escola primária.",
+      "options": [
+        {
+          "label": "Trabalhar pela manhã e frequentar aulas escolares à tarde",
+          "hint": "Conhecimento++ · Inscrição tardia"
+        },
+        {
+          "label": "Continue ajudando na barraca e aprenda matemática mental",
+          "hint": "Economia+ · Garra prática"
+        },
+        {
+          "label": "Pegue emprestado cartilhas usadas e estude com uma lâmpada noturna",
+          "hint": "Conhecimento+ · Autodidata"
+        }
+      ]
+    },
+    "age9_pet": {
+      "title": "Um vira-lata seguiu você até sua casa",
+      "prompt": "Em uma caminhada chuvosa para casa com {friend}, um cachorrinho trêmulo trota em seus calcanhares até a porta.",
+      "inputLabel": "Dê um nome ao seu acompanhante (opcional)",
+      "inputDefault": "Bini",
+      "options": [
+        {
+          "label": "Prometa tarefas extras para manter o cachorrinho em um canto seco",
+          "hint": "Animal de estimação companheiro · Felicidade++"
+        },
+        {
+          "label": "Alimente-o com sobras quentes e encontre um vizinho gentil",
+          "hint": "Bondade · Relacionamentos+"
+        },
+        {
+          "label": "Afaste-o com cuidado, pois os orçamentos já estão apertados",
+          "hint": "Prudente · Felicidade-"
+        }
+      ]
+    },
+    "age12": {
+      "title": "Doze: encontrando sua própria voz",
+      "prompt": "{friend} desafia você a escapar para explorar a margem do rio exatamente quando planejou praticar {hobby}.",
+      "options": [
+        {
+          "label": "Mantenha o foco e afie {hobby} seriamente por semanas",
+          "hint": "Hobby Lv+2 · Conhecimento+"
+        },
+        {
+          "label": "Fuja com {friend} e tenha uma tarde ensolarada de infância",
+          "hint": "Vínculo de amizade++ · Felicidade+"
+        },
+        {
+          "label": "Passar a tarde lendo tranquilamente ao lado dos mais velhos",
+          "hint": "Conhecimento+ · Família+"
+        }
+      ]
+    },
+    "age15": {
+      "title": "Encruzilhada aos quinze",
+      "prompt": "A adolescência traz escolhas mais acertadas. A escolaridade, as habilidades comerciais e a amizade seguem direções diferentes.",
+      "options": [
+        {
+          "label": "Esforce-se para o ensino médio e exames de admissão",
+          "hint": "Conhecimento++ · Renda futura+"
+        },
+        {
+          "label": "Iniciar um estágio ou curso técnico prático",
+          "hint": "Ganhos antecipados · Nível de negociação 2"
+        },
+        {
+          "label": "Abra seu coração para amigos próximos e {hobby}",
+          "hint": "Felicidade++ · Passatempo Lv+2"
+        }
+      ]
+    },
+    "age18": {
+      "title": "Maioridade",
+      "prompt": "Você é legalmente maior de idade em {country}. Ensino superior, uma grande cidade ou ficar perto de casa?",
+      "options": [
+        {
+          "label": "Entrar na universidade (ou fazer empréstimos estudantis para aulas noturnas)",
+          "hint": "Conhecimento++ · Empréstimo/mensalidade · Teto mais alto"
+        },
+        {
+          "label": "Faça as malas e migre para uma grande cidade em busca de oportunidades",
+          "hint": "Mudança de cidade · Renda+ · Saudades de casa"
+        },
+        {
+          "label": "Arranje um emprego estável por perto e alivie o fardo dos pais",
+          "hint": "Poupança+ · Proximidade familiar+"
+        }
+      ]
+    },
+    "age21_debt": {
+      "title": "Contas se acumulam no meio do curso",
+      "prompt": "O saldo das mensalidades e o aluguel diminuem antes da formatura. Colegas debatem turnos noturnos versus corte de despesas.",
+      "options": [
+        {
+          "label": "Faça turnos noturnos de aulas particulares e termine o curso intacto",
+          "hint": "Renda+10% · Saúde-"
+        },
+        {
+          "label": "Aceite ajuda modesta da família e proteja seu sono",
+          "hint": "Saúde+ · Relacionamentos+"
+        },
+        {
+          "label": "Mude para projetos de estúdio pagos usando {hobby}",
+          "hint": "Hobby+ · Independente"
+        }
+      ]
+    },
+    "age21_other": {
+      "title": "Primeira base real na idade adulta",
+      "prompt": "Os feriados chegam em um horário desconhecido. Você se apressará mais, se inclinará para casa ou mudará de faixa?",
+      "options": [
+        {
+          "label": "Fique até tarde dominando o comércio principal em que todos confiam",
+          "hint": "Renda+10% · Conhecimento+"
+        },
+        {
+          "label": "Ligue para os pais semanalmente e mantenha os domingos tranquilos",
+          "hint": "Saúde+ · Relacionamentos+"
+        },
+        {
+          "label": "Siga a curiosidade – participe de um clube local ou workshop paralelo",
+          "hint": "Felicidade+ · Hobby+"
+        }
+      ]
+    },
+    "love": {
+      "title": "O amor apareceu",
+      "prompt": "Alguém estável que se lembrou de trazer sopa quente quando você ficou doente compartilha suas noites tranquilas. Como você responde a conversas sobre um futuro?",
+      "options": [
+        {
+          "label": "Comprometam-se e celebrem juntos uma família compartilhada",
+          "hint": "Parceiro inscrito · Happiness++ · Custo do casamento"
+        },
+        {
+          "label": "Fique por perto, mas guarde uma almofada antes de definir datas",
+          "hint": "Economia segura · Estável"
+        },
+        {
+          "label": "Mantenha sua independência e siga seu próprio caminho solo",
+          "hint": "Liberdade · Conhecimento+"
+        }
+      ]
+    },
+    "parenthood": {
+      "title": "Uma mesa para dois ou três?",
+      "prompt": "Tarde da noite você e {spouse} olham para as economias da família e conversam sobre como receber uma criança.",
+      "options": [
+        {
+          "label": "Limpe um canto ensolarado e receba uma criança em casa",
+          "hint": "Criança nascida · Felicidade+ · Despesas"
+        },
+        {
+          "label": "Dê a si mesmo dois anos de calma primeiro para pagar as contas",
+          "hint": "Poupança+ · Sem pressa"
+        },
+        {
+          "label": "Abrace uma família menor focada em viagens e cuidados",
+          "hint": "Ativos líquidos+ · Liberdade de viagem"
+        }
+      ]
+    },
+    "midcareer_edu0": {
+      "title": "Um certificado de escola noturna é aberto",
+      "prompt": "Falta de escolaridade quando o pagamento é retido. Uma aula noturna de comércio para adultos acaba de ser inaugurada perto da estação de ônibus.",
+      "options": [
+        {
+          "label": "Dias de trabalho, noites de estudo e realização do exame de qualificação",
+          "hint": "Aumento de escolaridade · Renda+25%"
+        },
+        {
+          "label": "Fique com equipes confiáveis e aprofunde a confiabilidade prática",
+          "hint": "Renda+18% · Saúde mantida"
+        },
+        {
+          "label": "Reserve noites para descanso, refeições caseiras e {hobby}",
+          "hint": "Saúde+ · Felicidade+"
+        }
+      ]
+    },
+    "midcareer_std": {
+      "title": "Ponto de viragem no meio da carreira",
+      "prompt": "Anos de experiência proporcionam vantagem. Um ponto de viragem poderá remodelar a próxima década.",
+      "options": [
+        {
+          "label": "Dê um salto e lance uma pequena loja ou empreendimento de bairro",
+          "hint": "Alto risco/recompensa · Arco de risco"
+        },
+        {
+          "label": "Aprofunde sua habilidade e assuma um cargo sênior mais estável",
+          "hint": "Renda+18% · Estabilidade+"
+        },
+        {
+          "label": "Recusar horas extras intermináveis para estar presente para seus entes queridos",
+          "hint": "Saúde+ · Relacionamentos++"
+        }
+      ]
+    },
+    "filial_care": {
+      "title": "Os pais estão desacelerando",
+      "prompt": "Seus pais param para recuperar o fôlego no meio da escada. Como você organiza o cuidado deles?",
+      "options": [
+        {
+          "label": "Convide-os para mais perto ou reserve uma sala tranquila no térreo",
+          "hint": "Proximidade familiar++ · Custos"
+        },
+        {
+          "label": "Compartilhe turnos clínicos com irmãos e envie ajuda mensal constante",
+          "hint": "Cuidado equilibrado · Custo moderado"
+        },
+        {
+          "label": "Continue trabalhando em turnos extras para cobrir qualquer conta hospitalar repentina",
+          "hint": "Poupança protegida · Cansado"
+        }
+      ]
+    },
+    "age50": {
+      "title": "Balanço de outono",
+      "prompt": "Meio século se passou. Seu corpo fala claramente agora enquanto mãos mais jovens observam seu exemplo.",
+      "options": [
+        {
+          "label": "Caminhe todas as noites, alivie o sal e permaneça fiel aos check-ups",
+          "hint": "Saúde++ · Maior vitalidade"
+        },
+        {
+          "label": "Compartilhe lições e trabalho constante com aprendizes mais jovens",
+          "hint": "Relacionamentos++ · Felicidade+"
+        },
+        {
+          "label": "Recupere o desejo criativo atrasado que você deixou de lado aos 20 anos",
+          "hint": "Felicidade++ · Passatempo Lv+2"
+        }
+      ]
+    },
+    "retire_plan": {
+      "title": "Afastando-se do relógio",
+      "prompt": "O despertador não precisa mais comandar todas as madrugadas. Como você começa seus sessenta anos?",
+      "options": [
+        {
+          "label": "Volte para as manhãs sem pressa, para as panelas e para a leitura",
+          "hint": "Saúde+ · Paz aposentada"
+        },
+        {
+          "label": "Ajude em meio período duas vezes por semana para manter a mente e as mãos afiadas",
+          "hint": "Conhecimento+ · Economia extra"
+        },
+        {
+          "label": "Faça uma longa viagem de trem ou costeira enquanto os joelhos aguentam",
+          "hint": "Felicidade++ · Memória"
+        }
+      ]
+    },
+    "elder_days": {
+      "title": "Luz solar na varanda",
+      "prompt": "{friend} sugere um círculo mensal de casas de chá, enquanto a família pede que você registre as memórias antes que desapareçam.",
+      "options": [
+        {
+          "label": "Conheça {friend} e antigos vizinhos na mesa do canto todos os meses",
+          "hint": "Relacionamentos++ · Alegria"
+        },
+        {
+          "label": "Preencha dois cadernos com nomes de família, receitas e histórias de juventude",
+          "hint": "Orçamento salvo · Legado"
+        },
+        {
+          "label": "Mantenha os dias livres, simples e aquecidos pela luz da tarde",
+          "hint": "Saúde+ · Calma"
+        }
+      ]
+    },
+    "will_letter": {
+      "title": "O que fica para trás",
+      "prompt": "Numa gaveta de madeira encontram-se escrituras antigas, fotografias e poupanças. Qual desejo final parece mais verdadeiro para você?",
+      "options": [
+        {
+          "label": "Divida tudo com calma e justiça para a paz familiar",
+          "hint": "Harmonia familiar+"
+        },
+        {
+          "label": "Deixe um compartilhamento para construir livros escolares ou água potável nas proximidades",
+          "hint": "Legado da comunidade"
+        },
+        {
+          "label": "Etiquete suas lembranças {hobby} para que um jovem parente continue criando",
+          "hint": "Artesanato transmitido"
+        }
+      ]
+    },
+    "emigrate_chance": {
+      "title": "Uma chance de mudar para o exterior",
+      "prompt": "Abre-se um caminho além-mar. Economia de custos de mudança e empresa familiar.",
+      "options": [
+        {
+          "label": "Mudar para o exterior",
+          "hint": "Economia de gastos; aprender um novo modo de vida."
+        },
+        {
+          "label": "Continue construindo aqui",
+          "hint": "Fique perto de pessoas conhecidas."
+        }
+      ]
+    },
+    "echo_friend_loan": {
+      "title": "Um velho amigo precisa de ajuda",
+      "prompt": "O amigo ao seu lado pede um pequeno empréstimo.",
+      "options": [
+        {
+          "label": "Empreste o que puder",
+          "hint": "Poupança cai; sua amizade cresce."
+        },
+        {
+          "label": "Recuse com cuidado",
+          "hint": "Proteja suas economias; aceite alguma distância."
+        }
+      ]
+    },
+    "echo_venture_crossroads": {
+      "title": "A loja chega a uma encruzilhada",
+      "prompt": "Seu empreendimento anterior pode se expandir ou permanecer pequeno o suficiente para deixar tempo para a vida toda.",
+      "options": [
+        {
+          "label": "Expanda a loja",
+          "hint": "Invista mais e trabalhe mais."
+        },
+        {
+          "label": "Mantenha-o estável",
+          "hint": "Abra espaço para descanso."
+        }
+      ]
+    },
+    "echo_overseas_roots": {
+      "title": "Raízes além das fronteiras",
+      "prompt": "Anos após a mudança, você escolhe como manter sua família próxima.",
+      "options": [
+        {
+          "label": "Convide a família para uma visita",
+          "hint": "Gaste suas economias para compartilhar a vida cotidiana."
+        },
+        {
+          "label": "Enviar suporte para casa",
+          "hint": "Fique conectado à distância."
+        }
+      ]
+    },
+    "age2_urban_affluent": {
+      "title": "Uma infância na cidade",
+      "prompt": "Sua família pode escolher como preencher seus primeiros dias de aprendizado.",
+      "options": [
+        {
+          "label": "Experimente o jogo bilíngue",
+          "hint": "Construir conhecimento precoce."
+        },
+        {
+          "label": "Explore o parque",
+          "hint": "Crescer através do movimento e da companhia."
+        },
+        {
+          "label": "Brinque com ritmo e blocos",
+          "hint": "Cultive um pequeno interesse criativo."
+        }
+      ]
+    },
+    "age2_rural_hearth": {
+      "title": "Crescendo no pátio",
+      "prompt": "A casa e a aldeia tornam-se a sua primeira sala de aula.",
+      "options": [
+        {
+          "label": "Brincar no pátio",
+          "hint": "Mova-se livremente em ambientes familiares."
+        },
+        {
+          "label": "Acompanhar a família até o mercado",
+          "hint": "Aprenda através das pessoas e das tarefas diárias."
+        },
+        {
+          "label": "Ouça as histórias dos mais velhos",
+          "hint": "Encontre curiosidade em contos familiares."
+        }
+      ]
+    },
+    "age12_digital": {
+      "title": "Uma tela abre um novo mundo",
+      "prompt": "A internet chega ao seu dia a dia. Onde você dedicará sua atenção?",
+      "options": [
+        {
+          "label": "Aprenda a codificar",
+          "hint": "Saiba mais; passe menos tempo ao ar livre."
+        },
+        {
+          "label": "Encontre um círculo online",
+          "hint": "Construa amizades em torno de interesses comuns."
+        },
+        {
+          "label": "Defina um limite de tempo de uso",
+          "hint": "Deixe espaço para a saúde e companhia próxima."
+        }
+      ]
+    },
+    "track_academic_olympiad": {
+      "title": "Uma bolsa que vale a pena tentar",
+      "prompt": "Uma competição poderia abrir a porta para estudos mais aprofundados, mas o resultado é incerto.",
+      "options": [
+        {
+          "label": "Concorra à bolsa",
+          "hint": "Conhecimento e experiência de estudo melhoram suas chances.",
+          "successText": "Seu esforço abriu a próxima porta.",
+          "failText": "Desta vez não deu certo; a experiência permanece com você."
+        },
+        {
+          "label": "Estude em ritmo constante",
+          "hint": "Continue aprendendo sem pressão extra."
+        }
+      ]
+    },
+    "track_academic_grant": {
+      "title": "Uma oferta de uma equipe de pesquisa",
+      "prompt": "Seu esforço anterior traz uma escolha entre pesquisa e trabalho remunerado na indústria.",
+      "options": [
+        {
+          "label": "Aceitar bolsa de pesquisa",
+          "hint": "Requer conhecimento suficiente para um estudo mais aprofundado."
+        },
+        {
+          "label": "Arranje um emprego na indústria",
+          "hint": "Transforme seu aprendizado em uma renda estável."
+        }
+      ]
+    },
+    "track_hustle_stall": {
+      "title": "Uma chance de abrir uma pequena loja",
+      "prompt": "Alguém se oferece para trabalhar com você. Uma loja pode crescer ou custar suas economias.",
+      "options": [
+        {
+          "label": "Apresente uma parceria de loja",
+          "hint": "Habilidades e conhecimentos pessoais ajudam; a perda é possível.",
+          "successText": "Seu esforço abriu a próxima porta.",
+          "failText": "Desta vez não deu certo; a experiência permanece com você."
+        },
+        {
+          "label": "Mantenha seu emprego regular",
+          "hint": "Escolha uma renda mais estável e espaço para respirar."
+        }
+      ]
+    },
+    "track_craft_commission": {
+      "title": "Sua embarcação encontra um cliente",
+      "prompt": "Uma comissão paga pode transformar seu passatempo em uma vocação.",
+      "options": [
+        {
+          "label": "Aceite a ordem profissional",
+          "hint": "Requer hobby nível três."
+        },
+        {
+          "label": "Mantenha isso como um passatempo alegre",
+          "hint": "Crie você mesmo sem pressão comercial."
+        }
+      ]
+    },
+    "track_craft_exhibit": {
+      "title": "Anos de prática encontram um público",
+      "prompt": "Sua comissão anterior abriu outra porta. Compartilhe seu trabalho ou continue criando silenciosamente.",
+      "options": [
+        {
+          "label": "Abra uma pequena turma de estúdio",
+          "hint": "Compartilhe o que anos de prática lhe ensinaram."
+        },
+        {
+          "label": "Faça um trabalho pessoal tranquilo",
+          "hint": "Reserve tempo para um trabalho que seja importante para você."
+        }
+      ]
+    },
+    "track_family_pillar": {
+      "title": "Alguém em casa precisa de apoio",
+      "prompt": "O seu agregado familiar pede-lhe que partilhe os custos da educação de um familiar mais jovem.",
+      "options": [
+        {
+          "label": "Ajude a pagar as mensalidades",
+          "hint": "Gaste as economias para apoiar o futuro de um parente."
+        },
+        {
+          "label": "Compartilhe uma parte menor do custo",
+          "hint": "Ofereça ajuda dentro de suas possibilidades."
+        }
+      ]
+    },
+    "track_family_repay": {
+      "title": "Uma gentileza volta para casa",
+      "prompt": "O parente que você ajudou anos atrás retorna com agradecimento e uma oferta de apoio.",
+      "options": [
+        {
+          "label": "Aceite o apoio do seu parente",
+          "hint": "Deixe uma antiga gentileza apoiá-lo agora."
+        },
+        {
+          "label": "Agradeça sem receber dinheiro",
+          "hint": "Manter o vínculo sem aceitar pagamento."
+        }
+      ]
+    },
+    "track_wander_visa": {
+      "title": "Um pedido para uma nova casa",
+      "prompt": "Você tem conhecimento e economias suficientes para se inscrever, mas a aprovação é incerta.",
+      "options": [
+        {
+          "label": "Solicite um visto estrangeiro",
+          "hint": "Conhecimento e experiência em viagens melhoram suas chances.",
+          "successText": "Seu esforço abriu a próxima porta.",
+          "failText": "Desta vez não deu certo; a experiência permanece com você."
+        },
+        {
+          "label": "Crie raízes aqui",
+          "hint": "Fique perto de pessoas conhecidas."
+        }
+      ]
+    },
+    "track_risk_shortcut": {
+      "title": "Uma oferta que parece muito fácil",
+      "prompt": "Um trabalho informal lucrativo tem regras pouco claras. Você vai correr o risco?",
+      "options": [
+        {
+          "label": "Aceite o trabalho paralelo arriscado",
+          "hint": "Ganhe mais agora; as consequências podem retornar mais tarde."
+        },
+        {
+          "label": "Recuse e mantenha-se afastado",
+          "hint": "Escolha menos renda e menos obrigações ocultas."
+        }
+      ]
+    },
+    "track_risk_crackdown": {
+      "title": "As regras se atualizam",
+      "prompt": "Seu trabalho paralelo anterior está sob escrutínio. Você deve escolher como responder.",
+      "options": [
+        {
+          "label": "Tente tornar o negócio legítimo",
+          "hint": "Conhecimento e relacionamentos ajudam você a responder.",
+          "successText": "Seu esforço abriu a próxima porta.",
+          "failText": "Desta vez não deu certo; a experiência permanece com você."
+        },
+        {
+          "label": "Pague a multa e afaste-se",
+          "hint": "Aceitar um custo financeiro fixo."
+        }
+      ]
+    },
+    "crisis_debt": {
+      "title": "A dívida chega à porta",
+      "prompt": "Suas economias caíram abaixo de zero. Algo tem que mudar.",
+      "options": [
+        {
+          "label": "Venda pertences e corte custos",
+          "hint": "Recuperar dinheiro com custos pessoais."
+        },
+        {
+          "label": "Peça um empréstimo a parentes",
+          "hint": "Requer relacionamentos fortes o suficiente para perguntar."
+        },
+        {
+          "label": "Trabalhar em turnos extras",
+          "hint": "Mais renda, menos saúde e descanso."
+        }
+      ]
+    },
+    "crisis_burnout": {
+      "title": "Seu corpo pede uma pausa",
+      "prompt": "Sua saúde está fraca. Descansar custa dinheiro, mas seguir em frente também tem um custo.",
+      "options": [
+        {
+          "label": "Demore um mês para se recuperar",
+          "hint": "Gaste as economias para recuperar a saúde."
+        },
+        {
+          "label": "Trate os sintomas e continue trabalhando",
+          "hint": "Continue ganhando enquanto a saúde piora."
+        }
+      ]
+    }
+  },
+  "text": {},
+  "sources": {
+    "Wallpaper": "Papel de parede",
+    "Floor": "Piso",
+    "Pet": "Animal de estimação",
+    "Plant": "Planta",
+    "Day / night": "Dia/noite",
+    "Gather": "Reúna",
+    "Send up a lantern": "Envie uma lanterna",
+    "Village photo": "Foto da vila",
+    "Clinic & Care": "Clínica e Cuidados",
+    "Rainy Evening": "Noite chuvosa",
+    "Market Corner": "Cantinho do Mercado",
+    "On the Road": "Na estrada",
+    "Celebration": "Comemoração",
+    "Fields & Harvest": "Campos e colheita",
+    "Remembrance": "Lembrança",
+    "Nursery & Home": "Berçário e casa",
+    "School Days": "Dias Letivos",
+    "Evening Porch": "Alpendre noturno",
+    "Family Hearth": "Lareira Familiar",
+    "Neighborhood": "Bairro",
+    "Countryside": "Campo",
+    "A clinic check diagnosed borderline blood pressure, well controlled with routine pills.": "Um exame clínico diagnosticou pressão arterial limítrofe, bem controlada com comprimidos de rotina.",
+    "A chronic heart/lung condition forced slower afternoons and daily prescriptions.": "Uma doença cardíaca/pulmonar crônica forçou tardes mais lentas e prescrições diárias."
+  },
+  "historical": {
+    "hist_radio_60s": "Pequenos rádios de bateria levavam música distante e transmissões de mercado direto para as mesas de madeira da varanda.",
+    "hist_chn_1983": "Oradores da rádio do pátio anunciaram cotas de grãos da era da reforma e pequenas oficinas familiares sendo abertas ao longo da rua.",
+    "hist_1991_world": "Os mapas-múndi dentro das salas de aula mudaram de fronteira durante a noite, quando a Guerra Fria terminou nas manchetes noturnas.",
+    "hist_net_2000": "Tons de discagem e pequenas telas de SMS de repente fizeram com que cidades distantes parecessem estar a uma mensagem de distância.",
+    "hist_2008_shock": "A turbulência do crédito global arrefeceu as encomendas e aumentou os preços da farinha, do petróleo e do trânsito diários.",
+    "hist_2020_pandemic": "Ruas vazias, máscaras de pano e meses tranquilos em ambientes fechados transformaram as videochamadas familiares em uma âncora.",
+    "hist_2027_ai": "Ferramentas automatizadas remodelaram filas clínicas e mesas de escritório, recompensando a habilidade prática e o julgamento calmo.",
+    "hist_2045_heat": "Ondas de calor recordes no verão transferiram os mercados e o trabalho ao ar livre para as horas anteriores ao amanhecer, sob telhados com sombra solar."
+  },
+  "aroundPulses": {
+    "rural": [
+      "Névoa fresca matinal sobre os campos; as barracas do mercado lotavam cedo.",
+      "Bomba diesel zumbia ao longo do canal; os preços dos grãos mantiveram-se estáveis.",
+      "Os habitantes locais repararam juntos o bueiro de terra antes da época das monções."
+    ],
+    "urban": [
+      "Bondes movimentados e cafés com vapor; os aluguéis de apartamentos subiram.",
+      "Novas clínicas e mercados noturnos iluminaram a avenida.",
+      "Scooters de entrega passavam zumbindo por andaimes em três avenidas."
+    ],
+    "future": [
+      "As microrredes solares mantiveram as clínicas frescas durante o pico de calor do meio da tarde.",
+      "Ônibus elétricos silenciosos deslizavam pelas ruas arborizadas ao amanhecer."
+    ]
+  },
+  "themeMoments": {
+    "poverty": "Contar cada moeda antes do inverno lembrou como pode ser tênue a margem entre a calma e a crise.",
+    "water": "Carregar ou ferver água potável todas as manhãs nunca deixou de parecer uma bênção silenciosa.",
+    "education": "Um livro emprestado e um professor paciente distorceram a trajetória de toda a sua família adulta.",
+    "roads": "Cada chegada segura em casa vinda da rodovia só foi sentida depois que as luzes finalmente brilharam na varanda.",
+    "family": "Uma tigela extra de sopa quente deixada na mesa era mais cuidadosa do que qualquer discurso longo.",
+    "kindness": "Um pequeno favor de um estranho anos atrás voltou à sua mente quando você segurou a porta aberta para outra pessoa.",
+    "health": "Ouvir a respiração nas caminhadas matinais ensinou que a saúde comum é uma riqueza silenciosa.",
+    "work": "Calosidades ou olhos cansados ​​após trabalho honesto carregavam uma dignidade que nenhum número contábil pode ser medido.",
+    "memory": "Você guardou uma pequena lata de canhotos de ingressos e anotações manuscritas para que os dias comuns não desaparecessem."
+  },
+  "funerals": {
+    "M": "Embrulhado em um pano branco simples e colocado para descansar antes do pôr do sol no mesmo dia, com orações silenciosas dos vizinhos.",
+    "C": "Velas tremeluziam ao lado de hinos familiares; parentes colocavam flores brancas e ficavam do lado de fora contando histórias enquanto comiam pão.",
+    "H": "Guirlandas de calêndula, incenso quente e orações em águas calmas marcaram uma despedida gentil cercada por parentes.",
+    "B": "Lâmpadas a óleo queimavam suavemente ao lado de cânticos baixos de madeira enquanto parentes expressavam desejos de quietude pacífica.",
+    "N": "Parentes e velhos amigos reuniram-se à paisana com chá e fotografias, prometendo continuar a visitar.",
+    "O": "Os anciãos queimaram fumaça de cedro e derramaram uma libação na terra da porta para homenagear uma vida bem vivida."
+  },
+  "captions": {
+    "story": "Ao nascer, havia {pct}% de chance de eu pousar em {cName}. Eu vivi como {name} ({birthYear}–{deathYear}), com {age}, passando meus dias como {job}. Eles se lembraram de mim como “{grain}”. Experimente seu próprio rolo de 1 em 8 bilhões: {url}",
+    "odds": "Sobreviveu a {outlived}% da minha coorte global. Nasceu em {cName} com {pct}% de probabilidade de nascimento, morreu em {age} ({serialId}). Semente no mesmo segundo - veja que vida os dados reais da ONU oferecem para você: {url}",
+    "challenge": "Se você rolou {cName} ({pct}% de probabilidade), você poderia viver além de {age}? Meu {name} viveu de {birthYear} a {deathYear} - \"{grain}\". Pegue exatamente a mesma semente inicial e tente outro caminho: {url}"
+  }
+}

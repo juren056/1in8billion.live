@@ -1,3 +1,4 @@
+import {tSim} from './sim-i18n.js';
 // Data visualization components: 10x10 Life Map, Survival Curve,
 // 16-Grains Radar Flower, Financial & Happiness Barcode charts, and 5-year Sparklines.
 import { lifeTable } from './sim-engine.js';
@@ -16,13 +17,9 @@ export function renderLifeMapHtml(life, locale = 'en') {
       bg = h >= 75 ? '#1D6F63' : h >= 58 ? '#4D9486' : h >= 42 ? '#8DBAA9' : '#C98A70';
     }
     const cls = `lm-cell${isLE ? ' is-le' : ''}${isNow ? ' is-now' : ''}`;
-    cells.push(`<span class="${cls}" style="background:${bg}" title="Age ${age}${snap ? ' · Happiness ' + snap.happy : ''}"></span>`);
+    cells.push(`<span class="${cls}" style="background:${bg}" title="${tSim('ui.ageTitle',{age})}${snap ? ' · ' + tSim('ui.happyTitle',{happy:snap.happy}) : ''}"></span>`);
   }
-  const legend = locale === 'zh-cn'
-    ? `1 格 = 1 年 · 越深越幸福 · 框线 = 预期寿命 (${le} 岁)`
-    : locale === 'zh-tw'
-      ? `1 格 = 1 年 · 越深越幸福 · 框線 = 預期壽命 (${le} 歲)`
-      : `1 square = 1 year · darker = happier · outlined = life expectancy (${le})`;
+  const legend = tSim('ui.lifeMapLegend',{le});
   return `<div class="lm-grid">${cells.join('')}</div><p class="lm-legend">${legend}</p>`;
 }
 
@@ -46,7 +43,7 @@ export function renderSurvivalCurveSvg(country, sex, currentAge = 0, locale = 'e
   const curS = lt.l[Math.min(110, currentAge)] ?? 0;
   const curY = padT + (1 - curS) * ch;
   return `
-    <svg viewBox="0 0 ${W} ${H}" class="surv-svg" role="img" aria-label="Survival curve">
+    <svg viewBox="0 0 ${W} ${H}" class="surv-svg" role="img" aria-label="${tSim('ui.chart0')}">
       <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--c-line)"/>
       <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--c-line)"/>
       <polyline fill="none" stroke="var(--c-mut)" stroke-dasharray="3,3" stroke-width="1.5" points="${worldPts.join(' ')}"/>
@@ -58,7 +55,7 @@ export function renderSurvivalCurveSvg(country, sex, currentAge = 0, locale = 'e
       <text x="${padL + cw * 0.5}" y="${H - 6}" text-anchor="middle" font-size="9" fill="var(--c-mut)">50</text>
       <text x="${W - padR}" y="${H - 6}" text-anchor="end" font-size="9" fill="var(--c-mut)">100</text>
     </svg>
-    <p class="surv-note">${Math.round(curS * 100)}% ${locale.startsWith('zh') ? '同龄存活率' : 'alive at age ' + currentAge}</p>
+    <p class="surv-note">${Math.round(curS * 100)}% ${tSim('ui.survival',{age:currentAge})}</p>
   `;
 }
 
@@ -76,16 +73,14 @@ export function renderSparklineSvg(values = [], color = 'var(--c-teal)') {
 
 export function renderGrainRadarSvg(axes = [50, 50, 50, 50], color = '#8C1D35', locale = 'en') {
   const W = 220, H = 220, cx = 110, cy = 110, R = 70;
-  const labels = locale.startsWith('zh')
-    ? ['群体/工作', '扎根/远行', '平静/波澜', '当下/长远']
-    : ['Together/Work', 'Roots/Wind', 'Still/Waves', 'Today/Tomorrow'];
+  const labels = ['radarGroup','radarRoots','radarStill','radarToday'].map(key => tSim('ui.'+key));
   const dirs = [[0, -1], [1, 0], [0, 1], [-1, 0]];
   const poly = axes.map((v, i) => {
     const d = (v / 100) * R;
     return `${(cx + dirs[i][0] * d).toFixed(1)},${(cy + dirs[i][1] * d).toFixed(1)}`;
   }).join(' ');
   return `
-    <svg viewBox="0 0 ${W} ${H}" class="grain-svg" role="img" aria-label="Life grain radar">
+    <svg viewBox="0 0 ${W} ${H}" class="grain-svg" role="img" aria-label="${tSim('ui.chart1')}">
       <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--c-line)"/>
       <circle cx="${cx}" cy="${cy}" r="${R * 0.5}" fill="none" stroke="var(--c-line)" stroke-dasharray="2,3"/>
       <line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="var(--c-line)"/>
@@ -116,23 +111,23 @@ export function renderFinancialChartsHtml(history = [], locale = 'en') {
   }).join(' ');
   const barcode = history.map(h => {
     const col = h.happy >= 72 ? '#1D6F63' : h.happy >= 50 ? '#68A395' : '#C96A4A';
-    return `<span style="background:${col}" title="Age ${h.age}: ${h.happy}"></span>`;
+    return `<span style="background:${col}" title="${tSim('ui.ageTitle',{age:h.age})}: ${h.happy}"></span>`;
   }).join('');
 
   return `
     <div class="fin-charts">
       <div class="chart-box">
-        <h4>${locale.startsWith('zh') ? '历年幸福条码' : 'Happiness barcode across life'}</h4>
+        <h4>${tSim('ui.barcode')}</h4>
         <div class="happy-barcode">${barcode}</div>
       </div>
       <div class="chart-box">
-        <h4>${locale.startsWith('zh') ? '全球收入分位与净资产变化' : 'World income percentile & net worth'}</h4>
+        <h4>${tSim('ui.financialTitle')}</h4>
         <svg viewBox="0 0 ${W} ${H}" class="fin-svg">
           <line x1="${pad}" y1="${pad + ch / 2}" x2="${W - pad}" y2="${pad + ch / 2}" stroke="var(--c-line)" stroke-dasharray="3,3"/>
           <polyline fill="none" stroke="var(--c-teal)" stroke-width="2" points="${rankPts}"/>
           <polyline fill="none" stroke="var(--c-crimson)" stroke-width="2" points="${netPts}"/>
         </svg>
-        <p class="chart-key"><i style="background:var(--c-teal)"></i> ${locale.startsWith('zh') ? '全球收入分位' : 'World income rank'} &nbsp; <i style="background:var(--c-crimson)"></i> ${locale.startsWith('zh') ? '净资产曲线' : 'Net worth'}</p>
+        <p class="chart-key"><i style="background:var(--c-teal)"></i> ${tSim('ui.incomeRank')} &nbsp; <i style="background:var(--c-crimson)"></i> ${tSim('ui.netWorth')}</p>
       </div>
     </div>
   `;

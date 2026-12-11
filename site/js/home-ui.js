@@ -1,3 +1,4 @@
+import {tSim,textSim,loadSimLocalePack} from './sim-i18n.js';
 import { CURRENCIES, getDailyTheme, countryDisplayName, readArchive, saveArchive, drawWorldMap } from './sim-shared.js';
 import { enhanceSelects } from './cselect.js';
 
@@ -102,18 +103,18 @@ function drawMiniRoom(canvas, { variant = 'shop', wall = '#f0e6d2', floor = '#b5
   }
 }
 
-export function mountHome(config) {
+export async function mountHome(config) {
   const root = document.querySelector('#home-app');
   if (!root) return;
+  await loadSimLocalePack(config);
   const locale = config.locale || 'en';
   const isZh = locale === 'zh-cn' || locale === 'zh-tw';
   const tw = locale === 'zh-tw';
-  const tx = (en, zh, twStr) => (tw ? (twStr || zh) : isZh ? zh : en);
 
   const archive = readArchive();
   // Keep Home lightweight: UTC date formatting does not import the simulation engine.
   const dailyLink=document.createElement('a');dailyLink.className='btn-ghost daily-home-link';
-  const updateDailyLink=()=>{const day=new Date().toISOString().slice(0,10).replaceAll('-','');dailyLink.href=`${config.prefix}/play/?seed=D1.${day}`;dailyLink.textContent=readArchive().dailyRecords?.[day]?tx('Checked in today · Practice','今日已打卡 · 练习','今日已打卡 · 練習'):tx('Today’s global same start','今日全球同局','今日全球同局');};
+  const updateDailyLink=()=>{const day=new Date().toISOString().slice(0,10).replaceAll('-','');dailyLink.href=`${config.prefix}/play/?seed=D1.${day}`;dailyLink.textContent=readArchive().dailyRecords?.[day]?tSim('ui.c0427',null):tSim('ui.c0428',null);};
   updateDailyLink();document.querySelector('[data-be-born]')?.insertAdjacentElement('afterend',dailyLink);
   dailyLink.addEventListener('pointerenter',updateDailyLink);dailyLink.addEventListener('focus',updateDailyLink);dailyLink.addEventListener('click',updateDailyLink);
   const savedOpts = archive.settings?.simOptions || {};
@@ -137,7 +138,7 @@ export function mountHome(config) {
   let hoveredCountry = null;
 
   const theme = getDailyTheme();
-  const themeLabel = tw ? theme.tw : isZh ? theme.zh : theme.en;
+  const themeLabel = tSim('data.themes.'+theme.id,null,theme.en);
   const themeBadge = document.querySelector('[data-daily-theme]');
   if (themeBadge) themeBadge.textContent = themeLabel;
 
@@ -157,7 +158,7 @@ export function mountHome(config) {
     const last = archive.lives.at(-1);
     const ltEl = archiveBar.querySelector('[data-archive-latest]');
     if (last && ltEl) {
-      const cLbl = isZh ? (last.countryNameZh || last.countryNameEn) : last.countryNameEn;
+      const cLbl = countryDisplayName(countries.find(c=>c.id===last.countryId),locale) || last.countryNameEn;
       ltEl.textContent = `${archiveBar.dataset.lblLatest || 'Latest'}: ${last.name} · ${cLbl} (${last.age})`;
       ltEl.hidden = false;
     }
@@ -202,8 +203,8 @@ export function mountHome(config) {
 
     if (oddsTitle) {
       oddsTitle.textContent = state.birthMode === 'all'
-        ? tx('If you were one of the 8 billion alive now', '如果你是此刻活着的 80 亿人之一', '如果你是此刻活著的 80 億人之一')
-        : tx('If you were a baby born right now', '如果你是此刻刚出生的婴儿', '如果你是此刻剛出生的嬰兒');
+        ? tSim('ui.c0429',null)
+        : tSim('ui.c0430',null);
     }
 
     oddsList.innerHTML = top9.map(c => {
@@ -215,7 +216,7 @@ export function mountHome(config) {
         <span class="odds-pct">${pct.toFixed(1)}%</span>
       </div>`;
     }).join('') + `<div class="odds-row is-rest">
-      <span class="odds-name">${tx('163 other countries & territories', '其余 163 个国家与地区', '其餘 163 個國家與地區')}</span>
+      <span class="odds-name">${tSim('ui.c0431',null)}</span>
       <span class="odds-bar"><i style="width:${Math.max(10, (restPct / Math.max(maxPct, restPct)) * 100).toFixed(1)}%"></i></span>
       <span class="odds-pct">${restPct.toFixed(1)}%</span>
     </div>`;
@@ -230,9 +231,7 @@ export function mountHome(config) {
     for (const c of countries) { r -= (c.births || 1); if (r <= 0) { chosen = c; break; } }
     if (tickEl) {
       const cName = countryDisplayName(chosen, locale);
-      tickEl.textContent = isZh
-        ? `刚刚 · 有一个新生命在 ${cName} 诞生`
-        : `just now · Someone was born in ${cName}`;
+      tickEl.textContent = tSim('ui.birthTicker',{country:cName});
     }
     if (mapCanvas && !hoveredCountry) {
       pulse++;
@@ -285,15 +284,15 @@ export function mountHome(config) {
   const sumEl = root.querySelector('[data-setup-summary]');
   function renderSetupSummary() {
     if (!sumEl) return;
-    const eraLbl = { past: String(state.pastYear || 1980), now: '2026', future: tx('Future', '未来世界', '未來世界'), any: tx('Any era', '随机年代', '隨機年代') }[state.era] || '2026';
-    const poolLbl = state.birthMode === 'all' ? tx('8B alive pool', '全球 80 亿现存', '全球 80 億現存') : tx('Newborn pool', '此刻新生儿', '此刻新生兒');
-    const paceLbl = { quick: tx('Quick', '快速'), '30min': tx('Standard', '标准', '標準'), '1hr': tx('Slow', '慢读', '慢讀') }[state.length] || tx('Standard', '标准', '標準');
+    const eraLbl = { past: String(state.pastYear || 1980), now: '2026', future: tSim('ui.c0432',null), any: tSim('ui.c0433',null) }[state.era] || '2026';
+    const poolLbl = state.birthMode === 'all' ? tSim('ui.c0434',null) : tSim('ui.c0435',null);
+    const paceLbl = { quick: tSim('ui.c0436',null), '30min': tSim('ui.c0437',null), '1hr': tSim('ui.c0438',null) }[state.length] || tSim('ui.c0439',null);
     const cObj = countries.find(c => c.id === state.homeCountryId);
     const homeLbl = cObj ? countryDisplayName(cObj, locale) : '';
     const tags = [eraLbl, poolLbl, paceLbl, (CURRENCIES[state.currency] || CURRENCIES.USD).name];
-    if (homeLbl) tags.push(`${tx('vs', '对比', '對比')} ${homeLbl}`);
-    if (state.gentler) tags.push(tx('Gentler', '温和', '溫和'));
-    if (state.classroom) tags.push(tx('Classroom', '课堂模式', '課堂模式'));
+    if (homeLbl) tags.push(`${tSim('ui.c0440',null)} ${homeLbl}`);
+    if (state.gentler) tags.push(tSim('ui.c0441',null));
+    if (state.classroom) tags.push(tSim('ui.c0442',null));
     sumEl.textContent = tags.join(' · ');
   }
 
@@ -316,10 +315,10 @@ export function mountHome(config) {
         const eraDesc = document.querySelector('[data-opt-desc="era"]');
         if (eraDesc) {
           const map = {
-            past: tx('Historical life tables, fertility & incomes from your selected past decade.', '沿用所选过去年代的真实寿命、生育率与经济结构。', '沿用所選過去年代的真實壽命、生育率與經濟結構。'),
-            now: tx('2026 baseline using the latest UN & World Bank tables.', '以当下 2026 年的联合国人口与经济基线作为起点。', '以當下 2026 年的聯合國人口與經濟基線作為起點。'),
-            future: tx('Projected higher longevity alongside climate & automation shifts.', '按本世纪中期人口老化、气候与科技变迁情景推演。', '按本世紀中期人口老化、氣候與科技變遷情景推演。'),
-            any: tx('Draws randomly across past, present, and future eras each run.', '每次点击“立即出生”都会在过去、当代与未来之间随机落点。', '每次點擊「立即出生」都會在過去、當代與未來之間隨機落點。')
+            past: tSim('ui.c0443',null),
+            now: tSim('ui.c0444',null),
+            future: tSim('ui.c0445',null),
+            any: tSim('ui.c0446',null)
           };
           eraDesc.textContent = map[state.era] || map.now;
         }
@@ -370,7 +369,7 @@ export function mountHome(config) {
   function populateHomeCountries() {
     if (!homeCountrySel || !countries.length) return;
     const sorted = [...countries].sort((a, b) => countryDisplayName(a, locale).localeCompare(countryDisplayName(b, locale)));
-    homeCountrySel.innerHTML = `<option value="">${tx("I'd rather not say", '暂不指定', '暫不指定')}</option>` +
+    homeCountrySel.innerHTML = `<option value="">${tSim('ui.c0447',null)}</option>` +
       sorted.map(c => `<option value="${c.id}">${countryDisplayName(c, locale)}</option>`).join('');
     if (!state.homeCountryId) {
       const nav = (navigator.language || '').toLowerCase();
@@ -407,11 +406,11 @@ export function mountHome(config) {
       const b = keepBtn?.querySelector('[data-mem-cnt]');
       if (b) b.textContent = String(cnt);
       const s = keepBtn?.querySelector('span');
-      if (s) s.textContent = kept ? tx('Remembered', '已铭记', '已銘記') : tx('Remember', '记在心上', '記在心上');
+      if (s) s.textContent = kept ? tSim('ui.c0448',null) : tSim('ui.c0449',null);
       if (noteEl) {
         noteEl.textContent = kept
-          ? tx(`You & ${base} travelers remembered this`, `你与 ${base} 位旅人共同铭记`, `你與 ${base} 位旅人共同銘記`)
-          : tx(`${base} travelers remembered this`, `${base} 位旅人曾记在心上`, `${base} 位旅人曾記在心上`);
+          ? tSim('ui.c0450',{v0:(base)})
+          : tSim('ui.c0451',{v0:(base)});
       }
     };
     syncKeep();
@@ -426,7 +425,7 @@ export function mountHome(config) {
     });
     if (flaggedMap[id] && flagBtn) {
       flagBtn.classList.add('is-flagged');
-      flagBtn.textContent = tx('Noted', '已记录', '已記錄');
+      flagBtn.textContent = tSim('ui.c0452',null);
     }
     flagBtn?.addEventListener('click', () => {
       flaggedMap[id] = true;
@@ -435,7 +434,7 @@ export function mountHome(config) {
       a.settings.flaggedMemorials = flaggedMap;
       saveArchive(a);
       flagBtn.classList.add('is-flagged');
-      flagBtn.textContent = tx('Noted', '已记录', '已記錄');
+      flagBtn.textContent = tSim('ui.c0453',null);
       window.Snd?.play('ui');
     });
   });
@@ -451,7 +450,7 @@ export function mountHome(config) {
       const subEl = floatDock.querySelector('[data-dock-sub]');
       const idleEl = floatDock.querySelector('[data-dock-idle]');
       const cLabel = countryDisplayName(active.country, locale);
-      if (titleEl) titleEl.textContent = tx(`Continue · ${cLabel}, Age ${active.age || 0}`, `继续 · ${cLabel}，${active.age || 0} 岁`, `繼續 · ${cLabel}，${active.age || 0} 歲`);
+      if (titleEl) titleEl.textContent = tSim('ui.c0454',{v0:(cLabel),v1:(active.age || 0)});
       if (subEl) subEl.textContent = `${active.name || ''} · ${active.birthYear || ''}`;
       if (resumeLink) resumeLink.hidden = false;
       if (idleEl) idleEl.hidden = true;
@@ -465,6 +464,11 @@ export function mountHome(config) {
 
   fetch(config.assets.countries).then(r => r.json()).then(d => {
     countries = d.countries || [];
+    const last = archive.lives.at(-1), latest = archiveBar?.querySelector('[data-archive-latest]');
+    if (last && latest) {
+      const country = countryDisplayName(countries.find(c => c.id === last.countryId), locale) || last.countryNameEn;
+      latest.textContent = `${archiveBar.dataset.lblLatest || 'Latest'}: ${last.name} · ${country} (${last.age})`;
+    }
     populateHomeCountries();
     renderOddsCard();
     if (mapCanvas) drawWorldMap(mapCanvas, countries, { mode: state.birthMode });

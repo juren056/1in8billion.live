@@ -1,3 +1,6 @@
+import {tSim,tSimRaw,formatVars,localizedCountryName,textSim} from './sim-i18n.js';
+import {evalCheckChance,getDominantTrack,makeRng} from './sim-director.js';
+import {hashStr} from './sim-shared.js';
 // Data-driven narrative resolver (PACK from story-pack.json) with compact fallbacks.
 
 let PACK = null;
@@ -6,15 +9,17 @@ export function setStoryPack(pack) { PACK = pack || null; }
 export function locText(obj, locale) {
   if (!obj) return '';
   if (typeof obj === 'string') return obj;
-  if (locale === 'zh-cn') return obj.zh || obj.tw || obj.en;
-  if (locale === 'zh-tw') return obj.tw || obj.zh || obj.en;
-  return obj.en || obj.zh || '';
+  if (obj.i18nKey) return tSim(obj.i18nKey, obj.vars || null, obj.en || obj.zh || '');
+  const loc = String(locale || 'en').toLowerCase();
+  if (obj[loc]) return obj[loc];
+  if (loc === 'zh-cn') return obj.zh || obj.tw || obj.en || '';
+  if (loc === 'zh-tw') return obj.tw || obj.zh || obj.en || '';
+  return textSim(obj.en || obj.zh || '', obj.vars);
 }
 
-const mkTx = locale => (en, zh, twStr) => (locale === 'zh-tw' ? (twStr || zh) : (locale === 'zh-cn' || locale === 'zh-tw') ? zh : en);
 
 function interpolate(str, life, locale) {
-  const cName = locale.startsWith('zh') ? (life.country.name_zh || life.country.name_en) : life.country.name_en;
+  const cName = localizedCountryName(life.country, locale);
   return String(str || '')
     .replaceAll('{name}', life.name || '')
     .replaceAll('{country}', cName)
@@ -47,7 +52,6 @@ function applyFx(fx, life, rng, h, locale) {
   if (!fx) return;
   h.recordFx?.(life, fx);
   const scale = Math.max(0.25, (life.country.ppp || 5000) / 15000);
-  const tx = mkTx(locale);
   const map = {
     edu1_in: () => { life.education = Math.max(life.education, 1); life.inSchool = true; },
     edu1_out: () => { life.education = Math.max(life.education, 1); },
@@ -79,86 +83,234 @@ function applyFx(fx, life, rng, h, locale) {
     venture_steady: () => { life.stats.health = Math.min(100,life.stats.health+5); },
     friend_helped: () => { if(life.friends?.[0])life.friends[0].closeness=98; },
     retire: () => { life.retired = true; },
-    write_memoir: () => { life.thoughts.push({ age: life.age, text: tx('Left two notebooks of family recipes and youth stories.', '认真写了两本家常菜谱与少年旧事笔记留给后人。', '認真寫了兩本家常菜譜與少年舊事筆記留給後人。') }); },
+    write_memoir: () => { life.thoughts.push({ age: life.age, text: tSim('ui.c0263',null) }); },
     community_gift: () => { life.communityGift = true; }
   };
   map[fx]?.();
 }
 
-export function buildBigDecisions(life, locale, _rng) {
+function matchesStorylet(d, life) {
   const age = life.age;
-  const asked = life.askedDecisions || [];
-  const scale = Math.max(0.25, (life.country.ppp || 5000) / 15000);
+  const year = life.birthYear + age;
+  const c = life.country;
+  if (d.minAge !== undefined && age < d.minAge) return false;
+  if (d.maxAge !== undefined && age > d.maxAge) return false;
+  if (d.minYear !== undefined && year < d.minYear) return false;
+  if (d.maxYear !== undefined && year > d.maxYear) return false;
+  if (d.urbanOnly && !life.urban) return false;
+  if (d.ruralOnly && life.urban) return false;
+  if (d.jobOnly && !life.job) return false;
+  if (d.quintileMin !== undefined && life.quintile < d.quintileMin) return false;
+  if (d.quintileMax !== undefined && life.quintile > d.quintileMax) return false;
+  if (d.pppMin !== undefined && (c.ppp || 0) < d.pppMin) return false;
+  if (d.pppMax !== undefined && (c.ppp || 0) > d.pppMax) return false;
+  if (d.minNet !== undefined && (c.net || 0) < d.minNet) return false;
+  if (d.cond && !checkCond(d.cond, life)) return false;
+  if (d.statMin) {
+    for (const [k, v] of Object.entries(d.statMin)) {
+      if ((life.stats?.[k] ?? 0) < v) return false;
+    }
+  }
+  if (d.statMax) {
+    for (const [k, v] of Object.entries(d.statMax)) {
+      if ((life.stats?.[k] ?? 0) > v) return false;
+    }
+  }
+  if (d.trackMin) {
+    for (const [k, v] of Object.entries(d.trackMin)) {
+      if ((life.tracks?.[k] ?? 0) < v) return false;
+    }
+  }
+  return true;
+}
 
-  if (PACK?.decisions?.length) {
-    const match = [...PACK.decisions].sort((a,b)=>Number(!!b.echoFromFx)-Number(!!a.echoFromFx)).find(d => {
-      const storeId = d.storeId || d.id;
-      return age >= d.minAge && age <= d.maxAge && !asked.includes(storeId) && checkCond(d.cond, life);
-    });
-    if (!match) return null;
-    const storeId = match.storeId || match.id;
-    const echoMeta = life.causalFlags?.[match.echoFromFx];
-    return {
-      id: storeId,
-      echoFromFx: match.echoFromFx || null,
-      echoSource: echoMeta ? {age:echoMeta.age,label:echoMeta.label} : null,
-      title: interpolate(locText(match.title, locale), life, locale),
-      prompt: interpolate(locText(match.prompt, locale), life, locale),
-      cite: match.cite,
-      input: match.input ? { label: locText(match.input.label, locale), defaultValue: locText(match.input.defaultValue, locale) } : null,
-      options: match.options.map(o => {
-        const delta = { ...(o.delta || {}) };
-        if (delta.pppCost) { delta.netAssets = -Math.round(delta.pppCost * scale); delete delta.pppCost; }
-        if (delta.pppGain) { delta.netAssets = Math.round(delta.pppGain * scale); delete delta.pppGain; }
+function checkOptionLock(opt, life) {
+  if (opt.reqStats) {
+    for (const [k, v] of Object.entries(opt.reqStats)) {
+      const cur = Math.round(life.stats?.[k] ?? 0);
+      if (cur < v) {
         return {
-          id: o.id,
-          label: interpolate(locText(o.label, locale), life, locale),
-          hint: locText(o.hint, locale),
-          suit: o.suit,
-          lean: o.lean,
-          delta,
-          effect: o.fx ? (l, r, h) => applyFx(o.fx, l, r, h, locale) : undefined
+          locked: true,
+          lockReason: tSim('ui.lockStat', {
+            stat: tSim(`ui.stat_${k}`, null, k),
+            req: v,
+            cur
+          }, `Requires ${k} >= ${v} (${cur})`)
         };
-      })
+      }
+    }
+  }
+  if (opt.reqHobbyLv && (life.hobby?.level ?? 1) < opt.reqHobbyLv) {
+    return {
+      locked: true,
+      lockReason: tSim('ui.lockHobby', {
+        hobby: locText(life.hobby),
+        req: opt.reqHobbyLv,
+        cur: life.hobby?.level ?? 1
+      }, `Requires Hobby Lv.${opt.reqHobbyLv}`)
     };
   }
-  return null;
+  if (opt.reqTrack) {
+    for (const [k, v] of Object.entries(opt.reqTrack)) {
+      const cur = life.tracks?.[k] ?? 0;
+      if (cur < v) {
+        return {
+          locked: true,
+          lockReason: tSim('ui.lockTrack', {
+            track: tSim(`data.tracks.${k}`, null, k),
+            req: v
+          }, `Requires ${k} track`)
+        };
+      }
+    }
+  }
+  return { locked: false, lockReason: '' };
+}
+
+function scaleDelta(rawDelta, scale) {
+  const delta = { ...(rawDelta || {}) };
+  if (delta.pppCost) { delta.netAssets = (delta.netAssets || 0) - Math.round(delta.pppCost * scale); delete delta.pppCost; }
+  if (delta.pppGain) { delta.netAssets = (delta.netAssets || 0) + Math.round(delta.pppGain * scale); delete delta.pppGain; }
+  return delta;
+}
+
+export function buildBigDecisions(life, locale, _rng) {
+  if (!PACK?.decisions?.length) return null;
+  const asked = life.askedDecisions || [];
+  const scale = Math.max(0.25, (life.country.ppp || 5000) / 15000);
+  const dominant = getDominantTrack(life);
+  const dirRng = makeRng(hashStr(`${life.seed}:${life.age}:director`));
+
+  // 1) 优先检查延迟队列（storyQueue）中到期的定向续集
+  let chosen = null;
+  let matchedQueue = null;
+  const dueQueue = (life.storyQueue || []).filter(q => life.age >= q.minAge && life.age <= q.maxAge);
+  for (const q of dueQueue) {
+    const card = PACK.decisions.find(d => d.id === q.id && !asked.includes(d.storeId || d.id));
+    if (card && matchesStorylet(card, life)) {
+      chosen = card;
+      matchedQueue = q;
+      break;
+    }
+  }
+
+  // 2) 若无队列命中，从动态池筛选并加权抽取
+  if (!chosen) {
+    const candidates = PACK.decisions.filter(d => {
+      if (d.queueOnly) return false;
+      const sid = d.storeId || d.id;
+      return !asked.includes(sid) && matchesStorylet(d, life);
+    });
+    if (!candidates.length) return null;
+
+    const scored = candidates.map(d => {
+      let w = Number(d.weight ?? 10);
+      if (d.echoFromFx) w *= 4.0;
+      if (d.crisis) w *= 3.2;
+      if (d.track && d.track === dominant) w *= 2.2;
+      if (d.urbanOnly || d.ruralOnly || d.quintileMin || d.quintileMax || d.minYear || d.maxYear) w *= 1.6;
+      return { card: d, w };
+    });
+
+    const totalW = scored.reduce((s, x) => s + x.w, 0);
+    let r = dirRng() * totalW;
+    chosen = scored[0].card;
+    for (const item of scored) {
+      r -= item.w;
+      if (r <= 0) { chosen = item.card; break; }
+    }
+  }
+
+  const storeId = chosen.storeId || chosen.id;
+  const locDec = tSimRaw(`decisions.${chosen.id}`) || {};
+  const echoMeta = matchedQueue
+    ? { age: matchedQueue.sourceAge, label: matchedQueue.sourceLabel }
+    : (chosen.echoFromFx && life.causalFlags?.[chosen.echoFromFx]
+      ? { age: life.causalFlags[chosen.echoFromFx].age, label: life.causalFlags[chosen.echoFromFx].label }
+      : null);
+
+  return {
+    id: storeId,
+    cardId: chosen.id,
+    track: chosen.track || null,
+    crisis: !!chosen.crisis,
+    echoFromFx: chosen.echoFromFx || null,
+    echoSource: echoMeta,
+    queueItem: matchedQueue,
+    title: interpolate(locDec.title || locText(chosen.title, locale), life, locale),
+    prompt: interpolate(locDec.prompt || locText(chosen.prompt, locale), life, locale),
+    cite: chosen.cite,
+    input: chosen.input ? {
+      label: locDec.inputLabel || locText(chosen.input.label, locale),
+      defaultValue: locDec.inputDefault || locText(chosen.input.defaultValue, locale)
+    } : null,
+    options: chosen.options.map((o, idx) => {
+      const locOpt = locDec.options?.[idx] || {};
+      const lockInfo = checkOptionLock(o, life);
+      const chancePct = o.check ? Math.round(evalCheckChance(o.check, life) * 100) : null;
+      const buildBranch = (br, keyName) => br ? {
+        delta: scaleDelta(br.delta, scale),
+        tracks: br.tracks || null,
+        queue: br.queue || null,
+        effect: br.fx ? (l, r, h) => applyFx(br.fx, l, r, h, locale) : undefined,
+        text: interpolate(locOpt[keyName] || locText(br.text, locale) || '', life, locale)
+      } : null;
+
+      return {
+        id: o.id,
+        label: interpolate(locOpt.label || locText(o.label, locale), life, locale),
+        hint: locOpt.hint || locText(o.hint, locale),
+        suit: o.suit,
+        lean: o.lean,
+        locked: lockInfo.locked,
+        lockReason: lockInfo.lockReason,
+        unlockedSpecial: !lockInfo.locked && !!(o.reqStats || o.reqHobbyLv || o.reqTrack),
+        check: o.check || null,
+        chancePct,
+        tracks: o.tracks || null,
+        queue: o.queue || null,
+        delta: scaleDelta(o.delta, scale),
+        effect: o.fx ? (l, r, h) => applyFx(o.fx, l, r, h, locale) : undefined,
+        onSuccess: buildBranch(o.onSuccess, 'successText'),
+        onFail: buildBranch(o.onFail, 'failText')
+      };
+    })
+  };
 }
 
 export function buildMilestonePause(life, homeCountry, locale) {
   const ages = [5, 15, 30, 50, 70];
   if (!ages.includes(life.age) || life.askedPauses.includes(life.age)) return null;
   const c = life.country, h = homeCountry || c;
-  const tx = mkTx(locale);
-  const cName = locale.startsWith('zh') ? (c.name_zh || c.name_en) : c.name_en;
-  const hName = locale.startsWith('zh') ? (h.name_zh || h.name_en) : h.name_en;
+  const cName = localizedCountryName(c, locale);
+  const hName = localizedCountryName(h, locale);
   let comparison = '';
   if (life.age === 5) {
     const u5C = ((c.u5 || 10) / 10).toFixed(1), u5H = ((h.u5 || 10) / 10).toFixed(1);
-    comparison = tx(`In ${cName}, ~${u5C}% of children die before turning five; ${life.name} reached age 5 (vs ${u5H}% in ${hName}).`, `在${cName}，约 ${u5C}% 的孩子没能活过五岁；${life.name} 平安长到了五岁（${hName}为 ${u5H}%）。`, `在${cName}，約 ${u5C}% 的孩子沒能活過五歲；${life.name} 平安長到了五歲（${hName}為 ${u5H}%）。`);
+    comparison = tSim('ui.c0264',{v0:(cName),v1:(u5C),v2:(life.name),v3:(u5H),v4:(hName)});
   } else if (life.age === 15) {
-    comparison = tx(`Expected schooling averages ${(c.eys || 11).toFixed(1)} years here vs ${(h.eys || 13).toFixed(1)} in ${hName}.`, `这里人均预期受教育年限约为 ${(c.eys || 11).toFixed(1)} 年（${hName}约为 ${(h.eys || 13).toFixed(1)} 年）。`, `這裡人均預期受教育年限約為 ${(c.eys || 11).toFixed(1)} 年（${hName}約為 ${(h.eys || 13).toFixed(1)} 年）。`);
+    comparison = tSim('ui.c0265',{v0:((c.eys || 11).toFixed(1)),v1:((h.eys || 13).toFixed(1)),v2:(hName)});
   } else if (life.age === 30) {
-    comparison = tx(`Mean GDP/PPP is $${Math.round(c.ppp || 0).toLocaleString()} vs $${Math.round(h.ppp || 0).toLocaleString()} in ${hName}.`, `${cName}人均 GDP(PPP) 约 $${Math.round(c.ppp || 0).toLocaleString()}，${hName}约 $${Math.round(h.ppp || 0).toLocaleString()}。`, `${cName}人均 GDP(PPP) 約 $${Math.round(c.ppp || 0).toLocaleString()}，${hName}約 $${Math.round(h.ppp || 0).toLocaleString()}。`);
+    comparison = tSim('ui.c0266',{v0:(Math.round(c.ppp || 0).toLocaleString()),v1:(Math.round(h.ppp || 0).toLocaleString()),v2:(hName)});
   } else {
-    comparison = tx(`Life expectancy here is ${(c.le || 70).toFixed(1)} yrs vs ${(h.le || 75).toFixed(1)} in ${hName}.`, `${cName}预期寿命 ${(c.le || 70).toFixed(1)} 岁（${hName} ${(h.le || 75).toFixed(1)} 岁）。`, `${cName}預期壽命 ${(c.le || 70).toFixed(1)} 歲（${hName} ${(h.le || 75).toFixed(1)} 歲）。`);
+    comparison = tSim('ui.c0267',{v0:((c.le || 70).toFixed(1)),v1:((h.le || 75).toFixed(1)),v2:(hName)});
   }
   return {
     age: life.age,
-    peerSnap: [life.peers?.find(p=>!p.alive),life.peers?.find(p=>p.alive)].filter(Boolean).map(p=>`${p.name} (${locale.startsWith('zh') ? p.country.name_zh || p.country.name_en : p.country.name_en}): ${locText(p.status,locale)}`),
+    peerSnap: [life.peers?.find(p=>!p.alive),life.peers?.find(p=>p.alive)].filter(Boolean).map(p=>`${p.name} (${localizedCountryName(p.country,locale)}): ${locText(p.status,locale)}`),
     peerSnapDead: !!life.peers?.some(p=>!p.alive),
-    title: tx(`${life.name}, age ${life.age}`, `${life.name} · ${life.age} 岁`, `${life.name} · ${life.age} 歲`),
+    title: tSim('ui.c0268',{v0:(life.name),v1:(life.age)}),
     comparison,
-    question: tx(`What would ${life.age}-year-old ${life.name} write down for later?`, `如果 ${life.age} 岁的 ${life.name} 能写下一句真心话，会是什么？`, `如果 ${life.age} 歲的 ${life.name} 能寫下一句真心話，會是什麼？`)
+    question: tSim('ui.c0269',{v0:(life.age),v1:(life.name)})
   };
 }
 
 export function generateYearlyEvent(life, locale, rng) {
   const age = life.age, c = life.country, year = life.birthYear + age;
-  const tx = mkTx(locale), used = new Set(life.usedEventIds || []), gentler = !!life.options?.gentler;
+  const used = new Set(life.usedEventIds || []), gentler = !!life.options?.gentler;
 
   if (!gentler && (c.war || 0) > 0.25 && age >= 2 && rng() < Math.min(0.15, c.war * 0.07)) {
-    return { text: tx('Curfews and sirens kept neighborhoods indoors.', '警报与宵禁让人不敢出门，日常物价紧俏。', '警報與宵禁讓人不敢出門，日常物價緊俏。'), delta: { happy: -5, health: -2 }, source: 'UN Conflict Data' };
+    return { text: tSim('ui.c0270',null), delta: { happy: -5, health: -2 }, source: 'UN Conflict Data' };
   }
 
   if (PACK?.historical) {
@@ -189,15 +341,15 @@ export function generateYearlyEvent(life, locale, rng) {
   }
 
   return age < 5
-    ? { text: tx('Family cheered as you grew steadier.', '家人围着你看你慢慢稳步长大。', '家人圍著你看你慢慢穩步長大。'), delta: { health: 2, happy: 3 }, source: 'Early childhood' }
+    ? { text: tSim('ui.c0271',null), delta: { health: 2, happy: 3 }, source: 'Early childhood' }
     : age < 62
-      ? { text: tx('An honest year folded into daily work and home.', '在日常工作与烟火气中又稳稳走过了一年。', '在日常工作與煙火氣中又穩穩走過了一年。'), delta: { happy: 2, knowledge: 1 }, source: 'Daily life' }
-      : { text: tx('Morning sun, warm tea, and quiet afternoons.', '上午晒太阳、喝热茶，安稳度过平淡四季。', '上午曬太陽、喝熱茶，安穩度過平淡四季。'), delta: { happy: 3 }, source: 'WHO Ageing' };
+      ? { text: tSim('ui.c0272',null), delta: { happy: 2, knowledge: 1 }, source: 'Daily life' }
+      : { text: tSim('ui.c0273',null), delta: { happy: 3 }, source: 'WHO Ageing' };
 }
 
 export function pickAroundPulse(life, rng) {
   const arr = (life.birthYear + life.age >= 2035 && PACK?.aroundPulses?.future) || (life.urban ? PACK?.aroundPulses?.urban : PACK?.aroundPulses?.rural);
-  return arr?.length ? arr[Math.floor(rng() * arr.length)] : { en: 'Mild season. Local prices steady.', zh: '气候平稳，本地物价如常。', tw: '氣候平穩，本地物價如常。' };
+  return arr?.length ? arr[Math.floor(rng() * arr.length)] : {i18nKey:'data.c0274', en: 'Mild season. Local prices steady.', zh: '气候平稳，本地物价如常。', tw: '氣候平穩，本地物價如常。' };
 }
 
 export function getFuneralText(life, locale) {
@@ -212,7 +364,7 @@ export function getThemeMoment(themeId, locale) {
 export function getShareCaption(tone, vars, locale) {
   let tpl = PACK?.captions?.[tone] ? locText(PACK.captions[tone], locale) : '{name} · {cName} ({age}) {url}';
   for (const [k, v] of Object.entries(vars || {})) tpl = tpl.replaceAll(`{${k}}`, String(v ?? ''));
-  return tone==='challenge' && vars?.strip ? `${tpl}\n${vars.strip} (${vars.age} ${locale==='zh-cn'?'岁':locale==='zh-tw'?'歲':'yrs'})` : tpl;
+  return tone==='challenge' && vars?.strip ? `${tpl}\n${vars.strip} (${tSim('ui.shareAge',{age:vars.age},'{age} yrs')})` : tpl;
 }
 
 export function buildDecadeStrip(life) {

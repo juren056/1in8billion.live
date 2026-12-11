@@ -1,0 +1,31 @@
+✔ age two director selects distinct urban affluent and rural household cards (48.0797ms)
+✔ track points accumulate, clamp, survive old saves and unlock later storylets (6.02ms)
+✔ director weighting favors the dominant track without consuming supplied RNG (88.4205ms)
+✔ stat and hobby locks reject manual execution and unlock at exact thresholds (4.9191ms)
+✔ automatic selection falls back from locked choice to an available option (1.622ms)
+✔ probability formula retains both stats, track, quintile and hobby weights and bounds (0.9767ms)
+✔ deterministic checks exercise success/failure deltas, tracks and sequel queues (5.1876ms)
+✔ due sequels win over ordinary cards, record causal history once and expired queues clear (12.2946ms)
+✔ debt and burnout crises require their exact numeric eligibility boundaries (3.6691ms)
+✔ all eleven locale packs complete full lives without missing keys or placeholders (156.4854ms)
+✔ all extracted source and story message keys resolve in every locale (35.6876ms)
+✔ locale network failure falls back to English without blocking initialization (3.1071ms)
+✔ legacy badge objects hydrate; new active saves retain all badges through JSON (68.1991ms)
+✔ family/work branch RNG consumption cannot perturb same-year peers or mortality (79.8908ms)
+✔ daily UTC seed ignores personal birthplace/risk settings and produces repeatable shadow runs (246.8797ms)
+✔ friend choice at twelve echoes in adulthood once, ahead of ordinary decisions (0.719ms)
+✔ heirs inherit once after unlock, retain lineage and earn generation badge (4.681ms)
+✔ migration eligibility, deterministic destination and original birthplace survive serialization (0.7184ms)
+✔ inheritance unlocked in a fatal year is included in the final estate (0.5158ms)
+✔ milestone peer snapshots, decade strips and new multilingual content are complete (1.162ms)
+✔ simulator archive merge and replace preserve first daily record and accept old backups (1.7603ms)
+✔ all flags use ISO2 and missing country names are filled (1.9403ms)
+✔ CS1 passport roundtrip retains daily records and old codes still merge (14.2318ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 609.2874

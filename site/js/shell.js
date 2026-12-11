@@ -186,7 +186,7 @@ async function mountSurface() {
   try {
     if (page === 'home' && config.assets.home) {
       const m = await import(config.assets.home);
-      m.mountHome(config);
+      await m.mountHome(config);
     } else if (page === 'play' && config.assets.game) {
       const m = await import(config.assets.game);
       await m.mountGame(config);

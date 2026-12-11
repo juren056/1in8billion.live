@@ -1,0 +1,26 @@
+
+> verify
+> npm run build && npm run validate-data && npm run check:seo && npm run check:assets && npm test
+
+
+> build
+> node scripts/build.mjs
+
+OK: All 11 sim locale packs validated with 0 errors.
+Built 85 SEO pages; 843 301 redirects; 172-country simulator bundle.
+
+> validate-data
+> node scripts/validate-data.mjs
+
+Data passed: 172 unique countries/territories validated with coordinates, births, population and life tables.
+
+> check:seo
+> node scripts/check-seo.mjs
+
+SEO passed: 85 frozen pages, exact supplied meta, reciprocal hreflang, 843 redirects and no repo-only files.
+Strict SEO passed: all sitemap entries/alternates, unique metadata/IDs, JSON-LD, resources, dimensions and source accuracy.
+
+> check:assets
+> node scripts/asset-budget.mjs
+
+Asset budgets passed for 85 pages: worst JS 77163B gzip, CSS 12725B gzip; home initial JS 15186B gzip; conservative first load 265058B.

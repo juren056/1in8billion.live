@@ -362,3 +362,73 @@
 @media(max-width:640px) { .daily-bench-grid { grid-template-columns: 1fr; gap: 12px; } .sim-ready button,.end-cta-bar button { max-width: 100%; white-space: normal; } .modal-box { max-width: calc(100vw - 24px); } }
 @media(prefers-reduced-motion:reduce) { .echo-banner,.pause-peers,.tab-dot,.daily-bench-card,.heir-choice,.identity-tags span { animation: none!important; transition: none!important; } }
 html[data-soft="1"] :is(.echo-banner,.pause-peers,.tab-dot,.daily-bench-card,.heir-choice,.identity-tags span) { animation: none!important; transition: none!important; }
+
+/* 修复自动 focus 弹窗标题时出现突兀深红方框 */
+.modal-title:focus:not(:focus-visible),
+[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+/* Dialog headings receive programmatic focus, including after keyboard input.
+   Keep the visible focus treatment on interactive controls, not title text. */
+.modal-box h3[tabindex="-1"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* 动态轨道胶囊 */
+.track-pill {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1D6F63;
+  background: rgba(29, 111, 99, 0.11);
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* 锁定选项 / 属性解锁 / 概率检定标签 */
+.dec-btn.is-locked {
+  opacity: 0.56;
+  cursor: not-allowed;
+  background: rgba(0, 0, 0, 0.025);
+}
+.dec-btn.is-unlocked {
+  border-color: rgba(29, 111, 99, 0.45);
+}
+.dec-tag.is-check {
+  background: rgba(46, 90, 136, 0.12);
+  color: #2E5A88;
+  font-weight: 600;
+}
+.dec-tag.is-special {
+  background: rgba(196, 138, 43, 0.14);
+  color: #8A5E14;
+  font-weight: 600;
+}
+.dec-tag.is-lock {
+  background: rgba(0, 0, 0, 0.06);
+  color: #5a554c;
+}
+.dec-btn, .dec-body b, .dec-tag {
+  white-space: normal;
+  word-break: break-word;
+}
+.log-item.kind-check-pass {
+  border-left: 3px solid #1D6F63;
+}
+.log-item.kind-check-fail {
+  border-left: 3px solid #C48A2B;
+}
+
+
+.sim-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:12px 20px;background:var(--c-paper,#faf7f0);border:1px solid var(--c-line,#ddd5c5);border-radius:8px;color:#1D6F63;z-index:160;text-align:center;pointer-events:none}
+
+/* Localized collection tables and long names must not widen the page grid. */
+html:is([data-page="codex"], [data-page="passport"]) .content-section { grid-template-columns: minmax(0, 1fr); }
+#collection, #collection .paper-card, .col-hero-row > *, .shelf-card > div { min-width: 0; }
+.col-hero-row h1, #collection .grain-card, #collection .badge-card, .shelf-card { overflow-wrap: anywhere; }
+.shelf-cards { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }

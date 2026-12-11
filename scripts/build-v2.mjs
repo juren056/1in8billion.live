@@ -1,3 +1,4 @@
+import './validate-sim-locales.mjs';
 import { pageSources, sourceLastmod } from './page-lastmod.mjs';
 import { validateCopy } from './validate-i18n.mjs';
 import fs from 'node:fs';
@@ -56,6 +57,8 @@ const assets = {
   storyPack: dataAsset('content/data/story-pack.json', 'story-pack')
 };
 
+const storyLocales = Object.fromEntries(['en','zh-cn','zh-tw','ja','ko','es','pt-br','fr','de','ru','th'].map(locale => [locale, dataAsset(`content/data/story-locales/${locale}.json`, `story-locale-${locale}`)]));
+
 const sprite = fs.readFileSync('site/icons/sprite.svg', 'utf8');
 const copies = Object.fromEntries(languages.map(l => [l.prefix || 'en', JSON.parse(fs.readFileSync('content/i18n/' + (l.prefix || 'en') + '.json'))]));
 for (const [lang, c] of Object.entries(copies)) validateCopy(copies.en, c, lang);
@@ -82,7 +85,7 @@ for (const route of routes.newPages) {
   const advertising = showAd
     ? adSlot('footer', allowGameEntry) + '<script type="module" src="/content-ads-bootstrap.js"></script>'
     : '';
-  write(route + 'index.html', page({ route, row, lang, c, body, advertising, assets, sprite }));
+  write(route + 'index.html', page({ route, row, lang, c, body, advertising, assets: {...assets, storyLocale: storyLocales[lang.prefix || 'en'], storyLocaleFallback: storyLocales.en}, sprite }));
 }
 
 const en = languages.find(l => l.hreflang === 'en');

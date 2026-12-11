@@ -35,9 +35,12 @@ for (const p of routes.newPages) {
     .reduce((n, f) => n + gzipSync(fs.readFileSync('dist/' + f)).length, 0);
   const docs = ['manifest.json', 'favicon.ico', 'public-assets/icon-96.png', 'public-assets/icon-32.png', 'public-assets/apple-touch-icon.png']
     .reduce((n, f) => n + fs.statSync('dist/' + f).size, 0);
-  const dataBytes = ['home', 'play', 'codex', 'passport'].includes(type) && cfg.assets.countries
-    ? gzipSync(fs.readFileSync('dist' + cfg.assets.countries)).length
-    : 0;
+  const dataFiles = ['home', 'play', 'codex', 'passport'].includes(type)
+    ? [cfg.assets.countries, cfg.assets.storyLocale, cfg.assets.storyLocaleFallback,
+       ...(['play', 'codex', 'passport'].includes(type) ? [cfg.assets.storyPack] : [])]
+    : [];
+  const dataBytes = [...new Set(dataFiles.filter(Boolean))]
+    .reduce((sum, file) => sum + gzipSync(fs.readFileSync('dist' + file)).length, 0);
 
   const first = htmlBytes + cssBytes + jsBytes + reused + docs + dataBytes;
   assert(first <= 500000, p + ' first-load budget ' + first);

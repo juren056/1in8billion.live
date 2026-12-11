@@ -1,3 +1,6 @@
+import {locText} from './sim-events.js';
+import {localizedCountryName} from './sim-i18n.js';
+import {tSim,textSim} from './sim-i18n.js';
 // Data-driven multi-style Canvas art engine: Portraits, 13 Plot-Synced Scenes, Funerals, Room, Village & Share Cards.
 
 let ART = null;
@@ -159,7 +162,7 @@ export function describeScene(life, locale = 'en') {
   const icon = `<svg class="sc-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icoPath}</svg>`;
   if (!row) return { key, icon, label: key };
   const idx = locale === 'zh-tw' ? 3 : locale.startsWith('zh') ? 2 : 1;
-  return { key, icon, label: row[idx] };
+  return { key, icon, label: textSim(row[1]) };
 }
 
 export function drawScene(canvas, life, style = 'pixel') {
@@ -318,13 +321,12 @@ export function renderShareCard(canvas, life, template = 'card', format = '4:5',
   const isZh = locale.startsWith('zh'), dark = template === 'signature';
   const ink = dark ? '#F2EEE6' : '#14212B', mut = dark ? '#9AA3B5' : '#5B6770';
   const accent = life.grain?.color || '#8C1D35';
-  const tx = (en, zh, tw) => (locale === 'zh-tw' ? (tw || zh) : isZh ? zh : en);
-  const cName = isZh ? (life.countryNameZh || life.country?.name_zh) : (life.countryNameEn || life.country?.name_en);
-  const gTitle = locale === 'zh-cn' ? life.grain?.zh : locale === 'zh-tw' ? life.grain?.tw : life.grain?.en;
-  const causeTxt = life.cause?.labels ? (locale === 'zh-cn' ? life.cause.labels.zh : locale === 'zh-tw' ? life.cause.labels.tw : life.cause.labels.en) : '';
-  const jobTxt = life.job ? (locale === 'zh-cn' ? life.job.zh : locale === 'zh-tw' ? life.job.tw : life.job.en) : tx('Youth', '年少时光', '年少時光');
+  const cName = localizedCountryName(life.country, locale);
+  const gTitle = locText(life.grain, locale);
+  const causeTxt = locText(life.cause?.labels, locale);
+  const jobTxt = life.job ? locText(life.job,locale) : tSim('ui.c0369');
   const outlived = 100 - (life.survivalPct ?? 50);
-  const quote = customQuote?.trim() || life.thoughts?.at(-1)?.text || life.bookmarks?.at(-1)?.text || tx('Ordinary days stayed bright long after they passed.', '寻常岁月走过以后，依然在记忆里发着光。', '尋常歲月走過以後，依然在記憶裡發著光。');
+  const quote = customQuote?.trim() || life.thoughts?.at(-1)?.text || life.bookmarks?.at(-1)?.text || tSim('ui.c0370',null);
 
   bx(ctx, 0, 0, W, H, dark ? '#12151E' : '#F7F5F0');
   ctx.strokeStyle = dark ? 'rgba(226,180,90,0.28)' : 'rgba(20,33,43,0.12)'; ctx.lineWidth = 2;
@@ -332,9 +334,9 @@ export function renderShareCard(canvas, life, template = 'card', format = '4:5',
   bx(ctx, 0, 0, W, 14, dark ? '#E2B45A' : accent);
 
   const tf = (s, x, y, c, f) => { ctx.fillStyle = c; ctx.font = f; ctx.fillText(s, x, y); };
-  tf(tx('1 in 8 Billion', '80 亿分之 1', '80 億分之 1'), 48, 68, ink, 'bold 28px Georgia, serif');
+  tf(tSim('ui.c0371',null), 48, 68, ink, 'bold 28px Georgia, serif');
   ctx.textAlign = 'right'; tf(life.serialId || '', W - 48, 66, mut, '16px monospace'); ctx.textAlign = 'left';
-  const labels=[life.isDaily?`DAILY #${life.dailyDate}`:'',(life.generation||1)>1?tx(`GEN ${life.generation}`,`第 ${life.generation} 代`,`第 ${life.generation} 代`):''].filter(Boolean);
+  const labels=[life.isDaily?`DAILY #${life.dailyDate}`:'',(life.generation||1)>1?tSim('ui.c0372',{v0:(life.generation)}):''].filter(Boolean);
   if(labels.length)tf(labels.join(' · '),48,92,mut,'14px sans-serif');
 
   if (template === 'quote') {
@@ -344,12 +346,12 @@ export function renderShareCard(canvas, life, template = 'card', format = '4:5',
     bx(ctx, 52, endY + 26, 64, 4, dark ? '#E2B45A' : accent);
     tf(`${life.name} · ${cName} · ${life.birthYear}–${life.deathYear || life.birthYear + life.age} (${life.age})`, 52, endY + 72, mut, '22px sans-serif');
   } else if (template === 'peers') {
-    tf(tx('Born the exact same second', '同一秒降生的世界同行者'), 48, 128, ink, 'bold 34px Georgia, serif');
-    tf(`${tx('You:', '你：')} ${life.name} · ${cName} (${life.age})`, 48, 166, mut, '20px sans-serif');
+    tf(tSim('ui.c0373',null), 48, 128, ink, 'bold 34px Georgia, serif');
+    tf(`${tSim('ui.c0374',null)} ${life.name} · ${cName} (${life.age})`, 48, 166, mut, '20px sans-serif');
     let y = 224;
     (life.peers || []).slice(0, 4).forEach(p => {
-      const pn = isZh ? (p.country?.name_zh || p.country?.name_en) : p.country?.name_en;
-      const st = isZh ? (p.status?.zh || p.status?.en) : p.status?.en;
+      const pn = localizedCountryName(p.country, locale);
+      const st = locText(p.status, locale);
       bx(ctx, 48, y - 34, W - 96, format === '1:1' ? 92 : 114, '#EFECE4');
       bx(ctx, 48, y - 34, 6, format === '1:1' ? 92 : 114, accent);
       tf(`${p.name} · ${pn || ''}`, 70, y, ink, 'bold 22px sans-serif');
@@ -358,14 +360,14 @@ export function renderShareCard(canvas, life, template = 'card', format = '4:5',
     });
   } else {
     tf(life.name, 48, 134, ink, 'bold 44px Georgia, serif');
-    tf(`${cName} · ${life.birthYear}–${life.deathYear || life.birthYear + life.age} · ${tx(`Age ${life.age}`, `享年 ${life.age} 岁`, `享年 ${life.age} 歲`)}`, 48, 174, mut, '22px sans-serif');
+    tf(`${cName} · ${life.birthYear}–${life.deathYear || life.birthYear + life.age} · ${tSim('ui.c0375',{v0:(life.age)})}`, 48, 174, mut, '22px sans-serif');
 
     const tmp = document.createElement('canvas');
     drawPortrait(tmp, life, 'pixel');
     ctx.drawImage(tmp, 48, 206, 136, 136);
     tf(gTitle || '', 208, 248, dark ? '#E2B45A' : accent, 'bold 26px Georgia, serif');
     tf(`${jobTxt} · ${causeTxt}`, 208, 286, ink, '20px sans-serif');
-    tf(tx(`Outlived ${outlived}% of cohort · ${life.decisions?.length || 0} decisions`, `超过了同期 ${outlived}% 的人 · 做过 ${life.decisions?.length || 0} 次重大抉择`, `超過了同期 ${outlived}% 的人 · 做過 ${life.decisions?.length || 0} 次重大抉擇`), 208, 322, mut, '19px sans-serif');
+    tf(tSim('ui.c0376',{v0:(outlived),v1:(life.decisions?.length || 0)}), 208, 322, mut, '19px sans-serif');
 
     const hist = life.statHistory || [];
     if (template === 'graph' && hist.length > 1) {
@@ -391,7 +393,7 @@ export function renderShareCard(canvas, life, template = 'card', format = '4:5',
       const rows = template === 'strip'
         ? (life.bookmarks?.length ? life.bookmarks : (life.log || []).filter(l => l.kind !== 'life')).slice(-3).map(b => `★ ${b.age}: ${b.text}`)
         : [
-            tx(`Birth share: ${life.country?.birthShare || '—'}% · Estate: $${(life.inheritance?.estate || 0).toLocaleString()}`, `出生概率权重 ${life.country?.birthShare || '—'}% · 身后留存 $${(life.inheritance?.estate || 0).toLocaleString()}`, `出生機率權重 ${life.country?.birthShare || '—'}% · 身後留存 $${(life.inheritance?.estate || 0).toLocaleString()}`),
+            tSim('ui.c0377',{v0:(life.country?.birthShare || '—'),v1:((life.inheritance?.estate || 0).toLocaleString())}),
             life.funeralText || ''
           ].filter(Boolean);
       ctx.fillStyle = mut; ctx.font = '19px sans-serif';
@@ -400,5 +402,5 @@ export function renderShareCard(canvas, life, template = 'card', format = '4:5',
     }
   }
 
-  tf(tx('1in8billion.live · Real UN statistics · Live the same start', '1in8billion.live · 基于真实联合国人口数据 · 点击同起点链接开启同一生', '1in8billion.live · 基於真實聯合國人口資料 · 點擊同起點連結開啟這一生'), 48, H - 44, mut, '16px monospace');
+  tf(tSim('ui.c0378',null), 48, H - 44, mut, '16px monospace');
 }

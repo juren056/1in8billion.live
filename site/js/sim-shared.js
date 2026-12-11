@@ -1,3 +1,4 @@
+import {localizedCountryName} from './sim-i18n.js';
 // Lightweight shared utilities for Home, Shell, and Simulator (keeps Home initial JS < 8KB gzip)
 export const ARCHIVE_KEY = 'cisheng.sim.v1';
 export const MAX_ARCHIVE_LIVES = 120;
@@ -39,18 +40,10 @@ export function hashStr(s) {
 export function getDailyTheme(date = new Date()) {
   const dayKey = date.toISOString().slice(0, 10);
   const idx = hashStr(dayKey) % DAILY_THEMES.length;
-  return { dayKey, ...DAILY_THEMES[idx] };
+  return { dayKey, ...DAILY_THEMES[idx], i18nKey: 'data.themes.'+DAILY_THEMES[idx].id };
 }
 
-export function countryDisplayName(c, locale) {
-  if (!c) return '';
-  try {
-    const lang = locale === 'zh-cn' ? 'zh-Hans' : locale === 'zh-tw' ? 'zh-Hant' : locale || 'en';
-    const name = new Intl.DisplayNames([lang], { type: 'region' }).of(c.iso2);
-    if (name && name !== c.iso2) return name;
-  } catch {}
-  return locale?.startsWith('zh') ? (c.name_zh || c.name_en) : c.name_en;
-}
+export function countryDisplayName(country,locale){return localizedCountryName(country,locale);}
 
 export function readArchive(storage) {
   try {

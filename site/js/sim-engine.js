@@ -1,3 +1,6 @@
+import {makeRng,TRACK_IDS,getDominantTrack,evalCheckChance} from './sim-director.js';
+export {makeRng,TRACK_IDS,getDominantTrack,evalCheckChance} from './sim-director.js';
+import {tSim,textSim} from './sim-i18n.js';
 import {
   INVEST_OPTIONS, WAYS_OF_LIVING, SPEND_ACTIONS,
   FOCUS_OPTIONS, TEMPERAMENTS, APTITUDE_KEYS, HOBBIES,
@@ -10,16 +13,6 @@ import {
 import { ARCHIVE_KEY, MAX_ARCHIVE_LIVES, CURRENCIES, hashStr, getDailyTheme, countryDisplayName, readArchive, saveArchive } from './sim-shared.js';
 export { ARCHIVE_KEY, MAX_ARCHIVE_LIVES, hashStr, getDailyTheme, countryDisplayName, readArchive, saveArchive, setStoryPack };
 
-export function makeRng(seed) {
-  let a = (Number(seed) >>> 0) || 1;
-  return () => {
-    a |= 0;
-    a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 export function addBadge(life, id) {
   if (!life) return;
@@ -33,6 +26,13 @@ export function hydrateLife(life) {
   if (!(life.badges instanceof Set)) life.badges = new Set(Array.isArray(life.badges) ? life.badges : ['first_life']);
   // Keep the live Set API while writing a JSON array through the unchanged archive format.
   Object.defineProperty(life.badges, 'toJSON', {value() { return [...this]; }, configurable:true});
+    life.tracks = {
+      academic: 0, hustle: 0, craft: 0, family: 0, wander: 0, risk: 0,
+      ...(life.tracks || {})
+    };
+    life.storyQueue = Array.isArray(life.storyQueue) ? life.storyQueue : [];
+    life.activeArcTag = life.activeArcTag || getDominantTrack(life);
+
   life.causalFlags = life.causalFlags && typeof life.causalFlags === 'object' ? life.causalFlags : {};
   life.causalHistory = Array.isArray(life.causalHistory) ? life.causalHistory : [];
   life.arcs = {chronicStage:0, debtLeft:0, ventureStep:0, themeDone:false, ...life.arcs};
@@ -212,18 +212,18 @@ export function pDie(age, c, sex, health = 65, smoker = false) {
 }
 
 const CAUSE_LABELS = {
-  perinatal: { en: 'Perinatal complications', zh: '围产期并发症', tw: '圍產期併發症' },
-  congenital: { en: 'Congenital condition', zh: '先天性疾病', tw: '先天性疾病' },
-  infection: { en: 'Infectious disease', zh: '感染性疾病', tw: '感染性疾病' },
-  accident: { en: 'Road / accidental injury', zh: '意外与交通事故', tw: '意外與交通事故' },
-  malaria: { en: 'Malaria', zh: '疟疾', tw: '瘧疾' },
-  cancer: { en: 'Cancer', zh: '恶性肿瘤', tw: '惡性腫瘤' },
-  heart: { en: 'Ischaemic heart disease', zh: '心血管疾病', tw: '心血管疾病' },
-  stroke: { en: 'Stroke', zh: '脑卒中', tw: '腦中風' },
-  respiratory: { en: 'Chronic respiratory disease (COPD)', zh: '慢性呼吸系统疾病', tw: '慢性呼吸系統疾病' },
-  diabetes: { en: 'Diabetes & kidney complications', zh: '糖尿病及肾脏并发症', tw: '糖尿病及腎臟併發症' },
-  conflict: { en: 'Conflict & violence', zh: '冲突与暴力', tw: '衝突與暴力' },
-  old_age: { en: 'Natural frailty in old age', zh: '高龄自然衰竭', tw: '高齡自然衰竭' }
+  perinatal: {i18nKey:'data.c0228', en: 'Perinatal complications', zh: '围产期并发症', tw: '圍產期併發症' },
+  congenital: {i18nKey:'data.c0229', en: 'Congenital condition', zh: '先天性疾病', tw: '先天性疾病' },
+  infection: {i18nKey:'data.c0230', en: 'Infectious disease', zh: '感染性疾病', tw: '感染性疾病' },
+  accident: {i18nKey:'data.c0231', en: 'Road / accidental injury', zh: '意外与交通事故', tw: '意外與交通事故' },
+  malaria: {i18nKey:'data.c0232', en: 'Malaria', zh: '疟疾', tw: '瘧疾' },
+  cancer: {i18nKey:'data.c0233', en: 'Cancer', zh: '恶性肿瘤', tw: '惡性腫瘤' },
+  heart: {i18nKey:'data.c0234', en: 'Ischaemic heart disease', zh: '心血管疾病', tw: '心血管疾病' },
+  stroke: {i18nKey:'data.c0235', en: 'Stroke', zh: '脑卒中', tw: '腦中風' },
+  respiratory: {i18nKey:'data.c0236', en: 'Chronic respiratory disease (COPD)', zh: '慢性呼吸系统疾病', tw: '慢性呼吸系統疾病' },
+  diabetes: {i18nKey:'data.c0237', en: 'Diabetes & kidney complications', zh: '糖尿病及肾脏并发症', tw: '糖尿病及腎臟併發症' },
+  conflict: {i18nKey:'data.c0238', en: 'Conflict & violence', zh: '冲突与暴力', tw: '衝突與暴力' },
+  old_age: {i18nKey:'data.c0239', en: 'Natural frailty in old age', zh: '高龄自然衰竭', tw: '高齡自然衰竭' }
 };
 
 export function pickCause(life, rng) {
@@ -284,12 +284,12 @@ export function randomPersonName(c, sex, rng, locale) {
 function parseReligion(c, rng) {
   const rel = c.rel || 'N100';
   const map = {
-    C: { code: 'C', en: 'Christianity', zh: '基督教', tw: '基督教' },
-    M: { code: 'M', en: 'Islam', zh: '伊斯兰教', tw: '伊斯蘭教' },
-    H: { code: 'H', en: 'Hinduism', zh: '印度教', tw: '印度教' },
-    B: { code: 'B', en: 'Buddhism', zh: '佛教', tw: '佛教' },
-    N: { code: 'N', en: 'No religion / secular', zh: '无宗教信仰', tw: '無宗教信仰' },
-    O: { code: 'O', en: 'Local / folk traditions', zh: '传统民俗信仰', tw: '傳統民俗信仰' }
+    C: {i18nKey:'data.c0240', code: 'C', en: 'Christianity', zh: '基督教', tw: '基督教' },
+    M: {i18nKey:'data.c0241', code: 'M', en: 'Islam', zh: '伊斯兰教', tw: '伊斯蘭教' },
+    H: {i18nKey:'data.c0242', code: 'H', en: 'Hinduism', zh: '印度教', tw: '印度教' },
+    B: {i18nKey:'data.c0243', code: 'B', en: 'Buddhism', zh: '佛教', tw: '佛教' },
+    N: {i18nKey:'data.c0244', code: 'N', en: 'No religion / secular', zh: '无宗教信仰', tw: '無宗教信仰' },
+    O: {i18nKey:'data.c0245', code: 'O', en: 'Local / folk traditions', zh: '传统民俗信仰', tw: '傳統民俗信仰' }
   };
   const parts = [...rel.matchAll(/([A-Z])(\d+)/g)].map(m => ({ code: m[1], w: Number(m[2]) }));
   if (!parts.length) return map.N;
@@ -376,7 +376,7 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
       alive: true,
       deathAge: null,
       cause: null,
-      status: { en: 'early childhood', zh: '幼年期', tw: '幼年期' },
+      status: {i18nKey:'data.c0246', en: 'early childhood', zh: '幼年期', tw: '幼年期' },
       job: null
     });
   }
@@ -388,6 +388,10 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
     seed,
     seedCode: parsed?.isDaily ? `D1.${parsed.dailyDate}` : encodeSeed({ seed, countryIndex, era, year: birthYear, birthMode }),
     isDaily: !!parsed?.isDaily, dailyDate: parsed?.dailyDate || null, dailyAutoUsed: false,
+    tracks: { academic: 0, hustle: 0, craft: 0, family: 0, wander: 0, risk: 0 },
+    storyQueue: [],
+    activeArcTag: null,
+
     causalFlags: {}, causalHistory: [], birthCountry: null, emigrated: false,
     generation: 1, familyLineId: null, parentSummary: null, pendingInheritance: null,
     era,
@@ -438,7 +442,7 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
       netAssets: 0
     },
     statHistory: [], // { age, health, happy, knowledge, social, netAssets, income, worldRank }
-    aroundYou: { en: 'Mild season. Local prices steady.', zh: '气候平稳，本地物价如常。', tw: '氣候平穩，本地物價如常。' },
+    aroundYou: {i18nKey:'data.c0247', en: 'Mild season. Local prices steady.', zh: '气候平稳，本地物价如常。', tw: '氣候平穩，本地物價如常。' },
     log: [],
     bookmarks: [],
     thoughts: [],
@@ -483,16 +487,7 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
 
 function formatBirthSummary(life, locale) {
   const cName = countryDisplayName(life.country, locale);
-  const place = life.urban
-    ? (locale === 'zh-cn' ? '城市家庭' : locale === 'zh-tw' ? '城市家庭' : 'an urban home')
-    : (locale === 'zh-cn' ? '乡村家庭' : locale === 'zh-tw' ? '鄉村家庭' : 'a rural village');
-  if (locale === 'zh-cn') {
-    return `${life.birthYear} 年 ${life.birthMonth} 月，你出生在${cName}的${place}（收入五分位 ${life.quintile}/5），家里有父母和 ${life.siblings.length} 个兄姐。`;
-  }
-  if (locale === 'zh-tw') {
-    return `${life.birthYear} 年 ${life.birthMonth} 月，你出生在${cName}的${place}（收入五分位 ${life.quintile}/5），家裡有父母和 ${life.siblings.length} 位兄姐。`;
-  }
-  return `Born in ${life.birthMonth}/${life.birthYear} in ${place} in ${cName} (income quintile ${life.quintile}/5), joining parents and ${life.siblings.length} older sibling(s).`;
+  return tSim('ui.birthSummary',{month:life.birthMonth,year:life.birthYear,place:tSim(life.urban?'ui.urbanHome':'ui.ruralHome'),country:cName,tier:life.quintile,siblings:life.siblings.length});
 }
 
 function clamp(v, lo, hi) {
@@ -533,40 +528,40 @@ function stepPeers(life, rng, locale) {
       p.alive = false;
       p.deathAge = age;
       p.cause = pickCause({ age, country: p.country, smoker: false }, rng);
-      p.status = {
+      p.status = {i18nKey:'data.c0248',vars:{v0:(age),v1:(locText(p.cause.labels,locale))},
         en: `Passed away at ${age} (${p.cause.labels.en.toLowerCase()})`,
         zh: `${age} 岁时因「${p.cause.labels.zh}」离世`,
         tw: `${age} 歲時因「${p.cause.labels.tw}」離世`
       };
       continue;
     }
-    if (age === 4) p.status = { en: 'Learning words and exploring the yard', zh: '蹒跚学步、念着最初的词', tw: '蹣跚學步、唸著最初的詞' };
+    if (age === 4) p.status = {i18nKey:'data.c0249', en: 'Learning words and exploring the yard', zh: '蹒跚学步、念着最初的词', tw: '蹣跚學步、唸著最初的詞' };
     else if (age === 6) p.status = p.country.eys < 9 && rng() < 0.35
-      ? { en: 'Helping around home while neighbors start school', zh: '留在家里分担零活，还没进学堂', tw: '留在家裡分擔零活，還沒進學堂' }
-      : { en: 'Started primary school nearby with a worn satchel', zh: '背上旧书包在附近读起了小学', tw: '揹上舊書包在附近讀起了小學' };
+      ? {i18nKey:'data.c0250', en: 'Helping around home while neighbors start school', zh: '留在家里分担零活，还没进学堂', tw: '留在家裡分擔零活，還沒進學堂' }
+      : {i18nKey:'data.c0251', en: 'Started primary school nearby with a worn satchel', zh: '背上旧书包在附近读起了小学', tw: '揹上舊書包在附近讀起了小學' };
     else if (age === 14) p.status = p.country.ppp > 18000
-      ? { en: 'Preparing exams and spending weekends with friends', zh: '忙着备考升学，也和死党在周末闲逛', tw: '忙著備考升學，也和好友在週末閒晃' }
-      : { en: 'Apprenticing and balancing study with chores', zh: '边做学徒或农活边抽空看书', tw: '邊做學徒或農活邊抽空看書' };
+      ? {i18nKey:'data.c0252', en: 'Preparing exams and spending weekends with friends', zh: '忙着备考升学，也和死党在周末闲逛', tw: '忙著備考升學，也和好友在週末閒晃' }
+      : {i18nKey:'data.c0253', en: 'Apprenticing and balancing study with chores', zh: '边做学徒或农活边抽空看书', tw: '邊做學徒或農活邊抽空看書' };
     else if (age === 18) p.status = rng() < 0.4
-      ? { en: 'Boarded a long bus to a bigger city looking for work', zh: '坐长途车前往大城市寻一份工', tw: '搭長途車前往大城市找份工作' }
-      : { en: 'Entered trade college or started local apprenticeship', zh: '进当地技校或跟着师傅学门手艺', tw: '進當地技校或跟著師傅學門手藝' };
+      ? {i18nKey:'data.c0254', en: 'Boarded a long bus to a bigger city looking for work', zh: '坐长途车前往大城市寻一份工', tw: '搭長途車前往大城市找份工作' }
+      : {i18nKey:'data.c0255', en: 'Entered trade college or started local apprenticeship', zh: '进当地技校或跟着师傅学门手艺', tw: '進當地技校或跟著師傅學門手藝' };
     else if (age === 22) {
       peerAlert = true;
       const occ = OCCUPATIONS[Math.floor(rng() * OCCUPATIONS.length)];
       p.job = occ;
-      p.status = {
+      p.status = {i18nKey:'data.c0256',vars:{v0:(locText(occ,locale))},
         en: `Earned first steady paycheck as a ${occ.en.toLowerCase()}`,
         zh: `作为${occ.zh}站稳了脚跟、开始自己攒钱`,
         tw: `作為${occ.tw}站穩了腳跟、開始自己存錢`
       };
     } else if (age === 29 && rng() < 0.72) {
-      p.status = { en: 'Settled into family life and welcomed a first child', zh: '成家并迎来第一个孩子，忙着奶粉和房租', tw: '成家並迎來第一個孩子，忙著照顧一家人' };
+      p.status = {i18nKey:'data.c0257', en: 'Settled into family life and welcomed a first child', zh: '成家并迎来第一个孩子，忙着奶粉和房租', tw: '成家並迎來第一個孩子，忙著照顧一家人' };
     } else if (age === 45) {
-      p.status = { en: `Midlife routine as ${p.job ? p.job.en.toLowerCase() : 'worker'}, guiding teenage kids`, zh: `步入中年，作为${p.job ? p.job.zh : '打工人'}扛起全家开销`, tw: `步入中年，作為${p.job ? p.job.tw : '工作者'}扛起全家開銷` };
+      p.status = {i18nKey:'data.c0258',vars:{v0:(p.job ? locText(p.job,locale) : tSim('ui.worker'))}, en: `Midlife routine as ${p.job ? p.job.en.toLowerCase() : 'worker'}, guiding teenage kids`, zh: `步入中年，作为${p.job ? p.job.zh : '打工人'}扛起全家开销`, tw: `步入中年，作為${p.job ? p.job.tw : '工作者'}扛起全家開銷` };
     } else if (age === 58) {
-      p.status = { en: 'Sending elder children off into adulthood, pacing health', zh: '送走渐渐成年的子女，开始多注意体检和睡眠', tw: '送走漸漸成年的子女，開始多注意健檢和睡眠' };
+      p.status = {i18nKey:'data.c0259', en: 'Sending elder children off into adulthood, pacing health', zh: '送走渐渐成年的子女，开始多注意体检和睡眠', tw: '送走漸漸成年的子女，開始多注意健檢和睡眠' };
     } else if (age === 68) {
-      p.status = { en: 'Stepping back into slower mornings and porch tea', zh: '退下来过着安稳清闲的晚年，常去公园溜达', tw: '退下來過著安穩清閒的晚年，常去公園散步' };
+      p.status = {i18nKey:'data.c0260', en: 'Stepping back into slower mornings and porch tea', zh: '退下来过着安稳清闲的晚年，常去公园溜达', tw: '退下來過著安穩清閒的晚年，常去公園散步' };
     }
   }
   return peerAlert;
@@ -588,7 +583,6 @@ export function marryProtagonist(life, rng, locale) {
 
 function advanceArcs(life, rng, locale, deltas) {
   const isZh = locale === 'zh-cn' || locale === 'zh-tw';
-  const tx = (en, zh, twStr) => (locale === 'zh-tw' ? (twStr || zh) : isZh ? zh : en);
   const year = life.birthYear + life.age;
   const arcs = life.arcs || (life.arcs = {});
 
@@ -598,10 +592,10 @@ function advanceArcs(life, rng, locale, deltas) {
     if (life.pet.age >= 11 && rng() < 0.28) {
       life.pet.alive = false;
       deltas.happy -= 7;
-      life.log.push({ age: life.age, year, kind: 'loss', text: tx(`${life.pet.name} grew old and passed away peacefully in a sunny corner.`, `陪伴多年的小狗 ${life.pet.name} 老了，在晒太阳的角落里安安静静睡去。`, `陪伴多年的小狗 ${life.pet.name} 老了，在曬太陽的角落裡安安靜靜睡去。`), deltas: { happy: -7 }, source: 'Companion' });
+      life.log.push({ age: life.age, year, kind: 'loss', text: tSim('ui.c0221',{v0:(life.pet.name)}), deltas: { happy: -7 }, source: 'Companion' });
     } else if (life.pet.age === 4 && rng() < 0.5) {
       deltas.happy += 2;
-      life.log.push({ age: life.age, year, kind: 'life', text: tx(`${life.pet.name} still waited by the gate every evening you came home.`, `每天傍晚推门前，${life.pet.name} 总会摇着尾巴守在门廊。`, `每天傍晚推門前，${life.pet.name} 總會搖著尾巴守在門廊。`), deltas: { happy: 2 }, source: 'Companion' });
+      life.log.push({ age: life.age, year, kind: 'life', text: tSim('ui.c0222',{v0:(life.pet.name)}), deltas: { happy: 2 }, source: 'Companion' });
     }
   }
 
@@ -612,7 +606,7 @@ function advanceArcs(life, rng, locale, deltas) {
     deltas.netAssets -= pay;
     if (arcs.debtLeft <= 0) {
       deltas.happy += 6;
-      life.log.push({ age: life.age, year, kind: 'milestone', text: tx('Cleared the final student loan installment and breathed free.', '终于还清了最后一笔助学贷款，夜里一身轻松地睡了个好觉。', '終於還清了最後一筆助學貸款，夜裡一身輕鬆地睡了個好覺。'), deltas: { happy: 6 }, source: 'Personal Finance' });
+      life.log.push({ age: life.age, year, kind: 'milestone', text: tSim('ui.c0223',null), deltas: { happy: 6 }, source: 'Personal Finance' });
     }
   }
 
@@ -621,10 +615,10 @@ function advanceArcs(life, rng, locale, deltas) {
     arcs.ventureStep += 1;
     if (arcs.ventureStep === 2) {
       life.incomeMul *= 1.08;
-      life.log.push({ age: life.age, year, kind: 'milestone', text: tx('Word of mouth filled your small shop; regulars began bringing kin.', '小铺攒下了口碑，老主顾开始领着街坊亲戚光顾。', '小鋪累積了口碑，老主顧開始領著街坊親友光顧。'), deltas: { happy: 5 }, source: 'Small Enterprise' });
+      life.log.push({ age: life.age, year, kind: 'milestone', text: tSim('ui.c0224',null), deltas: { happy: 5 }, source: 'Small Enterprise' });
     } else {
       deltas.netAssets += Math.round((life.country.ppp || 5000) * 0.25);
-      life.log.push({ age: life.age, year, kind: 'milestone', text: tx('Your workshop weathered slow seasons and stood firmly on its own feet.', '挺过几季冷清后，你的营生真正站稳了脚跟、甚至能多照应人。', '挺過幾季冷清後，你的營生真正站穩了腳跟、甚至能多照應人。'), deltas: { happy: 6, social: 3 }, source: 'Small Enterprise' });
+      life.log.push({ age: life.age, year, kind: 'milestone', text: tSim('ui.c0225',null), deltas: { happy: 6, social: 3 }, source: 'Small Enterprise' });
     }
   }
 
@@ -634,10 +628,10 @@ function advanceArcs(life, rng, locale, deltas) {
     const managed = life.focus === 'healthcare' || life.lifestyles.includes('insurance');
     if (arcs.chronicStage === 1) {
       deltas.health -= managed ? 2 : 5;
-      life.log.push({ age: life.age, year, kind: 'life', text: tx('Stairs and damp mornings brought unfamiliar breathlessness that lingered for weeks.', '爬楼梯时气短比前些年明显了些，提醒你要留神心肺和作息。', '爬樓梯時氣短比前些年明顯了些，提醒你要留神心肺與作息。'), deltas: { health: managed ? -2 : -5 }, source: 'Clinical Symptom' });
+      life.log.push({ age: life.age, year, kind: 'life', text: tSim('ui.c0226',null), deltas: { health: managed ? -2 : -5 }, source: 'Clinical Symptom' });
     } else {
       deltas.health -= managed ? 2 : 6;
-      life.log.push({ age: life.age, year, kind: 'loss', text: tx(managed ? 'A clinic check diagnosed borderline blood pressure, well controlled with routine pills.' : 'A chronic heart/lung condition forced slower afternoons and daily prescriptions.', managed ? '体检正式查出慢性血压偏高，幸好有定期随访与用药控制住了。' : '慢性心肺或血糖问题找上门来，自此抽屉里离不开每日药盒。', managed ? '健檢正式查出慢性血壓偏高，幸好有定期追蹤與用藥控制住了。' : '慢性心肺或血糖問題找上門來，自此抽屜裡離不開每日藥盒。'), deltas: { health: managed ? -2 : -6 }, source: 'WHO NCD Monitor' });
+      life.log.push({ age: life.age, year, kind: 'loss', text: textSim(managed ? 'A clinic check diagnosed borderline blood pressure, well controlled with routine pills.' : 'A chronic heart/lung condition forced slower afternoons and daily prescriptions.'), deltas: { health: managed ? -2 : -6 }, source: 'WHO NCD Monitor' });
     }
   }
 
@@ -646,7 +640,7 @@ function advanceArcs(life, rng, locale, deltas) {
   if (fr && [19, 34, 56].includes(life.age)) {
     fr.closeness = clamp(fr.closeness + (life.focus === 'family' ? 8 : -4), 25, 98);
     if (life.age === 34) {
-      life.log.push({ age: life.age, year, kind: 'life', text: tx(`Met childhood friend ${fr.name} for dinner and realized neither of you felt grown up inside.`, `和从小认识的 ${fr.name} 吃了一顿饭，感慨各自走了一圈却还像少年。`, `和從小認識的 ${fr.name} 吃了一頓飯，感慨各自走了一圈卻還像少年。`), deltas: { happy: 3, social: 4 }, source: 'Lifelong Friend' });
+      life.log.push({ age: life.age, year, kind: 'life', text: tSim('ui.c0227',{v0:(fr.name)}), deltas: { happy: 3, social: 4 }, source: 'Lifelong Friend' });
     }
   }
 
@@ -666,6 +660,7 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
   life.rngCalls = (life.rngCalls || 0) + 1;
   life.age += 1;
   const age = life.age;
+  life.storyQueue = life.storyQueue.filter(q => age <= q.maxAge);
   const stream = tag => makeRng(hashStr(`${life.seed}:${age}:${tag}`));
   const rngFamily=stream('family'), rngWork=stream('work'), rngArcs=stream('arcs'), rngPeers=stream('peers'), rngDeath=stream('mortality'), rngEvent=stream('event');
   const c = life.country;
@@ -679,13 +674,13 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
       if (parent.age > 50 && rngFamily() < pDie(parent.age, c, parent === life.mother ? 'F' : 'M', 60, false)) {
         parent.alive = false;
         const who = parent === life.mother
-          ? (locale === 'zh-cn' ? '母亲' : locale === 'zh-tw' ? '母親' : 'Your mother')
-          : (locale === 'zh-cn' ? '父亲' : locale === 'zh-tw' ? '父親' : 'Your father');
+          ? tSim('ui.mother')
+          : tSim('ui.father');
         life.log.push({
           age,
           year: life.birthYear + age,
           kind: 'loss',
-          text: locale.startsWith('zh') ? `${who} ${parent.name} 离世了，享年 ${parent.age} 岁。` : `${who}, ${parent.name}, passed away at age ${parent.age}.`,
+          text: tSim('ui.parentDeath',{who,name:parent.name,age:parent.age}),
           deltas: { happy: -8 },
           source: 'Family'
         });
@@ -702,7 +697,7 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
         age,
         year: life.birthYear + age,
         kind: 'loss',
-        text: locale.startsWith('zh') ? `伴侣 ${life.spouse.name} 离世，家里一下子空了下来。` : `Your partner ${life.spouse.name} passed away at age ${life.spouse.age}.`,
+        text: tSim('ui.spouseDeath',{name:life.spouse.name,age:life.spouse.age}),
         deltas: { happy: -12 },
         source: 'Family'
       });
@@ -732,7 +727,7 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
       age,
       year: life.birthYear + age,
       kind: 'milestone',
-      text: locale === 'zh-cn' ? '你告别了长期的工作，进入退休生活。' : locale === 'zh-tw' ? '你告別了長期的工作，進入退休生活。' : 'You stepped back from full-time work and entered retirement.',
+      text: tSim('ui.retired'),
       deltas: { happy: 4, health: 2 },
       source: 'ILO'
     });
@@ -743,7 +738,7 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
     life.pendingInheritance = null;
     inheritedThisYear = inheritance.amount;
     deltas.netAssets += inheritance.amount;
-    life.log.push({age, year:life.birthYear+age, kind:'milestone', source:'Family Legacy', text: locale === 'zh-cn' ? `${inheritance.fromName} 留下的积蓄在成年后到账。` : locale === 'zh-tw' ? `${inheritance.fromName} 留下的積蓄在成年後到帳。` : `The savings left by ${inheritance.fromName} reached you in adulthood.`});
+    life.log.push({age, year:life.birthYear+age, kind:'milestone', source:'Family Legacy', text: tSim('ui.inheritanceArrived',{name:inheritance.fromName})});
   }
   // Annual income & living cost
   const focusDef = FOCUS_OPTIONS.find(f => f.id === life.focus) || FOCUS_OPTIONS[0];
@@ -800,7 +795,7 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
       age,
       year: life.birthYear + age,
       kind: 'milestone',
-      text: locale.startsWith('zh') ? `迎来了孩子 ${child.name}。` : `Your child ${child.name} was born.`,
+      text: tSim('ui.childBorn',{name:child.name}),
       deltas: { happy: 7, social: 4 },
       source: 'Family'
     });
@@ -861,62 +856,123 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
 
 export function resolveDecision(life, decision, optionIndex, locale = 'en', autoChosen = false, inputText = '', countries = null) {
   hydrateLife(life);
-  if (life.askedDecisions.includes(decision.id)) return;
-  const opt = decision.options[optionIndex] || decision.options[0];
+  if(life.askedDecisions.includes(decision.id))return {ok:false,alreadyResolved:true};
+  let opt = decision.options[optionIndex] || decision.options[0];
+  // 若玩家点击了锁定项，直接拒绝；若是自动模式误选锁定项，降级选第一个未锁定项
+  if (opt.locked) {
+    if (!autoChosen) return { ok: false, locked: true };
+    opt = decision.options.find(o => !o.locked) || decision.options[0];
+  }
+
   life.askedDecisions.push(decision.id);
   const rng = makeRng(hashStr(`${life.seed}:${life.age}:dec:${decision.id}`));
-  if (decision.echoFromFx && life.causalFlags[decision.echoFromFx]) {
-    const source=life.causalFlags[decision.echoFromFx];
-    life.causalHistory.push({sourceAge:source.age, triggerAge:life.age, sourceLabel:source.label, echoTitle:decision.title, chosenLabel:opt.label});
-  }
-  if (opt.effect) {
-    opt.effect(life, rng, {
-      addBadge,
-      recordFx: (l, fxId) => { l.causalFlags[fxId] = {age:l.age, label:opt.label, decisionId:decision.id}; },
-      emigrate: (l,r) => emigrateProtagonist(l,r,countries,locale),
-      marry: (l, r) => marryProtagonist(l, r, locale),
-      adoptPet: l => {
-        const nm = (inputText || decision.input?.defaultValue || 'Bini').trim().slice(0, 20);
-        l.pet = { name: nm, age: 1, alive: true };
-      },
-      addChild: (l, r) => {
-        if (l.children.length < 4) {
-          const cSex = r() < 0.5 ? 'M' : 'F';
-          l.children.push({ name: randomPersonName(l.country, cSex, r, locale), sex: cSex, age: 0, alive: true });
-        }
-      }
+
+  // 若命中的是延迟队列里的续集，移除队列并记入因果履历
+  if (decision.queueItem) {
+    life.storyQueue = (life.storyQueue || []).filter(q => q.id !== decision.queueItem.id);
+    life.causalHistory = life.causalHistory || [];
+    life.causalHistory.push({
+      sourceAge: decision.queueItem.sourceAge,
+      triggerAge: life.age,
+      sourceLabel: decision.queueItem.sourceLabel,
+      echoTitle: decision.title,
+      chosenLabel: opt.label
+    });
+  } else if (decision.echoFromFx && life.causalFlags?.[decision.echoFromFx]) {
+    const src = life.causalFlags[decision.echoFromFx];
+    life.causalHistory = life.causalHistory || [];
+    life.causalHistory.push({
+      sourceAge: src.age,
+      triggerAge: life.age,
+      sourceLabel: src.label,
+      echoTitle: decision.title,
+      chosenLabel: opt.label
     });
   }
-  for (const [k, v] of Object.entries(opt.delta || {})) {
-    if (k === 'netAssets') life.stats.netAssets = Math.round(life.stats.netAssets + v);
-    else life.stats[k] = clamp(life.stats[k] + v, 5, 100);
+
+  const helpers = {
+    addBadge: (l, id) => addBadge(l, id),
+    recordFx: (l, fxId) => {
+      l.causalFlags = l.causalFlags || {};
+      l.causalFlags[fxId] = { age: l.age, label: opt.label, decisionId: decision.id };
+    },
+    marry: (l, r) => marryProtagonist(l, r, locale),
+    adoptPet: l => {
+      const nm = (inputText || decision.input?.defaultValue || 'Bini').trim().slice(0, 20);
+      l.pet = { name: nm, age: 1, alive: true };
+    },
+    addChild: (l, r) => {
+      if (l.children.length < 4) {
+        const cSex = r() < 0.5 ? 'M' : 'F';
+        l.children.push({ name: randomPersonName(l.country, cSex, r, locale), sex: cSex, age: 0, alive: true });
+      }
+    },
+    emigrate: (l, r) => emigrateProtagonist(l, r, countries, locale)
+  };
+
+  // 判定是否带概率检定
+  let checkResult = null;
+  let activeDelta = opt.delta || {};
+  let activeTracks = opt.tracks || null;
+  let activeQueue = opt.queue || null;
+  let activeEffect = opt.effect || null;
+  let outcomeText = '';
+
+  if (opt.check) {
+    const chance = evalCheckChance(opt.check, life);
+    const checkRng = makeRng(hashStr(`${life.seed}:${life.age}:check:${decision.id}:${opt.id}`));
+    const passed = checkRng() < chance;
+    checkResult = { passed, chancePct: Math.round(chance * 100) };
+    const branch = passed ? opt.onSuccess : opt.onFail;
+    if (branch) {
+      activeDelta = { ...activeDelta, ...(branch.delta || {}) };
+      activeTracks = { ...(activeTracks || {}), ...(branch.tracks || {}) };
+      activeQueue = [...(activeQueue || []), ...(branch.queue || [])];
+      if (branch.effect) activeEffect = branch.effect;
+      outcomeText = branch.text || '';
+    }
   }
+
+  if (activeEffect) activeEffect(life, rng, helpers);
+  applyTracks(life, activeTracks);
+  enqueueStorylets(life, activeQueue, opt.label, decision.id);
+
+  for (const [k, v] of Object.entries(activeDelta)) {
+    if (k === 'netAssets') life.stats.netAssets = Math.round(life.stats.netAssets + v);
+    else if (life.stats[k] !== undefined) life.stats[k] = clamp(life.stats[k] + v, 5, 100);
+  }
+
   const suited = opt.suit?.includes(life.temperament.id);
-  const fitNote = life.temperamentSettled && opt.suit
-    ? (locale.startsWith('zh')
-      ? (suited ? '（顺应了你的本心）' : '（虽不合性子，仍迈出了这一步）')
-      : (suited ? ' · Suited who you are.' : ' · Against your nature, yet chosen.'))
+  const checkTag = checkResult
+    ? (checkResult.passed ? ` [✓ ${checkResult.chancePct}%]` : ` [✕ ${checkResult.chancePct}%]`)
     : '';
+
   life.decisions.push({
     id: decision.id,
+    optionId: opt.id,
     age: life.age,
     title: decision.title,
     chosenLabel: opt.label,
-    optionId: opt.id, echoFromFx: decision.echoFromFx || null,
     allOptions: decision.options.map(o => o.label),
     suited,
-    autoChosen
+    autoChosen,
+    checkResult,
+    echoFromFx: decision.echoFromFx || null
   });
+
   life.log.push({
     age: life.age,
     year: life.birthYear + life.age,
-    kind: 'decision',
-    text: `${decision.title}: ${opt.label}${fitNote}`,
-    deltas: opt.delta,
+    kind: checkResult ? (checkResult.passed ? 'check-pass' : 'check-fail') : 'decision',
+    text: `${decision.title}: ${opt.label}${checkTag}${outcomeText ? ` — ${outcomeText}` : ''}`,
+    deltas: activeDelta,
     unchosen: decision.options.filter((_, idx) => idx !== optionIndex).map(o => o.label),
     suited,
+    checkResult,
     source: decision.cite
   });
+
+  return { ok: true, checkResult, outcomeText };
 }
 
 export function pickAutoOptionIndex(decision, leaning = 'balanced') {
@@ -936,7 +992,7 @@ export function performSpendAction(life, actionId, locale = 'en') {
   const scale = Math.max(0.25, (life.country.ppp || 5000) / 15000);
   const cost = Math.round(act.baseCost * scale);
   if (life.stats.netAssets < cost && cost > 200) {
-    return { ok: false, reason: locale.startsWith('zh') ? '储蓄不足，暂无法负担这项支出。' : 'Not enough savings for this expense yet.' };
+    return { ok: false, reason: tSim('ui.notEnoughSavings') };
   }
   life.stats.netAssets -= cost;
   if (act.health) life.stats.health = clamp(life.stats.health + act.health, 5, 100);
@@ -998,11 +1054,11 @@ export function finishLife(life, rng = makeRng(life.seed + life.age), locale = '
   for (const ch of life.children) {
     if (!ch.alive) continue;
     if (ch.age < 18) {
-      ch.outcome = { en: `Still growing up (age ${ch.age})`, zh: `正在成长中（${ch.age} 岁）`, tw: `正在成長中（${ch.age} 歲）` };
+      ch.outcome = {i18nKey:'data.c0261',vars:{v0:(ch.age)}, en: `Still growing up (age ${ch.age})`, zh: `正在成长中（${ch.age} 岁）`, tw: `正在成長中（${ch.age} 歲）` };
     } else {
       const occ = OCCUPATIONS[Math.floor(rng() * OCCUPATIONS.length)];
       const moved = rng() < 0.25;
-      ch.outcome = {
+      ch.outcome = {i18nKey:'data.c0262',vars:{v0:(locText(occ,locale)),v1:(moved ? tSim('ui.movedCity') : '')},
         en: `${occ.en}${moved ? ' · moved to a nearby city' : ''}`,
         zh: `${occ.zh}${moved ? ' · 搬到了邻近城市' : ''}`,
         tw: `${occ.tw}${moved ? ' · 搬到了鄰近城市' : ''}`
@@ -1015,9 +1071,7 @@ export function finishLife(life, rng = makeRng(life.seed + life.age), locale = '
     age: life.age,
     year: life.deathYear,
     kind: 'death',
-    text: locale.startsWith('zh')
-      ? `${life.name} 在 ${life.age} 岁时因「${locText(life.cause.labels, locale)}」离世。`
-      : `${life.name} passed away at age ${life.age} (${life.cause.labels.en}).`,
+    text: tSim('ui.deathLog',{name:life.name,age:life.age,cause:locText(life.cause.labels,locale)}),
     deltas: null,
     source: 'WHO · Regional Mortality'
   });
@@ -1071,4 +1125,35 @@ export function serializeLifeSummary(life) {
   };
 }
 
+
+
+
+function applyTracks(life, deltaTracks) {
+  if (!deltaTracks) return;
+  life.tracks = life.tracks || { academic: 0, hustle: 0, craft: 0, family: 0, wander: 0, risk: 0 };
+  for (const [k, v] of Object.entries(deltaTracks)) {
+    if (TRACK_IDS.includes(k)) {
+      life.tracks[k] = Math.max(0, Math.min(20, (life.tracks[k] || 0) + Number(v || 0)));
+    }
+  }
+  life.activeArcTag = getDominantTrack(life);
+}
+
+function enqueueStorylets(life, queueDefs, sourceLabel, decisionId) {
+  if (!Array.isArray(queueDefs) || !queueDefs.length) return;
+  life.storyQueue = life.storyQueue || [];
+  for (const q of queueDefs) {
+    if (!q?.id) continue;
+    if (life.storyQueue.some(x => x.id === q.id)) continue;
+    life.storyQueue.push({
+      id: q.id,
+      minAge: life.age + (q.delayMin ?? 3),
+      maxAge: life.age + (q.delayMax ?? 14),
+      sourceAge: life.age,
+      sourceLabel,
+      sourceDecisionId: decisionId,
+      urgency: q.urgency ?? 100
+    });
+  }
+}
 

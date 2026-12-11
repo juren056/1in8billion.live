@@ -1,3 +1,4 @@
+import {tSim,textSim,loadSimLocalePack} from './sim-i18n.js';
 import { SIXTEEN_GRAINS, BADGES } from './sim-data.js';
 import { countryDisplayName, readArchive, saveArchive, drawWorldMap } from './sim-shared.js';
 import { locText } from './sim-events.js';
@@ -8,10 +9,8 @@ export async function mountCollection(config) {
   const host = document.querySelector('#collection');
   if (!host) return;
   const page = document.documentElement.dataset.page;
+  await loadSimLocalePack(config);
   const locale = config.locale || 'en';
-  const isZh = locale === 'zh-cn' || locale === 'zh-tw';
-  const tw = locale === 'zh-tw';
-  const tx = (en, zh, twStr) => (tw ? (twStr || zh) : isZh ? zh : en);
   const esc = s => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
   const [res, spPack] = await Promise.all([
@@ -100,24 +99,24 @@ export async function mountCollection(config) {
       host.innerHTML = `
         <div class="codex-stats">
           <div class="kpi-tile">
-            <div class="kpi-top"><span class="kpi-lbl">${kpiIco('globe')}${tx('Countries lived', '已解锁国家', '已解鎖國家')}</span><small>${pctC}%</small></div>
+            <div class="kpi-top"><span class="kpi-lbl">${kpiIco('globe')}${tSim('ui.c0379',null)}</span><small>${pctC}%</small></div>
             <b>${livedCountryIds.size} <small class="muted">/ 172</small></b>
             <div class="kpi-bar"><i style="width:${Math.max(2, pctC)}%"></i></div>
           </div>
           <div class="kpi-tile teal">
-            <div class="kpi-top"><span class="kpi-lbl">${kpiIco('ending')}${tx('Life grains', '生命纹理', '生命紋理')}</span><small>${pctG}%</small></div>
+            <div class="kpi-top"><span class="kpi-lbl">${kpiIco('ending')}${tSim('ui.c0380',null)}</span><small>${pctG}%</small></div>
             <b>${unlockedGrains.size} <small class="muted">/ 16</small></b>
             <div class="kpi-bar"><i style="width:${Math.max(2, pctG)}%"></i></div>
           </div>
           <div class="kpi-tile amber">
-            <div class="kpi-top"><span class="kpi-lbl">${kpiIco('achieve')}${tx('Badges earned', '生涯徽章', '生涯徽章')}</span><small>${pctB}%</small></div>
+            <div class="kpi-top"><span class="kpi-lbl">${kpiIco('achieve')}${tSim('ui.c0381',null)}</span><small>${pctB}%</small></div>
             <b>${unlockedBadges.size} <small class="muted">/ ${BADGES.length}</small></b>
             <div class="kpi-bar"><i style="width:${Math.max(2, pctB)}%"></i></div>
           </div>
         </div>
 
         <section class="paper-card">
-          <div class="card-h"><h3>${tx('The 16 Life Grains', '十六种生命纹理', '十六種生命紋理')}</h3><small class="muted">${tx('Each grain reflects your choices across family, travel, enterprise, and risk.', '每一种纹理都由你在家庭、远行、立业与冒险间的抉择织就。', '每一種紋理都由你在家庭、遠行、立業與冒險間的抉擇織就。')}</small></div>
+          <div class="card-h"><h3>${tSim('ui.c0382',null)}</h3><small class="muted">${tSim('ui.c0383',null)}</small></div>
           <div class="grain-grid">
             ${SIXTEEN_GRAINS.map(g => {
               const hit = unlockedGrains.has(g.code);
@@ -131,16 +130,16 @@ export async function mountCollection(config) {
         </section>
 
         <section class="paper-card">
-          <div class="card-h"><h3>${tx('Trophy Badges', '生涯徽章', '生涯徽章')}</h3><small class="muted">${unlockedBadges.size} / ${BADGES.length}</small></div>
+          <div class="card-h"><h3>${tSim('ui.c0384',null)}</h3><small class="muted">${unlockedBadges.size} / ${BADGES.length}</small></div>
           <div class="badge-grid">
             ${BADGES.map(b => {
               const hit = unlockedBadges.has(b.id);
               const meta = BADGE_META[b.id];
-              const hTxt = meta ? (tw ? meta.h[2] : isZh ? meta.h[1] : meta.h[0]) : '';
+              const hTxt = meta ? tSim('data.badgeHints.'+b.id,null,meta.h[0]) : '';
               return `<div class="badge-tile${hit ? ' unlocked' : ''}" style="${hit && meta ? `border-color:${meta.col}55` : ''}">
                 ${renderBadgeSvg(b.id, hit)}
                 <b>${esc(locText(b, locale))}</b>
-                <span class="${hit ? 'badge-pill' : 'badge-hint'}">${hit ? tx('Unlocked', '已点亮', '已點亮') : esc(hTxt)}</span>
+                <span class="${hit ? 'badge-pill' : 'badge-hint'}">${hit ? tSim('ui.c0385',null) : esc(hTxt)}</span>
               </div>`;
             }).join('')}
           </div>
@@ -148,25 +147,25 @@ export async function mountCollection(config) {
 
         <section class="paper-card">
           <div class="card-h">
-            <h3>${tx('172 Countries & Birth Odds', '172 国出生概率与统计图鉴', '172 國出生機率與統計圖鑑')}</h3>
+            <h3>${tSim('ui.c0386',null)}</h3>
             <div class="codex-filters">
-              <input type="search" id="codex-search" value="${esc(filterText)}" placeholder="${tx('Search country...', '搜索国家...', '搜尋國家...')}" />
+              <input type="search" id="codex-search" value="${esc(filterText)}" placeholder="${tSim('ui.c0387',null)}" />
               <select id="codex-region">
-                <option value="all">${tx('All regions', '全部地区', '全部地區')}</option>
-                <option value="eap">${tx('East Asia & Pacific', '东亚及太平洋', '東亞及太平洋')}</option>
-                <option value="sa">${tx('South Asia', '南亚', '南亞')}</option>
-                <option value="ssa">${tx('Sub-Saharan Africa', '撒哈拉以南非洲', '撒哈拉以南非洲')}</option>
-                <option value="mena">${tx('Middle East & N. Africa', '中东及北非', '中東及北非')}</option>
-                <option value="eca">${tx('Europe & Central Asia', '欧洲及中亚', '歐洲及中亞')}</option>
-                <option value="lac">${tx('Latin America', '拉丁美洲', '拉丁美洲')}</option>
-                <option value="hi">${tx('High-income West', '欧美高收入', '歐美高收入')}</option>
+                <option value="all">${tSim('ui.c0388',null)}</option>
+                <option value="eap">${tSim('ui.c0389',null)}</option>
+                <option value="sa">${tSim('ui.c0390',null)}</option>
+                <option value="ssa">${tSim('ui.c0391',null)}</option>
+                <option value="mena">${tSim('ui.c0392',null)}</option>
+                <option value="eca">${tSim('ui.c0393',null)}</option>
+                <option value="lac">${tSim('ui.c0394',null)}</option>
+                <option value="hi">${tSim('ui.c0395',null)}</option>
               </select>
             </div>
           </div>
           <canvas id="codex-map" class="roll-map"></canvas>
           <div class="table-wrap">
             <table class="atlas-table">
-              <thead><tr><th></th><th>${tx('Country', '国家/地区', '國家/地區')}</th><th>${tx('Birth share', '出生占比', '出生佔比')}</th><th>${tx('Life exp.', '预期寿命', '預期壽命')}</th><th>GDP/PPP</th><th></th></tr></thead>
+              <thead><tr><th></th><th>${tSim('ui.c0396',null)}</th><th>${tSim('ui.c0397',null)}</th><th>${tSim('ui.c0398',null)}</th><th>GDP/PPP</th><th></th></tr></thead>
               <tbody>
                 ${list.map(c => `<tr class="${livedCountryIds.has(c.id) ? 'is-lived' : ''}">
                   <td>${livedCountryIds.has(c.id) ? '✓' : '·'}</td>
@@ -174,7 +173,7 @@ export async function mountCollection(config) {
                   <td>${c.birthShare}%</td>
                   <td>${c.le}</td>
                   <td>$${Math.round(c.ppp || 0).toLocaleString()}</td>
-                  <td><a class="btn-link" href="${config.prefix}/play/?country=${c.id}&autostart=1">${tx('Live here →', '投胎至此 →', '投胎至此 →')}</a></td>
+                  <td><a class="btn-link" href="${config.prefix}/play/?country=${c.id}&autostart=1">${tSim('ui.c0399',null)}</a></td>
                 </tr>`).join('')}
               </tbody>
             </table>
@@ -203,10 +202,10 @@ export async function mountCollection(config) {
 
   const pctCountries = Math.round((uniqCountries / 172) * 100);
   const envLabel = l => l.badges?.includes('entrepreneur') || l.job?.id === 'merchant'
-    ? tx('Shop', '商铺宅院', '商鋪宅院')
+    ? tSim('ui.c0400',null)
     : (l.urban && (l.quintile || 3) >= 4)
-      ? tx('Townhouse', '城居小楼', '城居小樓')
-      : !l.urban ? tx('Countryside', '田园农舍', '田園農舍') : tx('Cottage', '安静小屋', '安靜小屋');
+      ? tSim('ui.c0401',null)
+      : !l.urban ? tSim('ui.c0402',null) : tSim('ui.c0403',null);
 
   const kpiIco = name => `<svg class="kpi-ico" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
   const petSvg = '<svg class="sc-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5.5" r="1.3"/><circle cx="11" cy="5.5" r="1.3"/><circle cx="3.2" cy="8.2" r="1.1"/><circle cx="12.8" cy="8.2" r="1.1"/><path d="M8 7.5c-2 0-3.3 1.7-3.3 3.3 0 1.2 1 2 2 1.8.8-.1 1.8-.1 2.6 0 1 .2 2-.6 2-1.8C11.3 9.2 10 7.5 8 7.5z"/></svg>';
@@ -214,22 +213,22 @@ export async function mountCollection(config) {
   host.innerHTML = `
     <div class="codex-stats">
       <div class="kpi-tile">
-        <div class="kpi-top"><span class="kpi-lbl">${kpiIco('codex')}${tx('Lives lived', '已活人生', '已活人生')}</span><small>${tx('Recorded', '本地档案', '本地檔案')}</small></div>
+        <div class="kpi-top"><span class="kpi-lbl">${kpiIco('codex')}${tSim('ui.c0404',null)}</span><small>${tSim('ui.c0405',null)}</small></div>
         <b>${lives.length}</b>
         <div class="kpi-bar"><i style="width:${lives.length ? Math.min(100, lives.length * 16) : 4}%"></i></div>
       </div>
       <div class="kpi-tile teal">
-        <div class="kpi-top"><span class="kpi-lbl">${kpiIco('life')}${tx('Average age', '平均寿命', '平均壽命')}</span><small>${tx('Global LE ~73', '全球均寿 ~73', '全球均壽 ~73')}</small></div>
+        <div class="kpi-top"><span class="kpi-lbl">${kpiIco('life')}${tSim('ui.c0406',null)}</span><small>${tSim('ui.c0407',null)}</small></div>
         <b>${avgAge}</b>
         <div class="kpi-bar"><i style="width:${ages.length ? Math.min(100, Number(avgAge)) : 4}%"></i></div>
       </div>
       <div class="kpi-tile amber">
-        <div class="kpi-top"><span class="kpi-lbl">${kpiIco('choice')}${tx('Longest / shortest', '最长 / 最短寿命', '最長 / 最短壽命')}</span></div>
+        <div class="kpi-top"><span class="kpi-lbl">${kpiIco('choice')}${tSim('ui.c0408',null)}</span></div>
         <b>${longest} <small class="muted">/ ${shortest}</small></b>
         <div class="kpi-bar"><i style="width:${ages.length ? Math.min(100, Number(longest)) : 4}%"></i></div>
       </div>
       <div class="kpi-tile">
-        <div class="kpi-top"><span class="kpi-lbl">${kpiIco('globe')}${tx('Countries unlocked', '解锁国家数', '解鎖國家數')}</span><small>${pctCountries}%</small></div>
+        <div class="kpi-top"><span class="kpi-lbl">${kpiIco('globe')}${tSim('ui.c0409',null)}</span><small>${pctCountries}%</small></div>
         <b>${uniqCountries} <small class="muted">/ 172</small></b>
         <div class="kpi-bar"><i style="width:${Math.max(3, pctCountries)}%"></i></div>
       </div>
@@ -237,21 +236,21 @@ export async function mountCollection(config) {
 
     <section class="paper-card">
       <div class="card-h">
-        <div><h3>${tx('Village of Past Lives', '前世村落', '前世村落')}</h3><small class="muted">${tx('Each house matches its resident’s region, livelihood, and companions.', '每座小屋的形制与庭院细节均映照主人当世的国度、生计与陪伴。', '每座小屋的形制與庭院細節均映照主人當世的國度、生計與陪伴。')}</small></div>
+        <div><h3>${tSim('ui.c0410',null)}</h3><small class="muted">${tSim('ui.c0411',null)}</small></div>
         <div class="room-btns">
-          <button class="chip${vState.gather ? ' active' : ''}" data-act="v-gather" aria-pressed="${vState.gather}">${tx('Gather', '聚到广场', '聚到廣場')}</button>
-          <button class="chip${vState.lantern ? ' active' : ''}" data-act="v-lantern" aria-pressed="${vState.lantern}">${tx('Lanterns', '点亮灯火', '點亮燈火')}</button>
-          <button class="chip" data-act="v-photo">${tx('Save village photo', '保存村庄合影', '儲存村莊合影')}</button>
+          <button class="chip${vState.gather ? ' active' : ''}" data-act="v-gather" aria-pressed="${vState.gather}">${tSim('ui.c0412',null)}</button>
+          <button class="chip${vState.lantern ? ' active' : ''}" data-act="v-lantern" aria-pressed="${vState.lantern}">${tSim('ui.c0413',null)}</button>
+          <button class="chip" data-act="v-photo">${tSim('ui.c0414',null)}</button>
         </div>
       </div>
       <canvas id="passport-village" class="village-canvas"></canvas>
-      ${lives.length ? `<div class="village-legend">${lives.slice(0, 6).map(l => `<span class="v-chip"><i style="background:${l.grain?.color || '#8C1D35'}"></i><b>${esc(l.name)}</b> · ${esc(locale.startsWith('zh') ? l.countryNameZh : l.countryNameEn)} · ${envLabel(l)}${l.pet ? ` ${petSvg}` : ''}</span>`).join('')}</div>` : ''}
+      ${lives.length ? `<div class="village-legend">${lives.slice(0, 6).map(l => `<span class="v-chip"><i style="background:${l.grain?.color || '#8C1D35'}"></i><b>${esc(l.name)}</b> · ${esc(countryDisplayName(countries.find(c=>c.id===l.countryId),locale) || l.countryNameEn)} · ${envLabel(l)}${l.pet ? ` ${petSvg}` : ''}</span>`).join('')}</div>` : ''}
     </section>
 
     <section class="paper-card">
-      <h3>${tx('Past Lives Shelf', '前世人生陈列架', '前世人生陳列架')}</h3>
+      <h3>${tSim('ui.c0415',null)}</h3>
       ${lives.length === 0
-        ? `<p class="muted">${tx('No completed lives yet.', '还没有走完的人生，快去出生一局吧。', '還沒有走完的人生，快去出生一局吧。')}</p><a class="btn-crimson" href="${config.prefix}/play/?autostart=1">${tx('Be born', '立即出生', '立即出生')}</a>`
+        ? `<p class="muted">${tSim('ui.c0416',null)}</p><a class="btn-crimson" href="${config.prefix}/play/?autostart=1">${tSim('ui.c0417',null)}</a>`
         : `<div class="shelf-cards">
             ${[...lives].reverse().map((l, idx) => `
               <article class="shelf-card" style="border-left:5px solid ${l.grain?.color || '#8C1D35'}">
@@ -259,9 +258,9 @@ export async function mountCollection(config) {
                 <div>
                   <small>${esc(l.serialId || '')}</small>
                   <h4>${esc(l.name)} · ${l.age}</h4>
-                  <p>${esc(locale.startsWith('zh') ? l.countryNameZh : l.countryNameEn)} (${l.birthYear}–${l.deathYear})</p>
+                  <p>${esc(countryDisplayName(countries.find(c=>c.id===l.countryId),locale) || l.countryNameEn)} (${l.birthYear}–${l.deathYear})</p>
                   <p class="muted">${esc(locText(l.grain, locale))} · ${esc(locText(l.cause?.labels, locale))}${(l.badges || []).length ? `<span class="shelf-icons">${(l.badges || []).slice(0, 3).map(bid => renderBadgeSvg(bid, true)).join('')}</span>` : ''}</p>
-                  <a class="btn-link" href="${config.prefix}/play/?seed=${encodeURIComponent(l.seedCode)}">${tx('Replay same seed →', '重演相同起点 →', '重演相同起點 →')}</a>
+                  <a class="btn-link" href="${config.prefix}/play/?seed=${encodeURIComponent(l.seedCode)}">${tSim('ui.c0418',null)}</a>
                 </div>
               </article>
             `).join('')}
@@ -303,7 +302,7 @@ export async function mountCollection(config) {
     const code = btoa(unescape(encodeURIComponent(JSON.stringify(readArchive()))));
     if (codeEl) codeEl.value = code;
     try { await navigator.clipboard.writeText(code); } catch {}
-    if (statusEl) statusEl.textContent = tx('Exported backup code!', '已导出备份代码！', '已匯出備份代碼！');
+    if (statusEl) statusEl.textContent = tSim('ui.c0419',null);
   });
   document.querySelector('[data-import]')?.addEventListener('click', () => {
     try {
@@ -311,16 +310,16 @@ export async function mountCollection(config) {
       const parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.lives)) throw new Error('Invalid');
       const dialog=document.createElement('dialog');dialog.className='paper-card backup-dialog';
-      dialog.innerHTML=`<h3>${tx('Import backup','导入备份','匯入備份')}</h3><p>${tx('Merge keeps your current lives. Replace uses the backup. Existing daily results stay unchanged.','合并保留当前人生；替换使用备份。已有每日正式成绩不会覆盖。','合併保留目前人生；替換使用備份。已有每日正式成績不會覆蓋。')}</p><div class="mode"><button data-backup-mode="merge">${tx('Merge','合并','合併')}</button><button data-backup-mode="replace">${tx('Replace','替换','替換')}</button><button data-backup-cancel>${tx('Cancel','取消','取消')}</button></div>`;
+      dialog.innerHTML=`<h3>${tSim('ui.c0420',null)}</h3><p>${tSim('ui.c0421',null)}</p><div class="mode"><button data-backup-mode="merge">${tSim('ui.c0422',null)}</button><button data-backup-mode="replace">${tSim('ui.c0423',null)}</button><button data-backup-cancel>${tSim('ui.c0424',null)}</button></div>`;
       document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
       dialog.querySelector('[data-backup-cancel]').onclick=()=>dialog.close();
       dialog.querySelectorAll('[data-backup-mode]').forEach(button=>button.onclick=()=>{try{
         const current=readArchive(),next=mergeSimulatorArchives(current,parsed,button.dataset.backupMode==='replace');
         if(!saveArchive(next))throw Error('Storage unavailable');dialog.close();location.reload();
-      }catch{if(statusEl)statusEl.textContent=tx('Could not save. Your archive is unchanged.','无法保存，原存档未变。','無法儲存，原存檔未變。');}});
+      }catch{if(statusEl)statusEl.textContent=tSim('ui.c0425',null);}});
       return;
     } catch {
-      if (statusEl) statusEl.textContent = tx('Invalid backup code.', '备份代码格式无效。', '備份代碼格式無效。');
+      if (statusEl) statusEl.textContent = tSim('ui.c0426',null);
     }
   });
   document.querySelector('[data-reset]')?.addEventListener('click', () => {
