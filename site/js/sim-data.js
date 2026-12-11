@@ -97,6 +97,8 @@ export const SIXTEEN_GRAINS = [
 ];
 
 export const BADGES = [
+  {id:'border_crosser',en:'Border Crosser',zh:'跨越国界',tw:'跨越國界',description:{en:'Build a life in another country.',zh:'在另一个国家开始生活。',tw:'在另一個國家開始生活。'}},
+  {id:'three_generations',en:'Three Generations',zh:'三代传承',tw:'三代傳承',description:{en:'Continue a family into its third generation.',zh:'作为子女将家族延续至第三代。',tw:'作為子女將家族延續至第三代。'}},
   { id: 'first_life', en: 'First Breath', zh: '初生之息', tw: '初生之息' },
   { id: 'centenarian', en: 'Centenarian (95+)', zh: '长寿百岁', tw: '長壽百歲' },
   { id: 'five_continents', en: 'Five Regions', zh: '跨越五大区', tw: '跨越五大區' },

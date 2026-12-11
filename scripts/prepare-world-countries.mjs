@@ -62,6 +62,9 @@ const countries = raw.map(c => {
   return {
     ...c,
     iso2,
+    flag: [...iso2].map(ch => String.fromCodePoint(127397 + ch.charCodeAt(0))).join(''),
+    name_zh: c.id === 'ALB' ? '阿尔巴尼亚' : c.id === 'SWZ' ? '斯威士兰' : c.name_zh,
+    ...(c.id === 'ALB' ? {name_tw:'阿爾巴尼亞'} : c.id === 'SWZ' ? {name_tw:'史瓦帝尼'} : {}),
     slug,
     name_en,
     lon: xy[0],

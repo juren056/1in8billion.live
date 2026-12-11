@@ -2858,6 +2858,307 @@
           }
         }
       ]
+    },
+    {
+      "id": "emigrate_chance",
+      "minAge": 22,
+      "maxAge": 34,
+      "cond": "canEmigrate",
+      "title": {
+        "en": "A chance to move abroad",
+        "zh": "跨国生活的机会",
+        "tw": "跨國生活的機會"
+      },
+      "prompt": {
+        "en": "A path overseas opens. Moving costs savings and familiar company.",
+        "zh": "一条出国的路出现了，代价是积蓄和熟悉的陪伴。",
+        "tw": "一條出國的路出現了，代價是積蓄和熟悉的陪伴。"
+      },
+      "cite": "Fictional choice · World Bank PPP context",
+      "options": [
+        {
+          "id": "go_overseas",
+          "label": {
+            "en": "Move overseas",
+            "zh": "出国重新开始",
+            "tw": "出國重新開始"
+          },
+          "hint": {
+            "en": "Spend savings; learn a new way of life.",
+            "zh": "花费积蓄，学习新的生活方式。",
+            "tw": "花費積蓄，學習新的生活方式。"
+          },
+          "delta": {
+            "pppCost": 850,
+            "social": -10,
+            "knowledge": 6
+          },
+          "suit": [
+            "bold",
+            "curious"
+          ],
+          "lean": {
+            "balanced": 2,
+            "cautious": 0,
+            "bold": 4,
+            "family": 0
+          },
+          "fx": "emigrate"
+        },
+        {
+          "id": "stay_build",
+          "label": {
+            "en": "Keep building here",
+            "zh": "留下继续经营生活",
+            "tw": "留下繼續經營生活"
+          },
+          "hint": {
+            "en": "Stay near familiar people.",
+            "zh": "与熟悉的人相伴。",
+            "tw": "與熟悉的人相伴。"
+          },
+          "delta": {
+            "social": 6,
+            "happy": 4
+          },
+          "suit": [
+            "steady",
+            "warm"
+          ],
+          "lean": {
+            "balanced": 2,
+            "cautious": 3,
+            "bold": 0,
+            "family": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "echo_friend_loan",
+      "minAge": 31,
+      "maxAge": 39,
+      "cond": "fx:friend12",
+      "echoFromFx": "friend12",
+      "title": {
+        "en": "An old friend needs help",
+        "zh": "老朋友的求助",
+        "tw": "老朋友的求助"
+      },
+      "prompt": {
+        "en": "The friend you once stood beside asks for a small loan.",
+        "zh": "当年你选择陪伴的朋友，如今来借一笔周转的钱。",
+        "tw": "當年你選擇陪伴的朋友，如今來借一筆周轉的錢。"
+      },
+      "cite": "Fictional life echo · friendship",
+      "options": [
+        {
+          "id": "lend_friend",
+          "label": {
+            "en": "Lend what you can",
+            "zh": "借出力所能及的一笔",
+            "tw": "借出力所能及的一筆"
+          },
+          "hint": {
+            "en": "Savings fall; your friendship grows.",
+            "zh": "积蓄减少，友情更深。",
+            "tw": "積蓄減少，友情更深。"
+          },
+          "delta": {
+            "pppCost": 420,
+            "social": 9,
+            "happy": 4
+          },
+          "suit": [
+            "warm",
+            "gentle"
+          ],
+          "lean": {
+            "balanced": 2,
+            "cautious": 0,
+            "bold": 2,
+            "family": 4
+          },
+          "fx": "friend_helped"
+        },
+        {
+          "id": "decline_gently",
+          "label": {
+            "en": "Decline with care",
+            "zh": "温和地拒绝",
+            "tw": "溫和地拒絕"
+          },
+          "hint": {
+            "en": "Protect your savings; accept some distance.",
+            "zh": "保留积蓄，也接受一点疏远。",
+            "tw": "保留積蓄，也接受一點疏遠。"
+          },
+          "delta": {
+            "social": -5,
+            "happy": -2
+          },
+          "suit": [
+            "steady"
+          ],
+          "lean": {
+            "balanced": 2,
+            "cautious": 4,
+            "bold": 1,
+            "family": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "echo_venture_crossroads",
+      "minAge": 42,
+      "maxAge": 48,
+      "cond": "fx:venture",
+      "echoFromFx": "venture",
+      "title": {
+        "en": "The shop reaches a crossroads",
+        "zh": "小店走到岔路口",
+        "tw": "小店走到岔路口"
+      },
+      "prompt": {
+        "en": "Your earlier venture can expand, or stay small enough to leave time for life.",
+        "zh": "当年的小生意可以扩大，也可以守住规模，留些时间给生活。",
+        "tw": "當年的小生意可以擴大，也可以守住規模，留些時間給生活。"
+      },
+      "cite": "Fictional life echo · small enterprise",
+      "options": [
+        {
+          "id": "expand_shop",
+          "label": {
+            "en": "Expand the shop",
+            "zh": "扩大小店",
+            "tw": "擴大小店"
+          },
+          "hint": {
+            "en": "Invest more and work harder.",
+            "zh": "追加投入，也更加劳累。",
+            "tw": "追加投入，也更加勞累。"
+          },
+          "delta": {
+            "pppCost": 650,
+            "health": -5,
+            "happy": 4
+          },
+          "suit": [
+            "bold"
+          ],
+          "lean": {
+            "balanced": 2,
+            "cautious": 0,
+            "bold": 4,
+            "family": 0
+          },
+          "fx": "venture_expand"
+        },
+        {
+          "id": "keep_steady_shop",
+          "label": {
+            "en": "Keep it steady",
+            "zh": "维持安稳规模",
+            "tw": "維持安穩規模"
+          },
+          "hint": {
+            "en": "Make room for rest.",
+            "zh": "留出休息的时间。",
+            "tw": "留出休息的時間。"
+          },
+          "delta": {
+            "health": 5,
+            "happy": 6
+          },
+          "suit": [
+            "steady",
+            "gentle"
+          ],
+          "lean": {
+            "balanced": 3,
+            "cautious": 4,
+            "bold": 0,
+            "family": 4
+          },
+          "fx": "venture_steady"
+        }
+      ]
+    },
+    {
+      "id": "echo_overseas_roots",
+      "minAge": 45,
+      "maxAge": 55,
+      "cond": "fx:emigrate",
+      "echoFromFx": "emigrate",
+      "title": {
+        "en": "Roots across borders",
+        "zh": "跨越国界的牵挂",
+        "tw": "跨越國界的牽掛"
+      },
+      "prompt": {
+        "en": "Years after moving, you choose how to keep your family close.",
+        "zh": "迁居多年后，你决定如何继续与故乡的家人相连。",
+        "tw": "遷居多年後，你決定如何繼續與故鄉的家人相連。"
+      },
+      "cite": "Fictional life echo · migration",
+      "options": [
+        {
+          "id": "bring_kin_visit",
+          "label": {
+            "en": "Invite family to visit",
+            "zh": "邀请家人来探访",
+            "tw": "邀請家人來探訪"
+          },
+          "hint": {
+            "en": "Spend savings to share everyday life.",
+            "zh": "花些积蓄，共享一段日常。",
+            "tw": "花些積蓄，共享一段日常。"
+          },
+          "delta": {
+            "pppCost": 520,
+            "social": 10,
+            "happy": 9
+          },
+          "suit": [
+            "warm"
+          ],
+          "lean": {
+            "balanced": 2,
+            "cautious": 0,
+            "bold": 2,
+            "family": 4
+          }
+        },
+        {
+          "id": "send_endowment",
+          "label": {
+            "en": "Send support home",
+            "zh": "向故乡寄去支持",
+            "tw": "向故鄉寄去支持"
+          },
+          "hint": {
+            "en": "Stay connected from afar.",
+            "zh": "隔着距离，也保持联系。",
+            "tw": "隔著距離，也保持聯繫。"
+          },
+          "delta": {
+            "pppCost": 280,
+            "social": 4,
+            "knowledge": 3
+          },
+          "suit": [
+            "steady",
+            "curious"
+          ],
+          "lean": {
+            "balanced": 3,
+            "cautious": 4,
+            "bold": 1,
+            "family": 2
+          }
+        }
+      ]
     }
   ],
   "captions": {

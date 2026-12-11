@@ -57,6 +57,8 @@ export async function mountCollection(config) {
   };
 
   const BADGE_META = {
+    border_crosser: {col:'#1D6F63',icon:'<circle cx="24" cy="24" r="9"/><path d="M13 24h22M24 14v20"/>',h:['Build a life abroad','迁居另一个国家','遷居另一個國家']},
+    three_generations: {col:'#2E5A88',icon:'<path d="M14 16h20M17 24h14M20 32h8M24 16v16"/>',h:['Continue to generation 3','延续至第三代','延續至第三代']},
     first_life: { col: '#8C1D35', icon: '<path d="M16 32c3-5 13-5 16 0M24 14v5M17 18l3 3M31 18l-3 3"/><circle cx="24" cy="26" r="4.5"/>', h: ['Complete your 1st life', '走完第 1 段人生', '走完第 1 段人生'] },
     centenarian: { col: '#1D6F63', icon: '<path d="M17 15h14M17 33h14M19 15c0 6 5 6 5 9s-5 3-5 9M29 15c0 6-5 6-5 9s5 3 5 9"/>', h: ['Live to age 95+', '活到 95 岁及以上', '活到 95 歲及以上'] },
     five_continents: { col: '#2E5A88', icon: '<circle cx="24" cy="24" r="9"/><ellipse cx="24" cy="24" rx="4" ry="9"/><path d="M15 24h18"/>', h: ['Born in 5 world regions', '出生足迹跨越 5 大区', '出生足跡跨越 5 大區'] },
@@ -308,9 +310,15 @@ export async function mountCollection(config) {
       const raw = decodeURIComponent(escape(atob((codeEl?.value || '').trim())));
       const parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.lives)) throw new Error('Invalid');
-      saveArchive(parsed);
-      if (statusEl) statusEl.textContent = tx('Imported! Reloading...', '导入成功，正在刷新...', '匯入成功，正在重新整理...');
-      setTimeout(() => location.reload(), 400);
+      const dialog=document.createElement('dialog');dialog.className='paper-card backup-dialog';
+      dialog.innerHTML=`<h3>${tx('Import backup','导入备份','匯入備份')}</h3><p>${tx('Merge keeps your current lives. Replace uses the backup. Existing daily results stay unchanged.','合并保留当前人生；替换使用备份。已有每日正式成绩不会覆盖。','合併保留目前人生；替換使用備份。已有每日正式成績不會覆蓋。')}</p><div class="mode"><button data-backup-mode="merge">${tx('Merge','合并','合併')}</button><button data-backup-mode="replace">${tx('Replace','替换','替換')}</button><button data-backup-cancel>${tx('Cancel','取消','取消')}</button></div>`;
+      document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+      dialog.querySelector('[data-backup-cancel]').onclick=()=>dialog.close();
+      dialog.querySelectorAll('[data-backup-mode]').forEach(button=>button.onclick=()=>{try{
+        const current=readArchive(),next=mergeSimulatorArchives(current,parsed,button.dataset.backupMode==='replace');
+        if(!saveArchive(next))throw Error('Storage unavailable');dialog.close();location.reload();
+      }catch{if(statusEl)statusEl.textContent=tx('Could not save. Your archive is unchanged.','无法保存，原存档未变。','無法儲存，原存檔未變。');}});
+      return;
     } catch {
       if (statusEl) statusEl.textContent = tx('Invalid backup code.', '备份代码格式无效。', '備份代碼格式無效。');
     }
@@ -319,4 +327,17 @@ export async function mountCollection(config) {
     saveArchive({ v: 1, lives: [], settings: {} });
     location.reload();
   });
+}
+
+// Retain the existing raw-base64 backup wire format and first official daily result.
+export function mergeSimulatorArchives(current,incoming,replace=false){
+  if(!incoming||!Array.isArray(incoming.lives))throw Error('Invalid archive');
+  const next=structuredClone(replace?incoming:current);
+  if(!replace){const ids=new Set(next.lives.map(l=>l.id));for(const life of incoming.lives)if(!ids.has(life.id)){next.lives.push(structuredClone(life));ids.add(life.id);}next.activeLife ||= structuredClone(incoming.activeLife);}
+  next.dailyRecords={};
+  for(const records of [incoming.dailyRecords,current.dailyRecords])for(const [day,record] of Object.entries(records||{})){
+    if(!/^\d{8}$/.test(day)||!record||![record.age,record.netAssets,record.happy,record.completedAt].every(Number.isFinite))throw Error('Invalid daily record');
+    next.dailyRecords[day]=structuredClone(record);
+  }
+  return next;
 }

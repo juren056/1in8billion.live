@@ -3,12 +3,13 @@ import {
   FOCUS_OPTIONS, APTITUDE_KEYS
 } from './sim-data.js';
 import {
+  hydrateLife, getDailyDateStr, getDailySeedCode, simulateDailyBenchmarks, createHeirLife,
   createNewLife, stepYear, resolveDecision, pickAutoOptionIndex,
   performSpendAction, countryDisplayName, fiveYearDelta,
   serializeLifeSummary, readArchive, saveArchive, finishLife, makeRng, setStoryPack
 } from './sim-engine.js';
 import { saveActiveLife } from './sim-shared.js';
-import { locText, buildBigDecisions, buildMilestonePause, getShareCaption } from './sim-events.js';
+import { locText, buildBigDecisions, buildMilestonePause, getShareCaption, buildDecadeStrip } from './sim-events.js';
 import { setArtPack, drawPortrait, drawScene, describeScene, drawFuneral, drawRoom, drawVillage, renderShareCard } from './sim-art.js';
 import {
   drawWorldMap, renderLifeMapHtml, renderSurvivalCurveSvg,
@@ -27,7 +28,7 @@ export async function mountGame(config) {
   const AGE = tx('Age', '年龄', '年齡'), LIVED = tx('Lived', '享年'), OUTLIVED = tx('Outlived', '超过了该国同性别出生者的', '超過了該國同性別出生者的');
   const LE_LBL = tx('Life expectancy', '预期寿命', '預期壽命'), NW_LBL = tx('Net worth', '净资产', '淨資產');
   const peerUl = muted => `<ul class="peer-list">${life.peers.map(p => `<li><div class="peer-top"><b>${esc(p.name)}</b><span>${esc(countryDisplayName(p.country, locale))}</span></div><p${muted || !p.alive ? ' class="muted"' : ''}>${esc(locText(p.status, locale))}</p></li>`).join('')}</ul>`;
-  const modal = (cls, top, body) => { const l = q('[data-modal-layer]'); if (l) l.innerHTML = body ? `<div class="modal-backdrop"><div class="modal-box ${cls}" role="dialog" aria-modal="true"><div class="modal-top">${top}</div>${body}</div></div>` : ''; };
+  const modal = (cls, top, body) => { const l=q('[data-modal-layer]');if(!l)return;if(!l.firstElementChild)modalFocus=document.activeElement;l.innerHTML=body?`<div class="modal-backdrop"><div class="modal-box ${cls}" role="dialog" aria-modal="true" aria-labelledby="game-modal-heading"><div class="modal-top">${top}</div>${body}</div></div>`:'';const heading=l.querySelector('h3');if(heading){heading.id='game-modal-heading';heading.tabIndex=-1;}queueMicrotask(()=>{(heading||l.querySelector('button,input,textarea'))?.focus();}); };
 
   const [res, spPack] = await Promise.all([
     fetch(config.assets.countries),
@@ -51,6 +52,9 @@ export async function mountGame(config) {
   let autoMode = false;
   let artStyle = initArc.settings?.artStyle || 'pixel';
   let rightTab = 'family';
+  let peerUnread = false, dailyBenchCache = null, dailyTimer = null, modalFocus = null;
+  const track = (event, data) => { try { window.gtag?.('event',event,data); } catch {} };
+  const saveCurrent = () => saveActiveLife(hydrateLife(life), locale);
   let tickTimer = null;
   let autoTimer = null;
   let pendingDecision = null;
@@ -109,6 +113,11 @@ export async function mountGame(config) {
     if (!life || !life.died) return;
     const a = readArchive();
     const summary = serializeLifeSummary(life);
+    if(life.isDaily) {
+      a.dailyRecords ||= {};
+      if(!life.dailyAutoUsed && !a.dailyRecords[life.dailyDate])a.dailyRecords[life.dailyDate]={age:life.age,netAssets:life.stats.netAssets,happy:life.stats.happy,grain:life.grain?.code,completedAt:Date.now()};
+      if(!life.dailyCompletionTracked) {track('daily_life_complete',{date:life.dailyDate,age:life.age,auto_used:!!life.dailyAutoUsed});life.dailyCompletionTracked=true;}
+    }
     const idx = a.lives.findIndex(x => x.id === summary.id);
     if (idx >= 0) a.lives[idx] = summary;
     else a.lives.push(summary);
@@ -120,22 +129,27 @@ export async function mountGame(config) {
   }
 
   const endLife = (slide) => { stopLoop(); persistCompletedLife(); slideStep = 0; phase = slide ? 'slideshow' : 'end'; snd('death'); musicPhase('ending'); render(); };
-  function beginNewLife({ skipRoll = false } = {}) {
+  function beginNewLife({ skipRoll = false, ignoreUrl = false, customSeed = null, heirLife = null } = {}) {
+    if(ignoreUrl && (params.has('seed') || params.has('country'))) { history.replaceState(null,'',location.pathname);params.delete('seed');params.delete('country'); }
+    clearInterval(dailyTimer);dailyBenchCache = null;peerUnread = false;paused = false;
     stopLoop();
     pendingDecision = null;
     pendingPause = null;
     expandedLogIndices = new Set();
     cardFlipped = false;
     const forced = params.get('country');
-    const seedCode = params.get('seed');
+    const seedCode = customSeed || params.get('seed');
     savedOpts = readArchive().settings?.simOptions || {};
-    life = createNewLife({
+    life = heirLife || createNewLife({
       countries,
       options: { ...savedOpts, forcedCountryId: forced },
       seedCode,
       locale
     });
 
+    if(life.isDaily) {autoMode=false;track('daily_life_start',{date:life.dailyDate});}
+    if(heirLife) {autoMode=false;track('heir_life_start',{generation:life.generation});}
+    saveCurrent();
     const soft = isSoft() || skipRoll;
     if (soft) {
       phase = 'birth';
@@ -160,7 +174,7 @@ export async function mountGame(config) {
       if (step >= 10) {
         clearInterval(rollIv);
         phase = 'birth';
-        saveActiveLife(life, locale);
+        saveCurrent();
         snd('reveal');
         render();
       }
@@ -170,13 +184,16 @@ export async function mountGame(config) {
   function runOneYear() {
     if (!life || life.died || paused || pendingDecision || pendingPause) return;
     const resYear = stepYear(life, locale, homeCountry());
+    if(resYear.peerAlert && rightTab !== 'peers')peerUnread=true;
     if (resYear.died) return endLife(!skipSlides());
     window.Snd?.setIntensity(Math.max(0.1, Math.min(0.95, (life.age || 0) / 80)));
 
     if (resYear.decision) {
       if (autoMode && !life.options.autoShowDecisions) {
         const idx = pickAutoOptionIndex(resYear.decision, life.options.autoLeaning);
-        resolveDecision(life, resYear.decision, idx, locale, true);
+        const emigratedBefore=life.emigrated;
+        resolveDecision(life, resYear.decision, idx, locale, true, '', countries);
+        if(!emigratedBefore&&life.emigrated)track('emigrate_success',{from:life.birthCountry?.id,to:life.rawCountryId});
       } else {
         pendingDecision = resYear.decision;
         stopLoop();
@@ -192,19 +209,22 @@ export async function mountGame(config) {
       snd('page');
       stopLoop();
     }
-    if (life && !life.died) saveActiveLife(life, locale);
+    if (life && !life.died) saveCurrent();
     renderPlayBody();
   }
 
   function skipToNextDecision() {
     if (!life || life.died) return;
+    if (pendingDecision || pendingPause) { renderPlayBody(); return; }
     stopLoop();
     for (let guard = 0; guard < 25 && !life.died; guard++) {
       const r = stepYear(life, locale, homeCountry());
+      if(r.peerAlert && rightTab !== 'peers')peerUnread=true;
       if (r.died) return endLife(!skipSlides());
       if (r.decision) { pendingDecision = r.decision; snd('crisis'); musicPhase('crisis'); break; }
       if (r.pause && !autoMode && !life.options.skipPauses) { pendingPause = r.pause; snd('page'); break; }
     }
+    saveCurrent();
     renderPlayBody();
   }
 
@@ -212,11 +232,13 @@ export async function mountGame(config) {
     if (!pendingDecision) return;
     clearTimeout(autoTimer);
     const inputText = q('#dec-input')?.value || '';
-    resolveDecision(life, pendingDecision, idx, locale, isAuto, inputText);
+    const emigratedBefore=life.emigrated;
+    resolveDecision(life, pendingDecision, idx, locale, isAuto, inputText, countries);
+    if(!emigratedBefore&&life.emigrated)track('emigrate_success',{from:life.birthCountry?.id,to:life.rawCountryId});
     pendingDecision = null;
     snd('commit');
     musicPhase('life', { intensity: Math.max(0.15, Math.min(0.95, (life.age || 0) / 80)) });
-    saveActiveLife(life, locale);
+    saveCurrent();
     renderPlayBody();
     startLoop();
   }
@@ -225,7 +247,9 @@ export async function mountGame(config) {
     host.dataset.phase = phase;
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (phase === 'ready') {
-      const savedActive = readArchive().activeLife;
+      const archive=readArchive(),today=getDailyDateStr(), dailyDone=!!archive.dailyRecords?.[today];
+      const dailyDateLabel=`${today.slice(0,4)}-${today.slice(4,6)}-${today.slice(6,8)}`;
+      const savedActive = archive.activeLife;
       const canResume = !!(savedActive && !savedActive.died && savedActive.country);
       const rName = canResume ? countryDisplayName(savedActive.country, locale) : '';
       host.innerHTML = `
@@ -237,9 +261,15 @@ export async function mountGame(config) {
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
             ${canResume ? `<button class="btn-ghost" data-act="resume-life">${tx(`Continue · ${rName}, Age ${savedActive.age || 0}`, `继续 · ${rName}，${savedActive.age || 0} 岁`, `繼續 · ${rName}，${savedActive.age || 0} 歲`)}</button>` : ''}
             <button class="btn-crimson" data-act="roll">${tx('Be born', '立即出生')}</button>
+            <button class="btn-ghost" data-act="start-daily">${dailyDone?tx('Today’s same start · Practice','今日同局（重玩练习）','今日同局（重玩練習）'):tx('Today’s global same start','今日全球同局','今日全球同局')} · ${dailyDateLabel}</button>
           </div>
+          <p class="muted daily-rules">${tx('Same starting life for everyone. Only your first manually completed life counts.','所有人从相同起点出发，每日只记录首次手动完局。','所有人從相同起點出發，每日只記錄首次手動完局。')}</p>
+          <p class="muted">${tx('Days completed','已打卡','已打卡')} ${Object.keys(archive.dailyRecords||{}).length} · ${tx('UTC reset in','距 UTC 刷新','距 UTC 更新')} <span data-daily-countdown></span></p>
+          ${dailyDone?`<p class="muted">${tx('Today’s official result is saved; practice will not replace it.','今日正式成绩已记录，重玩不覆盖。','今日正式成績已記錄，重玩不覆蓋。')}</p>`:''}
         </div>
       `;
+      const updateDaily = () => {const node=q('[data-daily-countdown]');if(!node)return;if(getDailyDateStr()!==today){render();return;}const seconds=Math.ceil((Date.parse(new Date().toISOString().slice(0,10)+'T00:00:00Z')+86400000-Date.now())/1000);node.textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');};
+      clearInterval(dailyTimer);updateDaily();dailyTimer=setInterval(updateDaily,1000);
       return;
     }
 
@@ -389,7 +419,7 @@ export async function mountGame(config) {
           <section class="paper-card log-card" data-log-card></section>
         </section>
         <aside class="col-right">
-          <div class="right-tabs" role="tablist">${[['family', tx('Family', '家人')], ['peers', tx('Peers', '同秒者')], ['country', tx('Country', '国情', '國情')], ['map', tx('Life map', '轨迹', '軌跡')]].map(([k, l], i) => `<button role="tab" data-rtab="${k}" aria-selected="${!i}">${l}</button>`).join('')}</div>
+          <div class="right-tabs" role="tablist">${[['family', tx('Family', '家人')], ['peers', tx('Peers', '同秒者')], ['country', tx('Country', '国情', '國情')], ['map', tx('Life map', '轨迹', '軌跡')]].map(([k, l], i) => `<button role="tab" data-rtab="${k}" aria-selected="${k === rightTab}">${l}${k==='peers'&&peerUnread?'<i class="tab-dot" aria-hidden="true"></i>':''}</button>`).join('')}</div>
           <section class="paper-card right-panel" data-right-panel></section>
         </aside>
       </div>
@@ -428,6 +458,7 @@ export async function mountGame(config) {
           <div>
             <h3>${esc(life.name)}</h3>
             <p>${esc(cName)} · ${life.urban ? tx('City', '城市') : tx('Rural', '乡村', '鄉村')}</p>
+            <div class="identity-tags">${life.emigrated&&life.birthCountry?`<span>${esc(countryDisplayName(life.birthCountry,locale))} → ${esc(cName)}</span>`:''}${(life.generation||1)>1?`<span>${tx(`Gen ${life.generation}`,`第 ${life.generation} 代`,`第 ${life.generation} 代`)}</span>`:''}</div>
             <p>${esc(locText(life.religion, locale))}</p>
           </div>
         </div>
@@ -546,7 +577,7 @@ export async function mountGame(config) {
     }
 
     // Right Column Tabs
-    qa('[data-rtab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.rtab === rightTab)));
+    qa('[data-rtab]').forEach(b => {b.setAttribute('aria-selected',String(b.dataset.rtab===rightTab));b.querySelector('.tab-dot')?.remove();if(b.dataset.rtab==='peers'&&peerUnread)b.insertAdjacentHTML('beforeend','<i class="tab-dot" aria-hidden="true"></i>');});
     const rPanel = q('[data-right-panel]');
     if (rPanel) {
       if (rightTab === 'family') {
@@ -585,13 +616,13 @@ export async function mountGame(config) {
     // Modal Layer (Decision or Milestone Pause)
     if (pendingDecision) {
       modal('', `<span class="modal-badge">${tx('A big decision', '重要抉择', '重要抉擇')} · ${AGE} ${life.age}</span><button class="modal-skip-btn" data-act="defer-dec">${tx('Put aside', '先跳过', '先跳過')}</button>`,
-        `<h3 class="modal-title">${esc(pendingDecision.title)}</h3><p class="modal-lead">${esc(pendingDecision.prompt)}</p>${pendingDecision.input ? `<div class="dec-input-wrap"><label for="dec-input">${esc(pendingDecision.input.label)}</label><input id="dec-input" type="text" value="${esc(pendingDecision.input.defaultValue)}" maxlength="20" /></div>` : ''}<div class="dec-opts">${pendingDecision.options.map((o, i) => {
+        `${pendingDecision.echoSource?`<p class="echo-banner">${esc(tx(`⏳ Life echo · ${life.age-pendingDecision.echoSource.age} years ago (age ${pendingDecision.echoSource.age})`,`⏳ 命运回响 · 源于 ${life.age-pendingDecision.echoSource.age} 年前（${pendingDecision.echoSource.age} 岁）`,`⏳ 命運回響 · 源於 ${life.age-pendingDecision.echoSource.age} 年前（${pendingDecision.echoSource.age} 歲）`))}<br>「${esc(pendingDecision.echoSource.label)}」</p>`:''}<h3 class="modal-title">${esc(pendingDecision.title)}</h3><p class="modal-lead">${esc(pendingDecision.prompt)}</p>${pendingDecision.input ? `<div class="dec-input-wrap"><label for="dec-input">${esc(pendingDecision.input.label)}</label><input id="dec-input" type="text" value="${esc(pendingDecision.input.defaultValue)}" maxlength="20" /></div>` : ''}<div class="dec-opts">${pendingDecision.options.map((o, i) => {
           const suits = o.suit?.includes(life.temperament.id), parts = (o.hint || '').split('·').map(s => s.trim()).filter(Boolean);
           return `<button class="dec-btn" data-dec-idx="${i}"><span class="dec-num">${i + 1}</span><div class="dec-body"><b>${esc(o.label)}</b><div class="dec-tags">${parts.map(t => `<span class="dec-tag">${esc(t)}</span>`).join('')}${suits ? `<span class="dec-tag is-suit">★ ${tx('Suits you', '契合你的性格')}</span>` : ''}</div></div><span class="dec-arrow" aria-hidden="true">→</span></button>`;
         }).join('')}</div><div class="modal-foot"><span class="cite-pill">${esc(pendingDecision.cite)}</span><button class="btn-link" data-act="auto-forever">${tx('Let Auto decide from now on', '此后交给自动模式', '此後交給自動模式')}</button></div>`);
     } else if (pendingPause) {
       modal('is-pause', `<span class="modal-badge">${tx('A pause', '驻足片刻', '駐足片刻')} · ${AGE} ${life.age}</span><button class="modal-skip-btn" data-act="skip-pause">${tx('Skip', '略过', '略過')}</button>`,
-        `<h3 class="modal-title">${esc(pendingPause.title)}</h3><p class="pause-cmp">${esc(pendingPause.comparison)}</p><label for="pause-thought-box" style="font-size:13px;font-weight:600">${esc(pendingPause.question)}</label><textarea id="pause-thought-box" rows="3" placeholder="${tx('Optional — stays in your life record...', '选填，将收录进这一生的回忆...', '選填，將收錄進這一生的回憶...')}"></textarea><div class="modal-foot"><button class="btn-crimson" data-act="save-pause">${tx('Write & continue', '写下并继续', '寫下並繼續')}</button><button class="btn-link" data-act="no-more-pauses">${tx("Don't show pauses again", '不再弹出停顿', '不再彈出停頓')}</button></div>`);
+        `<h3 class="modal-title">${esc(pendingPause.title)}</h3><p class="pause-cmp">${esc(pendingPause.comparison)}</p>${pendingPause.peerSnap?.length?`<div class="pause-peers"><p>${tx('Two people born alongside you, on different paths.','同秒出生的两个人，走到了不同的地方。','同秒出生的兩個人，走到了不同的地方。')}</p><ul>${pendingPause.peerSnap.map((text,i)=>`<li${i===0&&pendingPause.peerSnapDead?' class="peer-departed"':''}>${esc(text)}</li>`).join('')}</ul></div>`:''}<label for="pause-thought-box" style="font-size:13px;font-weight:600">${esc(pendingPause.question)}</label><textarea id="pause-thought-box" rows="3" placeholder="${tx('Optional — stays in your life record...', '选填，将收录进这一生的回忆...', '選填，將收錄進這一生的回憶...')}"></textarea><div class="modal-foot"><button class="btn-crimson" data-act="save-pause">${tx('Write & continue', '写下并继续', '寫下並繼續')}</button><button class="btn-link" data-act="no-more-pauses">${tx("Don't show pauses again", '不再弹出停顿', '不再彈出停頓')}</button></div>`);
     } else modal();
   }
 
@@ -618,6 +649,12 @@ export async function mountGame(config) {
       <div class="modal-foot"><button class="btn-crimson" data-act="save-thought">${tx('Save thought', '保存感想', '儲存感想')}</button><button class="btn-ghost" data-act="close-modal">${tx('Cancel', '取消')}</button></div>`);
   }
 
+
+  function openHeirModal(){
+    modal('is-heir',`<h3>${tx('Continue the family','选择子女','選擇子女')}</h3><button class="btn-link" data-act="close-heir">${tx('Close','关闭','關閉')}</button>`,
+      `<p>${tx('Choose a living child to continue. Time moves forward; inherited savings arrive in adulthood.','选一位在世子女延续家族，年代将自然顺延，父母留下的积蓄会在成年后到账。','選一位在世子女延續家族，年代將自然順延，父母留下的積蓄會在成年後到帳。')}</p><div class="heir-choices">${life.children.filter(c=>c.alive).map((c,i)=>`<button class="heir-choice" data-heir-idx="${i}"><span><b>${esc(c.name)}</b><small>${c.sex==='F'?tx('Female','女','女'):tx('Male','男','男')} · ${c.age} ${AGE} · ${tx('Expected inheritance','预计遗产','預計遺產')} ${fmtMoney(life.inheritance?.perChildAmount||0)}</small></span><span aria-hidden="true">→</span></button>`).join('')}</div>`);
+  }
+
   function renderEndScreen() {
     const cName = countryDisplayName(life.country, locale);
     const grainName = locText(life.grain, locale);
@@ -626,6 +663,7 @@ export async function mountGame(config) {
     const lives = readArchive().lives;
 
     const buildCaption = tone => getShareCaption(tone, {
+      strip: buildDecadeStrip(life),
       pct: life.country?.birthShare || '0.1',
       age: life.age,
       name: life.name,
@@ -640,8 +678,11 @@ export async function mountGame(config) {
     }, locale);
     const defaultQuote = life.thoughts.at(-1)?.text || life.bookmarks.at(-1)?.text || '';
 
+    if(life.isDaily)dailyBenchCache ||= simulateDailyBenchmarks(countries,life.seedCode,locale,60);
+    const lifespanPct=dailyBenchCache?Math.round(100*dailyBenchCache.ages.filter(a=>a<life.age).length/dailyBenchCache.runs):0;
+    const assetTop=dailyBenchCache?Math.max(1,Math.round(100*dailyBenchCache.assets.filter(a=>a>=life.stats.netAssets).length/dailyBenchCache.runs)):0;
     host.innerHTML = `
-      <div class="record-death">
+      <div data-modal-layer></div><div class="record-death">
         <div class="rec-header paper-card">
           <div>
             <p class="kicker">${tx('RECORD OF DEATH', '人生终章档案', '人生終章檔案')} · ${esc(life.serialId)}</p>
@@ -664,6 +705,7 @@ export async function mountGame(config) {
           </div>
         </div>
 
+        ${life.isDaily?`<section class="paper-card daily-bench-card"><div class="daily-bench-head"><h3>${tx('Today’s parallel possibilities','今日平行可能','今日平行可能')}</h3>${life.dailyAutoUsed?`<span class="practice-tag">${tx('Auto-play · not an official check-in','自动托管 · 不计入正式打卡','自動託管 · 不計入正式打卡')}</span>`:''}</div><p>${tx('Compared with 60 local simulations of this same start, not real players.','与相同起点的 60 局本地模拟比较，不是真实玩家排名。','與相同起點的 60 局本地模擬比較，不是真實玩家排名。')}</p><div class="daily-bench-grid"><div><p>${tx('Lifespan exceeded','寿命超过','壽命超過')} ${lifespanPct}%</p><progress max="100" value="${lifespanPct}" aria-label="${tx('Lifespan percentile','寿命百分位','壽命百分位')}"></progress></div><div><p>${tx('Net assets in the top','净资产位列前','淨資產位列前')} ${assetTop}%</p><progress max="100" value="${100-assetTop}" aria-label="${tx('Asset percentile','资产百分位','資產百分位')}"></progress></div></div></section>`:''}
         <section class="paper-card bio-card">
           <p class="kicker">${tx('AUTO-GENERATED BIOGRAPHY', '人物小传', '人物小傳')}</p>
           <p>${esc((() => {
@@ -674,6 +716,7 @@ export async function mountGame(config) {
           })())}</p>
           ${life.funeralText ? `<p class="bio-note">${esc(life.funeralText)}</p>` : ''}
           ${life.dailyTheme ? `<p class="bio-note">${tx(`Today's theme (${locText(life.dailyTheme, locale)}) touched ${life.themeYears || 0} years of this life.`, `今日主题「${locText(life.dailyTheme, locale)}」在这段人生中伴随了约 ${life.themeYears || 0} 年。`, `今日主題「${locText(life.dailyTheme, locale)}」在這段人生中伴隨了約 ${life.themeYears || 0} 年。`)}</p>` : ''}
+          ${life.causalHistory?.length?`<div class="echo-section"><h3>${tx('Life Echoes','人生回旋镖','人生迴旋鏢')}</h3><p>${tx('Earlier choices returned in later years.','从前的选择，在后来有了回响。','從前的選擇，在後來有了回響。')}</p><ul class="echo-summary">${life.causalHistory.map(e=>`<li><b>${esc(tx(`${e.sourceAge}: choice → ${e.triggerAge}: echo`,`${e.sourceAge} 岁选择 → ${e.triggerAge} 岁回响`,`${e.sourceAge} 歲選擇 → ${e.triggerAge} 歲回響`))}</b> · ${esc(e.sourceLabel)} → ${esc(e.chosenLabel)}</li>`).join('')}</ul></div>`:''}
         </section>
 
         <div class="rec-grid">${[
@@ -741,6 +784,7 @@ export async function mountGame(config) {
         </div>
 
         <div class="end-cta-bar">
+          ${life.children.some(c=>c.alive)?`<button class="btn-ghost" data-act="open-heir">${tx(`Continue as a child · Gen ${(life.generation||1)+1}`,`作为子女延续家族（第 ${(life.generation||1)+1} 代）`,`作為子女延續家族（第 ${(life.generation||1)+1} 代）`)}</button>`:''}
           <button class="btn-crimson" data-act="roll">${tx('Be born again', '再次投胎')}</button>
           <a class="btn-ghost" href="${config.prefix}/passport/">${tx('Life Passport · Save', '人生护照 · 个人存档', '人生護照 · 個人存檔')}</a>
           <a class="btn-ghost" href="${config.prefix}/">${tx('← First screen', '← 返回首页', '← 返回首頁')}</a>
@@ -779,6 +823,8 @@ export async function mountGame(config) {
       snd('ui');
       return;
     }
+    const heirIdx=e.target.closest('[data-heir-idx]')?.dataset.heirIdx;
+    if(heirIdx!==undefined){const heirLife=createHeirLife({parentLife:life,childIndex:Number(heirIdx),countries,locale});if(heirLife)beginNewLife({heirLife,skipRoll:true,ignoreUrl:true});return;}
     const act = e.target.closest('[data-act]')?.dataset.act;
     const sp = e.target.closest('[data-speed]')?.dataset.speed;
     const foc = e.target.closest('[data-focus]')?.dataset.focus;
@@ -821,7 +867,7 @@ export async function mountGame(config) {
     }
     if (sp) { speed = Number(sp); qa('.sp-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.speed) === speed)); snd('ui'); startLoop(); return; }
     if (foc) { life.focus = foc; snd('ui'); renderPlayBody(); return; }
-    if (rtab) { rightTab = rtab; snd('ui'); renderPlayBody(); return; }
+    if (rtab) { if(rtab==='peers')peerUnread=false;rightTab = rtab; snd('ui'); renderPlayBody(); return; }
     if (decIdx !== undefined) { chooseDecisionOption(Number(decIdx)); return; }
 
     if (spendId) {
@@ -854,15 +900,18 @@ export async function mountGame(config) {
     const resumeM = () => { q('[data-modal-layer]').innerHTML = ''; paused = false; renderPlayBody(); startLoop(); };
     if (!act) return;
     if (act === 'toggle-cs') { const cs = q('[data-cs]'), m = cs?.lastElementChild; if (m) { const on = cs.classList.toggle('is-open'); m.hidden = !on; } return; }
-    if (act === 'roll') beginNewLife();
+    if (act === 'roll') beginNewLife({ignoreUrl:true});
+    else if(act==='start-daily'){autoMode=false;beginNewLife({customSeed:getDailySeedCode(),ignoreUrl:true});}
+    else if(act==='open-heir')openHeirModal();
+    else if(act==='close-heir'){q('[data-modal-layer]').innerHTML='';modalFocus?.focus();}
     else if (act === 'resume-life') {
       const saved = readArchive().activeLife;
-      if (saved && !saved.died) { life = saved; phase = 'play'; paused = false; snd('chime'); musicPhase('life', { intensity: Math.max(0.1, Math.min(0.95, (life.age || 0) / 80)) }); render(); }
+      if (saved && !saved.died) { life = hydrateLife(saved);autoMode=false;peerUnread=false;dailyBenchCache=null; phase = 'play'; paused = false; snd('chime'); musicPhase('life', { intensity: Math.max(0.1, Math.min(0.95, (life.age || 0) / 80)) }); render(); }
     }
-    else if (act === 'begin-life') { phase = 'play'; paused = false; saveActiveLife(life, locale); snd('chime'); musicPhase('life', { intensity: 0.1 }); render(); }
+    else if (act === 'begin-life') { phase = 'play'; paused = false; saveCurrent(); snd('chime'); musicPhase('life', { intensity: 0.1 }); render(); }
     else if (act === 'toggle-pause') { paused = !paused; snd('ui'); renderPlayBody(); if (paused) stopLoop(); else startLoop(); }
     else if (act === 'next-dec') { snd('ui'); skipToNextDecision(); }
-    else if (act === 'toggle-auto') { autoMode = !autoMode; snd('ui'); q('[data-act="toggle-auto"]')?.classList.toggle('active', autoMode); if (autoMode && pendingDecision) chooseDecisionOption(pickAutoOptionIndex(pendingDecision, life.options.autoLeaning), true); }
+    else if (act === 'toggle-auto') { autoMode = !autoMode;if(autoMode&&life.isDaily){life.dailyAutoUsed=true;saveCurrent();} snd('ui'); q('[data-act="toggle-auto"]')?.classList.toggle('active', autoMode); if (autoMode && pendingDecision) chooseDecisionOption(pickAutoOptionIndex(pendingDecision, life.options.autoLeaning), true); }
     else if (act === 'open-spend') { snd('ui'); openSpendModal(); }
     else if (act === 'open-thought') { snd('ui'); openThoughtModal(); }
     else if (act === 'close-modal') resumeM();
@@ -872,7 +921,7 @@ export async function mountGame(config) {
       resumeM();
     }
     else if (act === 'defer-dec') { life.askedDecisions.push(pendingDecision.id); pendingDecision = null; resumeM(); }
-    else if (act === 'auto-forever') { autoMode = true; life.options.autoShowDecisions = false; if (pendingDecision) chooseDecisionOption(pickAutoOptionIndex(pendingDecision, life.options.autoLeaning), true); }
+    else if (act === 'auto-forever') { autoMode = true;if(life.isDaily){life.dailyAutoUsed=true;saveCurrent();} life.options.autoShowDecisions = false; if (pendingDecision) chooseDecisionOption(pickAutoOptionIndex(pendingDecision, life.options.autoLeaning), true); }
     else if (act === 'save-pause') {
       const txt = q('#pause-thought-box')?.value?.trim();
       if (txt) life.thoughts.push({ age: life.age, text: txt });
@@ -945,6 +994,9 @@ export async function mountGame(config) {
   });
 
   window.addEventListener('keydown', e => {
+    const dialog=q('[role="dialog"]');
+    if(dialog&&e.key==='Tab'){const focusables=[...dialog.querySelectorAll('button,a[href],input,textarea,[tabindex="0"]')];const first=focusables[0],last=focusables.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===dialog.querySelector('h3'))){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}return;}
+    if(dialog&&e.key==='Escape'){e.preventDefault();q('[data-modal-layer]').innerHTML='';if(pendingDecision||pendingPause){paused=true;q('[data-act="toggle-pause"]')?.classList.add('active');}else paused=false;modalFocus?.focus();if(!paused)startLoop();return;}
     if (phase !== 'play' || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
     if (e.key === ' ') { e.preventDefault(); paused = !paused; renderPlayBody(); if (paused) stopLoop(); else startLoop(); }
     else if (e.key.toLowerCase() === 'n') skipToNextDecision();
@@ -957,7 +1009,7 @@ export async function mountGame(config) {
   if (params.get('resume') === '1') {
     const saved = readArchive().activeLife;
     if (saved && !saved.died) {
-      life = saved;
+      life = hydrateLife(saved);autoMode=false;peerUnread=false;dailyBenchCache=null;
       phase = 'play';
       paused = false;
       render();

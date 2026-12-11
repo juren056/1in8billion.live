@@ -111,6 +111,11 @@ export function mountHome(config) {
   const tx = (en, zh, twStr) => (tw ? (twStr || zh) : isZh ? zh : en);
 
   const archive = readArchive();
+  // Keep Home lightweight: UTC date formatting does not import the simulation engine.
+  const dailyLink=document.createElement('a');dailyLink.className='btn-ghost daily-home-link';
+  const updateDailyLink=()=>{const day=new Date().toISOString().slice(0,10).replaceAll('-','');dailyLink.href=`${config.prefix}/play/?seed=D1.${day}`;dailyLink.textContent=readArchive().dailyRecords?.[day]?tx('Checked in today · Practice','今日已打卡 · 练习','今日已打卡 · 練習'):tx('Today’s global same start','今日全球同局','今日全球同局');};
+  updateDailyLink();document.querySelector('[data-be-born]')?.insertAdjacentElement('afterend',dailyLink);
+  dailyLink.addEventListener('pointerenter',updateDailyLink);dailyLink.addEventListener('focus',updateDailyLink);dailyLink.addEventListener('click',updateDailyLink);
   const savedOpts = archive.settings?.simOptions || {};
   const state = {
     era: savedOpts.era || 'now',

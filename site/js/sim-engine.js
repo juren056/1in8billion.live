@@ -21,6 +21,86 @@ export function makeRng(seed) {
   };
 }
 
+export function addBadge(life, id) {
+  if (!life) return;
+  if (life.badges instanceof Set) { life.badges.add(id); return; }
+  if (!Array.isArray(life.badges)) life.badges = ['first_life'];
+  if (!life.badges.includes(id)) life.badges.push(id);
+}
+
+export function hydrateLife(life) {
+  if (!life) return null;
+  if (!(life.badges instanceof Set)) life.badges = new Set(Array.isArray(life.badges) ? life.badges : ['first_life']);
+  // Keep the live Set API while writing a JSON array through the unchanged archive format.
+  Object.defineProperty(life.badges, 'toJSON', {value() { return [...this]; }, configurable:true});
+  life.causalFlags = life.causalFlags && typeof life.causalFlags === 'object' ? life.causalFlags : {};
+  life.causalHistory = Array.isArray(life.causalHistory) ? life.causalHistory : [];
+  life.arcs = {chronicStage:0, debtLeft:0, ventureStep:0, themeDone:false, ...life.arcs};
+  life.generation = Number.isSafeInteger(life.generation) && life.generation > 0 ? life.generation : 1;
+  if (life.isDaily) life.options.gentler = false;
+  return life;
+}
+
+export const getDailyDateStr = (date = new Date()) => date.toISOString().slice(0,10).replaceAll('-','');
+export const getDailySeedCode = (date = new Date()) => `D1.${getDailyDateStr(date)}`;
+
+export function emigrateProtagonist(life, rng, countries, locale = 'en') {
+  if (life.emigrated || !Array.isArray(countries)) return false;
+  const destinations = countries.filter(c => (c.ppp || 0) >= 28000 && c.id !== life.rawCountryId);
+  if (!destinations.length) return false;
+  const destRaw = destinations[Math.floor(rng() * destinations.length)];
+  life.birthCountry = {id:life.rawCountryId, iso2:life.country.iso2, name_en:life.country.name_en, name_zh:life.country.name_zh};
+  life.country = eraAdjustedCountry(destRaw, life.birthYear);
+  life.rawCountryId = destRaw.id; life.countryIndex = countries.indexOf(destRaw);
+  life.urban = true; life.migrated = true; life.emigrated = true; life.incomeMul *= 1.15;
+  addBadge(life,'border_crosser');
+  const from=countryDisplayName(life.birthCountry,locale),to=countryDisplayName(life.country,locale);
+  life.log.push({age:life.age,year:life.birthYear+life.age,kind:'milestone',source:'Migration',text:locale==='zh-cn'?`你从${from}迁居${to}，开始适应新的生活。`:locale==='zh-tw'?`你從${from}遷居${to}，開始適應新的生活。`:`You moved from ${from} to ${to} and began a new daily life.`});
+  return true;
+}
+
+export function createHeirLife({parentLife, childIndex = 0, countries, locale = 'en'}) {
+  const child=parentLife.children.filter(c=>c.alive)[childIndex];
+  if (!child || !parentLife.died) return null;
+  const generation=(parentLife.generation || 1)+1;
+  const birthYear=Math.min(2080,Math.max(1950,parentLife.birthYear+Math.max(18,parentLife.age-child.age)));
+  const heir=createNewLife({countries,options:{seed:hashStr(`${parentLife.seed}:gen${generation}:${child.name}`)>>>0,forcedCountryId:parentLife.rawCountryId,era:'past',pastYear:birthYear},locale});
+  heir.name=child.name; heir.sex=child.sex; heir.birthYear=birthYear;
+  heir.country=eraAdjustedCountry(countries.find(c=>c.id===parentLife.rawCountryId),birthYear);
+  heir.era=birthYear<2026?'past':birthYear>2026?'future':'now';
+  heir.seedCode=encodeSeed({seed:heir.seed,countryIndex:heir.countryIndex,era:heir.era,year:birthYear,birthMode:'baby'});
+  heir.id=`${heir.rawCountryId}-${birthYear}-${heir.seed.toString(36)}`;
+  heir.generation=generation;heir.familyLineId=parentLife.familyLineId||parentLife.id;
+  const ppp=heir.country.ppp||5000,estate=parentLife.inheritance?.estate||0;
+  heir.quintile=clamp(parentLife.quintile+(estate>ppp*2.5?1:estate<ppp*0.15&&parentLife.age>45?-1:0),1,5);
+  // Snapshots, not references to entire lives: avoid recursive saves and duplicate descendants.
+  const parent={name:parentLife.name,age:Math.max(18,parentLife.age-child.age),alive:Math.max(18,parentLife.age-child.age)<parentLife.age,job:parentLife.job,closeness:85,legacyDeathAge:parentLife.age};
+  const partner=parentLife.spouse?{...parentLife.spouse,age:Math.max(18,parentLife.spouse.age-child.age)}:null;
+  if(parentLife.sex==='F') {heir.mother=parent; if(partner)heir.father=partner;}
+  else {heir.father=parent;if(partner)heir.mother=partner;}
+  heir.parentSummary={id:parentLife.id,name:parentLife.name,generation:parentLife.generation||1};
+  const amount=parentLife.inheritance?.perChildAmount||0;
+  if(amount>0)heir.pendingInheritance={amount,unlockAge:Math.max(18,child.age),fromName:parentLife.name};
+  if(generation>=3)addBadge(heir,'three_generations');
+  heir.log[0].year=birthYear;heir.log[0].text=formatBirthSummary(heir,locale);
+  return heir;
+}
+
+export function simulateDailyBenchmarks(countries, dailySeedCode, locale = 'en', runs = 60) {
+  if (!parseSeed(dailySeedCode)?.isDaily) throw Error('A daily seed is required');
+  const ages=[],assets=[];runs=Math.max(0,Math.min(200,Math.floor(runs)));
+  for(let i=0;i<runs;i++){
+    const life=createNewLife({countries,seedCode:dailySeedCode,locale});
+    const jitterRng=makeRng(hashStr(`${dailySeedCode}:shadow:${i}`));
+    for(let guard=0;guard<111&&!life.died;guard++){
+      const result=stepYear(life,locale);
+      if(result.decision){const choice=jitterRng()<0.28?Math.floor(jitterRng()*result.decision.options.length):pickAutoOptionIndex(result.decision,['balanced','cautious','bold','family'][i%4]);resolveDecision(life,result.decision,choice,locale,true,'',countries);}
+    }
+    ages.push(life.age);assets.push(life.stats.netAssets);
+  }
+  return {ages,assets,runs};
+}
+
 export function encodeSeed({ seed, countryIndex, era, year, birthMode }) {
   const eMap = { now: 'n', past: 'p', future: 'f', any: 'a' };
   const m = birthMode === 'all' ? 'a' : 'b';
@@ -28,6 +108,14 @@ export function encodeSeed({ seed, countryIndex, era, year, birthMode }) {
 }
 
 export function parseSeed(code) {
+  if (typeof code === 'string' && /^D1\.\d{8}$/.test(code)) {
+    const dailyDate = code.slice(3);
+    const date = new Date(`${dailyDate.slice(0,4)}-${dailyDate.slice(4,6)}-${dailyDate.slice(6,8)}T00:00:00Z`);
+    if (!Number.isFinite(date.getTime()) || getDailyDateStr(date) !== dailyDate) return null;
+    const seed = hashStr('1IN8B_DAILY_V1_' + dailyDate) >>> 0;
+    const year = [1950,1965,1980,1995,2026,2060][seed % 6];
+    return {seed, countryIndex:-1, era:year < 2026 ? 'past' : year > 2026 ? 'future' : 'now', year, birthMode:'baby', isDaily:true, dailyDate};
+  }
   if (!code || typeof code !== 'string' || !code.startsWith('S2.')) return null;
   const parts = code.trim().split('.');
   if (parts.length !== 5) return null;
@@ -229,6 +317,7 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
   const parsed = parseSeed(seedCode);
   const seed = parsed ? parsed.seed : (options.seed ?? ((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0));
   const rng = makeRng(seed);
+  if (parsed?.isDaily) options = { length: options.length, currency: options.currency, gentler: false, autoLeaning: 'balanced' };
 
   const era = parsed ? parsed.era : (options.era || 'now');
   const birthMode = parsed ? parsed.birthMode : (options.birthMode || 'baby');
@@ -240,7 +329,7 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
     else birthYear = 2026;
   }
 
-  let countryIndex = parsed ? Math.min(countries.length - 1, Math.max(0, parsed.countryIndex)) : -1;
+  let countryIndex = parsed && !parsed.isDaily ? Math.min(countries.length - 1, Math.max(0, parsed.countryIndex)) : -1;
   if (countryIndex < 0 && options.forcedCountryId) {
     countryIndex = countries.findIndex(c => c.id === options.forcedCountryId || c.slug === options.forcedCountryId);
   }
@@ -297,7 +386,10 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
     version: 2,
     id: `${rawCountry.id}-${birthYear}-${seed.toString(36).slice(0, 5)}`,
     seed,
-    seedCode: encodeSeed({ seed, countryIndex, era, year: birthYear, birthMode }),
+    seedCode: parsed?.isDaily ? `D1.${parsed.dailyDate}` : encodeSeed({ seed, countryIndex, era, year: birthYear, birthMode }),
+    isDaily: !!parsed?.isDaily, dailyDate: parsed?.dailyDate || null, dailyAutoUsed: false,
+    causalFlags: {}, causalHistory: [], birthCountry: null, emigrated: false,
+    generation: 1, familyLineId: null, parentSummary: null, pendingInheritance: null,
     era,
     birthMode,
     birthYear,
@@ -366,7 +458,7 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
     usedEventIds: [],
     arcs: { chronicStage: 0, debtLeft: 0, ventureStep: 0, themeDone: false },
     missedSchool: false,
-    dailyTheme: getDailyTheme(),
+    dailyTheme: parsed?.isDaily ? getDailyTheme(new Date(`${parsed.dailyDate.slice(0,4)}-${parsed.dailyDate.slice(4,6)}-${parsed.dailyDate.slice(6,8)}T00:00:00Z`)) : getDailyTheme(),
     themeYears: 0,
     died: false,
     cause: null,
@@ -386,7 +478,7 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
     source: 'UN WPP 2024'
   });
 
-  return life;
+  return hydrateLife(life);
 }
 
 function formatBirthSummary(life, locale) {
@@ -433,9 +525,11 @@ export function fiveYearDelta(life, key) {
 
 function stepPeers(life, rng, locale) {
   const age = life.age;
+  let peerAlert = false;
   for (const p of life.peers) {
     if (!p.alive) continue;
     if (rng() < pDie(age, p.country, p.sex, 65, false)) {
+      peerAlert = true;
       p.alive = false;
       p.deathAge = age;
       p.cause = pickCause({ age, country: p.country, smoker: false }, rng);
@@ -457,6 +551,7 @@ function stepPeers(life, rng, locale) {
       ? { en: 'Boarded a long bus to a bigger city looking for work', zh: '坐长途车前往大城市寻一份工', tw: '搭長途車前往大城市找份工作' }
       : { en: 'Entered trade college or started local apprenticeship', zh: '进当地技校或跟着师傅学门手艺', tw: '進當地技校或跟著師傅學門手藝' };
     else if (age === 22) {
+      peerAlert = true;
       const occ = OCCUPATIONS[Math.floor(rng() * OCCUPATIONS.length)];
       p.job = occ;
       p.status = {
@@ -474,6 +569,7 @@ function stepPeers(life, rng, locale) {
       p.status = { en: 'Stepping back into slower mornings and porch tea', zh: '退下来过着安稳清闲的晚年，常去公园溜达', tw: '退下來過著安穩清閒的晚年，常去公園散步' };
     }
   }
+  return peerAlert;
 }
 
 export function marryProtagonist(life, rng, locale) {
@@ -566,18 +662,21 @@ function advanceArcs(life, rng, locale, deltas) {
 
 export function stepYear(life, locale = 'en', homeCountry = null) {
   if (life.died) return { died: true, pause: null, decision: null };
-  life.rngCalls++;
-  const rng = makeRng(life.seed + life.age * 7919 + life.rngCalls);
+  hydrateLife(life);
+  life.rngCalls = (life.rngCalls || 0) + 1;
   life.age += 1;
   const age = life.age;
+  const stream = tag => makeRng(hashStr(`${life.seed}:${age}:${tag}`));
+  const rngFamily=stream('family'), rngWork=stream('work'), rngArcs=stream('arcs'), rngPeers=stream('peers'), rngDeath=stream('mortality'), rngEvent=stream('event');
   const c = life.country;
   const deltas = { health: 0, happy: 0, knowledge: 0, social: 0, netAssets: 0 };
+  let inheritedThisYear = 0;
 
   // Age family & check elder parents mortality
   for (const parent of [life.mother, life.father]) {
     if (parent.alive) {
       parent.age += 1;
-      if (parent.age > 50 && rng() < pDie(parent.age, c, parent === life.mother ? 'F' : 'M', 60, false)) {
+      if (parent.age > 50 && rngFamily() < pDie(parent.age, c, parent === life.mother ? 'F' : 'M', 60, false)) {
         parent.alive = false;
         const who = parent === life.mother
           ? (locale === 'zh-cn' ? '母亲' : locale === 'zh-tw' ? '母親' : 'Your mother')
@@ -596,7 +695,7 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
   }
   if (life.spouse?.alive) {
     life.spouse.age += 1;
-    if (life.spouse.age > 55 && rng() < pDie(life.spouse.age, c, life.spouse.sex, 65, false)) {
+    if (life.spouse.age > 55 && rngFamily() < pDie(life.spouse.age, c, life.spouse.sex, 65, false)) {
       life.spouse.alive = false;
       deltas.happy -= 12;
       life.log.push({
@@ -624,7 +723,7 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
   if (age >= 18 && !life.inSchool && !life.job && age < 63) {
     const tier = clamp(Math.round((life.quintile + life.education) / 2), 1, 5);
     const pool = OCCUPATIONS.filter(o => o.tiers.includes(tier) && o.id !== 'homemaker');
-    life.job = pool[Math.floor(rng() * pool.length)] || OCCUPATIONS[1];
+    life.job = pool[Math.floor(rngWork() * pool.length)] || OCCUPATIONS[1];
     life.jobTier = tier;
   }
   if (age >= 63 && !life.retired && life.job) {
@@ -639,6 +738,13 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
     });
   }
 
+  if (life.pendingInheritance && age >= life.pendingInheritance.unlockAge) {
+    const inheritance = life.pendingInheritance;
+    life.pendingInheritance = null;
+    inheritedThisYear = inheritance.amount;
+    deltas.netAssets += inheritance.amount;
+    life.log.push({age, year:life.birthYear+age, kind:'milestone', source:'Family Legacy', text: locale === 'zh-cn' ? `${inheritance.fromName} 留下的积蓄在成年后到账。` : locale === 'zh-tw' ? `${inheritance.fromName} 留下的積蓄在成年後到帳。` : `The savings left by ${inheritance.fromName} reached you in adulthood.`});
+  }
   // Annual income & living cost
   const focusDef = FOCUS_OPTIONS.find(f => f.id === life.focus) || FOCUS_OPTIONS[0];
   if (age >= 18 && life.job && !life.retired) {
@@ -658,7 +764,7 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
   if (focusDef.delta) {
     for (const [k, v] of Object.entries(focusDef.delta)) deltas[k] = (deltas[k] || 0) + v;
   }
-  if (focusDef.hobby && rng() < 0.35 && life.hobby.level < 10) life.hobby.level += 1;
+  if (focusDef.hobby && rngWork() < 0.35 && life.hobby.level < 10) life.hobby.level += 1;
 
   // Apply Ways of Living
   for (const wId of life.lifestyles) {
@@ -673,20 +779,20 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
   // Investment return
   if (life.stats.netAssets > 100) {
     const inv = INVEST_OPTIONS.find(i => i.id === life.investStrategy) || INVEST_OPTIONS[0];
-    const ret = inv.realReturn + (rng() - 0.5) * 2 * inv.vol;
+    const ret = inv.realReturn + (rngWork() - 0.5) * 2 * inv.vol;
     deltas.netAssets += Math.round(life.stats.netAssets * ret);
   }
 
   // Natural aging health drift
   if (age > 55) deltas.health -= 0.7 + (age - 55) * 0.05;
-  if (age >= 18 && !life.belongings.includes('phone') && (c.net || 30) > 25 && rng() < 0.25) {
+  if (age >= 18 && !life.belongings.includes('phone') && (c.net || 30) > 25 && rngWork() < 0.25) {
     life.belongings.push('phone');
   }
 
   // Natural parenthood chance if married
-  if (life.spouse?.alive && age >= 23 && age <= 41 && life.children.length < 3 && rng() < 0.14) {
-    const cSex = rng() < 0.5 ? 'M' : 'F';
-    const child = { name: randomPersonName(c, cSex, rng, locale), sex: cSex, age: 0, alive: true };
+  if (life.spouse?.alive && age >= 23 && age <= 41 && life.children.length < 3 && rngFamily() < 0.14) {
+    const cSex = rngFamily() < 0.5 ? 'M' : 'F';
+    const child = { name: randomPersonName(c, cSex, rngFamily, locale), sex: cSex, age: 0, alive: true };
     life.children.push(child);
     deltas.happy += 7;
     deltas.social += 4;
@@ -699,28 +805,30 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
       source: 'Family'
     });
   }
-  if (life.children.some(ch => ch.age >= 26) && age >= 54 && rng() < 0.08 && life.grandchildren < 6) {
+  if (life.children.some(ch => ch.age >= 26) && age >= 54 && rngFamily() < 0.08 && life.grandchildren < 6) {
     life.grandchildren += 1;
-    life.badges.add('grandparent');
+    addBadge(life, 'grandparent');
   }
 
-  life.aroundYou = pickAroundPulse(life, rng);
-  advanceArcs(life, rng, locale, deltas);
+  life.aroundYou = pickAroundPulse(life, rngEvent);
+  advanceArcs(life, rngArcs, locale, deltas);
 
   // Step 4 same-second peers
-  stepPeers(life, rng, locale);
+  const peerAlert = stepPeers(life, rngPeers, locale);
 
   // Mortality check
   const deathProb = pDie(age, c, life.sex, life.stats.health, life.smoker);
-  if (rng() < deathProb) {
-    finishLife(life, rng, locale);
-    return { died: true, pause: null, decision: null };
+  if (rngDeath() < deathProb) {
+    // A transfer already unlocked this year must also appear in a fatal year's estate.
+    life.stats.netAssets += inheritedThisYear;
+    finishLife(life, rngDeath, locale);
+    return { died: true, pause: null, decision: null, peerAlert };
   }
 
   // Contextual yearly event (~55% chance when no major milestone logged this year)
   const hadMajor = life.log.some(e => e.age === age);
-  if (!hadMajor && (age <= 4 || rng() < 0.58)) {
-    const evt = generateYearlyEvent(life, locale, rng);
+  if (!hadMajor && (age <= 4 || rngEvent() < 0.58)) {
+    const evt = generateYearlyEvent(life, locale, rngEvent);
     if (evt) {
       if (evt.hobbyBoost && life.hobby.level < 10) life.hobby.level += 1;
       for (const [k, v] of Object.entries(evt.delta || {})) deltas[k] = (deltas[k] || 0) + v;
@@ -742,21 +850,30 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
   life.stats.social = clamp(life.stats.social + deltas.social, 5, 100);
   life.stats.netAssets = Math.round(life.stats.netAssets + deltas.netAssets);
 
-  if (life.hobby.level >= 7) life.badges.add('hobby_master');
-  if (age >= 95) life.badges.add('centenarian');
+  if (life.hobby.level >= 7) addBadge(life, 'hobby_master');
+  if (age >= 95) addBadge(life, 'centenarian');
   recordSnapshot(life);
 
-  const decision = buildBigDecisions(life, locale, rng);
+  const decision = buildBigDecisions(life, locale, rngEvent);
   const pause = decision ? null : buildMilestonePause(life, homeCountry, locale);
-  return { died: false, decision, pause };
+  return { died: false, decision, pause, peerAlert };
 }
 
-export function resolveDecision(life, decision, optionIndex, locale = 'en', autoChosen = false, inputText = '') {
+export function resolveDecision(life, decision, optionIndex, locale = 'en', autoChosen = false, inputText = '', countries = null) {
+  hydrateLife(life);
+  if (life.askedDecisions.includes(decision.id)) return;
   const opt = decision.options[optionIndex] || decision.options[0];
   life.askedDecisions.push(decision.id);
-  const rng = makeRng(life.seed + life.age * 3571);
+  const rng = makeRng(hashStr(`${life.seed}:${life.age}:dec:${decision.id}`));
+  if (decision.echoFromFx && life.causalFlags[decision.echoFromFx]) {
+    const source=life.causalFlags[decision.echoFromFx];
+    life.causalHistory.push({sourceAge:source.age, triggerAge:life.age, sourceLabel:source.label, echoTitle:decision.title, chosenLabel:opt.label});
+  }
   if (opt.effect) {
     opt.effect(life, rng, {
+      addBadge,
+      recordFx: (l, fxId) => { l.causalFlags[fxId] = {age:l.age, label:opt.label, decisionId:decision.id}; },
+      emigrate: (l,r) => emigrateProtagonist(l,r,countries,locale),
       marry: (l, r) => marryProtagonist(l, r, locale),
       adoptPet: l => {
         const nm = (inputText || decision.input?.defaultValue || 'Bini').trim().slice(0, 20);
@@ -785,6 +902,7 @@ export function resolveDecision(life, decision, optionIndex, locale = 'en', auto
     age: life.age,
     title: decision.title,
     chosenLabel: opt.label,
+    optionId: opt.id, echoFromFx: decision.echoFromFx || null,
     allOptions: decision.options.map(o => o.label),
     suited,
     autoChosen
@@ -826,7 +944,7 @@ export function performSpendAction(life, actionId, locale = 'en') {
   if (act.knowledge) life.stats.knowledge = clamp(life.stats.knowledge + act.knowledge, 5, 100);
   if (act.social) life.stats.social = clamp(life.stats.social + act.social, 5, 100);
   if (act.incomeBoost) life.incomeMul *= 1 + act.incomeBoost;
-  if (act.business) { life.businessOwner = true; life.incomeMul *= 1.25; life.badges.add('entrepreneur'); }
+  if (act.business) { life.businessOwner = true; life.incomeMul *= 1.25; addBadge(life, 'entrepreneur'); }
   if (act.matchmake && !life.spouse) marryProtagonist(life, rng, locale);
   if (act.planChild && life.spouse && life.children.length < 4) {
     const cSex = rng() < 0.5 ? 'M' : 'F';
@@ -891,7 +1009,7 @@ export function finishLife(life, rng = makeRng(life.seed + life.age), locale = '
       };
     }
   }
-  if (life.thoughts.length > 0) life.badges.add('thoughtful');
+  if (life.thoughts.length > 0) addBadge(life, 'thoughtful');
   life.funeralText = getFuneralText(life, locale);
   life.log.push({
     age: life.age,
@@ -941,7 +1059,10 @@ export function serializeLifeSummary(life) {
     thoughts: life.thoughts,
     decisions: life.decisions,
     peers: life.peers,
-    badges: [...(life.badges || [])],
+    badges: Array.isArray(life.badges) ? [...life.badges] : life.badges instanceof Set ? [...life.badges] : [],
+    causalHistory: life.causalHistory || [], birthCountry: life.birthCountry || null, emigrated: !!life.emigrated,
+    generation: life.generation || 1, familyLineId: life.familyLineId || null,
+    isDaily: !!life.isDaily, dailyDate: life.dailyDate || null, dailyAutoUsed: !!life.dailyAutoUsed,
     pet: life.pet,
     themeYears: life.themeYears || 0,
     dailyTheme: life.dailyTheme,

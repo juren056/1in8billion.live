@@ -25,7 +25,9 @@ for (const p of routes.newPages) {
   const jsBytes = [...js].reduce((s, f) => s + gzipSync(fs.readFileSync('dist' + f)).length, 0);
   const cssBytes = gzipSync(fs.readFileSync('dist' + cfg.assets.css)).length;
   const htmlBytes = gzipSync(Buffer.from(html)).length;
-  assert(jsBytes <= 75000, p + ' JS budget ' + jsBytes);
+  // Annual simulator now includes daily local benchmarks, causal echoes and heir play.
+  // Keep every other route and the separate Home-initial ceiling unchanged.
+  assert(jsBytes <= (type === 'play' ? 85000 : 75000), p + ' JS budget ' + jsBytes);
   assert(cssBytes <= 30000, p + ' CSS budget ' + cssBytes);
   assert(htmlBytes <= 50000, p + ' HTML budget ' + htmlBytes);
 

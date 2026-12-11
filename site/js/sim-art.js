@@ -334,6 +334,8 @@ export function renderShareCard(canvas, life, template = 'card', format = '4:5',
   const tf = (s, x, y, c, f) => { ctx.fillStyle = c; ctx.font = f; ctx.fillText(s, x, y); };
   tf(tx('1 in 8 Billion', '80 亿分之 1', '80 億分之 1'), 48, 68, ink, 'bold 28px Georgia, serif');
   ctx.textAlign = 'right'; tf(life.serialId || '', W - 48, 66, mut, '16px monospace'); ctx.textAlign = 'left';
+  const labels=[life.isDaily?`DAILY #${life.dailyDate}`:'',(life.generation||1)>1?tx(`GEN ${life.generation}`,`第 ${life.generation} 代`,`第 ${life.generation} 代`):''].filter(Boolean);
+  if(labels.length)tf(labels.join(' · '),48,92,mut,'14px sans-serif');
 
   if (template === 'quote') {
     tf('“', 48, H * 0.32, accent, 'bold 72px Georgia, serif');

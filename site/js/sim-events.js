@@ -24,11 +24,15 @@ function interpolate(str, life, locale) {
     .replaceAll('{friend}', life.friends?.[0]?.name || '');
 }
 
-function checkCond(cond, life) {
+export function checkCond(cond, life) {
   if (!cond) return true;
+  if (cond.startsWith('!')) return !checkCond(cond.slice(1), life);
+  if (cond.startsWith('fx:')) return !!life.causalFlags?.[cond.slice(3)];
+  const scale = Math.max(0.25, (life.country.ppp || 5000) / 15000);
   const lowSchool = (life.country.eys || 12) < 9 && life.quintile <= 2;
   const flags = {
     lowSchool,
+    canEmigrate: !life.emigrated && (life.country.ppp || 0) < 12000 && life.stats.knowledge >= 50 && life.stats.netAssets >= Math.round(900 * scale),
     missedSchool: !!life.missedSchool,
     debtLeft: (life.arcs?.debtLeft || 0) > 0,
     spouse: !!life.spouse,
@@ -41,6 +45,7 @@ function checkCond(cond, life) {
 
 function applyFx(fx, life, rng, h, locale) {
   if (!fx) return;
+  h.recordFx?.(life, fx);
   const scale = Math.max(0.25, (life.country.ppp || 5000) / 15000);
   const tx = mkTx(locale);
   const map = {
@@ -58,7 +63,7 @@ function applyFx(fx, life, rng, h, locale) {
     hobby2_edu2: () => { life.hobby.level = Math.min(10, life.hobby.level + 2); life.education = Math.max(life.education, 2); },
     uni_check_debt: () => {
       const canUni = life.stats.knowledge >= 45 || (life.country.ter || 20) > 35;
-      life.education = 3; life.inSchool = true; life.badges.add('scholar');
+      life.education = 3; life.inSchool = true; h.addBadge(life, 'scholar');
       if (!canUni) life.arcs.debtLeft = Math.round(900 * scale);
     },
     migrate: () => { life.urban = true; life.migrated = true; life.inSchool = false; life.jobTier = Math.max(life.jobTier, 2); },
@@ -68,7 +73,11 @@ function applyFx(fx, life, rng, h, locale) {
     marry: () => h.marry(life, rng),
     add_child: () => h.addChild(life, rng),
     redeem_edu: () => { life.education = 2; life.incomeMul *= 1.25; },
-    venture: () => { life.businessOwner = true; life.arcs.ventureStep = 1; life.incomeMul *= 1.35; life.badges.add('entrepreneur'); },
+    venture: () => { life.businessOwner = true; life.arcs.ventureStep = 1; life.incomeMul *= 1.35; h.addBadge(life, 'entrepreneur'); },
+    emigrate: () => { if(!h.emigrate?.(life,rng))delete life.causalFlags?.emigrate; },
+    venture_expand: () => { life.incomeMul *= 1.28; life.arcs.ventureStep = 3; },
+    venture_steady: () => { life.stats.health = Math.min(100,life.stats.health+5); },
+    friend_helped: () => { if(life.friends?.[0])life.friends[0].closeness=98; },
     retire: () => { life.retired = true; },
     write_memoir: () => { life.thoughts.push({ age: life.age, text: tx('Left two notebooks of family recipes and youth stories.', '认真写了两本家常菜谱与少年旧事笔记留给后人。', '認真寫了兩本家常菜譜與少年舊事筆記留給後人。') }); },
     community_gift: () => { life.communityGift = true; }
@@ -82,14 +91,17 @@ export function buildBigDecisions(life, locale, _rng) {
   const scale = Math.max(0.25, (life.country.ppp || 5000) / 15000);
 
   if (PACK?.decisions?.length) {
-    const match = PACK.decisions.find(d => {
+    const match = [...PACK.decisions].sort((a,b)=>Number(!!b.echoFromFx)-Number(!!a.echoFromFx)).find(d => {
       const storeId = d.storeId || d.id;
       return age >= d.minAge && age <= d.maxAge && !asked.includes(storeId) && checkCond(d.cond, life);
     });
     if (!match) return null;
     const storeId = match.storeId || match.id;
+    const echoMeta = life.causalFlags?.[match.echoFromFx];
     return {
       id: storeId,
+      echoFromFx: match.echoFromFx || null,
+      echoSource: echoMeta ? {age:echoMeta.age,label:echoMeta.label} : null,
       title: interpolate(locText(match.title, locale), life, locale),
       prompt: interpolate(locText(match.prompt, locale), life, locale),
       cite: match.cite,
@@ -133,6 +145,8 @@ export function buildMilestonePause(life, homeCountry, locale) {
   }
   return {
     age: life.age,
+    peerSnap: [life.peers?.find(p=>!p.alive),life.peers?.find(p=>p.alive)].filter(Boolean).map(p=>`${p.name} (${locale.startsWith('zh') ? p.country.name_zh || p.country.name_en : p.country.name_en}): ${locText(p.status,locale)}`),
+    peerSnapDead: !!life.peers?.some(p=>!p.alive),
     title: tx(`${life.name}, age ${life.age}`, `${life.name} · ${life.age} 岁`, `${life.name} · ${life.age} 歲`),
     comparison,
     question: tx(`What would ${life.age}-year-old ${life.name} write down for later?`, `如果 ${life.age} 岁的 ${life.name} 能写下一句真心话，会是什么？`, `如果 ${life.age} 歲的 ${life.name} 能寫下一句真心話，會是什麼？`)
@@ -198,5 +212,11 @@ export function getThemeMoment(themeId, locale) {
 export function getShareCaption(tone, vars, locale) {
   let tpl = PACK?.captions?.[tone] ? locText(PACK.captions[tone], locale) : '{name} · {cName} ({age}) {url}';
   for (const [k, v] of Object.entries(vars || {})) tpl = tpl.replaceAll(`{${k}}`, String(v ?? ''));
-  return tpl;
+  return tone==='challenge' && vars?.strip ? `${tpl}\n${vars.strip} (${vars.age} ${locale==='zh-cn'?'岁':locale==='zh-tw'?'歲':'yrs'})` : tpl;
+}
+
+export function buildDecadeStrip(life) {
+  const buckets=new Map();
+  for(const row of life.statHistory||[]){const decade=Math.floor(row.age/10);const b=buckets.get(decade)||[];b.push((row.health+row.happy)/2);buckets.set(decade,b);}
+  return [...buckets.values()].map(b=>{const mean=b.reduce((a,v)=>a+v,0)/b.length;return mean>=68?'🟩':mean>=50?'🟨':'🟧';}).join('')+'🟥';
 }
