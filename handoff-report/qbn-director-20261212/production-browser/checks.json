@@ -1,0 +1,46 @@
+[
+  {
+    "name": "en: mobile birth, decisions, complete life and ending",
+    "passed": true
+  },
+  {
+    "name": "zh-cn: mobile birth, decisions, complete life and ending",
+    "passed": true
+  },
+  {
+    "name": "ja: mobile birth, decisions, complete life and ending",
+    "passed": true
+  },
+  {
+    "name": "en: home, codex and passport load with an existing life",
+    "passed": true
+  },
+  {
+    "name": "zh-cn: home, codex and passport load with an existing life",
+    "passed": true
+  },
+  {
+    "name": "ja: home, codex and passport load with an existing life",
+    "passed": true
+  },
+  {
+    "name": "320px locked choice rejects number key; Escape closes modal",
+    "passed": true
+  },
+  {
+    "name": "desktop: hobby threshold unlocks choice and localized track tag",
+    "passed": true
+  },
+  {
+    "name": "probability choice shows odds, result toast and outcome log",
+    "passed": true
+  },
+  {
+    "name": "failed Japanese locale request falls back to English",
+    "passed": true
+  },
+  {
+    "name": "no browser JavaScript errors",
+    "passed": true
+  }
+]

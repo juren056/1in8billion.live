@@ -1,0 +1,40 @@
+
+ ⛅️ wrangler 4.171.0 (update available 4.173.1)
+───────────────────────────────────────────────
+▲ [WARNING] Processing wrangler.production.tmp.jsonc configuration:
+
+    - "unsafe" fields are experimental and may change or break at any time.
+
+
+╭ Deploy Worker Versions by splitting traffic between multiple versions
+│
+├ Fetching latest deployment
+│
+├ Your current deployment has 1 version(s):
+│
+│ (100%) 1e4f4728-9e18-4716-9da6-7c82a20b558e
+│       Created:  2026-12-11T16:08:42.00712Z
+│           Tag:  production-ee89819
+│       Message:  Owner-authorized production release ee89819; preserve existing bindings
+│
+├ Fetching versions
+│
+├ Which version(s) do you want to deploy?
+├ 1 Worker Version(s) selected
+│
+├     Worker Version 1:  2363309b-7b40-4342-a991-60b997ac8e95
+│              Created:  2026-12-11T17:13:27.372462Z
+│                  Tag:  production-b6b3253
+│              Message:  Owner-authorized production release b6b3253; preserve existing bindings
+│
+├ What percentage of traffic should Worker Version 1 receive?
+├ 100% of traffic
+├
+├ Add a deployment message
+│ Deployment message Owner-approved tested QBN release b6b3253
+│
+├ Deploying 1 version(s)
+│
+│ No non-versioned settings to sync. Skipping...
+│
+╰  SUCCESS  Deployed 1in8billion-live version 2363309b-7b40-4342-a991-60b997ac8e95 at 100% (0.67 sec)

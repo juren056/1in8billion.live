@@ -1,0 +1,411 @@
+{
+  "revision": "b6b3253c3f89abe8b9fa64aa6e8e7c3957e4dedd",
+  "checkedAt": "2026-12-11T17:15:15.089Z",
+  "pages": [
+    {
+      "path": "/passport/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/play/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/codex/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/zh-cn/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/zh-cn/codex/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/zh-cn/passport/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/zh-cn/play/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/zh-tw/play/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/zh-tw/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/zh-tw/passport/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/zh-tw/codex/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ja/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ja/play/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ja/codex/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ko/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ja/passport/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/es/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ko/codex/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ko/play/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ko/passport/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/es/codex/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/es/passport/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/es/play/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/pt-br/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/pt-br/codex/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/pt-br/play/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/fr/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/fr/play/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/pt-br/passport/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/de/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/fr/passport/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/fr/codex/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/de/passport/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/de/play/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/de/codex/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ru/play/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ru/passport/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ru/codex/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/th/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/th/play/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/th/passport/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/th/codex/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    },
+    {
+      "path": "/ru/",
+      "status": 200,
+      "htmlMatchesBuild": true
+    }
+  ],
+  "locales": [
+    {
+      "locale": "en",
+      "path": "/assets/story-locale-en.cbefaec569ff.json",
+      "matchesBuild": true
+    },
+    {
+      "locale": "zh-cn",
+      "path": "/assets/story-locale-zh-cn.24101c9b653d.json",
+      "matchesBuild": true
+    },
+    {
+      "locale": "zh-tw",
+      "path": "/assets/story-locale-zh-tw.d4b138a2ea98.json",
+      "matchesBuild": true
+    },
+    {
+      "locale": "ja",
+      "path": "/assets/story-locale-ja.9477835230e1.json",
+      "matchesBuild": true
+    },
+    {
+      "locale": "ko",
+      "path": "/assets/story-locale-ko.0166843da5d2.json",
+      "matchesBuild": true
+    },
+    {
+      "locale": "es",
+      "path": "/assets/story-locale-es.0903509813cc.json",
+      "matchesBuild": true
+    },
+    {
+      "locale": "pt-br",
+      "path": "/assets/story-locale-pt-br.4f9b0978dad9.json",
+      "matchesBuild": true
+    },
+    {
+      "locale": "fr",
+      "path": "/assets/story-locale-fr.4af4a1312a46.json",
+      "matchesBuild": true
+    },
+    {
+      "locale": "de",
+      "path": "/assets/story-locale-de.b225b1306eaf.json",
+      "matchesBuild": true
+    },
+    {
+      "locale": "ru",
+      "path": "/assets/story-locale-ru.937d0bee2e62.json",
+      "matchesBuild": true
+    },
+    {
+      "locale": "th",
+      "path": "/assets/story-locale-th.cbef41861f67.json",
+      "matchesBuild": true
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/shell.f69c584c065f.js",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/site.aebb3c795911.css",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/home-ui.563928efd258.js",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/collection-ui.dbf0becb2853.js",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/sim-ui.f56b0c60b508.js",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/story-locale-en.cbefaec569ff.json",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/story-locale-zh-cn.24101c9b653d.json",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/story-locale-zh-tw.d4b138a2ea98.json",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/story-locale-ja.9477835230e1.json",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/story-locale-ko.0166843da5d2.json",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/story-locale-es.0903509813cc.json",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/story-locale-pt-br.4f9b0978dad9.json",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/story-locale-fr.4af4a1312a46.json",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/story-locale-de.b225b1306eaf.json",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/story-locale-ru.937d0bee2e62.json",
+      "matchesBuild": true
+    },
+    {
+      "path": "/assets/story-locale-th.cbef41861f67.json",
+      "matchesBuild": true
+    }
+  ],
+  "infrastructure": [
+    {
+      "path": "/robots.txt",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-en.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-zh-cn.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-zh-tw.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-ja.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-ko.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-es.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-pt-br.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-fr.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-de.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-ru.xml",
+      "status": 200
+    },
+    {
+      "path": "/sitemap-th.xml",
+      "status": 200
+    },
+    {
+      "path": "/__qbn_release_missing__",
+      "status": 404
+    },
+    {
+      "check": "www redirect preserves path and query",
+      "status": 301
+    }
+  ]
+}

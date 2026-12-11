@@ -1,0 +1,12 @@
+PASS en: mobile birth, decisions, complete life and ending
+PASS zh-cn: mobile birth, decisions, complete life and ending
+PASS ja: mobile birth, decisions, complete life and ending
+PASS en: home, codex and passport load with an existing life
+PASS zh-cn: home, codex and passport load with an existing life
+PASS ja: home, codex and passport load with an existing life
+PASS 320px locked choice rejects number key; Escape closes modal
+PASS desktop: hobby threshold unlocks choice and localized track tag
+PASS probability choice shows odds, result toast and outcome log
+PASS failed Japanese locale request falls back to English
+PASS no browser JavaScript errors
+All 11 QBN browser checks passed.

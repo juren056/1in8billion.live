@@ -1,0 +1,17 @@
+{
+  "id": "aab3c22c-5546-4a16-92d0-2b9246a0bd3a",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "marcushuang4595@gmail.com",
+  "annotations": {
+    "workers/message": "Owner-approved tested QBN release b6b3253",
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "2363309b-7b40-4342-a991-60b997ac8e95",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-12-11T17:14:49.160157Z"
+}
