@@ -1,0 +1,17 @@
+{
+  "id": "1597da17-fb71-4fec-bff3-ae06bb075ad6",
+  "source": "wrangler",
+  "strategy": "percentage",
+  "author_email": "marcushuang4595@gmail.com",
+  "annotations": {
+    "workers/message": "Owner-approved tested production release ee89819",
+    "workers/triggered_by": "deployment"
+  },
+  "versions": [
+    {
+      "version_id": "1e4f4728-9e18-4716-9da6-7c82a20b558e",
+      "percentage": 100
+    }
+  ],
+  "created_on": "2026-12-11T16:08:55.299135Z"
+}
