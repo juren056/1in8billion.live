@@ -6,9 +6,16 @@ assert.equal(routes.newPages.length, 85);
 assert.equal(routes.redirects.length, 843);
 assert.equal(fs.readFileSync('content/redirects.json', 'utf8'), fs.readFileSync('handoff/seo/redirects.json', 'utf8'));
 
+const titles = new Set();
 for (const p of routes.newPages) {
   const html = fs.readFileSync('dist' + p + 'index.html', 'utf8');
   const m = meta.get(p);
+  const title = m.title.trim();
+  assert(title && [...title].length <= 55, p + ' title length');
+  assert(!titles.has(title), p + ' duplicate title');
+  titles.add(title);
+  assert(!title.endsWith(' | 1in8billion.live'), p + ' redundant domain suffix');
+  assert(title.toLowerCase().includes(m.primary_keyword.toLowerCase()), p + ' title keyword');
   assert(html.includes(`<title>${esc(m.title)}</title>`), p + ' title');
   assert(html.includes(`name="description" content="${esc(m.description)}"`), p + ' description');
   assert(html.includes(`<html lang="${m.lang}"`), p + ' language');
