@@ -1,5 +1,7 @@
+import { aboutGuide } from './about-guide.mjs';
 import fs from 'node:fs';
-import { esc, prefix, brand, clusters } from '../../scripts/site-utils.mjs';
+import { surfaceCopy } from './home-copy.mjs';
+import { esc, prefix, brand, clusters, languages, comparisonCheckedOn } from '../../scripts/site-utils.mjs';
 
 const world = JSON.parse(fs.readFileSync('content/data/world-countries.json', 'utf8'));
 const topCountries = [...world.countries].sort((a, b) => b.births - a.births).slice(0, 42);
@@ -22,49 +24,53 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
   const play = p + '/play/';
   const isZh = (lang.prefix || '').startsWith('zh');
   const tw = lang.prefix === 'zh-tw';
-  const tx = (en, zh, twStr) => (tw ? (twStr || zh) : isZh ? zh : en);
+  const { h, ui, homeStrings } = surfaceCopy(lang.prefix || 'en');
+  const retry = `<div class="fallback-status" role="alert" hidden data-load-error>${esc(h.failure)} <button type="button" class="btn-ghost" data-retry>${esc(h.retry)}</button></div>`;
   const how = `<section class="content-section"><h2>${esc(c.how)}</h2><div class="feature-grid">${c.steps.map(([h, t]) => `<article class="paper-card"><h3>${esc(h)}</h3><p>${esc(t)}</p></article>`).join('')}</div></section>`;
   const alt = [...clusters].find(([path, cl]) => path.includes('/alternatives/') && cl[lang.hreflang] === path)?.[0];
 
   if (type === 'home') {
     const heroHtml = isZh
-      ? `<h1 class="hero-title"><span class="accent">${tw ? '80 億' : '80 亿'}</span>分之 <span class="accent">1</span></h1>`
-      : `<h1 class="hero-title"><span class="accent">1</span> in 8<br>Billion</h1>`;
+      ? `<h1 class="hero-title"><span class="accent">${tw ? '80億' : '80亿'}</span>分之一</h1>`
+      : `<h1 class="hero-title"><span class="accent">1</span> in 8 Billion</h1>`;
     return `
       <div id="home-app">
+        <script type="application/json" id="home-strings">${homeStrings}</script>
         <section class="hero-split">
           <div class="hero-left">
-            <p class="kicker">v2.0 · ${tx('Free life simulation · Real statistics from 172 countries & territories', '免费人生模拟 · 172 个国家与地区真实统计数据', '免費人生模擬 · 172 個國家與地區真實統計資料')}</p>
+            <p class="kicker">${esc(h.independent)}</p>
             ${heroHtml}
-            <p class="hero-lead">${esc(row.h1)} — ${esc(c.intro)}</p>
+            <p class="hero-lead">${esc(c.intro)}</p>
+            <div class="hero-actions">
+              <a class="btn-crimson" href="${play}?autostart=1" data-be-born>${esc(c.start)}</a>
+              <a class="btn-ghost daily-home-link" href="${play}#daily">${esc(ui.c0428)}</a>
+            </div>
+            ${retry}
             <div class="rt-row">
-              <div><span class="rt-val" data-rt-born>0</span><span class="rt-lbl">${tx('Babies born since you opened this page', '打开本页后全球已出生婴儿', '打開本頁後全球已出生嬰兒')}</span></div>
-              <div><span class="rt-val" data-rt-died>0</span><span class="rt-lbl">${tx('People who passed away in that time', '同一时间段内全球离世人数', '同一時間段內全球離世人數')}</span></div>
+              <div><span class="rt-val" data-rt-born>0</span><span class="rt-lbl">${esc(h.births)}</span></div>
+              <div><span class="rt-val" data-rt-died>0</span><span class="rt-lbl">${esc(h.deaths)}</span></div>
             </div>
             <div class="theme-row">
-              <span class="theme-pill">${tx("Today's theme", '今日主题', '今日主題')}</span>
-              <strong data-daily-theme>Family</strong>
-              <a class="btn-link" href="${p}/codex/">${tx('172 countries →', '172 国图鉴 →', '172 國圖鑑 →')}</a>
+              <span class="theme-pill">${esc(h.theme)}</span>
+              <strong data-daily-theme>…</strong>
+              <a class="btn-link" href="${p}/codex/">${esc(h.atlas)}</a>
             </div>
-            <p class="live-ticker"><span class="pulse-dot" aria-hidden="true"></span><span data-live-birth>${tx('Sampling global birth weights...', '正在实时采样全球出生权重...', '正在即時取樣全球出生權重...')}</span></p>
-            <div class="hero-actions">
-              <button class="btn-crimson" type="button" data-be-born>${esc(c.start)}</button>
-              <a class="btn-ghost" href="#memorial-hall">${esc(c.homeArchive.featuredBtn)}</a>
-            </div>
+            <p class="live-ticker"><span class="pulse-dot" aria-hidden="true"></span><span data-live-birth>${esc('…')}</span></p>
+            <a class="btn-link" href="#memorial-hall">${esc(c.homeArchive.featuredBtn)}</a>
             <div class="hero-presets">
-              <span class="presets-lbl">${tx('Or jump directly to:', '或直接降生在：', '或直接降生在：')}</span>
-              <a class="preset-chip" href="${play}?country=IND&autostart=1">${tx('India', '印度', '印度')} <small>17.6%</small></a>
-              <a class="preset-chip" href="${play}?country=CHN&autostart=1">${tx('China', '中国', '中國')} <small>6.7%</small></a>
-              <a class="preset-chip" href="${play}?country=NGA&autostart=1">${tx('Nigeria', '尼日利亚', '奈及利亞')} <small>5.7%</small></a>
-              <a class="preset-chip" href="${play}?country=USA&autostart=1">${tx('United States', '美国', '美國')} <small>2.8%</small></a>
-              <a class="preset-chip" href="${play}?country=JPN&autostart=1">${tx('Japan', '日本', '日本')} <small>0.6%</small></a>
+              <span class="presets-lbl">${esc(h.jump)}</span>
+              <a class="preset-chip" href="${play}?country=IND&autostart=1">${esc(countryName(world.countries.find(x => x.id === 'IND'), lang))} <small>17.6%</small></a>
+              <a class="preset-chip" href="${play}?country=CHN&autostart=1">${esc(countryName(world.countries.find(x => x.id === 'CHN'), lang))} <small>6.7%</small></a>
+              <a class="preset-chip" href="${play}?country=NGA&autostart=1">${esc(countryName(world.countries.find(x => x.id === 'NGA'), lang))} <small>5.7%</small></a>
+              <a class="preset-chip" href="${play}?country=USA&autostart=1">${esc(countryName(world.countries.find(x => x.id === 'USA'), lang))} <small>2.8%</small></a>
+              <a class="preset-chip" href="${play}?country=JPN&autostart=1">${esc(countryName(world.countries.find(x => x.id === 'JPN'), lang))} <small>0.6%</small></a>
             </div>
             <div class="paper-card hero-digest">
-              <div class="digest-item"><b>172</b><span>${tx('UN countries & territories', '覆盖联合国国家与地区', '涵蓋聯合國國家與地區')}</span></div>
-              <div class="digest-item"><b>53–86</b><span>${tx('Life expectancy range (yrs)', '各国预期寿命跨度（岁）', '各國預期壽命跨度（歲）')}</span></div>
-              <div class="digest-item"><b>6</b><span>${tx('Free archival share cards', '款免费终章纪念分享卡', '款免費終章紀念分享卡')}</span></div>
+              <div class="digest-item"><b>172</b><span>${esc(h.places)}</span></div>
+              <div class="digest-item"><b>53–86</b><span>${esc(h.lifespan)}</span></div>
+              <div class="digest-item"><b>6</b><span>${esc(h.cards)}</span></div>
             </div>
-            <section class="paper-card hero-archive" data-archive-bar data-lbl-latest="${esc(c.homeArchive.latest)}">
+            <section class="paper-card hero-archive" data-archive-bar data-clarity-mask="true" data-lbl-latest="${esc(c.homeArchive.latest)}">
               <div class="archive-head">
                 <span class="archive-badge">${esc(c.homeArchive.archiveTitle)}</span>
                 <a class="btn-link" href="${p}/passport/">${esc(c.homeArchive.archiveBtn)}</a>
@@ -86,65 +92,65 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
               <div id="map-tooltip" class="map-tooltip" hidden></div>
             </div>
             <div class="paper-card odds-card">
-              <h2 id="home-odds-title">${tx('If you were a baby born right now', '如果你是此刻刚出生的婴儿', '如果你是此刻剛出生的嬰兒')}</h2>
-              <p class="muted">${esc(c.sourceYear)} · 172 ${tx('countries & territories', '个国家与地区', '個國家與地區')}</p>
+              <h2 id="home-odds-title">${esc(ui.c0430)}</h2>
+              <p class="muted">${esc(c.sourceYear)} · 172 ${esc(h.places)}</p>
               <div id="home-odds-list" class="odds-list"></div>
-              <button class="btn-ghost" type="button" data-open-all-countries>${tx('See statistics for all 172 countries', '查看全部 172 国出生统计', '查看全部 172 國出生統計')}</button>
+              <button class="btn-ghost" type="button" disabled data-open-all-countries>${esc(h.all)}</button>
             </div>
           </div>
         </section>
 
-        <section class="prebirth-studio" aria-label="${tx('Customize your birth', '定制你的模拟人生参数', '自訂你的模擬人生參數')}">
+        <section class="prebirth-studio" inert aria-busy="true" aria-label="${esc(h.settings)}">
           <div class="setup-head">
-            <h2>${tx('Shape how your life begins', '设定这一生的开局方式', '設定這一生的開局方式')}</h2>
-            <span class="muted">${tx('Saved locally · takes effect on your next new life', '设置自动保存在本地 · 开启新人生时立即按此配置生效', '設定自動儲存在本地 · 開啟新人生時立即依此配置生效')}</span>
+            <h2>${esc(h.settings)}</h2>
+            <span class="muted">${esc(h.saved)}</span>
           </div>
 
           <div class="setup-row-3">
             <div class="paper-card seg-box" data-opt-group="era">
-              <h3>${tx('1 · The world you are born into', '1 · 出生的世界与年代', '1 · 出生的世界與年代')}</h3>
+              <h3>${esc(h.era)}</h3>
               <div class="seg-btns">
-                <button type="button" data-val="past">${tx('The past', '过去时代', '過去時代')}</button>
-                <button type="button" data-val="now" aria-pressed="true">${tx('Today', '当代 · 2026', '當代 · 2026')}</button>
-                <button type="button" data-val="future">${tx('The future', '未来世界', '未來世界')}</button>
-                <button type="button" data-val="any">${tx('Any world', '随机年代', '隨機年代')}</button>
+                <button type="button" data-val="past">${esc(h.past)}</button>
+                <button type="button" data-val="now" aria-pressed="true">${esc(h.now)}</button>
+                <button type="button" data-val="future">${esc(h.future)}</button>
+                <button type="button" data-val="any">${esc(h.any)}</button>
               </div>
               <div id="past-year-row" style="margin-top:10px" hidden>
-                <select id="past-year-select" class="opt-select" aria-label="Birth year">
+                <select id="past-year-select" class="opt-select" aria-label="${esc(h.birthYear)}">
                   <option value="1950">1950</option><option value="1965">1965</option><option value="1980" selected>1980</option><option value="1995">1995</option><option value="2005">2005</option><option value="2015">2015</option>
                 </select>
               </div>
-              <p class="seg-note" data-opt-desc="era">${tx('2026 baseline using the latest UN & World Bank tables.', '以当下 2026 年的联合国人口与经济基线作为起点。', '以當下 2026 年的聯合國人口與經濟基線作為起點。')}</p>
+              <p class="seg-note" data-opt-desc="era">${esc(ui.c0444)}</p>
             </div>
 
             <div class="paper-card seg-box" data-opt-group="birthMode">
-              <h3>${tx('2 · How your birthplace is drawn', '2 · 出生池权重方式', '2 · 出生池權重方式')}</h3>
+              <h3>${esc(h.weights)}</h3>
               <div class="seg-list">
                 <button type="button" data-val="baby" aria-pressed="true">
-                  <strong>${tx('Babies born now', '此刻新生儿分布', '此刻新生兒分佈')}</strong>
-                  <small>${tx('Weighted by annual births — higher odds in South Asia & Africa.', '按年度新生儿人数抽取，南亚与非洲出生概率更高。', '依年度新生兒人數抽取，南亞與非洲出生機率更高。')}</small>
+                  <strong>${esc(h.newborns)}</strong>
+                  <small>${esc(h.byBirths)}</small>
                 </button>
                 <button type="button" data-val="all">
-                  <strong>${tx('The 8 billion alive now', '全球 80 亿现存人口', '全球 80 億現存人口')}</strong>
-                  <small>${tx('Weighted by total living population across all age groups.', '按全球总现存人口分布抽取，涵盖更广泛成熟人口结构。', '依全球總現存人口分佈抽取，涵蓋更廣泛成熟人口結構。')}</small>
+                  <strong>${esc(h.population)}</strong>
+                  <small>${esc(h.byPopulation)}</small>
                 </button>
               </div>
             </div>
 
             <div class="paper-card seg-box" data-opt-group="length">
-              <h3>${tx('3 · Length & rhythm of one life', '3 · 一生的节奏长度', '3 · 一生的節奏長度')}</h3>
+              <h3>${esc(h.pace)}</h3>
               <div class="seg-list">
                 <button type="button" data-val="quick">
-                  <strong>${tx('Quick (~10 min)', '快速节奏（约 10 分钟）', '快速節奏（約 10 分鐘）')}</strong>
-                  <small>${tx('Fast year progression, focused on major crossroads.', '年份推进更紧凑，聚焦重要人生抉择。', '年份推進更緊湊，聚焦重要人生抉擇。')}</small>
+                  <strong>${esc(c.quick)}</strong>
+                  <small>${esc(h.fastHint)}</small>
                 </button>
                 <button type="button" data-val="30min" aria-pressed="true">
-                  <strong>${tx('Standard (~30 min)', '标准体验（约 30 分钟）', '標準體驗（約 30 分鐘）')}</strong>
-                  <small>${tx('Recommended pace to read milestones and shape habits.', '推荐节奏，从容阅读每年的经历与习惯演变。', '推薦節奏，從容閱讀每年的經歷與習慣演變。')}</small>
+                  <strong>${esc(c.full)}</strong>
+                  <small>${esc(h.normalHint)}</small>
                 </button>
                 <button type="button" data-val="1hr">
-                  <strong>${tx('Slow (~1 hr)', '慢读沉浸（约 1 小时）', '慢讀沉浸（約 1 小時）')}</strong>
-                  <small>${tx('Unhurried cadence with extra pauses for reflection.', '舒缓年表与更多停顿时刻，细品每一个四季。', '舒緩年表與更多停頓時刻，細品每一個四季。')}</small>
+                  <strong>${esc(c.slow)}</strong>
+                  <small>${esc(h.slowHint)}</small>
                 </button>
               </div>
             </div>
@@ -153,31 +159,31 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
           <div class="paper-card setup-prefs">
             <div class="pref-selects">
               <label class="pref-field">
-                <span>${tx('Country to compare against', '对比你所在的真实国家', '對比你所在的真實國家')}</span>
-                <select id="home-country-select" class="opt-select" aria-label="Your actual country"></select>
+                <span>${esc(h.compare)}</span>
+                <select disabled id="home-country-select" data-search="${esc(ui.c0387)}" class="opt-select"></select>
               </label>
               <label class="pref-field">
-                <span>${tx('Display currency', '货币单位', '貨幣單位')}</span>
-                <select id="currency-select" class="opt-select" aria-label="Currency"></select>
+                <span>${esc(h.currency)}</span>
+                <select id="currency-select" class="opt-select"></select>
               </label>
               <label class="pref-field">
-                <span>${tx('Auto mode leaning', '自动推进倾向', '自動推進傾向')}</span>
-                <select id="auto-leaning-select" class="opt-select" aria-label="Auto decision inclination">
-                  <option value="balanced">${tx('Auto: Balanced', '自动：均衡发展', '自動：均衡發展')}</option>
-                  <option value="cautious">${tx('Auto: Cautious', '自动：稳健健康', '自動：穩健健康')}</option>
-                  <option value="bold">${tx('Auto: Bold', '自动：冒险探索', '自動：冒險探索')}</option>
-                  <option value="family">${tx('Auto: Family', '自动：家庭温暖', '自動：家庭溫暖')}</option>
+                <span>${esc(h.leaning)}</span>
+                <select id="auto-leaning-select" class="opt-select">
+                  <option value="balanced">${esc(h.balanced)}</option>
+                  <option value="cautious">${esc(h.cautious)}</option>
+                  <option value="bold">${esc(h.bold)}</option>
+                  <option value="family">${esc(h.family)}</option>
                 </select>
               </label>
             </div>
             <div class="pref-toggles">
-              <label class="toggle-pill"><input type="checkbox" id="opt-gentler" /><span>${tx('Gentler mode (filter harsh scenes)', '温和模式（过滤沉重与战乱事件）', '溫和模式（過濾沉重與戰亂事件）')}</span></label>
-              <label class="toggle-pill"><input type="checkbox" id="opt-autodec" checked /><span>${tx('Pause briefly on Auto decisions', '自动模式下仍短暂停留显示关键抉择', '自動模式下仍短暫停留顯示關鍵抉擇')}</span></label>
-              <label class="toggle-pill"><input type="checkbox" id="opt-classroom" /><span>${tx('Classroom mode (skip death slides)', '课堂教学模式（直达数据结果）', '課堂教學模式（直達資料結果）')}</span></label>
+              <label class="toggle-pill"><input type="checkbox" id="opt-gentler" /><span>${esc(h.gentle)}</span></label>
+              <label class="toggle-pill"><input type="checkbox" id="opt-autodec" checked /><span>${esc(h.pause)}</span></label>
+              <label class="toggle-pill"><input type="checkbox" id="opt-classroom" /><span>${esc(h.classroom)}</span></label>
             </div>
             <div class="setup-actions">
               <span class="setup-summary" data-setup-summary></span>
-              <button class="btn-crimson" type="button" data-be-born>${tx('Begin with these settings', '按此设置开启新人生', '按此設定開啟新人生')}</button>
+              <a class="btn-crimson" href="${play}?autostart=1" data-be-born>${esc(h.begin)}</a>
             </div>
           </div>
         </section>
@@ -191,38 +197,38 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
           <div class="memorial-grid">
             <article class="paper-card memorial-card" data-mem-id="eth-sherif" data-mem-base="342">
               <canvas class="mem-room" data-mem-room data-variant="shop" data-wall="#f2e9d6" data-floor="#b5895a" data-accent="#8C1D35" data-pet="1"></canvas>
-              <div class="mem-meta"><span>ETH · 2026–2104</span><span>${tx('Age 78 · Quintile 3', '享年 78 岁 · 中等收入', '享年 78 歲 · 中等收入')}</span></div>
-              <h3 style="margin:0;font-family:var(--f-display)">Sherif Musa · ${tx('Addis Ababa', '亚的斯亚贝巴', '阿迪斯阿貝巴')}</h3>
-              <p class="mem-quote">“${tx('Walked across the city every dawn to keep the family shop open.', '每天清晨走过整座城去开店，只为让一家人吃上热饭。', '每天清晨走過整座城去開店，只為讓一家人吃上熱飯。')}”</p>
-              <a class="btn-link" href="${p}/play/?country=ETH&autostart=1">${tx('Live in Ethiopia →', '在埃塞俄比亚降生 →', '在衣索比亞降生 →')}</a>
+              <div class="mem-meta"><span>ETH · 2026–2104</span><span>${esc(h.age78)}</span></div>
+              <h3 style="margin:0;font-family:var(--f-display)">Sherif Musa · ${esc(h.addis)}</h3>
+              <p class="mem-quote">“${esc(h.shop)}”</p>
+              <a class="btn-link" href="${p}/play/?country=ETH&autostart=1">${esc(countryName(world.countries.find(x => x.id === 'ETH'), lang) + ' · ' + ui.c0399)}</a>
               <div class="mem-foot">
-                <button class="mem-keep-btn" type="button" data-mem-keep="eth-sherif" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7a4 4 0 0 1 7 3.4C19 15.6 12 20 12 20z"/></svg><span>${tx('Remember', '记在心上', '記在心上')}</span> <b data-mem-cnt>342</b></button>
-                <span class="mem-keep-note" data-mem-note>${tx('342 travelers remembered this', '342 位旅人曾记在心上', '342 位旅人曾記在心上')}</span>
-                <button class="mem-flag-btn" type="button" data-mem-flag="eth-sherif">${tx('Report', '反馈', '回報')}</button>
+                <button class="mem-keep-btn" type="button" data-mem-keep="eth-sherif" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7a4 4 0 0 1 7 3.4C19 15.6 12 20 12 20z"/></svg><span>${esc(ui.c0449)}</span> <b data-mem-cnt>342</b></button>
+                <span class="mem-keep-note" data-mem-note>${esc(ui.c0451.replace('{v0}', '342'))}</span>
+                <button class="mem-flag-btn" type="button" data-mem-flag="eth-sherif">${esc(h.report)}</button>
               </div>
             </article>
             <article class="paper-card memorial-card" data-mem-id="chn-linmei" data-mem-base="518">
               <canvas class="mem-room" data-mem-room data-variant="study" data-wall="#dce5db" data-floor="#765338" data-accent="#1D6F63" data-night="1"></canvas>
-              <div class="mem-meta"><span>CHN · 1980–2056</span><span>${tx('Age 76 · Rural → City', '享年 76 岁 · 乡村进城', '享年 76 歲 · 鄉村進城')}</span></div>
-              <h3 style="margin:0;font-family:var(--f-display)">${tx('Lin Mei · Henan', '林梅 · 河南', '林梅 · 河南')}</h3>
-              <p class="mem-quote">“${tx('Saved every winter coin so both children could reach university.', '攒下每个冬天的工钱，终于送两个孩子走进了大学校门。', '存下每個冬天的工錢，終於送兩個孩子走進了大學校門。')}”</p>
-              <a class="btn-link" href="${p}/play/?country=CHN&autostart=1">${tx('Live in China →', '在中国降生 →', '在中國降生 →')}</a>
+              <div class="mem-meta"><span>CHN · 1980–2056</span><span>${esc(h.age76)}</span></div>
+              <h3 style="margin:0;font-family:var(--f-display)">${esc(h.henan)}</h3>
+              <p class="mem-quote">“${esc(h.study)}”</p>
+              <a class="btn-link" href="${p}/play/?country=CHN&autostart=1">${esc(countryName(world.countries.find(x => x.id === 'CHN'), lang) + ' · ' + ui.c0399)}</a>
               <div class="mem-foot">
-                <button class="mem-keep-btn" type="button" data-mem-keep="chn-linmei" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7a4 4 0 0 1 7 3.4C19 15.6 12 20 12 20z"/></svg><span>${tx('Remember', '记在心上', '記在心上')}</span> <b data-mem-cnt>518</b></button>
-                <span class="mem-keep-note" data-mem-note>${tx('518 travelers remembered this', '518 位旅人曾记在心上', '518 位旅人曾記在心上')}</span>
-                <button class="mem-flag-btn" type="button" data-mem-flag="chn-linmei">${tx('Report', '反馈', '回報')}</button>
+                <button class="mem-keep-btn" type="button" data-mem-keep="chn-linmei" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7a4 4 0 0 1 7 3.4C19 15.6 12 20 12 20z"/></svg><span>${esc(ui.c0449)}</span> <b data-mem-cnt>518</b></button>
+                <span class="mem-keep-note" data-mem-note>${esc(ui.c0451.replace('{v0}', '518'))}</span>
+                <button class="mem-flag-btn" type="button" data-mem-flag="chn-linmei">${esc(h.report)}</button>
               </div>
             </article>
             <article class="paper-card memorial-card" data-mem-id="bra-sofia" data-mem-base="286">
               <canvas class="mem-room" data-mem-room data-variant="choir" data-wall="#dde5ee" data-floor="#c4beb2" data-accent="#C48A2B" data-pet="1"></canvas>
-              <div class="mem-meta"><span>BRA · 2002–2081</span><span>${tx('Age 79 · Quintile 4', '享年 79 岁 · 中高收入', '享年 79 歲 · 中高收入')}</span></div>
-              <h3 style="margin:0;font-family:var(--f-display)">Sofia Silva · ${tx('São Paulo', '圣保罗', '聖保羅')}</h3>
-              <p class="mem-quote">“${tx('Kept singing in the neighborhood choir until eighty.', '一直唱到八十岁，街坊邻居都记得她窗台上的盆栽。', '一直唱到八十歲，街坊鄰居都記得她窗台上的盆栽。')}”</p>
-              <a class="btn-link" href="${p}/play/?country=BRA&autostart=1">${tx('Live in Brazil →', '在巴西降生 →', '在巴西降生 →')}</a>
+              <div class="mem-meta"><span>BRA · 2002–2081</span><span>${esc(h.age79)}</span></div>
+              <h3 style="margin:0;font-family:var(--f-display)">Sofia Silva · ${esc(h.sao)}</h3>
+              <p class="mem-quote">“${esc(h.choir)}”</p>
+              <a class="btn-link" href="${p}/play/?country=BRA&autostart=1">${esc(countryName(world.countries.find(x => x.id === 'BRA'), lang) + ' · ' + ui.c0399)}</a>
               <div class="mem-foot">
-                <button class="mem-keep-btn" type="button" data-mem-keep="bra-sofia" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7a4 4 0 0 1 7 3.4C19 15.6 12 20 12 20z"/></svg><span>${tx('Remember', '记在心上', '記在心上')}</span> <b data-mem-cnt>286</b></button>
-                <span class="mem-keep-note" data-mem-note>${tx('286 travelers remembered this', '286 位旅人曾记在心上', '286 位旅人曾記在心上')}</span>
-                <button class="mem-flag-btn" type="button" data-mem-flag="bra-sofia">${tx('Report', '反馈', '回報')}</button>
+                <button class="mem-keep-btn" type="button" data-mem-keep="bra-sofia" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7a4 4 0 0 1 7 3.4C19 15.6 12 20 12 20z"/></svg><span>${esc(ui.c0449)}</span> <b data-mem-cnt>286</b></button>
+                <span class="mem-keep-note" data-mem-note>${esc(ui.c0451.replace('{v0}', '286'))}</span>
+                <button class="mem-flag-btn" type="button" data-mem-flag="bra-sofia">${esc(h.report)}</button>
               </div>
             </article>
           </div>
@@ -231,7 +237,7 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
         <section class="content-section">
           <div class="section-head">
             <h2>${esc(c.how)}</h2>
-            <a class="btn-link" href="${p}/about/">${tx('Methodology & 172 countries →', '数据说明与全部国家 →', '資料說明與全部國家 →')}</a>
+            <a class="btn-link" href="${p}/about/">${esc(h.method)}</a>
           </div>
           <div class="bento-3">
             <article class="paper-card bento-card">
@@ -245,7 +251,7 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
               <p>${esc(c.steps[1][1])}</p>
             </article>
             <article class="paper-card bento-card">
-              <div class="bento-top"><span class="bento-badge is-sim">16 Grains</span><small class="muted">03</small></div>
+              <div class="bento-top"><span class="bento-badge is-sim">16 · ${esc(ui.c0380)}</span><small class="muted">03</small></div>
               <h3>${esc(c.steps[2][0])}</h3>
               <p>${esc(c.steps[2][1])}</p>
             </article>
@@ -254,20 +260,20 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
 
         <div id="all-countries-modal" class="modal-backdrop" hidden>
           <div class="modal-box modal-wide">
-            <div class="modal-top"><span class="modal-badge">172 ${tx('Countries & Territories', '个国家与地区', '個國家與地區')}</span><button class="modal-skip-btn" type="button" data-close-modal>✕</button></div>
-            <div class="table-wrap"><table><thead><tr><th>#</th><th>${tx('Country', '国家/地区', '國家/地區')}</th><th>${tx('Birth %', '出生占比', '出生佔比')}</th><th>${tx('Life exp.', '预期寿命', '預期壽命')}</th><th>GDP/PPP</th><th>U5</th></tr></thead><tbody></tbody></table></div>
+            <div class="modal-top"><span class="modal-badge">172 ${esc(h.places)}</span><button class="modal-skip-btn" type="button" data-close-modal>✕</button></div>
+            <div class="table-wrap"><table><thead><tr><th>#</th><th>${esc(ui.c0396)}</th><th>${esc(ui.c0397)}</th><th>${esc(ui.c0398)}</th><th>GDP/PPP</th><th>U5</th></tr></thead><tbody></tbody></table></div>
           </div>
         </div>
         <aside class="life-float-dock" data-float-dock aria-label="${esc(c.start)}">
-          <a class="dock-resume" href="${play}?resume=1" data-dock-resume hidden>
+          <a class="dock-resume" href="${play}?resume=1" data-dock-resume data-clarity-mask="true" hidden>
             <span class="dock-pulse" aria-hidden="true"></span>
             <span class="dock-meta"><b data-dock-title></b><small data-dock-sub></small></span>
           </a>
           <div class="dock-idle-copy" data-dock-idle>
-            <strong>${tx('172-country birth lottery', '172 国真实概率抽样')}</strong>
-            <small>${tx('Free · Instant start', '免费免注册 · 点即开局', '免費免註冊 · 點即開局')}</small>
+            <strong>${esc(h.draw)}</strong>
+            <small>${esc(h.free)}</small>
           </div>
-          <button class="btn-crimson dock-born" type="button" data-be-born>${esc(c.start)}</button>
+          <a class="btn-crimson dock-born" href="${play}?autostart=1" data-be-born>${esc(c.start)}</a>
         </aside>
       </div>
 
@@ -275,20 +281,20 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
       <section class="content-section">
         <h2>${esc(c.faqTitle)}</h2>
         ${c.faq.map(([q, a]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
-        <details class="faq"><summary>${tx('How birth shifts across eras (1950 – 2060)', '不同年代出生对比（1950 – 2060）', '不同年代出生對比（1950 – 2060）')}</summary>
+        <details class="faq"><summary>${esc(h.eras)}</summary>
           <div class="era-strip" style="margin-top:12px">
-            <div class="era-tile"><b>1950</b><span>${tx('Post-war (~46 yrs)', '战后年代 (~46岁)', '戰後年代 (~46歲)')}</span><small>${tx('Higher childhood risk and rural agriculture.', '婴幼儿风险较高，农业人口为主。', '嬰幼兒風險較高，農業人口為主。')}</small></div>
-            <div class="era-tile"><b>1980</b><span>${tx('Industrial (~61 yrs)', '转型年代 (~61岁)', '轉型年代 (~61歲)')}</span><small>${tx('Rapid urbanization and primary schools.', '城镇化提速，基础教育普及。', '城鎮化提速，基礎教育普及。')}</small></div>
-            <div class="era-tile"><b>2026</b><span>${tx('Today (~73 yrs)', '此刻当代 (~73岁)', '此刻當代 (~73歲)')}</span><small>${tx('Wide inequality remains across quintiles.', '国家与贫富阶层差距仍显著。', '國家與貧富階層差距仍顯著。')}</small></div>
-            <div class="era-tile"><b>2060</b><span>${tx('Future (~78+ yrs)', '未来推演 (~78+岁)', '未來推演 (~78+歲)')}</span><small>${tx('Longevity, heatwaves & AI work shifts.', '高龄化、气候热浪与工作变革。', '高齡化、氣候熱浪與工作變革。')}</small></div>
+            <div class="era-tile"><b>1950</b><span>${esc(h.war)}</span><small>${esc(h.rural)}</small></div>
+            <div class="era-tile"><b>1980</b><span>${esc(h.industry)}</span><small>${esc(h.city)}</small></div>
+            <div class="era-tile"><b>2026</b><span>${esc(h.today)}</span><small>${esc(h.income)}</small></div>
+            <div class="era-tile"><b>2060</b><span>${esc(h.later)}</span><small>${esc(h.climate)}</small></div>
           </div>
         </details>
-        <details class="faq"><summary>${esc(c.births)} — ${tx('Top 42 countries & territories table', '全球前 42 国出生概率明细表', '全球前 42 國出生機率明細表')}</summary>
+        <details class="faq"><summary>${esc(c.births)} — ${esc(h.table)}</summary>
           <p class="muted" style="margin:10px 0 8px">${esc(c.dataIntro)}</p>
           ${list(c, lang)}
         </details>
       </section>
-      <p class="muted">${esc(c.independent)}${alt ? ` <a href="${alt}">${esc(tx(c.compare.label + ' (1in8b.life / 1in8.life) →', '本站与 1in8b.life / 1in8.life 及同类游戏对比 →', '本站與 1in8b.life / 1in8.life 及同類遊戲對比 →'))}</a>` : ''}</p>
+      <p class="muted">${esc(c.independent)}${alt ? ` <a href="${alt}">${esc(c.compare.label + ' (1in8b.life / 1in8b.app) →')}</a>` : ''}</p>
     `;
   }
 
@@ -297,6 +303,8 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
       <div class="content-section" style="margin-top:6px">
         <h1 style="font-family:var(--f-display);margin:0">${esc(c.nav.play)} · ${esc(brand(lang))}</h1>
       </div>
+      ${retry}
+      <noscript><p class="notice">${esc(h.enableScript)}</p></noscript>
       <section id="game" class="screen-shell" data-clarity-mask="true" aria-live="polite">
         <div class="sim-ready paper-card">
           <h2>${esc(c.poem)}</h2>
@@ -319,7 +327,8 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
         <h2>${esc(c.sources)}</h2>
         <p>${esc(c.dataIntro)}</p>
         <p>${esc(c.dataMethod)}</p>
-        <div class="table-wrap"><table><thead><tr><th>${esc(c.dataset)}</th><th>${esc(c.dataset)}</th></tr></thead><tbody>${records.map(x => `<tr><th><a href="${esc(x.url || x.urls?.[0] || 'https://population.un.org/wpp/')}">${esc(x.name || x.org || x.publisher || x.id)}</a></th><td>${esc((x.dataset || x.title || x.id) + ' · 2023')}</td></tr>`).join('')}</tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>${esc(c.sources)}</th><th>${esc(c.dataset)}</th></tr></thead><tbody>${records.map(x => `<tr><th><a href="${esc(x.url || x.urls?.[0] || 'https://population.un.org/wpp/')}">${esc(x.name || x.org || x.publisher || x.id)}</a></th><td>${esc((x.dataset || x.title || x.id) + ' · 2023')}</td></tr>`).join('')}</tbody></table></div>
+        ${aboutGuide(c, lang, world)}
         ${list(c, lang)}
         <p>${esc(c.fiction)}</p>
         ${contentBreakAd}
@@ -335,7 +344,7 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
     return `
       <article class="content-section">
         <header class="col-hero">
-          <p class="kicker">${esc(type === 'codex' ? tx('ATLAS & COLLECTION', '世界出生分布与收集图鉴', '世界出生分佈與收集圖鑑') : tx('LIFE PASSPORT · ARCHIVE', '本地个人档案与像素村落', '本地個人檔案與像素村落'))}</p>
+          <p class="kicker">${esc(type === 'codex' ? h.codex : h.passport)}</p>
           <div class="col-hero-row">
             <div>
               <h1>${esc(c.collectionTitles[type])}</h1>
@@ -347,19 +356,44 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
             </div>
           </div>
         </header>
+        ${retry}
+        <div id="collection" data-clarity-mask="true" aria-busy="true">
+          <div class="codex-stats" aria-hidden="true">${(type === 'codex' ? ['c0379','c0380','c0381'] : ['c0404','c0406','c0408','c0409']).map(key => `<div class="kpi-tile"><div class="kpi-top">${esc(ui[key])}</div><b>—</b><div class="kpi-bar"></div></div>`).join('')}</div>
+          <section class="paper-card collection-loading" aria-hidden="true"><h3>${esc(type === 'codex' ? ui.c0382 : ui.c0410)}</h3></section>
+        </div>
         ${earlyBreakAd}
-        <div id="collection"><p class="muted">${esc(c.empty)}</p></div>
         ${type === 'passport' ? `
-          <details class="paper-card" id="passport-transfer">
+          <details class="paper-card" id="passport-transfer"
+            data-failed="${esc(ui.c0425)}" data-invalid="${esc(ui.c0426)}" data-copied="${esc(ui.c0419)}"
+            data-manual="${esc(h.manual)}" data-limit="${esc(h.limit)}">
             <summary style="cursor:pointer;font-weight:700">${esc(c.ux.backup)} · ${esc(c.import)} / ${esc(c.export)}</summary>
             <div style="margin-top:12px" data-clarity-mask="true">
               <p class="muted">${esc(c.ux.backupHint)}</p>
-              <textarea id="passport-code" class="opt-select" rows="3" spellcheck="false" autocomplete="off" maxlength="204800" aria-label="${esc(c.import)}"></textarea>
+              <p class="muted">${esc(h.snapshot)}</p>
+              <input hidden type="file" accept=".txt,text/plain" data-backup-file>
+              <textarea id="passport-code" class="opt-select" rows="3" spellcheck="false" autocomplete="off" aria-label="${esc(c.import)}"></textarea>
               <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
                 <button class="btn-ghost" type="button" data-export>${esc(c.export)}</button>
                 <button class="btn-ghost" type="button" data-import>${esc(c.import)}</button>
+                <button class="btn-ghost" type="button" data-download>${esc(h.download)}</button>
+                <button class="btn-ghost" type="button" data-upload>${esc(h.upload)}</button>
+                <button class="btn-ghost" type="button" data-undo hidden>${esc(h.undo)}</button>
                 <button class="btn-ghost" type="button" data-reset>${esc(c.reset)}</button>
               </div>
+              <dialog class="paper-card backup-dialog" aria-labelledby="backup-title">
+                <h3 id="backup-title">${esc(c.ux.backup)}</h3>
+                <p data-when="import">${esc(ui.c0421)}</p>
+                <p data-when="reset">${esc(h.resetConfirm)}</p>
+                <p data-when="undo">${esc(h.undoConfirm)}</p>
+                <p class="muted">${esc(h.snapshot)}</p>
+                <div class="mode">
+                  <button type="button" class="btn-ghost" data-backup-cancel autofocus>${esc(ui.c0424)}</button>
+                  <button type="button" class="btn-ghost" data-when="import" data-backup-mode="merge">${esc(ui.c0422)}</button>
+                  <button type="button" class="btn-crimson" data-when="import" data-backup-mode="replace">${esc(ui.c0423)}</button>
+                  <button type="button" class="btn-crimson" data-when="reset" data-backup-mode="reset">${esc(c.reset)}</button>
+                  <button type="button" class="btn-crimson" data-when="undo" data-backup-mode="undo">${esc(h.undo)}</button>
+                </div>
+              </dialog>
               <p id="import-status" role="status" class="seed-status"></p>
             </div>
           </details>
@@ -381,59 +415,14 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
 
   if (type === 'alternatives') {
     const a = c.comparison;
-    const altPaceByLocale = {
-      en: 'Quick / Standard / Slow; 1×–64×; Auto inclinations',
-      'zh-cn': '快速/标准/慢读；1×–64×倍速；四种自动倾向',
-      'zh-tw': '快速/標準/慢讀；1×–64×倍速；四種自動傾向',
-      ja: '高速 / 標準 / じっくり；1×–64×倍速；4種の自動方針',
-      es: 'Rápido / Estándar / Lento; 1×–64×; Auto con 4 estilos',
-      'pt-br': 'Rápido / Padrão / Lento; 1×–64×; 4 estilos no Auto',
-      fr: 'Rapide / Standard / Lent ; 1×–64× ; 4 styles Auto',
-      de: 'Schnell / Standard / Langsam; 1×–64×; 4 Auto-Stile',
-      ru: 'Быстрый / Обычный / Медленный; 1×–64×; 4 стиля Авто'
-    };
-    const altGuideByLocale = {
-      en: {
-        heading: 'Looking for 1in8b.life, 1in8.life, or 1in8b.app?',
-        body: 'Many players searching for “1 in 8 Billion”, 1in8b.life, 1in8b.app, or the shorter spelling 1in8.life are looking for a browser-based birth lottery simulator. 1in8billion.live is an independent, 100% free edition: sample across 172 UN countries and territories, adjust pacing from 1× to 64×, build a pixel Village of Past Lives, save 6 free archival share cards, and transfer progress offline with no sign-up or paywall.'
-      },
-      'zh-cn': {
-        heading: '在找 1in8b.life、1in8.life 或《80亿分之一》网页版？',
-        body: '不少玩家在搜索 1in8b.life、1in8b.app 或简写 1in8.life 时，其实是在寻找《80亿分之一》随机投胎人生模拟器。1in8billion.live 是完全免费、独立开发的网页作品，无需注册即可基于联合国 172 个国家与地区真实统计体验 0 岁到终老，支持 1×–64× 倍速与自动倾向、前世像素村庄、6 款免费纪念分享卡，以及离线导出人生护照代码。'
-      },
-      ja: {
-        heading: '1in8b.life・1in8.life・1in8b.app をお探しの方へ',
-        body: '「80億分の1」や 1in8b.life、1in8b.app、短縮表記の 1in8.life などでブラウザ版出生ガチャを探している方も多いかもしれません。1in8billion.live は登録・課金なしで遊べる独立した無料エディションで、国連統計に基づく172の国・地域の出生確率、1×〜64×倍速進行、前世の村、6種の無料シェアカード、コードによるローカル保存に対応しています。'
-      },
-      es: {
-        heading: '¿Buscas 1in8b.life, 1in8.life o 1in8b.app?',
-        body: 'Quienes buscan 1in8b.life, 1in8b.app o la variante corta 1in8.life suelen buscar un simulador gratuito de lotería de nacimiento en el navegador. 1in8billion.live es una edición independiente y 100% gratuita con 172 países de la ONU, velocidad de 1× a 64×, aldea de vidas pasadas, 6 tarjetas gratis para compartir y exportación local sin cuenta.'
-      },
-      'pt-br': {
-        heading: 'Procurando 1in8b.life, 1in8.life ou 1in8b.app?',
-        body: 'Muitos jogadores que pesquisam 1in8b.life, 1in8b.app ou a grafia curta 1in8.life buscam um simulador de loteria de nascimento no navegador. O 1in8billion.live é uma edição independente e totalmente gratuita com 172 países da ONU, ritmo de 1× a 64×, vila de vidas passadas, 6 cartões grátis e backup local sem cadastro.'
-      },
-      fr: {
-        heading: 'Vous cherchez 1in8b.life, 1in8.life ou 1in8b.app ?',
-        body: 'Les joueurs qui recherchent 1in8b.life, 1in8b.app ou l’abréviation 1in8.life cherchent souvent un simulateur de loterie de naissance dans le navigateur. 1in8billion.live est une édition indépendante 100 % gratuite couvrant 172 pays de l’ONU, avec vitesse 1×–64×, village des vies passées, 6 cartes gratuites et sauvegarde locale sans compte.'
-      },
-      de: {
-        heading: 'Auf der Suche nach 1in8b.life, 1in8.life oder 1in8b.app?',
-        body: 'Wer nach 1in8b.life, 1in8b.app oder der Kurzform 1in8.life sucht, sucht meist eine kostenlose Browser-Geburtslotterie. 1in8billion.live ist eine eigenständige, komplett kostenlose Ausgabe mit 172 UN-Ländern, 1×–64×-Tempo, Dorf früherer Leben, 6 Gratis-Erinnerungskarten und lokalem Code-Backup ohne Konto.'
-      },
-      ru: {
-        heading: 'Ищете 1in8b.life, 1in8.life или 1in8b.app?',
-        body: 'По запросам 1in8b.life, 1in8b.app или сокращённому 1in8.life пользователи часто ищут браузерный симулятор случайного рождения. 1in8billion.live — независимая полностью бесплатная версия: 172 страны по данным ООН, скорость 1×–64×, деревня прошлых жизней, 6 бесплатных карточек и локальный код переноса без регистрации.'
-      }
-    };
-    const locKey = lang.prefix || 'en';
-    const guide = altGuideByLocale[locKey] || altGuideByLocale.en;
+    const pace = [c.quick, c.full, c.slow].join(' / ') + ' · 1×–64×';
+    const checked = `<time datetime="${comparisonCheckedOn}">${comparisonCheckedOn}</time>`;
     const rows = [
-      [a.lifePace, a.appPace, altPaceByLocale[locKey] || altPaceByLocale.en],
+      [a.lifePace, a.appPace, pace],
       [a.lifeBirth, a.appBirth, a.ourBirth],
       ['UN WPP 2024 · UN IGME · World Bank · WHO · ILO', 'UN WPP 2024 · World Bank · ILO', 'UN WPP 2024 · WHO · World Bank · UNESCO'],
       [a.lifePrice, a.appPrice, a.ourPrice],
-      ['19', '15', '11 UI languages'],
+      [a.lifeLanguages, a.appLanguages, String(languages.length)],
       [a.theirAge, a.theirAge, a.ourAge],
       [a.lifeRelation, a.appRelation, a.relation]
     ];
@@ -444,11 +433,11 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
         <div><a class="btn-crimson" href="${play}?autostart=1">${esc(c.start)}</a></div>
         <h2>${esc(c.compare.label)}</h2>
         <div class="table-wrap"><table class="comparison-table"><thead><tr><th scope="col">${esc(c.compare.featureCol)}</th><th scope="col"><a href="https://1in8b.life/">1in8b.life</a></th><th scope="col"><a href="https://1in8b.app/en/">1in8b.app</a></th><th scope="col">${esc(brand(lang))}</th></tr></thead><tbody>${rows.map((r, i) => `<tr><th scope="row">${esc(a.labels[i])}</th>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-        <p class="muted" style="margin-top:8px">${esc(a.snapshot)}</p>
+        <p class="muted" style="margin-top:8px">${esc(a.snapshot).replace('{date}', checked)} · <a href="https://1in8b.life/en/about/">1in8b.life</a> · <a href="https://1in8b.app/en/">1in8b.app</a></p>
         ${earlyBreakAd}
         <section id="search-guide" class="paper-card" style="margin:18px 0;padding:18px">
-          <h2 style="margin-top:0">${esc(guide.heading)}</h2>
-          <p>${esc(guide.body)}</p>
+          <h2 style="margin-top:0">${esc(c.sharing)}</h2>
+          <p>${esc(c.shareText)} ${esc(c.saveText)}</p>
           <p style="margin-bottom:0"><a href="${p}/">${esc(brand(lang))}</a> · <a href="${p}/codex/">${esc(c.nav.codex)}</a> · <a href="${p}/passport/">${esc(c.nav.passport)}</a> · <a href="${p}/about/">${esc(c.nav.about)}</a></p>
         </section>
         ${contentBreakAd}

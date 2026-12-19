@@ -2,7 +2,7 @@
 export function enhanceSelect(sel) {
   if (!sel) return;
   if (sel._cs) { sel._cs(); return; }
-  const isZh = (document.documentElement.dataset.locale || '').startsWith('zh');
+  const label = sel.getAttribute('aria-label') || sel.closest('label')?.querySelector('span')?.textContent || '';
   const w = document.createElement('div');
   w.className = 'cselect' + (sel.classList.contains('ctl-select') ? ' is-sm' : '');
   sel.before(w);
@@ -13,15 +13,36 @@ export function enhanceSelect(sel) {
   btn.innerHTML = `<span class="cselect-val"></span><i class="cselect-chev" aria-hidden="true"></i>`;
   const menu = document.createElement('div');
   menu.className = 'cselect-menu';
-  menu.setAttribute('role', 'listbox');
+  menu.setAttribute('role', 'group');
+  if (label) menu.setAttribute('aria-label', label);
+  btn.setAttribute('aria-expanded', 'false');
   menu.hidden = true;
   w.append(btn, menu);
 
   const sync = () => {
     const opts = [...sel.options];
     btn.firstChild.textContent = sel.selectedOptions[0]?.textContent || opts[0]?.textContent || '';
-    menu.innerHTML = (opts.length > 15 ? `<input type="search" class="cselect-search" placeholder="${isZh ? '搜索国家 / 关键词...' : 'Search...'}">` : '') +
-      opts.map(o => `<button type="button" class="cselect-opt${o.value === sel.value ? ' is-sel' : ''}" data-val="${o.value.replaceAll('"', '&quot;')}">${o.textContent.replaceAll('<', '&lt;')}</button>`).join('');
+    btn.disabled = sel.disabled;
+    if (label) btn.setAttribute('aria-label', label + ' · ' + btn.firstChild.textContent);
+    menu.replaceChildren();
+    if (opts.length > 15) {
+      const search = document.createElement('input');
+      search.type = 'search';
+      search.className = 'cselect-search';
+      search.placeholder = sel.dataset.search || label;
+      search.setAttribute('aria-label', search.placeholder);
+      menu.append(search);
+    }
+    for (const option of opts) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'cselect-opt';
+      item.classList.toggle('is-sel', option.selected);
+      item.setAttribute('aria-pressed', String(option.selected));
+      item.dataset.val = option.value;
+      item.textContent = option.textContent;
+      menu.append(item);
+    }
   };
   const close = () => { w.classList.remove('is-open'); menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
   menu.onclick = e => {

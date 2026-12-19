@@ -3,7 +3,7 @@ export function clarityTag(id){
  if(!id)return '';
  if(typeof id!=='string'||!/^[a-z0-9]{5,30}$/.test(id))throw Error('Invalid Clarity project ID');
  // Independent async vendor loader. No GA4 hooks, consent signals or shared globals.
- return `<script type="text/javascript" data-site-clarity>(function(c,l,a,r,i,t,y){if(l.querySelector('script[src="https://www.clarity.ms/tag/'+i+'"]'))return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(id)});</script>`;
+ return `<script type="text/javascript" data-site-clarity>(function(c,l,a,r,i,t,y){if(c.navigator?.globalPrivacyControl||c.location.search||c.location.hash||['play','passport'].includes(l.documentElement.dataset?.page))return;if(l.querySelector('script[src="https://www.clarity.ms/tag/'+i+'"]'))return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(id)});</script>`;
 }
 const privacy={
  en:'We use Microsoft Clarity for behavioral metrics, heatmaps and session replay to understand navigation and improve the website. Clarity may use cookies and other tracking technologies and process interaction, device and network information. Private life records, family views, notes and personalized previews are masked in recordings. Browser settings and Microsoft’s regional settings affect collection. See the Microsoft Privacy Statement for how Microsoft uses and protects data.',

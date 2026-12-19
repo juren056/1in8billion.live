@@ -1,4 +1,4 @@
-import {tSim,textSim,loadSimLocalePack} from './sim-i18n.js';
+import {tSim,textSim,loadSimLocalePack,fetchSimJson} from './sim-i18n.js';
 import {
   CURRENCIES, INVEST_OPTIONS, WAYS_OF_LIVING, SPEND_ACTIONS,
   FOCUS_OPTIONS, APTITUDE_KEYS
@@ -7,10 +7,10 @@ import {
   hydrateLife, getDailyDateStr, getDailySeedCode, simulateDailyBenchmarks, createHeirLife,
   createNewLife, stepYear, resolveDecision, pickAutoOptionIndex,
   performSpendAction, countryDisplayName, fiveYearDelta,
-  serializeLifeSummary, readArchive, saveArchive, finishLife, makeRng, setStoryPack
+  serializeLifeSummary, readArchive, saveArchive, setStoryPack
 } from './sim-engine.js';
-import { saveActiveLife } from './sim-shared.js';
-import { locText, buildBigDecisions, buildMilestonePause, getShareCaption, buildDecadeStrip } from './sim-events.js';
+import { sameRevision, restorePrompt, checkpoint, switchRun, recordDailyResult, benchmarkRank, validateGameData, sharedFragment, sharedResult } from './sim-session.js';
+import { sourceLabel, locText, getShareCaption, buildDecadeStrip } from './sim-events.js';
 import { setArtPack, drawPortrait, drawScene, describeScene, drawFuneral, drawRoom, drawVillage, renderShareCard } from './sim-art.js';
 import {
   drawWorldMap, renderLifeMapHtml, renderSurvivalCurveSvg,
@@ -20,12 +20,12 @@ import {
 export async function mountGame(config) {
   const host = document.querySelector('#game');
   if (!host) return;
-  const [res, spPack] = await Promise.all([
-    fetch(config.assets.countries),
-    config.assets.storyPack ? fetch(config.assets.storyPack).then(r => r.json()).catch(() => null) : Promise.resolve(null),
+  const [{countries}, spPack] = await Promise.all([
+    fetchSimJson(config.assets.countries),
+    fetchSimJson(config.assets.storyPack),
     loadSimLocalePack(config)
   ]);
-  const { countries } = await res.json();
+  validateGameData(countries, spPack);
   const locale = config.locale || 'en';
   const esc = s => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const q = s => host.querySelector(s), qa = s => host.querySelectorAll(s), isSoft = () => document.documentElement.dataset.soft === '1';
@@ -38,7 +38,7 @@ export async function mountGame(config) {
   const totalPop = countries.reduce((s, c) => s + (c.pop || 0), 0) || 1;
   const shareLabel = m => m === 'all' ? tSim('ui.c0006',null) : tSim('ui.c0007',null);
   const shareStr = (c, m) => m === 'all' ? `${((c.pop || 0) * 100 / totalPop).toFixed(1)}%` : `${c.birthShare}%`;
-  const seedUrl = () => `${location.origin}${config.prefix}/play/?seed=${encodeURIComponent(life.seedCode)}`;
+  const seedUrl = () => `${location.origin}${config.prefix}/play/?seed=${encodeURIComponent(life.seedCode)}${sharedFragment(life, spPack)}`;
   if (spPack) { setStoryPack(spPack); setArtPack(spPack); }
 
   const initArc = readArchive();
@@ -49,12 +49,12 @@ export async function mountGame(config) {
   let phase = 'ready'; // ready | roll | birth | play | slideshow | end
   let speed = 1;
   let paused = false;
+  let pauseBeforeModal = null;
   let autoMode = false;
   let artStyle = initArc.settings?.artStyle || 'pixel';
   let rightTab = 'family';
   let peerUnread = false, dailyBenchCache = null, dailyTimer = null, modalFocus = null;
   const track = (event, data) => { try { window.gtag?.('event',event,data); } catch {} };
-  const saveCurrent = () => saveActiveLife(hydrateLife(life), locale);
   let tickTimer = null;
   let autoTimer = null;
   let pendingDecision = null;
@@ -109,47 +109,180 @@ export async function mountGame(config) {
     tickTimer = setInterval(runOneYear, ms);
   }
 
-  function persistCompletedLife() {
-    if (!life || !life.died) return;
-    const a = readArchive();
-    const summary = serializeLifeSummary(life);
-    if(life.isDaily) {
-      a.dailyRecords ||= {};
-      if(!life.dailyAutoUsed && !a.dailyRecords[life.dailyDate])a.dailyRecords[life.dailyDate]={age:life.age,netAssets:life.stats.netAssets,happy:life.stats.happy,grain:life.grain?.code,completedAt:Date.now()};
-      if(!life.dailyCompletionTracked) {track('daily_life_complete',{date:life.dailyDate,age:life.age,auto_used:!!life.dailyAutoUsed});life.dailyCompletionTracked=true;}
-    }
-    const idx = a.lives.findIndex(x => x.id === summary.id);
-    if (idx >= 0) a.lives[idx] = summary;
-    else a.lives.push(summary);
-    const uniqRegions = new Set(a.lives.map(l => l.region));
-    if (uniqRegions.size >= 5) summary.badges.push('five_continents');
-    delete a.activeLife;
-    saveArchive(a);
-    document.querySelectorAll('[data-passport-count]').forEach(n => { n.textContent = String(a.lives.length); });
+  function storageError(retry) {
+    stopLoop();
+    if (document.querySelector('[data-save-error]')) return false;
+    const box = document.createElement('dialog');
+    box.className = 'paper-card';
+    box.dataset.saveError = '';
+    box.setAttribute('aria-labelledby', 'save-error-text');
+    box.innerHTML = `<p id="save-error-text">${esc(tSim('ui.saveFailed'))}</p>
+      <button class="btn-crimson">${tSim('ui.retrySave')}</button>
+      <button class="btn-ghost">${tSim('ui.cancelExit')}</button>`;
+    document.body.append(box);
+    const dismiss = () => {
+      box.remove();
+      paused = true;
+      if (phase === 'play' && life && !life.died) render();
+      if (phase !== 'end') {
+        const button = document.createElement('button');
+        button.className = 'btn-ghost';
+        button.textContent = tSim('ui.saveFailed') + ' ' + tSim('ui.retrySave');
+        button.onclick = () => { button.remove(); retry(); };
+        host.prepend(button);
+      }
+    };
+    box.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
+    box.querySelector('button').onclick = () => { box.remove(); retry(); };
+    box.lastElementChild.onclick = dismiss;
+    box.showModal();
+    return false;
   }
 
-  const endLife = (slide) => { stopLoop(); persistCompletedLife(); slideStep = 0; phase = slide ? 'slideshow' : 'end'; snd('death'); musicPhase('ending'); render(); };
-  function beginNewLife({ skipRoll = false, ignoreUrl = false, customSeed = null, heirLife = null } = {}) {
-    if(ignoreUrl && (params.has('seed') || params.has('country'))) { history.replaceState(null,'',location.pathname);params.delete('seed');params.delete('country'); }
-    clearInterval(dailyTimer);dailyBenchCache = null;peerUnread = false;paused = false;
+  function saveCurrent() {
+    const state = {phase, paused, speed, decision:pendingDecision, pause:pendingPause};
+    return checkpoint(hydrateLife(life), state) || storageError(() => {
+      if (saveCurrent()) render();
+    });
+  }
+
+  function resumeLife(saved) {
+    if (!saved?.country || saved.died) return render();
     stopLoop();
-    pendingDecision = null;
-    pendingPause = null;
+    clearInterval(dailyTimer);
+    life = hydrateLife(saved);
+    const resumeUrl = params.get('seed') === life.seedCode ? location.href : location.pathname + '?resume=1';
+    history.replaceState({simRun:life.runId}, '', resumeUrl);
+    const state = life.checkpoint || {};
+    phase = state.phase === 'birth' ? 'birth' : 'play';
+    speed = [1,2,4,8,16,32,64].includes(state.speed) ? state.speed : 1;
+    paused = !!state.paused;
+    try {
+      ({decision:pendingDecision, pause:pendingPause} = restorePrompt(life, homeCountry(), locale));
+    } catch {
+      phase = 'ready'; render();
+      return storageError(() => location.reload());
+    }
+    autoMode = peerUnread = false;
+    pauseBeforeModal = null;
+    dailyBenchCache = null;
+    track('life_resume', {daily:!!life.isDaily});
+    render();
+  }
+
+  function restoreParked(index) {
+    const archive = readArchive(), next = archive.parkedLives?.[index];
+    if (!next || (archive.activeLife && !confirm(tSim('ui.switchGame')))) return;
+    if (!switchRun(archive, next, index)) return storageError(() => restoreParked(index));
+    resumeLife(next);
+  }
+
+  function persistCompletedLife() {
+    if (!life?.died) return false;
+    const a = readArchive();
+    if (life.completed) {
+      const record = a.lives.find(x => x.id === life.id);
+      if (!record) return false;
+      record.room = life.room;
+      return saveArchive(a);
+    }
+    if (!sameRevision(a.activeLife, life)) return false;
+    const official = recordDailyResult(a, life);
+    const summary = serializeLifeSummary(life);
+    if (life.runId) summary.runId = life.runId;
+    if (a.lives.some(x => x.id === summary.id)) summary.id += '-' + life.runId;
+    a.lives.push(summary);
+    if (new Set(a.lives.map(l => l.region)).size >= 5) summary.badges.push('five_continents');
+    delete a.activeLife;
+    if (!saveArchive(a)) return false;
+    life.id = summary.id;
+    life.completed = true;
+    const result = {age:life.age, auto_used:!!life.autoUsed || !!life.dailyAutoUsed};
+    track('life_end', {...result, daily:!!life.isDaily, heir_available:life.children.some(c=>c.alive)});
+    if (life.isDaily) {
+      life.dailyPractice = !official;
+      track('daily_life_complete', {...result, date:life.dailyDate, official});
+    }
+    document.querySelectorAll('[data-passport-count]').forEach(n => { n.textContent = String(a.lives.length); });
+    return true;
+  }
+
+  function endLife(slide) {
+    stopLoop();
+    if (!persistCompletedLife()) {
+      storageError(() => endLife(slide));
+      if (!life.completed) {
+        phase = 'end';
+        render();
+        host.insertAdjacentHTML('afterbegin', `<button class="btn-ghost" data-act="retry-end">${esc(tSim('ui.saveFailed'))} ${esc(tSim('ui.retrySave'))}</button>`);
+      }
+      return;
+    }
+    slideStep = 0;
+    phase = slide ? 'slideshow' : 'end';
+    snd('death'); musicPhase('ending'); render();
+  }
+
+  function leaveGame(discard) {
+    if (discard) {
+      if (!confirm(tSim('ui.confirmExit'))) return;
+      const archive = readArchive();
+      if (!sameRevision(archive.activeLife, life)) return storageError(() => leaveGame(true));
+      delete archive.activeLife;
+      if (!saveArchive(archive)) return storageError(() => leaveGame(true));
+    } else if (!saveCurrent()) return;
+    track(discard ? 'life_abandon' : 'life_suspend', {daily:!!life.isDaily});
+    location.assign(location.pathname);
+  }
+
+  function beginNewLife({ skipRoll = false, ignoreUrl = false, customSeed = null, heirLife = null } = {}) {
+    const archive = readArchive();
+    const retry = () => beginNewLife({skipRoll, ignoreUrl, customSeed, heirLife});
+    if (archive.readFailed) { if (!host.dataset.phase) render(); return storageError(retry); }
+    const forced = ignoreUrl ? null : params.get('country');
+    const seedCode = customSeed || (!ignoreUrl && params.get('seed')) || null;
+    const current = archive.activeLife;
+    const matches = item => seedCode && item?.seedCode === seedCode;
+    if (matches(current)) return resumeLife(current);
+    const parked = archive.parkedLives?.findIndex(matches) ?? -1;
+    if (current && !current.died && !confirm(tSim('ui.switchGame'))) return resumeLife(current);
+    if (parked >= 0) {
+      const saved = archive.parkedLives[parked];
+      if (!switchRun(archive, saved, parked)) return storageError(retry);
+      return resumeLife(saved);
+    }
+    savedOpts = archive.settings?.simOptions || {};
+    const next = heirLife || createNewLife({
+      countries, options: { ...savedOpts, forcedCountryId: forced }, seedCode, locale
+    });
+    next.runId = crypto.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
+    next.checkpoint = {phase:'birth'};
+    next.dailyPractice = !!(next.isDaily && archive.dailyRecords?.[next.dailyDate]);
+    next.fromShare = !!(seedCode && !next.isDaily && seedCode === next.seedCode);
+    const compare = sharedResult(location.hash, spPack);
+    if (compare && seedCode === next.seedCode) {
+      next.sharedResult = compare;
+      next.fromShare = true;
+    }
+    if (!switchRun(archive, next)) { if (!host.dataset.phase) render(); return storageError(retry); }
+    const replay = phase === 'end' || phase === 'birth';
+    life = next;
+    phase = 'birth';
+    history.replaceState({simRun:life.runId}, '', ignoreUrl ? location.pathname : location.href);
+    clearInterval(dailyTimer);
+    dailyBenchCache = null;
+    peerUnread = paused = autoMode = false;
+    pauseBeforeModal = null;
+    speed = 1;
+    stopLoop();
+    pendingDecision = pendingPause = null;
     expandedLogIndices = new Set();
     cardFlipped = false;
-    const forced = params.get('country');
-    const seedCode = customSeed || params.get('seed');
-    savedOpts = readArchive().settings?.simOptions || {};
-    life = heirLife || createNewLife({
-      countries,
-      options: { ...savedOpts, forcedCountryId: forced },
-      seedCode,
-      locale
-    });
-
-    if(life.isDaily) {autoMode=false;track('daily_life_start',{date:life.dailyDate});}
-    if(heirLife) {autoMode=false;track('heir_life_start',{generation:life.generation});}
-    saveCurrent();
+    if (replay && !heirLife) track('replay_start',{daily:!!life.isDaily,practice:!!life.dailyPractice});
+    if (life.fromShare) track('share_open',{});
+    if (life.isDaily) track('daily_life_start',{date:life.dailyDate,practice:life.dailyPractice});
+    if (heirLife) track('heir_life_start',{generation:life.generation});
+    track('birth_ready',{daily:!!life.isDaily,shared:life.fromShare});
     const soft = isSoft() || skipRoll;
     if (soft) {
       phase = 'birth';
@@ -174,16 +307,21 @@ export async function mountGame(config) {
       if (step >= 10) {
         clearInterval(rollIv);
         phase = 'birth';
-        saveCurrent();
         snd('reveal');
         render();
       }
     }, 110);
   }
 
+  function advanceYear() {
+    const result = stepYear(life, locale, homeCountry());
+    if (life.age === 18 || life.age === 60) track('milestone', {age:life.age, auto:autoMode});
+    return result;
+  }
+
   function runOneYear() {
     if (!life || life.died || paused || pendingDecision || pendingPause) return;
-    const resYear = stepYear(life, locale, homeCountry());
+    const resYear = advanceYear();
     if(resYear.peerAlert && rightTab !== 'peers')peerUnread=true;
     if (resYear.died) return endLife(!skipSlides());
     window.Snd?.setIntensity(Math.max(0.1, Math.min(0.95, (life.age || 0) / 80)));
@@ -209,7 +347,7 @@ export async function mountGame(config) {
       snd('page');
       stopLoop();
     }
-    if (life && !life.died) saveCurrent();
+    if (life && !life.died && !saveCurrent()) return;
     renderPlayBody();
   }
 
@@ -218,13 +356,13 @@ export async function mountGame(config) {
     if (pendingDecision || pendingPause) { renderPlayBody(); return; }
     stopLoop();
     for (let guard = 0; guard < 25 && !life.died; guard++) {
-      const r = stepYear(life, locale, homeCountry());
+      const r = advanceYear();
       if(r.peerAlert && rightTab !== 'peers')peerUnread=true;
       if (r.died) return endLife(!skipSlides());
       if (r.decision) { pendingDecision = r.decision; snd('crisis'); musicPhase('crisis'); break; }
       if (r.pause && !autoMode && !life.options.skipPauses) { pendingPause = r.pause; snd('page'); break; }
     }
-    saveCurrent();
+    if (!saveCurrent()) return;
     renderPlayBody();
   }
 
@@ -241,12 +379,17 @@ export async function mountGame(config) {
     const emigratedBefore=life.emigrated;
     const result = resolveDecision(life, pendingDecision, idx, locale, isAuto, inputText, countries);
     if (!result.ok) return;
+    if (!isAuto && !life.manualChoiceMade) {
+      life.manualChoiceMade = true;
+      track('first_manual_choice',{daily:!!life.isDaily, shared:!!life.fromShare});
+    }
+    paused = false;
     if (result.checkResult) toast(tSim(result.checkResult.passed ? 'ui.checkPassToast' : 'ui.checkFailToast', {pct:result.checkResult.chancePct}));
     if(!emigratedBefore&&life.emigrated)track('emigrate_success',{from:life.birthCountry?.id,to:life.rawCountryId});
     pendingDecision = null;
     snd('commit');
     musicPhase('life', { intensity: Math.max(0.15, Math.min(0.95, (life.age || 0) / 80)) });
-    saveCurrent();
+    if (!saveCurrent()) return;
     renderPlayBody();
     startLoop();
   }
@@ -264,13 +407,14 @@ export async function mountGame(config) {
         <div class="sim-ready paper-card">
           <p class="kicker">${tSim('ui.c0017',null)}</p>
           <h2>${tSim('ui.c0018',null)}</h2>
-          <p>${tSim('ui.c0019',null)}</p>
-          <p class="setup-pill-bar">${esc(optsLine(savedOpts))}</p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-            ${canResume ? `<button class="btn-ghost" data-act="resume-life">${tSim('ui.c0020',{v0:(rName),v1:(savedActive.age || 0)})}</button>` : ''}
             <button class="btn-crimson" data-act="roll">${tSim('ui.c0021',null)}</button>
             <button class="btn-ghost" data-act="start-daily">${dailyDone?tSim('ui.c0022',null):tSim('ui.c0023',null)} · ${dailyDateLabel}</button>
+            ${canResume ? `<button class="btn-ghost" data-act="resume-life">${esc(tSim('ui.c0020',{v0:rName,v1:savedActive.age || 0}))}</button>` : ''}
+            ${(archive.parkedLives || []).map((item,i)=>`<button class="btn-ghost" data-act="restore-parked" data-index="${i}">${esc(tSim('ui.c0020',{v0:countryDisplayName(item.country,locale),v1:item.age || 0}))} · ${esc(item.dailyDate || item.birthYear)}</button>`).join('')}
           </div>
+          <p class="setup-pill-bar">${esc(optsLine(savedOpts))}</p>
+          <p>${tSim('ui.c0019',null)}</p>
           <p class="muted daily-rules">${tSim('ui.c0024',null)}</p>
           <p class="muted">${tSim('ui.c0025',null)} ${Object.keys(archive.dailyRecords||{}).length} · ${tSim('ui.c0026',null)} <span data-daily-countdown></span></p>
           ${dailyDone?`<p class="muted">${tSim('ui.c0027',null)}</p>`:''}
@@ -307,6 +451,7 @@ export async function mountGame(config) {
               <span>${tSim('ui.c0030',null)} · ${life.rawCountryId}</span>
               <span>${life.birthYear}</span>
             </div>
+            <button class="btn-crimson birth-continue" data-act="begin-early">${tSim('ui.birthContinue')} →</button>
             <div class="birth-head">
               <canvas id="birth-portrait" class="portrait-box"></canvas>
               <div>
@@ -576,7 +721,7 @@ export async function mountGame(config) {
               </div>
               ${isExp ? `<div class="log-detail">
                 ${deltaStr ? `<p>${esc(deltaStr)}</p>` : ''}
-                ${entry.source ? `<span class="cite-pill">${esc(entry.source)}</span>` : ''}
+                ${entry.source ? `<span class="cite-pill">${esc(sourceLabel(entry.source))}</span>` : ''}
                 ${entry.unchosen?.length ? `<p class="unchosen">${tSim('ui.c0114',null)} ${esc(entry.unchosen.join(' / '))}</p>` : ''}
               </div>` : ''}
             </div>`;
@@ -648,14 +793,20 @@ const optsHtml = pendingDecision.options.map((o, i) => {
 }).join('');
 
       modal('', `<span class="modal-badge">${esc(badgeTxt)}</span><button class="modal-skip-btn" data-act="defer-dec">${tSim('ui.c0131',null)}</button>`,
-        `${pendingDecision.echoSource?`<p class="echo-banner">${esc(tSim('ui.c0132',{v0:(life.age-pendingDecision.echoSource.age),v1:(pendingDecision.echoSource.age)}))}<br>「${esc(pendingDecision.echoSource.label)}」</p>`:''}<h3 class="modal-title">${esc(pendingDecision.title)}</h3><p class="modal-lead">${esc(pendingDecision.prompt)}</p>${pendingDecision.input ? `<div class="dec-input-wrap"><label for="dec-input">${esc(pendingDecision.input.label)}</label><input id="dec-input" type="text" value="${esc(pendingDecision.input.defaultValue)}" maxlength="20" /></div>` : ''}<div class="dec-opts">${optsHtml}</div><div class="modal-foot"><span class="cite-pill">${esc(pendingDecision.cite)}</span><button class="btn-link" data-act="auto-forever">${tSim('ui.c0133',null)}</button></div>`);
+        `${pendingDecision.echoSource?`<p class="echo-banner">${esc(tSim('ui.c0132',{v0:(life.age-pendingDecision.echoSource.age),v1:(pendingDecision.echoSource.age)}))}<br>「${esc(pendingDecision.echoSource.label)}」</p>`:''}<h3 class="modal-title">${esc(pendingDecision.title)}</h3><p class="modal-lead">${esc(pendingDecision.prompt)}</p>${pendingDecision.input ? `<div class="dec-input-wrap"><label for="dec-input">${esc(pendingDecision.input.label)}</label><input id="dec-input" type="text" value="${esc(pendingDecision.input.defaultValue)}" maxlength="20" /></div>` : ''}<div class="dec-opts">${optsHtml}</div><div class="modal-foot"><span class="cite-pill">${esc(sourceLabel(pendingDecision.cite))}</span><button class="btn-link" data-act="auto-forever">${tSim('ui.c0133',null)}</button></div>`);
     } else if (pendingPause) {
       modal('is-pause', `<span class="modal-badge">${tSim('ui.c0134',null)} · ${AGE} ${life.age}</span><button class="modal-skip-btn" data-act="skip-pause">${tSim('ui.c0135',null)}</button>`,
         `<h3 class="modal-title">${esc(pendingPause.title)}</h3><p class="pause-cmp">${esc(pendingPause.comparison)}</p>${pendingPause.peerSnap?.length?`<div class="pause-peers"><p>${tSim('ui.c0136',null)}</p><ul>${pendingPause.peerSnap.map((text,i)=>`<li${i===0&&pendingPause.peerSnapDead?' class="peer-departed"':''}>${esc(text)}</li>`).join('')}</ul></div>`:''}<label for="pause-thought-box" style="font-size:13px;font-weight:600">${esc(pendingPause.question)}</label><textarea id="pause-thought-box" rows="3" placeholder="${tSim('ui.c0137',null)}"></textarea><div class="modal-foot"><button class="btn-crimson" data-act="save-pause">${tSim('ui.c0138',null)}</button><button class="btn-link" data-act="no-more-pauses">${tSim('ui.c0139',null)}</button></div>`);
     } else modal();
   }
 
-  const openModal = (cls, top, body) => { if (!life || life.died) return; paused = true; stopLoop(); modal(cls, top, body); };
+  function openModal(cls, top, body) {
+    if (!life || life.died) return;
+    pauseBeforeModal ??= paused;
+    paused = true;
+    stopLoop();
+    modal(cls, top, body);
+  }
 
   function openSpendModal() {
     if (!life || life.died) return;
@@ -708,8 +859,23 @@ const optsHtml = pendingDecision.options.map((o, i) => {
     const defaultQuote = life.thoughts.at(-1)?.text || life.bookmarks.at(-1)?.text || '';
 
     if(life.isDaily)dailyBenchCache ||= simulateDailyBenchmarks(countries,life.seedCode,locale,60);
-    const lifespanPct=dailyBenchCache?Math.round(100*dailyBenchCache.ages.filter(a=>a<life.age).length/dailyBenchCache.runs):0;
-    const assetTop=dailyBenchCache?Math.max(1,Math.round(100*dailyBenchCache.assets.filter(a=>a>=life.stats.netAssets).length/dailyBenchCache.runs)):0;
+    const choices = (life.sharedResult?.choices || []).map(other => {
+      const own = life.decisions.find(d => d.id === other.id && d.optionId !== other.optionId);
+      if (!own) return '';
+      const card = spPack.decisions.find(c => (c.storeId || c.id) === other.id &&
+        c.options.some(o => o.id === own.optionId) && c.options.some(o => o.id === other.optionId));
+      if (!card) return '';
+      const index = card.options.findIndex(o => o.id === other.optionId);
+      const previous = tSim('decisions.'+card.id+'.options.'+index+'.label',null,'');
+      return `<p>${AGE} ${own.age} · ${esc(previous)} → ${esc(own.chosenLabel)}</p>`;
+    }).join('');
+    const rankMarkup = (values, value, key) => {
+      const r = benchmarkRank(values, value);
+      if (!r) return '';
+      const label = tSim('ui.'+key);
+      const range = r.ties ? `${r.low}–${r.high}% · ${tSim('ui.tied')} ${r.ties}/${r.total}` : `${r.midpoint}%`;
+      return `<div><p>${label} ${range}</p><progress max="100" value="${r.midpoint}" aria-label="${esc(label)}" aria-valuetext="${esc(range)}"></progress></div>`;
+    };
     host.innerHTML = `
       <div data-modal-layer></div><div class="record-death">
         <div class="rec-header paper-card">
@@ -734,7 +900,14 @@ const optsHtml = pendingDecision.options.map((o, i) => {
           </div>
         </div>
 
-        ${life.isDaily?`<section class="paper-card daily-bench-card"><div class="daily-bench-head"><h3>${tSim('ui.c0161',null)}</h3>${life.dailyAutoUsed?`<span class="practice-tag">${tSim('ui.c0162',null)}</span>`:''}</div><p>${tSim('ui.c0163',null)}</p><div class="daily-bench-grid"><div><p>${tSim('ui.c0164',null)} ${lifespanPct}%</p><progress max="100" value="${lifespanPct}" aria-label="${tSim('ui.c0165',null)}"></progress></div><div><p>${tSim('ui.c0166',null)} ${assetTop}%</p><progress max="100" value="${100-assetTop}" aria-label="${tSim('ui.c0167',null)}"></progress></div></div></section>`:''}
+        ${life.sharedResult ? `<section class="paper-card"><h3>${tSim('ui.sharedCompare')}</h3>
+          <p>${AGE} ${life.age-life.sharedResult.age > 0 ? '+' : ''}${life.age-life.sharedResult.age} · ${NW_LBL} ${fmtMoney(life.stats.netAssets-life.sharedResult.assets)}</p>${choices}</section>` : ''}
+        ${life.isDaily?`<section class="paper-card daily-bench-card"><div class="daily-bench-head"><h3>${tSim('ui.c0161',null)}</h3>
+          ${life.dailyAutoUsed||life.dailyPractice?`<span class="practice-tag">${tSim(life.dailyAutoUsed?'ui.c0162':'ui.c0027')}</span>`:''}</div>
+          <p>${tSim('ui.c0163',null)}</p><div class="daily-bench-grid">
+            ${rankMarkup(dailyBenchCache.ages,life.age,'c0165')}
+            ${rankMarkup(dailyBenchCache.assets,life.stats.netAssets,'c0167')}
+          </div></section>`:''}
         <section class="paper-card bio-card">
           <p class="kicker">${tSim('ui.c0168',null)}</p>
           <p>${esc((() => {
@@ -790,7 +963,7 @@ const optsHtml = pendingDecision.options.map((o, i) => {
                   <textarea id="share-post-text" class="share-textarea" rows="3">${esc(buildCaption(shareTone))}</textarea>
                 </div>
                 <div class="share-btns">${[['btn-crimson', 'native-share', tSim('ui.c0204',null)], ['btn-teal-sm', 'copy-img', tSim('ui.c0205',null)], ['btn-ghost', 'dl-share', tSim('ui.c0206',null)]].map(([c, a, l]) => `<button class="${c}" data-act="${a}">${l}</button>`).join('')}</div>
-                <div class="plat-grid">${[['x', '𝕏 X / Twitter'], ['weibo', tSim('ui.c0207',null)], ['threads', 'Threads'], ['fb', 'Facebook']].map(([p, l]) => `<a class="plat-btn" data-plat="${p}" target="_blank" rel="noopener">${l}</a>`).join('')}<button class="plat-btn" data-act="copy-xhs">${tSim('ui.c0208',null)}</button><button class="plat-btn" data-act="copy-seed" data-url="${esc(shareUrl)}">${tSim('ui.c0209',null)}</button></div>
+                <div class="plat-grid">${[['x', '𝕏 X / Twitter'], ['weibo', tSim('ui.c0207',null)], ['threads', 'Threads'], ['fb', 'Facebook']].map(([p, l]) => `<button class="plat-btn" type="button" data-plat="${p}">${l}</button>`).join('')}<button class="plat-btn" data-act="copy-xhs">${tSim('ui.c0208',null)}</button><button class="plat-btn" data-act="copy-seed" data-url="${esc(shareUrl)}">${tSim('ui.c0209',null)}</button></div>
                 <p class="seed-status" data-seed-msg></p>
               </div>
             </div>`;
@@ -823,15 +996,17 @@ const optsHtml = pendingDecision.options.map((o, i) => {
     const shareCv = q('#share-preview');
     const qInput = q('#share-custom-quote');
     const postBox = q('#share-post-text');
-    const syncLinks = () => {
+    // Keep personal captions and share URLs out of automatic outbound-link analytics.
+    for (const button of qa('[data-plat]')) button.addEventListener('click', () => {
       const txt = encodeURIComponent(postBox?.value || ''), u = encodeURIComponent(shareUrl);
       const map = { x: `https://twitter.com/intent/tweet?text=${txt}`, threads: `https://www.threads.net/intent/post?text=${txt}`, weibo: `https://service.weibo.com/share/share.php?url=${u}&title=${txt}`, fb: `https://www.facebook.com/sharer/sharer.php?u=${u}&quote=${txt}` };
-      Object.entries(map).forEach(([s, url]) => { const el = q(`[data-plat="${s}"]`); if (el) el.href = url; });
-    };
-    const drawShare = () => { renderShareCard(shareCv, life, shareTpl, shareFmt, locale, qInput?.value || ''); syncLinks(); };
+      const method = button.dataset.plat;
+      window.open(map[method], '_blank', 'noopener,noreferrer');
+      track('share_action',{method,outcome:'opened'});
+    });
+    const drawShare = () => renderShareCard(shareCv, life, shareTpl, shareFmt, locale, qInput?.value || '');
     drawShare();
     qInput?.addEventListener('input', drawShare);
-    postBox?.addEventListener('input', syncLinks);
     host._shareCaptionFn = buildCaption;
     host._drawShareFn = drawShare;
 
@@ -881,7 +1056,7 @@ const optsHtml = pendingDecision.options.map((o, i) => {
       const exists = life.bookmarks.findIndex(b => b.idx === idx);
       if (exists >= 0) life.bookmarks.splice(exists, 1);
       else if (life.log[idx]) { life.bookmarks.push({ idx, age: life.log[idx].age, text: life.log[idx].text }); snd('star'); }
-      renderPlayBody();
+      saveCurrent(); renderPlayBody();
       return;
     }
     if (logIdx !== undefined) {
@@ -892,8 +1067,8 @@ const optsHtml = pendingDecision.options.map((o, i) => {
       renderPlayBody();
       return;
     }
-    if (sp) { speed = Number(sp); qa('.sp-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.speed) === speed)); snd('ui'); startLoop(); return; }
-    if (foc) { life.focus = foc; snd('ui'); renderPlayBody(); return; }
+    if (sp) { speed = Number(sp); if(!saveCurrent())return; qa('.sp-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.speed) === speed)); snd('ui'); startLoop(); return; }
+    if (foc) { life.focus = foc; saveCurrent(); snd('ui'); renderPlayBody(); return; }
     if (rtab) { if(rtab==='peers')peerUnread=false;rightTab = rtab; snd('ui'); renderPlayBody(); return; }
     if (decIdx !== undefined) { chooseDecisionOption(Number(decIdx)); return; }
 
@@ -901,15 +1076,15 @@ const optsHtml = pendingDecision.options.map((o, i) => {
       const r = performSpendAction(life, spendId, locale);
       const msg = q('[data-spend-msg]');
       if (!r.ok && msg) msg.textContent = r.reason;
-      else openSpendModal();
+      else if (saveCurrent()) openSpendModal();
       return;
     }
-    if (invId) { life.investStrategy = invId; openSpendModal(); return; }
+    if (invId) { life.investStrategy = invId; if (saveCurrent()) openSpendModal(); return; }
     if (wayId) {
       const i = life.lifestyles.indexOf(wayId);
       if (i >= 0) life.lifestyles.splice(i, 1); else life.lifestyles.push(wayId);
       life.smoker = life.lifestyles.includes('smoking');
-      openSpendModal();
+      if (saveCurrent()) openSpendModal();
       return;
     }
     if (roomProp) {
@@ -919,26 +1094,41 @@ const optsHtml = pendingDecision.options.map((o, i) => {
       if (roomProp === 'pet') life.room.pet = !life.room.pet;
       if (roomProp === 'plant') life.room.plant = !life.room.plant;
       if (roomProp === 'window') life.room.window = life.room.window === 'day' ? 'night' : 'day';
-      persistCompletedLife();
+      if (!persistCompletedLife()) storageError(() => persistCompletedLife());
       drawRoom(q('#room-canvas'), life.room, life);
       return;
     }
 
-    const resumeM = () => { q('[data-modal-layer]').innerHTML = ''; paused = false; renderPlayBody(); startLoop(); };
+    const resumeM = () => {
+      q('[data-modal-layer]').replaceChildren();
+      paused = pauseBeforeModal ?? false;
+      pauseBeforeModal = null;
+      if (!saveCurrent()) return;
+      renderPlayBody();
+      startLoop();
+    };
     if (!act) return;
     if (act === 'toggle-cs') { const cs = q('[data-cs]'), m = cs?.lastElementChild; if (m) { const on = cs.classList.toggle('is-open'); m.hidden = !on; } return; }
+    if (act === 'roll' || act === 'start-daily') track('start_click',{daily:act==='start-daily',source:'play'});
     if (act === 'roll') beginNewLife({ignoreUrl:true});
     else if(act==='start-daily'){autoMode=false;beginNewLife({customSeed:getDailySeedCode(),ignoreUrl:true});}
     else if(act==='open-heir')openHeirModal();
     else if(act==='close-heir'){q('[data-modal-layer]').innerHTML='';modalFocus?.focus();}
-    else if (act === 'resume-life') {
-      const saved = readArchive().activeLife;
-      if (saved && !saved.died) { life = hydrateLife(saved);autoMode=false;peerUnread=false;dailyBenchCache=null; phase = 'play'; paused = false; snd('chime'); musicPhase('life', { intensity: Math.max(0.1, Math.min(0.95, (life.age || 0) / 80)) }); render(); }
+    else if (act === 'resume-life') resumeLife(readArchive().activeLife);
+    else if (act === 'restore-parked') restoreParked(Number(e.target.closest('[data-index]').dataset.index));
+    else if (act === 'retry-end') endLife(false);
+    else if (act === 'begin-life' || act === 'begin-early') {
+      phase = 'play'; paused = false;
+      if (!saveCurrent()) return;
+      snd('chime'); musicPhase('life', { intensity: 0.1 }); render();
     }
-    else if (act === 'begin-life') { phase = 'play'; paused = false; saveCurrent(); snd('chime'); musicPhase('life', { intensity: 0.1 }); render(); }
-    else if (act === 'toggle-pause') { paused = !paused; snd('ui'); renderPlayBody(); if (paused) stopLoop(); else startLoop(); }
+    else if (act === 'toggle-pause') {
+      paused = !paused;
+      snd('ui'); if (!saveCurrent()) return;
+      renderPlayBody(); if (paused) stopLoop(); else startLoop();
+    }
     else if (act === 'next-dec') { snd('ui'); skipToNextDecision(); }
-    else if (act === 'toggle-auto') { autoMode = !autoMode;if(autoMode&&life.isDaily){life.dailyAutoUsed=true;saveCurrent();} snd('ui'); q('[data-act="toggle-auto"]')?.classList.toggle('active', autoMode); if (autoMode && pendingDecision) chooseDecisionOption(pickAutoOptionIndex(pendingDecision, life.options.autoLeaning), true); }
+    else if (act === 'toggle-auto') { autoMode = !autoMode;if(autoMode){life.autoUsed=true;if(life.isDaily)life.dailyAutoUsed=true;if(!saveCurrent())return;} snd('ui'); q('[data-act="toggle-auto"]')?.classList.toggle('active', autoMode); if (autoMode && pendingDecision) chooseDecisionOption(pickAutoOptionIndex(pendingDecision, life.options.autoLeaning), true); }
     else if (act === 'open-spend') { snd('ui'); openSpendModal(); }
     else if (act === 'open-thought') { snd('ui'); openThoughtModal(); }
     else if (act === 'close-modal') resumeM();
@@ -947,20 +1137,44 @@ const optsHtml = pendingDecision.options.map((o, i) => {
       if (txt) { life.thoughts.push({ age: life.age, text: txt }); life.log.push({ age: life.age, year: life.birthYear + life.age, kind: 'thought', text: `✎ ${txt}`, deltas: null, source: 'Journal' }); }
       resumeM();
     }
-    else if (act === 'defer-dec') { life.askedDecisions.push(pendingDecision.id); pendingDecision = null; resumeM(); }
-    else if (act === 'auto-forever') { autoMode = true;if(life.isDaily){life.dailyAutoUsed=true;saveCurrent();} life.options.autoShowDecisions = false; if (pendingDecision) chooseDecisionOption(pickAutoOptionIndex(pendingDecision, life.options.autoLeaning), true); }
-    else if (act === 'save-pause') {
+    else if (act === 'defer-dec' && pendingDecision) { life.askedDecisions.push(pendingDecision.id); pendingDecision = null; resumeM(); }
+    else if (act === 'auto-forever') { autoMode = life.autoUsed = true;if(life.isDaily)life.dailyAutoUsed=true; life.options.autoShowDecisions = false; if(!saveCurrent()) return; if (pendingDecision) chooseDecisionOption(pickAutoOptionIndex(pendingDecision, life.options.autoLeaning), true); }
+    else if (act === 'save-pause' && pendingPause) {
       const txt = q('#pause-thought-box')?.value?.trim();
       if (txt) life.thoughts.push({ age: life.age, text: txt });
       life.askedPauses.push(pendingPause.age); pendingPause = null; resumeM();
     }
-    else if (act === 'skip-pause' || act === 'no-more-pauses') { if (act === 'no-more-pauses') life.options.skipPauses = true; life.askedPauses.push(pendingPause.age); pendingPause = null; resumeM(); }
+    else if (pendingPause && (act === 'skip-pause' || act === 'no-more-pauses')) { if (act === 'no-more-pauses') life.options.skipPauses = true; life.askedPauses.push(pendingPause.age); pendingPause = null; resumeM(); }
     const dl = (f, cv) => { const a = document.createElement('a'); a.download = f; a.href = cv.toDataURL('image/png'); a.click(); };
     const blob = cv => new Promise(r => cv.toBlob(r, 'image/png'));
     const msg = m => { const s = q('[data-seed-msg]'); if (s) s.textContent = m; };
-    const cp = async t => { try { await navigator.clipboard.writeText(t); } catch {} };
+    const cp = async (text, success, method) => {
+      try { await navigator.clipboard.writeText(text); }
+      catch {
+        track('share_action',{method,outcome:'manual_copy'});
+        const status = q('[data-seed-msg]');
+        if (!status) return;
+        const box = document.createElement('textarea');
+        box.readOnly = true; box.value = text;
+        box.className = 'opt-select';
+        box.setAttribute('aria-label', tSim('ui.manualCopy'));
+        status.replaceChildren(tSim('ui.manualCopy'),box);
+        box.focus(); box.select();
+        return;
+      }
+      msg(tSim('ui.' + success));
+      track('share_action',{method,outcome:'copied'});
+    };
     if (act === 'dl-birth') { const cv = document.createElement('canvas'); renderShareCard(cv, life, 'card', '4:5', locale); dl(`${life.rawCountryId}-${life.birthYear}-birth.png`, cv); }
-    else if (act === 'exit-life') { finishLife(life, makeRng(life.seed + life.age), locale); endLife(!skipSlides()); }
+    else if (act === 'exit-life') {
+      openModal('', '', `<h3 class="modal-title">${tSim('ui.exitTitle')}</h3>
+        <div class="modal-foot">
+          <button class="btn-crimson" data-act="suspend">${tSim('ui.suspend')}</button>
+          <button class="btn-ghost" data-act="abandon">${tSim('ui.giveUp')}</button>
+          <button class="btn-link" data-act="close-modal">${tSim('ui.cancelExit')}</button>
+        </div>`);
+    }
+    else if (act === 'suspend' || act === 'abandon') leaveGame(act === 'abandon');
     else if (act === 'slide-next') { slideStep = Math.min(2, slideStep + 1); snd('page'); render(); }
     else if (act === 'slide-prev') { slideStep = Math.max(0, slideStep - 1); snd('page'); render(); }
     else if (act === 'to-record') { phase = 'end'; snd('constellation'); musicPhase('ending'); render(); }
@@ -970,7 +1184,7 @@ const optsHtml = pendingDecision.options.map((o, i) => {
       const cv = q('#share-preview');
       try {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': await blob(cv) })]);
-        msg(tSim('ui.c0216',null));
+        msg(tSim('ui.c0216',null)); track('share_action',{method:'image',outcome:'copied'});
       } catch {
         dl(`${life.serialId || 'life'}.png`, cv);
         msg(tSim('ui.c0217',null));
@@ -983,23 +1197,22 @@ const optsHtml = pendingDecision.options.map((o, i) => {
         if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: life.name, text: txt });
         else if (navigator.share) await navigator.share({ title: life.name, text: txt });
         else throw Error('unsupported');
-      } catch {
-        await cp(txt);
-        msg(tSim('ui.c0218',null));
+        track('share_action',{method:'native',outcome:'shared'});
+      } catch (error) {
+        if (error.name === 'AbortError') track('share_action',{method:'native',outcome:'cancelled'});
+        else await cp(txt,'c0218','caption');
       }
     }
     else if (act === 'copy-xhs') {
       const cv = q('#share-preview'), txt = q('#share-post-text')?.value || '';
-      await cp(txt);
+      await cp(txt,'c0219','post');
       dl(`${life.serialId || 'life'}-${shareFmt.replace(':', 'x')}.png`, cv);
-      msg(tSim('ui.c0219',null));
     }
     else if (act === 'v-gather') { villageState.gather = !villageState.gather; snd('chime'); drawVillage(q('#village-canvas'), readArchive().lives, villageState); }
     else if (act === 'v-lantern') { villageState.lantern = !villageState.lantern; snd('star'); drawVillage(q('#village-canvas'), readArchive().lives, villageState); }
     else if (act === 'v-photo') { dl('village-of-past-lives.png', q('#village-canvas')); }
     else if (act === 'copy-seed') {
-      await cp(e.target.closest('[data-url]').dataset.url);
-      msg(tSim('ui.c0220',null));
+      await cp(e.target.closest('[data-url]').dataset.url,'c0220','link');
     }
   });
 
@@ -1012,37 +1225,56 @@ const optsHtml = pendingDecision.options.map((o, i) => {
         if (lbl) lbl.textContent = e.target.selectedOptions[0]?.textContent || artStyle;
         cs.querySelectorAll('.cselect-opt').forEach(b => b.classList.toggle('is-sel', b.dataset.csVal === artStyle));
       }
-      const a = readArchive();
-      a.settings = a.settings || {};
-      a.settings.artStyle = artStyle;
-      saveArchive(a);
-      renderPlayBody();
+      function saveStyle() {
+        const a = readArchive();
+        a.settings ||= {};
+        a.settings.artStyle = artStyle;
+        if (!saveArchive(a)) return storageError(saveStyle);
+        renderPlayBody();
+        startLoop();
+      }
+      saveStyle();
     }
   });
 
   window.addEventListener('keydown', e => {
+    if (document.querySelector('[data-save-error]') || e.defaultPrevented || e.isComposing) return;
     const dialog=q('[role="dialog"]');
-    if(dialog&&e.key==='Tab'){const focusables=[...dialog.querySelectorAll('button,a[href],input,textarea,[tabindex="0"]')];const first=focusables[0],last=focusables.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===dialog.querySelector('h3'))){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}return;}
-    if(dialog&&e.key==='Escape'){e.preventDefault();q('[data-modal-layer]').innerHTML='';if(pendingDecision||pendingPause){paused=true;q('[data-act="toggle-pause"]')?.classList.add('active');}else paused=false;modalFocus?.focus();if(!paused)startLoop();return;}
-    if (phase !== 'play' || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-    if (e.key === ' ') { e.preventDefault(); paused = !paused; renderPlayBody(); if (paused) stopLoop(); else startLoop(); }
-    else if (e.key.toLowerCase() === 'n') skipToNextDecision();
-    else if (pendingDecision && ['1', '2', '3'].includes(e.key)) {
-      const idx = Number(e.key) - 1;
-      if (pendingDecision.options[idx]) chooseDecisionOption(idx);
-    }
-  });
-
-  if (params.get('resume') === '1') {
-    const saved = readArchive().activeLife;
-    if (saved && !saved.died) {
-      life = hydrateLife(saved);autoMode=false;peerUnread=false;dailyBenchCache=null;
-      phase = 'play';
-      paused = false;
-      render();
+    if(dialog&&e.key==='Tab'){const focusables=[...dialog.querySelectorAll('button:not(:disabled),a[href],input,textarea,[tabindex="0"]')];const first=focusables[0],last=focusables.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===dialog.querySelector('h3'))){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}return;}
+    if (dialog && e.key === 'Escape') {
+      e.preventDefault();
+      stopLoop();
+      q('[data-modal-layer]').replaceChildren();
+      paused = !!(pendingDecision || pendingPause || pauseBeforeModal);
+      pauseBeforeModal = null;
+      if (phase === 'play') {
+        if (q('[data-pause-btn]')) q('[data-pause-btn]').textContent = paused ? '▶' : '⏸';
+        if (!saveCurrent()) return;
+        if (!paused) startLoop();
+      }
+      (paused ? q('[data-pause-btn]') : modalFocus)?.focus();
       return;
     }
-  }
+    const focus = document.activeElement;
+    if (phase !== 'play' || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+        focus?.matches('input, textarea, select') || focus?.isContentEditable) return;
+    if (dialog) {
+      if (pendingDecision && dialog.contains(focus) && /^[1-9]$/.test(e.key)) {
+        const button = dialog.querySelector(`[data-dec-idx="${Number(e.key)-1}"]:not(:disabled)`);
+        if (button?.getClientRects().length && getComputedStyle(button).visibility === 'visible') {
+          e.preventDefault();
+          button.click();
+        }
+      }
+      return;
+    }
+    if (e.key === ' ' && !focus?.closest('button,a')) { e.preventDefault(); q('[data-pause-btn]')?.click(); }
+    else if (e.key.toLowerCase() === 'n') skipToNextDecision();
+  });
+
+  if (initArc.activeLife && (params.get('resume') === '1' ||
+      (history.state?.simRun && history.state.simRun === initArc.activeLife.runId))) return resumeLife(initArc.activeLife);
+  if (location.hash === '#daily') return beginNewLife({customSeed:getDailySeedCode(),ignoreUrl:true});
   if (params.get('autostart') === '1' || params.has('seed') || params.has('country')) {
     beginNewLife({ skipRoll: isSoft() });
   } else {

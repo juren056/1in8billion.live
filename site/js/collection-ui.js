@@ -1,6 +1,9 @@
-import {tSim,textSim,loadSimLocalePack} from './sim-i18n.js';
+import { tSim, loadSimLocalePack, fetchSimJson } from './sim-i18n.js';
+import { mountTransfer } from './passport-transfer.js';
+export { mergeSimulatorArchives } from './passport-transfer.js';
 import { SIXTEEN_GRAINS, BADGES } from './sim-data.js';
-import { countryDisplayName, readArchive, saveArchive, drawWorldMap } from './sim-shared.js';
+import { countryDisplayName, readArchive } from './sim-shared.js';
+import { drawWorldMap } from './world-map.js';
 import { locText } from './sim-events.js';
 import { setArtPack, drawPortrait, drawVillage } from './sim-art.js';
 import { enhanceSelects } from './cselect.js';
@@ -9,15 +12,18 @@ export async function mountCollection(config) {
   const host = document.querySelector('#collection');
   if (!host) return;
   const page = document.documentElement.dataset.page;
-  await loadSimLocalePack(config);
+  if (page === 'passport') mountTransfer();
+
   const locale = config.locale || 'en';
   const esc = s => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-  const [res, spPack] = await Promise.all([
-    fetch(config.assets.countries),
-    config.assets.storyPack ? fetch(config.assets.storyPack).then(r => r.json()).catch(() => null) : Promise.resolve(null)
+  const [{ countries }, spPack] = await Promise.all([
+    fetchSimJson(config.assets.countries),
+    page === 'passport' && config.assets.storyPack ? fetchSimJson(config.assets.storyPack) : null,
+    loadSimLocalePack(config)
   ]);
-  const { countries } = await res.json();
+  if (!Array.isArray(countries) || !countries.length) throw Error('Missing countries');
+  host.removeAttribute('aria-busy');
   if (spPack) setArtPack(spPack);
   const archive = readArchive();
   const lives = archive.lives || [];
@@ -83,15 +89,9 @@ export async function mountCollection(config) {
     const livedCountryIds = new Set(lives.map(l => l.countryId));
     const unlockedGrains = new Set(lives.map(l => l.grain?.code).filter(Boolean));
     const unlockedBadges = new Set(lives.flatMap(l => l.badges || []));
-    let filterText = '';
-    let filterRegion = 'all';
-
+    const entries = countries.map(c => ({ c, name: countryDisplayName(c, locale) }));
+    const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
     const renderCodex = () => {
-      const list = countries.filter(c => {
-        if (filterRegion !== 'all' && c.region !== filterRegion) return false;
-        if (filterText && !countryDisplayName(c, locale).toLowerCase().includes(filterText) && !c.id.toLowerCase().includes(filterText)) return false;
-        return true;
-      });
       const pctC = ((livedCountryIds.size / 172) * 100).toFixed(1);
       const pctG = Math.round((unlockedGrains.size / 16) * 100);
       const pctB = Math.round((unlockedBadges.size / BADGES.length) * 100);
@@ -149,8 +149,8 @@ export async function mountCollection(config) {
           <div class="card-h">
             <h3>${tSim('ui.c0386',null)}</h3>
             <div class="codex-filters">
-              <input type="search" id="codex-search" value="${esc(filterText)}" placeholder="${tSim('ui.c0387',null)}" />
-              <select id="codex-region">
+              <input type="search" id="codex-search" aria-label="${esc(tSim('ui.c0387'))}" placeholder="${tSim('ui.c0387',null)}" />
+              <select id="codex-region" aria-label="${esc(tSim('ui.c0388'))}">
                 <option value="all">${tSim('ui.c0388',null)}</option>
                 <option value="eap">${tSim('ui.c0389',null)}</option>
                 <option value="sa">${tSim('ui.c0390',null)}</option>
@@ -167,14 +167,19 @@ export async function mountCollection(config) {
             <table class="atlas-table">
               <thead><tr><th></th><th>${tSim('ui.c0396',null)}</th><th>${tSim('ui.c0397',null)}</th><th>${tSim('ui.c0398',null)}</th><th>GDP/PPP</th><th></th></tr></thead>
               <tbody>
-                ${list.map(c => `<tr class="${livedCountryIds.has(c.id) ? 'is-lived' : ''}">
-                  <td>${livedCountryIds.has(c.id) ? '✓' : '·'}</td>
-                  <td><b>${esc(countryDisplayName(c, locale))}</b></td>
-                  <td>${c.birthShare}%</td>
-                  <td>${c.le}</td>
-                  <td>$${Math.round(c.ppp || 0).toLocaleString()}</td>
-                  <td><a class="btn-link" href="${config.prefix}/play/?country=${c.id}&autostart=1">${tSim('ui.c0399',null)}</a></td>
-                </tr>`).join('')}
+                ${entries.map(({ c, name }) => {
+                  const lived = livedCountryIds.has(c.id);
+                  const ppp = c.ppp ? '$' + number.format(c.ppp) : '—';
+                  return `<tr class="${lived ? 'is-lived' : ''}">
+                    <td class="atlas-mark">${lived ? '✓' : '·'}</td>
+                    <th scope="row"><b>${esc(name)}</b></th>
+                    <td class="atlas-share"><span>${tSim('ui.c0397')} </span>${c.birthShare}%</td>
+                    <td class="atlas-wide">${c.le}</td>
+                    <td class="atlas-wide">${ppp}</td>
+                    <td class="atlas-more"><details><summary>${tSim('ui.c0398')} · ${c.le}</summary>GDP/PPP · ${ppp}</details></td>
+                    <td class="atlas-play"><a class="btn-link" aria-label="${esc(tSim('ui.c0399') + ' ' + name)}" href="${config.prefix}/play/?country=${c.id}&autostart=1">${tSim('ui.c0399')}</a></td>
+                  </tr>`;
+                }).join('')}
               </tbody>
             </table>
           </div>
@@ -182,10 +187,19 @@ export async function mountCollection(config) {
       `;
 
       drawWorldMap(host.querySelector('#codex-map'), countries, { mode: 'baby', highlightId: [...livedCountryIds][0] || null });
-      host.querySelector('#codex-region').value = filterRegion;
+      const region = host.querySelector('#codex-region');
+      const search = host.querySelector('#codex-search');
+      const rows = host.querySelectorAll('.atlas-table tbody tr');
+      function filterCountries() {
+        const query = search.value.trim().toLocaleLowerCase(locale);
+        entries.forEach(({ c, name }, i) => {
+          rows[i].hidden = (region.value !== 'all' && region.value !== c.region) ||
+            !`${name} ${c.id}`.toLocaleLowerCase(locale).includes(query);
+        });
+      }
+      search.addEventListener('input', filterCountries);
+      region.addEventListener('change', filterCountries);
       enhanceSelects(host);
-      host.querySelector('#codex-search')?.addEventListener('input', e => { filterText = e.target.value.trim().toLowerCase(); renderCodex(); });
-      host.querySelector('#codex-region')?.addEventListener('change', e => { filterRegion = e.target.value; renderCodex(); });
     };
 
     renderCodex();
@@ -294,49 +308,4 @@ export async function mountCollection(config) {
       a.click();
     }
   });
-
-  // Wire Backup Export/Import/Reset controls in SSR markup
-  const codeEl = document.querySelector('#passport-code');
-  const statusEl = document.querySelector('#import-status');
-  document.querySelector('[data-export]')?.addEventListener('click', async () => {
-    const code = btoa(unescape(encodeURIComponent(JSON.stringify(readArchive()))));
-    if (codeEl) codeEl.value = code;
-    try { await navigator.clipboard.writeText(code); } catch {}
-    if (statusEl) statusEl.textContent = tSim('ui.c0419',null);
-  });
-  document.querySelector('[data-import]')?.addEventListener('click', () => {
-    try {
-      const raw = decodeURIComponent(escape(atob((codeEl?.value || '').trim())));
-      const parsed = JSON.parse(raw);
-      if (!parsed || !Array.isArray(parsed.lives)) throw new Error('Invalid');
-      const dialog=document.createElement('dialog');dialog.className='paper-card backup-dialog';
-      dialog.innerHTML=`<h3>${tSim('ui.c0420',null)}</h3><p>${tSim('ui.c0421',null)}</p><div class="mode"><button data-backup-mode="merge">${tSim('ui.c0422',null)}</button><button data-backup-mode="replace">${tSim('ui.c0423',null)}</button><button data-backup-cancel>${tSim('ui.c0424',null)}</button></div>`;
-      document.body.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
-      dialog.querySelector('[data-backup-cancel]').onclick=()=>dialog.close();
-      dialog.querySelectorAll('[data-backup-mode]').forEach(button=>button.onclick=()=>{try{
-        const current=readArchive(),next=mergeSimulatorArchives(current,parsed,button.dataset.backupMode==='replace');
-        if(!saveArchive(next))throw Error('Storage unavailable');dialog.close();location.reload();
-      }catch{if(statusEl)statusEl.textContent=tSim('ui.c0425',null);}});
-      return;
-    } catch {
-      if (statusEl) statusEl.textContent = tSim('ui.c0426',null);
-    }
-  });
-  document.querySelector('[data-reset]')?.addEventListener('click', () => {
-    saveArchive({ v: 1, lives: [], settings: {} });
-    location.reload();
-  });
-}
-
-// Retain the existing raw-base64 backup wire format and first official daily result.
-export function mergeSimulatorArchives(current,incoming,replace=false){
-  if(!incoming||!Array.isArray(incoming.lives))throw Error('Invalid archive');
-  const next=structuredClone(replace?incoming:current);
-  if(!replace){const ids=new Set(next.lives.map(l=>l.id));for(const life of incoming.lives)if(!ids.has(life.id)){next.lives.push(structuredClone(life));ids.add(life.id);}next.activeLife ||= structuredClone(incoming.activeLife);}
-  next.dailyRecords={};
-  for(const records of [incoming.dailyRecords,current.dailyRecords])for(const [day,record] of Object.entries(records||{})){
-    if(!/^\d{8}$/.test(day)||!record||![record.age,record.netAssets,record.happy,record.completedAt].every(Number.isFinite))throw Error('Invalid daily record');
-    next.dailyRecords[day]=structuredClone(record);
-  }
-  return next;
 }

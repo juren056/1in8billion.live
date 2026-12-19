@@ -20,25 +20,25 @@
   "soft": "Soft mode: less motion and muted sound",
   "start": "Be born",
   "resume": "Continue your life",
-  "quick": "Quick · about 3 minutes",
-  "full": "Full · about 30 minutes",
+  "quick": "Quick",
+  "full": "Standard",
   "mode": "Choose your pace",
   "poem": "Where will you begin?",
-  "intro": "One of 8 billion lives. Drawn by real birth weights across 172 countries and territories, lived year by year until the end.",
+  "intro": "Start in one of 172 countries and territories. Choose how to spend each year and see how your life unfolds.",
   "free": "Free. No sign-up. Your progress stays on this device.",
-  "how": "How one life unfolds",
+  "how": "How to play",
   "steps": [
     [
-      "Be born",
-      "Your birthplace, family income, and 4 same-second peers are drawn by real UN birth shares across 172 countries and territories."
+      "Draw a birthplace",
+      "Use annual births or population to draw a starting place, or pick one yourself."
     ],
     [
-      "Live year by year",
-      "Set your annual focus, spend and invest, navigate big decisions, and compare milestones against your actual country."
+      "Choose each year",
+      "Set priorities, spend or save and make decisions about work and family."
     ],
     [
-      "Leave a record",
-      "At death, inspect your 16 Life Grains, 8 aptitudes, 6 free share cards, and build your House & Village of Past Lives."
+      "Keep a record",
+      "Find your ending in the codex and back up your lives in your passport."
     ]
   ],
   "faqTitle": "Before you begin",
@@ -49,7 +49,7 @@
     ],
     [
       "How long is one life?",
-      "Quick takes about three minutes. Full is designed for roughly thirty minutes, depending on how long you spend reading. You can pause and return."
+      "Choose a pace and pause whenever you like. Reading time, choices and the length of a life vary."
     ],
     [
       "Is the data real?",
@@ -57,7 +57,7 @@
     ],
     [
       "Can I choose my birthplace?",
-      "A country challenge link can preset one of the featured countries, or choose a starting country on the home page. Otherwise, your birthplace is drawn using the 172-country UN weights."
+      "Select a place on the home page or open a country link. A random draw covers 172 countries and territories."
     ],
     [
       "Where is progress saved?",
@@ -71,30 +71,31 @@
   "births": "Where new lives begin",
   "sources": "Sources and method",
   "dataIntro": "Birthplace probabilities are weighted across 172 countries and territories using UN World Population Prospects 2024 annual births or total population.",
-  "dataMethod": "Birth shares count babies born in a year. Population shares count people alive at a point in time. They answer different questions, and this game uses birth counts rather than population counts.",
+  "dataMethod": "Birth mode counts babies born in a year. Population mode counts residents at midyear.",
   "fiction": "This is interactive fiction. A country is never a complete description of a person. Family, culture and opportunity vary within every country; a fictional scene is not evidence of the life of a real person.",
   "independent": "Independent; unrelated to the other two sites · 1in8b.life / 1in8b.app.",
   "compare": {
     "label": "Compare the games",
     "featureCol": "Feature"
   },
-  "aboutIntro": "1 in 8 Billion combines weighted UN WPP 2024 birth sampling across 172 countries with Gompertz life tables, WHO cause-of-death distributions, and year-by-year choices.",
+  "aboutIntro": "1 in 8 Billion · Start in one of 172 countries and territories. Choose how to spend each year and see how your life unfolds.",
   "saving": "Read at your own pace",
-  "saveText": "Progress saves automatically in your browser. Use Export/Import on the Passport page to back up or transfer your archive across devices.",
+  "saveText": "Progress stays in this browser. Export a backup in your passport before switching devices or clearing site data.",
   "sharing": "Share the starting point",
-  "shareText": "Every birth generates a deterministic challenge seed link so friends can live from the exact same birthplace, parents, and peers.",
+  "shareText": "A link shares the starting point. Use a passport backup to move your progress.",
   "fallback": "This story is not yet translated into this language; showing the complete English story.",
-  "codexIntro": "Track which of the 172 countries you have lived in, unlock all 16 Life Grains, and collect milestone badges. Saved locally in your browser.",
+  "codexIntro": "Find your ending in the codex and back up your lives in your passport.",
   "passportIntro": "Revisit your completed lives, wander your Village of Past Lives, or export a local backup code.",
   "empty": "No completed lives yet. The first blank page is yours.",
   "privacyText": [
-    "Game progress is stored only in this browser under cisheng.v1. Audio preferences are stored separately under cisheng:audio-v2. We do not create a game account or upload your progress. Export codes contain your fictional game history and should be kept by you. Clearing browser storage deletes the local copy.",
+    "Game progress is stored only in this browser under cisheng.sim.v1. Audio preferences are stored separately under cisheng:audio-v2. We do not create a game account or upload your progress. Export codes contain your fictional game history and should be kept by you. Clearing browser storage deletes the local copy.",
+    "Before import or reset, the browser keeps a local copy so you can undo the change. It uses IndexedDB (cisheng.sim.undo, snapshots, key cisheng.sim.v1.undo) or the same key in localStorage if IndexedDB is unavailable.",
     "We use Google Analytics 4 (G-NKD2PNDL3P) for website usage and Microsoft Clarity (z10y02dkut) for interaction metrics, heatmaps and session replay. These providers may process cookies, device and network information. Private game text, notes and import/export codes are masked from Clarity recordings. Do not put personal or sensitive information into the game.",
     "Google AdSense (ca-pub-2031710024449901) may show advertising. We respect existing advertising denials, Global Privacy Control and the regional policy returned by our server. Non-personalized requests do not mean cookie-free advertising. We withhold advertising in regions requiring a certified CMP until that configuration is verified. Legal pages do not load the ad SDK.",
     "Advertising providers may use IP addresses, device information, cookies and interaction data for delivery, measurement and fraud prevention. You can change the browser advertising preference here. Contact support@1in8billion.live about this site. Google and Microsoft operate under their own privacy policies; browser choices and applicable regional rules also affect collection."
   ],
   "termsText": [
-    "This One Life is a free fictional browser game. Use it for personal entertainment and reflection. Characters, choices and outcomes do not predict any real person’s health, income, relationships or lifespan. National birth data describe a population-level starting distribution, not a measure of human worth.",
+    "1 in 8 Billion is a free fictional browser game. Use it for personal entertainment and reflection. Characters, choices and outcomes do not predict any real person’s health, income, relationships or lifespan. National birth data describe a population-level starting distribution, not a measure of human worth.",
     "There are no game accounts. You are responsible for keeping your passport export and your browser’s local data. Storage may be unavailable or cleared by your browser. We cannot recover progress that exists only on your device. An imported code should be reviewed before merging or replacing progress.",
     "Treat the site and other people respectfully. Do not use it to harass others, distribute unlawful material or misrepresent fictional stories as real biographies. The story can include loss, illness and difficult decisions. Soft mode reduces motion and sound. You can stop at any time.",
     "The software includes MIT-licensed components; the license remains available from the footer. Statistical datasets retain the licenses of their cited providers. External websites have their own terms. Features may change over time. For questions, contact support@1in8billion.live."
@@ -167,8 +168,8 @@
   "dataset": "Dataset",
   "advertisement": "Advertisement",
   "alternatives": [
-    "describes annual progression, pause, speed controls and automatic choices. Published pacing options are about 30, 60 and 90 minutes; cited sources include UN, World Bank and WHO.",
-    "describes a free browser life simulator without registration, using UN WPP 2024 births for 2023. It offers a separate paid keepsake. Check its own page for current pricing and languages."
+    "177 · Annual births or population, chosen by the player · Pause, adjust speed or let the game choose",
+    "2023 world births; 194 places · Adjustable speed and pause"
   ],
   "gameUI": {
     "near the campus": "near the campus",
@@ -184,7 +185,7 @@
     "Chapter progress": "Chapter progress",
     "This page includes family care and physical exhaustion. You may stop here or continue reading.": "This page includes family care and physical exhaustion. You may stop here or continue reading.",
     "This page includes family expectations and pressure around personal choices. No answer is required of you.": "This page includes family expectations and pressure around personal choices. No answer is required of you.",
-    "One of thirty featured birthplaces": "One of thirty featured birthplaces",
+    "One of thirty featured birthplaces": "Birthplaces",
     "Someone beside you": "Someone beside you",
     "Something kept": "Something kept",
     "Another page of the family": "Another page of the family",
@@ -364,20 +365,22 @@
       "Age / content",
       "Relationship"
     ],
-    "lifePace": "About 30 / 60 / 90 minutes; pause, speed and Auto",
-    "appPace": "About 60 minutes; 30 / 90-minute options, up to 16×",
-    "lifeBirth": "Annual births or population, chosen by the player",
+    "lifePace": "Pause, adjust speed or let the game choose",
+    "appPace": "Adjustable speed and pause",
+    "lifeBirth": "177 countries & territories; UN births or population",
     "appBirth": "2023 world births; 194 places",
     "ourBirth": "172 countries & territories; UN births or population",
-    "lifePrice": "Free on checked home page; no sign-in wall observed",
-    "appPrice": "Free lives, no account; optional keepsake US$3.99 (checked 2026-11-04)",
+    "lifePrice": "Free, no sign-up. Optional keepsake pass US$3",
+    "appPrice": "Free lives, no account; optional keepsake US$3.99",
     "ourPrice": "Free; no account or paywall · 6 free share cards & offline archive",
     "theirAge": "15+ according to the site",
     "ourAge": "Fictional stories; see the content notice",
     "relation": "Independent; unrelated to the other two sites",
-    "snapshot": "According to the linked sites, checked 2026-11-04. Prices and features may change.",
-    "lifeRelation": "Its About page lists this site as unrelated",
-    "appRelation": "Independent; not affiliated with 1in8b.life"
+    "snapshot": "According to the linked sites, checked {date}. Prices and features may change.",
+    "lifeRelation": "Identifies 1in8b.life as its official site",
+    "appRelation": "Independent; not affiliated with 1in8b.life",
+    "lifeLanguages": "21",
+    "appLanguages": "15"
   },
   "regionNames": {
     "145": "Western Asia",
@@ -432,7 +435,9 @@
     "review": "Review this life",
     "nextLife": "Begin another life",
     "shareSave": "Save and share",
-    "compareScroll": "Scroll sideways to compare. The first column stays in view."
+    "compareScroll": "Scroll sideways to compare. The first column stays in view.",
+    "light": "Light",
+    "dark": "Dark"
   },
   "homeArchive": {
     "featuredTitle": "Featured Life Stories",
@@ -447,5 +452,6 @@
       "Countries"
     ],
     "latest": "Latest life"
-  }
+  },
+  "slow": "Slow"
 }

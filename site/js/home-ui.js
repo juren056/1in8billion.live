@@ -1,5 +1,6 @@
-import {tSim,textSim,loadSimLocalePack} from './sim-i18n.js';
-import { CURRENCIES, getDailyTheme, countryDisplayName, readArchive, saveArchive, drawWorldMap } from './sim-shared.js';
+import { tSim, setSimLocalePack, fetchSimJson } from './sim-i18n.js';
+import { CURRENCIES, getDailyTheme, countryDisplayName, readArchive, saveArchive } from './sim-shared.js';
+import { drawWorldMap } from './world-map.js';
 import { enhanceSelects } from './cselect.js';
 
 function drawMiniRoom(canvas, { variant = 'shop', wall = '#f0e6d2', floor = '#b5895a', accent = '#8C1D35', pet = false, night = false } = {}) {
@@ -106,17 +107,28 @@ function drawMiniRoom(canvas, { variant = 'shop', wall = '#f0e6d2', floor = '#b5
 export async function mountHome(config) {
   const root = document.querySelector('#home-app');
   if (!root) return;
-  await loadSimLocalePack(config);
   const locale = config.locale || 'en';
-  const isZh = locale === 'zh-cn' || locale === 'zh-tw';
-  const tw = locale === 'zh-tw';
-
   const archive = readArchive();
-  // Keep Home lightweight: UTC date formatting does not import the simulation engine.
-  const dailyLink=document.createElement('a');dailyLink.className='btn-ghost daily-home-link';
-  const updateDailyLink=()=>{const day=new Date().toISOString().slice(0,10).replaceAll('-','');dailyLink.href=`${config.prefix}/play/?seed=D1.${day}`;dailyLink.textContent=readArchive().dailyRecords?.[day]?tSim('ui.c0427',null):tSim('ui.c0428',null);};
-  updateDailyLink();document.querySelector('[data-be-born]')?.insertAdjacentElement('afterend',dailyLink);
-  dailyLink.addEventListener('pointerenter',updateDailyLink);dailyLink.addEventListener('focus',updateDailyLink);dailyLink.addEventListener('click',updateDailyLink);
+  setSimLocalePack(locale, JSON.parse(root.querySelector('#home-strings').textContent));
+  const dailyLink = root.querySelector('.daily-home-link');
+  const themeBadge = root.querySelector('[data-daily-theme]');
+  let midnight;
+  function refreshDaily() {
+    const now = new Date();
+    const theme = getDailyTheme(now);
+    const day = theme.dayKey.replaceAll('-', '');
+    if (themeBadge) themeBadge.textContent = tSim(theme.i18nKey, null, '…');
+    dailyLink.href = `${config.prefix}/play/?seed=D1.${day}`;
+    dailyLink.textContent = tSim(readArchive().dailyRecords?.[day] ? 'ui.c0427' : 'ui.c0428');
+    clearTimeout(midnight);
+    midnight = setTimeout(refreshDaily, 86400000 - now.getTime() % 86400000 + 50);
+  }
+  refreshDaily();
+  dailyLink.addEventListener('click', refreshDaily);
+  window.addEventListener('pageshow', refreshDaily);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDaily(); });
+  window.addEventListener('storage', refreshDaily);
+
   const savedOpts = archive.settings?.simOptions || {};
   const state = {
     era: savedOpts.era || 'now',
@@ -137,11 +149,6 @@ export async function mountHome(config) {
   let mapTimer = null;
   let hoveredCountry = null;
 
-  const theme = getDailyTheme();
-  const themeLabel = tSim('data.themes.'+theme.id,null,theme.en);
-  const themeBadge = document.querySelector('[data-daily-theme]');
-  if (themeBadge) themeBadge.textContent = themeLabel;
-
   const archiveBar = document.querySelector('[data-archive-bar]');
   if (archiveBar && archive.lives.length) {
     const ages = archive.lives.map(l => l.age || 0);
@@ -159,7 +166,7 @@ export async function mountHome(config) {
     const ltEl = archiveBar.querySelector('[data-archive-latest]');
     if (last && ltEl) {
       const cLbl = countryDisplayName(countries.find(c=>c.id===last.countryId),locale) || last.countryNameEn;
-      ltEl.textContent = `${archiveBar.dataset.lblLatest || 'Latest'}: ${last.name} · ${cLbl} (${last.age})`;
+      ltEl.textContent = `${archiveBar.dataset.lblLatest}: ${last.name} · ${cLbl} (${last.age})`;
       ltEl.hidden = false;
     }
   }
@@ -299,7 +306,7 @@ export async function mountHome(config) {
   function persistOpts() {
     const a = readArchive();
     a.settings = a.settings || {};
-    a.settings.simOptions = { ...state };
+    a.settings.simOptions = { ...a.settings.simOptions, ...state };
     saveArchive(a);
     renderSetupSummary();
   }
@@ -363,7 +370,10 @@ export async function mountHome(config) {
     el.checked = !!state[key];
     el.addEventListener('change', () => { state[key] = el.checked; persistOpts(); });
   });
-  persistOpts();
+  renderSetupSummary();
+  const setup = root.querySelector('.prebirth-studio');
+  setup.removeAttribute('inert');
+  setup.removeAttribute('aria-busy');
 
   const homeCountrySel = document.querySelector('#home-country-select');
   function populateHomeCountries() {
@@ -371,22 +381,22 @@ export async function mountHome(config) {
     const sorted = [...countries].sort((a, b) => countryDisplayName(a, locale).localeCompare(countryDisplayName(b, locale)));
     homeCountrySel.innerHTML = `<option value="">${tSim('ui.c0447',null)}</option>` +
       sorted.map(c => `<option value="${c.id}">${countryDisplayName(c, locale)}</option>`).join('');
-    if (!state.homeCountryId) {
+    if (!Object.hasOwn(savedOpts, 'homeCountryId') && !state.homeCountryId) {
       const nav = (navigator.language || '').toLowerCase();
       const map = { 'zh-cn': 'CHN', 'zh-tw': 'TWN', 'en-us': 'USA', 'en-gb': 'GBR', ja: 'JPN', ko: 'KOR', fr: 'FRA', de: 'DEU', es: 'ESP', pt: 'BRA', ru: 'RUS', th: 'THA' };
       state.homeCountryId = map[nav] || map[nav.split('-')[0]] || 'USA';
     }
+    homeCountrySel.disabled = false;
     homeCountrySel.value = state.homeCountryId;
     homeCountrySel.addEventListener('change', () => { state.homeCountryId = homeCountrySel.value; persistOpts(); });
     enhanceSelects(homeCountrySel.parentNode);
-    persistOpts();
+    renderSetupSummary();
   }
 
   document.querySelectorAll('[data-be-born]').forEach(btn => {
     btn.addEventListener('click', () => {
       persistOpts();
       window.Snd?.play('wish');
-      location.href = `${config.prefix}/play/?autostart=1`;
     });
   });
 
@@ -462,18 +472,20 @@ export async function mountHome(config) {
     }
   }
 
-  fetch(config.assets.countries).then(r => r.json()).then(d => {
-    countries = d.countries || [];
+  const loadCountries = fetchSimJson(config.assets.countries).then(d => {
+    if (!d?.countries?.length) throw Error('Missing countries');
+    countries = d.countries;
     const last = archive.lives.at(-1), latest = archiveBar?.querySelector('[data-archive-latest]');
     if (last && latest) {
       const country = countryDisplayName(countries.find(c => c.id === last.countryId), locale) || last.countryNameEn;
-      latest.textContent = `${archiveBar.dataset.lblLatest || 'Latest'}: ${last.name} · ${country} (${last.age})`;
+      latest.textContent = `${archiveBar.dataset.lblLatest}: ${last.name} · ${country} (${last.age})`;
     }
     populateHomeCountries();
     renderOddsCard();
     if (mapCanvas) drawWorldMap(mapCanvas, countries, { mode: state.birthMode });
     stepTicker();
-  }).catch(() => {});
+    if (allBtn) allBtn.disabled = false;
+  });
 
   updateCounters();
   tickerTimer = setInterval(updateCounters, 1000);
@@ -501,7 +513,9 @@ export async function mountHome(config) {
   }
 
   window.addEventListener('beforeunload', () => {
+    clearTimeout(midnight);
     clearInterval(tickerTimer);
     clearInterval(mapTimer);
   }, { once: true });
+  await loadCountries;
 }

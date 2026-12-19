@@ -6,6 +6,14 @@ import {hashStr} from './sim-shared.js';
 let PACK = null;
 export function setStoryPack(pack) { PACK = pack || null; }
 
+// Keep the raw source identifier in saves, including old English journals.
+// Translate only at display time; institution-only acronyms need no lookup.
+export function sourceLabel(source) {
+  if (!source || typeof source !== 'string') return '';
+  if (source.startsWith('Theme: ')) return textSim('Theme: {theme}', { theme: source.slice(7) });
+  return textSim(source);
+}
+
 export function locText(obj, locale) {
   if (!obj) return '';
   if (typeof obj === 'string') return obj;
@@ -174,7 +182,7 @@ function scaleDelta(rawDelta, scale) {
   return delta;
 }
 
-export function buildBigDecisions(life, locale, _rng) {
+export function buildBigDecisions(life, locale, _rng, restoreCard = null) {
   if (!PACK?.decisions?.length) return null;
   const asked = life.askedDecisions || [];
   const scale = Math.max(0.25, (life.country.ppp || 5000) / 15000);
@@ -185,7 +193,13 @@ export function buildBigDecisions(life, locale, _rng) {
   let chosen = null;
   let matchedQueue = null;
   const dueQueue = (life.storyQueue || []).filter(q => life.age >= q.minAge && life.age <= q.maxAge);
+  if (restoreCard) {
+    chosen = PACK.decisions.find(d => d.id === restoreCard.cardId && (d.storeId || d.id) === restoreCard.id);
+    if (!chosen || asked.includes(restoreCard.id)) return null;
+    matchedQueue = dueQueue.find(q => q.id === chosen.id) || null;
+  }
   for (const q of dueQueue) {
+    if (chosen) break;
     const card = PACK.decisions.find(d => d.id === q.id && !asked.includes(d.storeId || d.id));
     if (card && matchesStorylet(card, life)) {
       chosen = card;
@@ -305,11 +319,26 @@ export function buildMilestonePause(life, homeCountry, locale) {
   };
 }
 
+// Only recurring scenes can return. The main story pack remains once per life.
+// Stable keys keep the simulation identical when switching language mid-life.
+const QUIET_SCENES = [
+  { key: 'c0271', min: 1, max: 4 },
+  { key: 'paperBoat', min: 5, max: 17 },
+  { key: 'rainyMelody', min: 5 },
+  { key: 'newRecipe', min: 18 },
+  { key: 'oldLetter', min: 55 },
+  { key: 'c0272', min: 18, max: 61 },
+  { key: 'c0273', min: 62 }
+];
+
 export function generateYearlyEvent(life, locale, rng) {
   const age = life.age, c = life.country, year = life.birthYear + age;
-  const used = new Set(life.usedEventIds || []), gentler = !!life.options?.gentler;
+  const used = new Set(life.usedEventIds ??= []), gentler = !!life.options?.gentler;
+  const lastSeen = life.recurringEventAges ??= {};
+  const available = key => lastSeen[key] == null || age - lastSeen[key] >= 30;
 
-  if (!gentler && (c.war || 0) > 0.25 && age >= 2 && rng() < Math.min(0.15, c.war * 0.07)) {
+  if (!gentler && (c.war || 0) > 0.25 && age >= 2 && available('c0270') && rng() < Math.min(0.15, c.war * 0.07)) {
+    lastSeen.c0270 = age;
     return { text: tSim('ui.c0270',null), delta: { happy: -5, health: -2 }, source: 'UN Conflict Data' };
   }
 
@@ -340,11 +369,17 @@ export function generateYearlyEvent(life, locale, rng) {
     }
   }
 
-  return age < 5
-    ? { text: tSim('ui.c0271',null), delta: { health: 2, happy: 3 }, source: 'Early childhood' }
-    : age < 62
-      ? { text: tSim('ui.c0272',null), delta: { happy: 2, knowledge: 1 }, source: 'Daily life' }
-      : { text: tSim('ui.c0273',null), delta: { happy: 3 }, source: 'WHO Ageing' };
+  const eligible = QUIET_SCENES.filter(({key, min, max}) => age >= min && (max == null || age <= max) && available(key));
+  if (!eligible.length) return null;
+  const fresh = eligible.filter(({key}) => lastSeen[key] == null);
+  const pool = fresh.length ? fresh : eligible;
+  const {key} = pool[Math.floor(rng() * pool.length)];
+  lastSeen[key] = age;
+  return {
+    text: tSim(`ui.${key}`),
+    delta: age < 5 ? { health: 2, happy: 3 } : age < 62 ? { happy: 2, knowledge: 1 } : { happy: 3 },
+    source: age < 5 ? 'Early childhood' : age < 62 ? 'Daily life' : 'WHO Ageing'
+  };
 }
 
 export function pickAroundPulse(life, rng) {

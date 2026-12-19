@@ -2,7 +2,7 @@ import {tSim} from './sim-i18n.js';
 // Data visualization components: 10x10 Life Map, Survival Curve,
 // 16-Grains Radar Flower, Financial & Happiness Barcode charts, and 5-year Sparklines.
 import { lifeTable } from './sim-engine.js';
-export { drawWorldMap } from './sim-shared.js';
+export { drawWorldMap } from './world-map.js';
 
 export function renderLifeMapHtml(life, locale = 'en') {
   const le = Math.round(life.country?.le || 72);

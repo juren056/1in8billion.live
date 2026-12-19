@@ -91,15 +91,38 @@ export function textSim(english, vars = null) {
   if (key) return tSim(key, vars, english);
   return formatVars(english, vars);
 }
+
+export async function fetchSimJson(url) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    if (!url) throw Error('Missing asset');
+    const response = await fetch(url, {signal:controller.signal});
+    if (!response.ok) throw Error('Asset unavailable');
+    return await response.json();
+  } finally { clearTimeout(timeout); }
+}
+
 const packLoads = new Map();
+function dictionary(url, expectedLocale) {
+  if (!packLoads.has(url)) packLoads.set(url, fetchSimJson(url).then(pack => {
+    if (pack?.locale !== expectedLocale || !pack.ui?.birthSummary || !pack.ui.deathLog ||
+        !pack.ui.c0021 || !pack.data?.themes || !pack.decisions?.age2 ||
+        Object.keys(pack.decisions).length !== 38 || Object.keys(pack.events || {}).length !== 48 ||
+        !Object.values(pack.decisions).every(d => d.title && d.prompt && d.options?.length >= 2 &&
+          d.options.every(o => o.label))) throw Error('Incomplete locale');
+    return pack;
+  }).catch(() => { packLoads.delete(url); return null; }));
+  return packLoads.get(url);
+}
+
 export async function loadSimLocalePack(config) {
   const locale = normalizeSimLocale(config.locale);
-  if (!config.assets?.storyLocale) return;
-  const cacheKey = config.assets.storyLocale;
-  if (!packLoads.has(cacheKey)) packLoads.set(cacheKey, Promise.all([
-    fetch(cacheKey).then(r => {if(!r.ok) throw Error('Locale unavailable');return r.json();}).catch(() => null),
-    fetch(config.assets.storyLocaleFallback || cacheKey).then(r => {if(!r.ok) throw Error('Fallback unavailable');return r.json();})
-  ]).catch(error => {packLoads.delete(cacheKey);throw error;}));
-  const [dict, fallback] = await packLoads.get(cacheKey);
-  setSimLocalePack(locale, dict || fallback, fallback);
+  const url = config.assets?.storyLocale;
+  const fallbackUrl = config.assets?.storyLocaleFallback || url;
+  const primary = await dictionary(url, locale);
+  // All active language packs are complete. English is only needed on failure.
+  const dict = primary || (url !== fallbackUrl && await dictionary(fallbackUrl, 'en'));
+  if (!dict) throw Error('Locale unavailable');
+  setSimLocalePack(locale, dict, dict);
 }

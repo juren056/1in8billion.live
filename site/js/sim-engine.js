@@ -1,6 +1,6 @@
 import {makeRng,TRACK_IDS,getDominantTrack,evalCheckChance} from './sim-director.js';
 export {makeRng,TRACK_IDS,getDominantTrack,evalCheckChance} from './sim-director.js';
-import {tSim,textSim} from './sim-i18n.js';
+import {normalizeSimLocale,tSim,textSim} from './sim-i18n.js';
 import {
   INVEST_OPTIONS, WAYS_OF_LIVING, SPEND_ACTIONS,
   FOCUS_OPTIONS, TEMPERAMENTS, APTITUDE_KEYS, HOBBIES,
@@ -55,7 +55,10 @@ export function emigrateProtagonist(life, rng, countries, locale = 'en') {
   life.urban = true; life.migrated = true; life.emigrated = true; life.incomeMul *= 1.15;
   addBadge(life,'border_crosser');
   const from=countryDisplayName(life.birthCountry,locale),to=countryDisplayName(life.country,locale);
-  life.log.push({age:life.age,year:life.birthYear+life.age,kind:'milestone',source:'Migration',text:locale==='zh-cn'?`你从${from}迁居${to}，开始适应新的生活。`:locale==='zh-tw'?`你從${from}遷居${to}，開始適應新的生活。`:`You moved from ${from} to ${to} and began a new daily life.`});
+  const text = tSim('locale') === normalizeSimLocale(locale)
+    ? tSim('ui.migrationLog', {from, to}, '{from} → {to}')
+    : `${from} → ${to}`;
+  life.log.push({age:life.age,year:life.birthYear+life.age,kind:'milestone',source:'Migration',text});
   return true;
 }
 
@@ -63,7 +66,9 @@ export function createHeirLife({parentLife, childIndex = 0, countries, locale = 
   const child=parentLife.children.filter(c=>c.alive)[childIndex];
   if (!child || !parentLife.died) return null;
   const generation=(parentLife.generation || 1)+1;
-  const birthYear=Math.min(2080,Math.max(1950,parentLife.birthYear+Math.max(18,parentLife.age-child.age)));
+  // The random era selector's 2080 cutoff must not move a known family date.
+  const deathYear = parentLife.birthYear + parentLife.age;
+  const birthYear = deathYear - child.age;
   const heir=createNewLife({countries,options:{seed:hashStr(`${parentLife.seed}:gen${generation}:${child.name}`)>>>0,forcedCountryId:parentLife.rawCountryId,era:'past',pastYear:birthYear},locale});
   heir.name=child.name; heir.sex=child.sex; heir.birthYear=birthYear;
   heir.country=eraAdjustedCountry(countries.find(c=>c.id===parentLife.rawCountryId),birthYear);
@@ -74,8 +79,23 @@ export function createHeirLife({parentLife, childIndex = 0, countries, locale = 
   const ppp=heir.country.ppp||5000,estate=parentLife.inheritance?.estate||0;
   heir.quintile=clamp(parentLife.quintile+(estate>ppp*2.5?1:estate<ppp*0.15&&parentLife.age>45?-1:0),1,5);
   // Snapshots, not references to entire lives: avoid recursive saves and duplicate descendants.
-  const parent={name:parentLife.name,age:Math.max(18,parentLife.age-child.age),alive:Math.max(18,parentLife.age-child.age)<parentLife.age,job:parentLife.job,closeness:85,legacyDeathAge:parentLife.age};
-  const partner=parentLife.spouse?{...parentLife.spouse,age:Math.max(18,parentLife.spouse.age-child.age)}:null;
+  const parent = {
+    name: parentLife.name, age: parentLife.age - child.age, alive: child.age > 0,
+    job: parentLife.job, closeness: 85, legacyDeathAge: parentLife.age, legacyDeathYear: deathYear
+  };
+  if (!parent.alive) parent.deathYear = deathYear;
+  const spouse = parentLife.spouse;
+  const partner = spouse ? { ...spouse } : null;
+  if (spouse?.alive) {
+    partner.age -= child.age;
+    partner.legacyAliveThrough = deathYear;
+  } else if (Number.isInteger(spouse?.deathYear) && spouse.deathYear > birthYear) {
+    partner.alive = true;
+    partner.age -= spouse.deathYear - birthYear;
+    partner.legacyDeathAge = spouse.age;
+    partner.legacyDeathYear = spouse.deathYear;
+    delete partner.deathYear;
+  }
   if(parentLife.sex==='F') {heir.mother=parent; if(partner)heir.father=partner;}
   else {heir.father=parent;if(partner)heir.mother=partner;}
   heir.parentSummary={id:parentLife.id,name:parentLife.name,generation:parentLife.generation||1};
@@ -104,7 +124,7 @@ export function simulateDailyBenchmarks(countries, dailySeedCode, locale = 'en',
 export function encodeSeed({ seed, countryIndex, era, year, birthMode }) {
   const eMap = { now: 'n', past: 'p', future: 'f', any: 'a' };
   const m = birthMode === 'all' ? 'a' : 'b';
-  return `S2.${(seed >>> 0).toString(36)}.${countryIndex.toString(36)}.${eMap[era] || 'n'}${Number(year || 2026).toString(36)}.${m}`;
+  return `S3.${(seed >>> 0).toString(36)}.${countryIndex.toString(36)}.${eMap[era] || 'n'}${Number(year || 2026).toString(36)}.${m}`;
 }
 
 export function parseSeed(code) {
@@ -116,7 +136,7 @@ export function parseSeed(code) {
     const year = [1950,1965,1980,1995,2026,2060][seed % 6];
     return {seed, countryIndex:-1, era:year < 2026 ? 'past' : year > 2026 ? 'future' : 'now', year, birthMode:'baby', isDaily:true, dailyDate};
   }
-  if (!code || typeof code !== 'string' || !code.startsWith('S2.')) return null;
+  if (typeof code !== 'string' || !/^S[23]\./.test(code)) return null;
   const parts = code.trim().split('.');
   if (parts.length !== 5) return null;
   const seed = parseInt(parts[1], 36);
@@ -316,7 +336,11 @@ export function chooseCountryIndex(countries, birthMode, rng) {
 export function createNewLife({ countries, options = {}, seedCode = null, locale = 'en' }) {
   const parsed = parseSeed(seedCode);
   const seed = parsed ? parsed.seed : (options.seed ?? ((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0));
-  const rng = makeRng(seed);
+  // D1 and old S2 links keep their original RNG sequence. In S3 a replay
+  // skips era/country draws without changing anyone in the household or cohort.
+  const selectionRng = makeRng(seed);
+  const legacySeed = parsed && seedCode.startsWith('S2.');
+  const rng = legacySeed || parsed?.isDaily ? selectionRng : makeRng(hashStr(`S3:identity:${seed >>> 0}`));
   if (parsed?.isDaily) options = { length: options.length, currency: options.currency, gentler: false, autoLeaning: 'balanced' };
 
   const era = parsed ? parsed.era : (options.era || 'now');
@@ -324,8 +348,8 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
   let birthYear = parsed ? parsed.year : 2026;
   if (!parsed) {
     if (era === 'past') birthYear = Number(options.pastYear || 1980);
-    else if (era === 'future') birthYear = 2050 + Math.floor(rng() * 31);
-    else if (era === 'any') birthYear = 1950 + Math.floor(rng() * 130);
+    else if (era === 'future') birthYear = 2050 + Math.floor(selectionRng() * 31);
+    else if (era === 'any') birthYear = 1950 + Math.floor(selectionRng() * 130);
     else birthYear = 2026;
   }
 
@@ -333,7 +357,7 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
   if (countryIndex < 0 && options.forcedCountryId) {
     countryIndex = countries.findIndex(c => c.id === options.forcedCountryId || c.slug === options.forcedCountryId);
   }
-  if (countryIndex < 0) countryIndex = chooseCountryIndex(countries, birthMode, rng);
+  if (countryIndex < 0) countryIndex = chooseCountryIndex(countries, birthMode, selectionRng);
 
   const rawCountry = countries[countryIndex];
   const country = eraAdjustedCountry(rawCountry, birthYear);
@@ -386,7 +410,7 @@ export function createNewLife({ countries, options = {}, seedCode = null, locale
     version: 2,
     id: `${rawCountry.id}-${birthYear}-${seed.toString(36).slice(0, 5)}`,
     seed,
-    seedCode: parsed?.isDaily ? `D1.${parsed.dailyDate}` : encodeSeed({ seed, countryIndex, era, year: birthYear, birthMode }),
+    seedCode: parsed?.isDaily || legacySeed ? seedCode.trim() : encodeSeed({ seed, countryIndex, era, year: birthYear, birthMode }),
     isDaily: !!parsed?.isDaily, dailyDate: parsed?.dailyDate || null, dailyAutoUsed: false,
     tracks: { academic: 0, hustle: 0, craft: 0, family: 0, wander: 0, risk: 0 },
     storyQueue: [],
@@ -492,6 +516,15 @@ function formatBirthSummary(life, locale) {
 
 function clamp(v, lo, hi) {
   return Math.max(lo, Math.min(hi, Math.round(v)));
+}
+
+// Routine gains taper above 55. Peaks above 80 need upkeep. Losses and explicit
+// decisions retain their full weight, as does health (used by the mortality model).
+function yearlyStat(current, change) {
+  if (change < 0) return clamp(current + change, 5, 100);
+  const gain = change * Math.min(1, (100 - current) / 45);
+  const upkeep = Math.max(0, current - 80) / 10;
+  return clamp(current + gain - upkeep, 5, 100);
 }
 
 function recordSnapshot(life) {
@@ -671,8 +704,17 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
   for (const parent of [life.mother, life.father]) {
     if (parent.alive) {
       parent.age += 1;
-      if (parent.age > 50 && rngFamily() < pDie(parent.age, c, parent === life.mother ? 'F' : 'M', 60, false)) {
+      const year = life.birthYear + age;
+      // Legacy saves recorded age alone. Known dates take precedence over
+      // random mortality, even for an early death before the age-50 gate.
+      const died = Number.isInteger(parent.legacyDeathYear) ? year >= parent.legacyDeathYear
+        : Number.isInteger(parent.legacyDeathAge) ? parent.age >= parent.legacyDeathAge
+        : year > (parent.legacyAliveThrough || 0) && parent.age > 50 &&
+          rngFamily() < pDie(parent.age, c, parent === life.mother ? 'F' : 'M', 60, false);
+      if (died) {
         parent.alive = false;
+        parent.deathYear = year;
+        if (Number.isInteger(parent.legacyDeathAge)) parent.age = parent.legacyDeathAge;
         const who = parent === life.mother
           ? tSim('ui.mother')
           : tSim('ui.father');
@@ -692,6 +734,7 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
     life.spouse.age += 1;
     if (life.spouse.age > 55 && rngFamily() < pDie(life.spouse.age, c, life.spouse.sex, 65, false)) {
       life.spouse.alive = false;
+      life.spouse.deathYear = life.birthYear + age;
       deltas.happy -= 12;
       life.log.push({
         age,
@@ -756,6 +799,8 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
   }
 
   // Apply Focus effects
+  const focusYears = life.focusYears ??= {};
+  focusYears[focusDef.id] = (focusYears[focusDef.id] || 0) + 1;
   if (focusDef.delta) {
     for (const [k, v] of Object.entries(focusDef.delta)) deltas[k] = (deltas[k] || 0) + v;
   }
@@ -840,9 +885,9 @@ export function stepYear(life, locale = 'en', homeCountry = null) {
 
   // Apply net deltas
   life.stats.health = clamp(life.stats.health + deltas.health, 5, 100);
-  life.stats.happy = clamp(life.stats.happy + deltas.happy, 5, 100);
-  life.stats.knowledge = clamp(life.stats.knowledge + deltas.knowledge, 5, 100);
-  life.stats.social = clamp(life.stats.social + deltas.social, 5, 100);
+  life.stats.happy = yearlyStat(life.stats.happy, deltas.happy);
+  life.stats.knowledge = yearlyStat(life.stats.knowledge, deltas.knowledge);
+  life.stats.social = yearlyStat(life.stats.social, deltas.social);
   life.stats.netAssets = Math.round(life.stats.netAssets + deltas.netAssets);
 
   if (life.hobby.level >= 7) addBadge(life, 'hobby_master');
@@ -1018,6 +1063,27 @@ export function performSpendAction(life, actionId, locale = 'en') {
   return { ok: true, cost };
 }
 
+function grainAxes(life) {
+  const {academic = 0, hustle = 0, craft = 0, family = 0, wander = 0, risk = 0} = life.tracks || {};
+  const years = (...ids) => ids.reduce((total, id) => total + (life.focusYears?.[id] || 0), 0);
+  // Cap each long-term influence so a single commitment cannot outweigh
+  // every later choice. Tracks already include the effects of skill checks.
+  const commitment = (...ids) => Math.min(18, years(...ids) / 2);
+  const work = 3 * (hustle - family) + 1.5 * craft + (life.businessOwner ? 6 : 0)
+    + commitment('work') - commitment('family', 'help_home', 'service');
+  const wind = (life.migrated ? 15 : -15) + 4 * wander - family
+    + (life.temperament.id === 'bold' ? 6 : 0) - commitment('family', 'help_home') / 2;
+  const turningPoints = life.decisions.reduce((sum, {checkResult}) =>
+    sum + (checkResult ? (checkResult.passed ? 4 : 2) : 0), 0);
+  const waves = 5 * risk + turningPoints - life.hobby.level
+    - commitment('rest', 'hobbies') + commitment('service', 'play');
+  // Compare savings to local earning power instead of a fixed USD threshold.
+  const reserves = life.stats.netAssets / (life.country.ppp || 5000);
+  const tomorrow = 3 * (academic - 2) + clamp((reserves - 25) / 2, -12, 12)
+    + commitment('save', 'study', 'healthcare') - commitment('play', 'rest');
+  return [work, wind, waves, tomorrow].map(score => clamp(50 + score, 10, 90));
+}
+
 export function finishLife(life, rng = makeRng(life.seed + life.age), locale = 'en') {
   life.died = true;
   life.deathYear = life.birthYear + life.age;
@@ -1025,15 +1091,11 @@ export function finishLife(life, rng = makeRng(life.seed + life.age), locale = '
   const lt = lifeTable(life.country, life.sex);
   life.survivalPct = Math.round((lt.l[Math.min(110, life.age)] || 0) * 100);
 
-  // Compute 16 Grains & 4 axes (0..100)
-  const togetherVsWork = clamp(50 + (life.stats.social - 55) * 0.7 - (life.businessOwner ? 15 : 0), 10, 90);
-  const rootsVsWind = clamp(50 + (life.migrated ? 28 : -16) + (life.temperament.id === 'bold' ? 14 : -6), 10, 90);
-  const stillnessVsWaves = clamp(50 + (life.decisions.length * 4) - (life.hobby.level * 2), 10, 90);
-  const todayVsTomorrow = clamp(50 + (life.stats.knowledge - 50) * 0.5 + (life.stats.netAssets > 5000 ? 12 : -8), 10, 90);
-  const code = [togetherVsWork, rootsVsWind, stillnessVsWaves, todayVsTomorrow].map(v => (v >= 50 ? '1' : '0')).join('');
+  const axes = grainAxes(life);
+  const code = axes.map(v => (v >= 50 ? '1' : '0')).join('');
   life.grain = {
     ...(SIXTEEN_GRAINS.find(g => g.code === code) || SIXTEEN_GRAINS[0]),
-    axes: [togetherVsWork, rootsVsWind, stillnessVsWaves, todayVsTomorrow]
+    axes
   };
 
   // Inheritance breakdown

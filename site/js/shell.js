@@ -25,13 +25,12 @@ function setSetting(key, val) {
 // Theme toggle button
 const themeBtn = document.querySelector('[data-theme-toggle]');
 if (themeBtn) {
-  const loc = config.locale || 'en';
-  const tNames = loc === 'zh-cn' ? ['浅色', '深色'] : loc === 'zh-tw' ? ['淺色', '深色'] : loc === 'ja' ? ['ライト', 'ダーク'] : loc === 'ko' ? ['라이트', '다크'] : ['Light', 'Dark'];
+  const { light, dark: darkLabel } = themeBtn.dataset;
   const syncTheme = () => {
     const dark = root.dataset.theme === 'dark';
     themeBtn.setAttribute('aria-pressed', String(dark));
     const lbl = themeBtn.querySelector('[data-theme-state]');
-    if (lbl) lbl.textContent = dark ? tNames[1] : tNames[0];
+    if (lbl) lbl.textContent = dark ? darkLabel : light;
   };
   syncTheme();
   themeBtn.addEventListener('click', () => {
@@ -90,6 +89,10 @@ function sound() {
     }
     syncAudio();
     return window.Snd;
+  }).catch(() => {
+    // A cancelled navigation or offline audio module must not block interaction.
+    soundPromise = null;
+    return null;
   }));
 }
 window.ThisOneLifeAudio = { ready: sound };
@@ -196,6 +199,12 @@ async function mountSurface() {
     }
   } catch (err) {
     console.error(err);
+    const alert = document.querySelector('[data-load-error]');
+    if (alert) {
+      alert.hidden = false;
+      alert.querySelector('[data-retry]').addEventListener('click', () => location.reload());
+    }
+    document.querySelector('#collection[aria-busy]')?.setAttribute('hidden', '');
   }
 }
 mountSurface();

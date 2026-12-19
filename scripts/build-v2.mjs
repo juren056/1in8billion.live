@@ -1,11 +1,12 @@
 import './validate-sim-locales.mjs';
+import { placementUnit } from './placement-units.mjs';
 import { pageSources, sourceLastmod } from './page-lastmod.mjs';
 import { validateCopy } from './validate-i18n.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { esc, origin, languages, routes, meta, clusters } from './site-utils.mjs';
+import { esc, origin, languages, routes, meta, clusters, releaseVersion } from './site-utils.mjs';
 import { page } from '../site/templates/page.mjs';
 import { content } from '../site/templates/content.mjs';
 
@@ -77,7 +78,7 @@ for (const route of routes.newPages) {
   const c = structuredClone(copies[lang.prefix || 'en']);
   const showAd = ['home', 'play', 'codex', 'passport', 'about', 'alternatives'].includes(row.page);
   const allowGameEntry = row.page === 'play' ? ' data-ad-game-entry' : '';
-  const adSlot = (placement, options = '') => `<aside class="ad-space" data-ad-placement="${placement}" aria-label="${esc(c.advertisement)}"><div class="content-ad" role="group" data-content-ad${options} data-publisher="ca-pub-2031710024449901" data-slot="9459958473"></div></aside>`;
+  const adSlot = (placement, options = '') => `<aside class="ad-space" data-ad-placement="${placement}" aria-label="${esc(c.advertisement)}"><div class="content-ad" role="group" data-content-ad${options} data-publisher="ca-pub-2031710024449901" data-slot="${placementUnit(row.page, placement)}"></div></aside>`;
   const contentBreakAd = row.page === 'home' ? adSlot('content-break', ' data-ad-prefetch') : '';
   const earlyBreakAd = ['home', 'codex', 'passport', 'about', 'alternatives'].includes(row.page)
     ? adSlot('early-break', ' data-ad-prefetch') : '';
@@ -123,8 +124,8 @@ cp('content/data/world-countries.json', '/data/countries.json');
 write('/routes.json', JSON.stringify(routes.newPages, null, 2));
 let revision = 'local';
 try { revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch {}
-write('/release.json', JSON.stringify({ version: '2.1.0', revision, project: '1in8billion.live' }));
+write('/release.json', JSON.stringify({ version: releaseVersion, revision, project: '1in8billion.live' }));
 write('/llms.txt', '# 1 in 8 Billion (1in8billion.live)\n\nFree real-statistics life simulation game across 172 countries and territories.\n\n' + routes.newPages.map(p => '- ' + origin + p).join('\n'));
-write('/analytics-config.js', `(()=>{if(!['1in8billion.live','www.1in8billion.live'].includes(location.hostname))return;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-NKD2PNDL3P';document.head.append(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-NKD2PNDL3P',{page_location:location.origin+location.pathname,page_referrer:document.referrer?new URL(document.referrer).origin:'',send_page_view:true});})();`);
+write('/analytics-config.js', ['analytics-url.js','site/js/analytics-config.js'].map(file => fs.readFileSync(file,'utf8')).join('\n'));
 
 console.log('Built ' + routes.newPages.length + ' SEO pages; ' + routes.redirects.length + ' 301 redirects; 172-country simulator bundle.');

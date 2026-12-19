@@ -6,6 +6,7 @@
    const values=url.searchParams.getAll(key);
    if(values.length!==1)continue;
    const label=values[0];
+   if(/(?:^|[^a-z0-9])(?:d1|s[23])\.|(?:\d[ ._-]?){9}|[a-z0-9]{32,}/i.test(label))continue;
    if(label.length>0&&label.length<=100&&/^[\p{L}\p{N} _.,~-]+$/u.test(label))safe.searchParams.set(key,label);
   }
   return safe.href;

@@ -20,25 +20,25 @@
   "soft": "Sanfter Modus: weniger Bewegung, ohne Ton",
   "start": "Geboren werden",
   "resume": "Dein Leben fortsetzen",
-  "quick": "Kurz · etwa 3 Minuten",
-  "full": "Vollständig · etwa 30 Minuten",
+  "quick": "Schnell",
+  "full": "Standard",
   "mode": "Wähle dein Lesetempo",
   "poem": "Wo beginnt deine Geschichte?",
-  "intro": "An einem anderen Ort geboren werden. Ein Wunsch, sieben Kapitel und die Frage, was deine Entscheidungen hinterlassen.",
+  "intro": "Du wirst in einem von 172 Ländern und Gebieten geboren. Entscheide Jahr für Jahr und erlebe, wie dein Leben verläuft.",
   "free": "Kostenlos, ohne Anmeldung. Dein Fortschritt bleibt auf diesem Gerät.",
-  "how": "Ein Leben, sieben Kapitel",
+  "how": "So spielst du",
   "steps": [
     [
-      "Geboren werden",
-      "Die Auslosung nutzt UN-Geburtenzahlen für 30 Länder. Für die erfundene Person steht noch kein Ende fest."
+      "Geburtsort wählen",
+      "Lass das Los nach jährlichen Geburten oder Einwohnerzahl entscheiden oder wähle selbst."
     ],
     [
-      "Wichtiges wählen",
-      "Wähle einen Wunsch, lies zwischen Entscheidungen und begegne Menschen, die sich an deine Handlungen erinnern."
+      "Jedes Jahr entscheiden",
+      "Setze Prioritäten, plane Ausgaben und Ersparnisse und entscheide über Arbeit und Familie."
     ],
     [
-      "Etwas mitnehmen",
-      "Schließe ein Leben ab und sammle ein Ende sowie einen Erinnerungsfaden. Exportiere deinen Pass in einen anderen Browser."
+      "Erinnerungen sichern",
+      "Sieh dir das Ende in der Sammlung an und sichere deine Leben im Pass."
     ]
   ],
   "faqTitle": "Bevor es losgeht",
@@ -49,7 +49,7 @@
     ],
     [
       "Wie lange dauert ein Leben?",
-      "Etwa drei Minuten in der Kurzfassung, ungefähr dreißig in der vollständigen Geschichte, je nach Lesetempo. Pausen sind möglich."
+      "Du wählst das Tempo und kannst jederzeit pausieren. Die Dauer hängt von deinem Lesetempo, deinen Entscheidungen und der Lebensdauer der Figur ab."
     ],
     [
       "Sind die Daten echt?",
@@ -57,7 +57,7 @@
     ],
     [
       "Kann ich einen Geburtsort wählen?",
-      "Ein Länderlink oder die Startseite kann einen Startort festlegen. Sonst entscheidet die gewichtete UN-Auslosung aus 172 Ländern."
+      "Wähle auf der Startseite oder über einen Länderlink. Die Auslosung umfasst 172 Länder und Gebiete."
     ],
     [
       "Wo wird gespeichert?",
@@ -71,30 +71,31 @@
   "births": "Wo neue Leben beginnen",
   "sources": "Quellen und Methode",
   "dataIntro": "Geburtswahrscheinlichkeiten werden über 172 Länder und Gebiete nach jährlichen Geburten oder Gesamtbevölkerung laut UN WPP 2024 gewichtet.",
-  "dataMethod": "Der Geburtenanteil zählt Kinder, die innerhalb eines Jahres geboren werden. Der Bevölkerungsanteil zählt lebende Menschen zu einem Zeitpunkt. Das Spiel nutzt Geburtenzahlen, nicht die Gesamtbevölkerung.",
+  "dataMethod": "Je nach Modus zählen die Geburten im Jahr oder die Einwohner zur Jahresmitte.",
   "fiction": "Dies ist interaktive Fiktion. Ein Land beschreibt niemals einen ganzen Menschen. Familien, Kulturen und Möglichkeiten unterscheiden sich auch innerhalb jedes Landes. Eine erfundene Szene belegt nichts über ein wirkliches Leben.",
   "independent": "Unabhängig, ohne Verbindung zu den beiden anderen Websites · 1in8b.life / 1in8b.app.",
   "compare": {
     "label": "Spiele vergleichen",
     "featureCol": "Merkmal"
   },
-  "aboutIntro": "Ein Geburtsort ist ein Ausgangspunkt, kein Urteil. Das Spiel verbindet eine gewichtete Auslosung mit eigens geschriebenen Szenen. Deine wirklichen Entscheidungen im Spiel bleiben in der Geschichte erhalten und prägen ihr Ende.",
+  "aboutIntro": "1 in 8 Billion · Du wirst in einem von 172 Ländern und Gebieten geboren. Entscheide Jahr für Jahr und erlebe, wie dein Leben verläuft.",
   "saving": "Lies in deinem Tempo",
-  "saveText": "Wenn Speicher verfügbar ist, wird nach jeder Entscheidung in diesem Browser gespeichert. Die vollständige Geschichte bietet Kapitelpausen; die Kurzfassung führt durch sieben Schlüsselmomente. Du kannst jederzeit aufhören und zum gespeicherten Leben zurückkehren. Exportiere deinen Lebenspass, bevor du das Gerät wechselst oder Websitedaten löschst. Ohne diesen Sicherungscode können wir einen nur auf deinem Gerät gespeicherten Spielstand nicht wiederherstellen.",
+  "saveText": "Der Spielstand bleibt in diesem Browser. Exportiere im Pass eine Sicherung, bevor du das Gerät wechselst oder Websitedaten löschst.",
   "sharing": "Den Ausgangspunkt teilen",
-  "shareText": "Ein Herausforderungslink enthält einen kurzen Startcode. Derselbe gültige Code startet dasselbe erfundene Leben; gleiche Entscheidungen wiederholen dessen Weg. Andere Entscheidungen können andere Enden ergeben. Der Link enthält keine privaten Notizen, keinen Lebenspass und keinen Browserverlauf. Das Poster entsteht lokal aus der abgeschlossenen Geschichte auf deinem Gerät.",
+  "shareText": "Der Link teilt den Start. Übertrage deinen Spielstand mit einer Sicherung aus dem Pass.",
   "fallback": "Die Geschichte ist noch nicht auf Deutsch verfügbar. Du siehst die vollständige englische Fassung.",
-  "codexIntro": "Jedes abgeschlossene Leben ergänzt deine Sammlung um ein Ende. Gesperrte Seiten geben Hinweise auf mögliche Entscheidungen. Entdecke Enden, vertraute Menschen, Erinnerungsfäden und Geburtsorte. Ein Hinweis lädt zu einem anderen Weg ein und verspricht nichts über das wirkliche Leben.",
+  "codexIntro": "Sieh dir das Ende in der Sammlung an und sichere deine Leben im Pass.",
   "passportIntro": "Sieh dir deine abgeschlossenen Leben auf diesem Gerät an, besuche dein Dorf oder sichere deinen Speicherstand.",
   "empty": "Noch kein abgeschlossenes Leben. Die erste leere Seite gehört dir.",
   "privacyText": [
-    "Der Spielstand liegt nur in diesem Browser unter cisheng.v1. Audioeinstellungen werden getrennt unter cisheng:audio-v2 gespeichert. Wir erstellen kein Konto und übertragen keine Spielstände. Exportcodes enthalten deine erfundene Spielgeschichte; bewahre sie selbst auf. Das Löschen des Browserspeichers entfernt die lokale Kopie.",
+    "Der Spielstand liegt nur in diesem Browser unter cisheng.sim.v1. Audioeinstellungen werden getrennt unter cisheng:audio-v2 gespeichert. Wir erstellen kein Konto und übertragen keine Spielstände. Exportcodes enthalten deine erfundene Spielgeschichte; bewahre sie selbst auf. Das Löschen des Browserspeichers entfernt die lokale Kopie.",
+    "Vor einem Import oder Zurücksetzen speichert der Browser eine lokale Kopie, damit du die Änderung rückgängig machen kannst. Er nutzt IndexedDB (cisheng.sim.undo, snapshots, Schlüssel cisheng.sim.v1.undo) oder bei Nichtverfügbarkeit denselben Schlüssel in localStorage.",
     "Google Analytics 4 (G-NKD2PNDL3P) erfasst die Websitenutzung. Microsoft Clarity (z10y02dkut) analysiert Interaktionen, Heatmaps und Sitzungswiedergaben. Die Anbieter können Cookies, Geräte- und Netzwerkdaten verarbeiten. Privater Spieltext, Notizen und Import-/Exportcodes werden in Clarity maskiert. Gib keine persönlichen oder sensiblen Daten ein.",
     "Google AdSense (ca-pub-2031710024449901) kann Werbung anzeigen. Bestehende Ablehnungen, Global Privacy Control und regionale Serverregeln werden berücksichtigt. Nicht personalisierte Werbung kann Cookies verwenden. In Regionen mit Pflicht zu einer zertifizierten CMP bleiben Werbeanfragen bis zur geprüften Konfiguration aus. Rechtliche Seiten laden kein Werbe-SDK.",
     "Anbieter können IP-Adressen, Cookies, Gerätedaten und Interaktionen für Auslieferung, Messung und Betrugsbekämpfung nutzen. Hier lässt sich die Werbepräferenz ändern. Kontakt: support@1in8billion.live. Zusätzlich gelten die Richtlinien von Google und Microsoft, Browsereinstellungen sowie regionale Regeln."
   ],
   "termsText": [
-    "This One Life ist ein kostenloses erfundenes Spiel zur persönlichen Unterhaltung und Reflexion. Figuren, Entscheidungen und Ergebnisse sagen nichts über Gesundheit, Einkommen, Beziehungen oder Lebensdauer realer Menschen voraus. Geburtenstatistiken beschreiben Verteilungen, nicht den Wert eines Menschen.",
+    "1 in 8 Billion ist ein kostenloses erfundenes Spiel zur persönlichen Unterhaltung und Reflexion. Figuren, Entscheidungen und Ergebnisse sagen nichts über Gesundheit, Einkommen, Beziehungen oder Lebensdauer realer Menschen voraus. Geburtenstatistiken beschreiben Verteilungen, nicht den Wert eines Menschen.",
     "Es gibt keine Konten. Du bist für die Sicherung deines Lebenspasses und deiner Browserdaten verantwortlich. Speicher kann fehlen oder gelöscht werden. Nur auf deinem Gerät vorhandene Daten können wir nicht wiederherstellen. Prüfe die Vorschau, bevor du importierte Daten zusammenführst oder ersetzt.",
     "Respektiere die Website und andere Menschen. Nutze sie nicht für Belästigung, rechtswidrige Inhalte oder die Darstellung erfundener Geschichten als echte Biografien. Die Handlung kann Verlust, Krankheit und schwierige Entscheidungen enthalten. Der sanfte Modus verringert Bewegung und Ton. Du kannst jederzeit aufhören.",
     "Die Software enthält MIT-lizenzierte Komponenten; die Lizenz ist in der Fußzeile verlinkt. Datensätze behalten die Lizenzen ihrer Anbieter. Externe Websites haben eigene Bedingungen. Funktionen können sich ändern. Fragen bitte an support@1in8billion.live."
@@ -167,8 +168,8 @@
   "dataset": "Datensatz",
   "advertisement": "Werbung",
   "alternatives": [
-    "beschreibt jährlichen Fortschritt, Pause, Geschwindigkeitswahl und automatische Entscheidungen. Genannt werden etwa 30, 60 und 90 Minuten sowie Daten von UN, Weltbank und WHO.",
-    "beschreibt einen kostenlosen Browser-Lebenssimulator ohne Anmeldung mit Geburtenzahlen 2023 aus UN WPP 2024. Ein Andenkenpaket ist separat kostenpflichtig. Aktuelle Preise und Sprachen stehen auf der dortigen Website."
+    "177 · Jährliche Geburten oder Bevölkerung, frei wählbar · Pause, Tempo und automatische Entscheidungen",
+    "Weltweite Geburten 2023; 194 Orte · Tempo einstellbar, mit Pause"
   ],
   "gameUI": {
     "near the campus": "in der Nähe des Campus",
@@ -184,7 +185,7 @@
     "Chapter progress": "Kapitelfortschritt",
     "This page includes family care and physical exhaustion. You may stop here or continue reading.": "Diese Seite behandelt Angehörigenpflege und körperliche Erschöpfung. Du kannst hier pausieren oder weiterlesen.",
     "This page includes family expectations and pressure around personal choices. No answer is required of you.": "Diese Seite enthält familiäre Erwartungen und Druck bei persönlichen Entscheidungen. Keine Antwort ist vorgeschrieben.",
-    "One of thirty featured birthplaces": "Einer der dreißig Geburtsorte",
+    "One of thirty featured birthplaces": "Geburtsorte",
     "Someone beside you": "Ein Mensch an deiner Seite",
     "Something kept": "Ein aufbewahrter Gegenstand",
     "Another page of the family": "Eine weitere Seite der Familie",
@@ -364,20 +365,22 @@
       "Alter / Inhalt",
       "Verbindung"
     ],
-    "lifePace": "Etwa 30 / 60 / 90 Minuten; Pause, Tempo und Auto",
-    "appPace": "Etwa 60 Minuten; 30 / 90 wählbar, bis zu 16×",
-    "lifeBirth": "Jährliche Geburten oder Bevölkerung, frei wählbar",
+    "lifePace": "Pause, Tempo und automatische Entscheidungen",
+    "appPace": "Tempo einstellbar, mit Pause",
+    "lifeBirth": "177 Länder & Gebiete; UN-Geburten oder Gesamtbevölkerung",
     "appBirth": "Weltweite Geburten 2023; 194 Orte",
     "ourBirth": "172 Länder & Gebiete; UN-Geburten oder Gesamtbevölkerung",
-    "lifePrice": "Auf geprüfter Startseite kostenlos; keine Anmeldeschranke",
-    "appPrice": "Leben kostenlos, ohne Konto; optionales Andenken US$3.99 (geprüft 2026-11-04)",
+    "lifePrice": "Kostenlos ohne Anmeldung. Optionaler Erinnerungspass für 3 US-Dollar",
+    "appPrice": "Leben kostenlos, ohne Konto; optionales Andenken US$3.99",
     "ourPrice": "Kostenlos, ohne Konto · 6 Gratis-Karten & lokales Backup",
     "theirAge": "15+ laut Website",
     "ourAge": "Fiktive Geschichten; Inhaltshinweis beachten",
     "relation": "Unabhängig, ohne Verbindung zu den beiden anderen Websites",
-    "snapshot": "Laut den verlinkten Websites, geprüft am 2026-11-04. Preise und Funktionen können sich ändern.",
-    "lifeRelation": "Die Infoseite nennt diese Website als unabhängig",
-    "appRelation": "Unabhängig, nicht mit 1in8b.life verbunden"
+    "snapshot": "Laut den verlinkten Websites, geprüft am {date}. Preise und Funktionen können sich ändern.",
+    "lifeRelation": "Nennt 1in8b.life als offizielle Website",
+    "appRelation": "Unabhängig, nicht mit 1in8b.life verbunden",
+    "lifeLanguages": "21",
+    "appLanguages": "15"
   },
   "regionNames": {
     "145": "Westasien",
@@ -432,7 +435,9 @@
     "review": "Dieses Leben ansehen",
     "nextLife": "Ein weiteres Leben beginnen",
     "shareSave": "Speichern und teilen",
-    "compareScroll": "Zum Vergleichen seitlich scrollen. Die erste Spalte bleibt sichtbar."
+    "compareScroll": "Zum Vergleichen seitlich scrollen. Die erste Spalte bleibt sichtbar.",
+    "light": "Hell",
+    "dark": "Dunkel"
   },
   "homeArchive": {
     "featuredTitle": "Ausgewählte Lebensläufe",
@@ -447,5 +452,6 @@
       "Länder"
     ],
     "latest": "Zuletzt"
-  }
+  },
+  "slow": "Langsam"
 }

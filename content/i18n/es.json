@@ -20,25 +20,25 @@
   "soft": "Modo suave: menos movimiento y sin sonido",
   "start": "Nacer",
   "resume": "Continuar tu vida",
-  "quick": "Rápido · unos 3 minutos",
-  "full": "Completo · unos 30 minutos",
+  "quick": "Rápido",
+  "full": "Estándar",
   "mode": "Elige tu ritmo",
   "poem": "¿Dónde empezarás?",
-  "intro": "Nace en otro lugar. Pide un deseo, recorre siete capítulos y descubre qué dejan tus decisiones.",
+  "intro": "Nace en uno de 172 países y territorios. Decide año a año cómo vivir y descubre tu historia.",
   "free": "Gratis y sin registro. El progreso se guarda en este dispositivo.",
-  "how": "Una vida, siete capítulos",
+  "how": "Cómo jugar",
   "steps": [
     [
-      "Nacer",
-      "Sorteamos entre 172 países con cifras de nacimientos de la ONU. El personaje ficticio no tiene un final predeterminado."
+      "Elige dónde nacer",
+      "Sortea tu lugar de nacimiento según los nacimientos anuales o la población, o elígelo tú."
     ],
     [
-      "Elegir lo importante",
-      "Pide un deseo, lee entre decisiones y conoce a personas que recuerdan tus actos. Una elección anterior puede volver."
+      "Decide cada año",
+      "Fija prioridades, decide cuánto gastar o ahorrar y elige tu rumbo laboral y familiar."
     ],
     [
-      "Llevarte un recuerdo",
-      "Completa una vida para descubrir su final y un hilo de memoria. Exporta tu pasaporte a otro navegador."
+      "Guarda tu historia",
+      "Consulta el final en la colección y haz una copia de tus vidas en el pasaporte."
     ]
   ],
   "faqTitle": "Antes de empezar",
@@ -49,7 +49,7 @@
     ],
     [
       "¿Cuánto dura una vida?",
-      "El modo rápido dura unos tres minutos; el completo, unos treinta según tu ritmo. Puedes pausar y volver."
+      "Elige el ritmo y pausa cuando quieras. La duración depende de la lectura, las decisiones y los años que vivas."
     ],
     [
       "¿Son reales los datos?",
@@ -57,7 +57,7 @@
     ],
     [
       "¿Puedo elegir dónde nacer?",
-      "Un enlace de desafío o la portada pueden fijar tu país de inicio. Si no, el lugar se sortea con los pesos de la ONU entre 172 países."
+      "Elige en la portada o abre un enlace de país. El sorteo incluye 172 países y territorios."
     ],
     [
       "¿Dónde se guarda el progreso?",
@@ -71,30 +71,31 @@
   "births": "Donde empiezan nuevas vidas",
   "sources": "Fuentes y método",
   "dataIntro": "Las probabilidades de nacimiento se ponderan entre 172 países y territorios usando los nacimientos anuales o la población total de UN WPP 2024.",
-  "dataMethod": "La proporción de nacimientos cuenta bebés nacidos en un año. La proporción de población cuenta personas vivas en un momento. El juego usa nacimientos, no población total.",
+  "dataMethod": "Un modo usa los nacimientos anuales y el otro, la población a mitad de año.",
   "fiction": "Es ficción interactiva. Un país no describe por completo a una persona. Las familias, culturas y oportunidades varían dentro de cada país. Una escena ficticia no demuestra cómo vive alguien real.",
   "independent": "Independiente, sin relación con los otros dos sitios · 1in8b.life / 1in8b.app.",
   "compare": {
     "label": "Comparar los juegos",
     "featureCol": "Característica"
   },
-  "aboutIntro": "El lugar de nacimiento es un punto de partida, no una sentencia. Combinamos un sorteo ponderado con escenas originales. Tus decisiones forman el registro de una historia y su final responde a lo que elegiste realmente.",
+  "aboutIntro": "1 in 8 Billion · Nace en uno de 172 países y territorios. Decide año a año cómo vivir y descubre tu historia.",
   "saving": "Lee a tu ritmo",
-  "saveText": "Si el almacenamiento está disponible, cada decisión se guarda en este navegador. El modo completo tiene pausas entre capítulos; el rápido recorre siete momentos centrales. Puedes salir y volver a la vida guardada. Antes de cambiar de dispositivo o borrar los datos del sitio, exporta tu pasaporte. Un código de respaldo protege ese progreso: no podemos recuperar una partida que solo existía en tu dispositivo.",
+  "saveText": "El progreso se guarda en este navegador. Exporta una copia desde el pasaporte antes de cambiar de dispositivo o borrar datos.",
   "sharing": "Comparte el punto de partida",
-  "shareText": "El enlace de desafío contiene una semilla breve. La misma semilla válida inicia la misma vida ficticia; las mismas decisiones reproducen su recorrido. Otras decisiones pueden cambiar el final. El enlace no incluye notas privadas, pasaporte ni historial del navegador. El cartel final se genera en tu dispositivo y recoge la historia que terminaste.",
+  "shareText": "El enlace comparte el inicio. Para trasladar el progreso, usa una copia del pasaporte.",
   "fallback": "La historia todavía no está traducida al español. Mostramos la versión completa en inglés.",
-  "codexIntro": "Cada vida terminada añade un final a tu colección. Las entradas bloqueadas conservan pistas sobre otras decisiones. Explora finales, personas conocidas, hilos de memoria y lugares de nacimiento. Una pista invita a probar otra ruta; no promete que una vida real siga ese camino.",
+  "codexIntro": "Consulta el final en la colección y haz una copia de tus vidas en el pasaporte.",
   "passportIntro": "Repasa las vidas que completaste en este dispositivo, recorre tu aldea o guarda tu código de respaldo.",
   "empty": "Aún no has terminado ninguna vida. La primera página en blanco es tuya.",
   "privacyText": [
-    "El progreso se guarda solo en este navegador bajo cisheng.v1. Las preferencias de audio se guardan aparte bajo cisheng:audio-v2. No creamos cuentas ni subimos partidas. Los códigos exportados contienen tu historial ficticio y debes conservarlos. Borrar el almacenamiento elimina la copia local.",
+    "El progreso se guarda solo en este navegador bajo cisheng.sim.v1. Las preferencias de audio se guardan aparte bajo cisheng:audio-v2. No creamos cuentas ni subimos partidas. Los códigos exportados contienen tu historial ficticio y debes conservarlos. Borrar el almacenamiento elimina la copia local.",
+    "Antes de importar o restablecer, el navegador guarda una copia local para deshacer el cambio. Usa IndexedDB (cisheng.sim.undo, snapshots, clave cisheng.sim.v1.undo) o la misma clave en localStorage si IndexedDB no está disponible.",
     "Usamos Google Analytics 4 (G-NKD2PNDL3P) para analizar el uso y Microsoft Clarity (z10y02dkut) para interacciones, mapas de calor y reproducción de sesiones. Pueden procesar cookies e información del dispositivo y la red. El texto privado, las notas y los códigos se ocultan en Clarity. No introduzcas información personal o sensible.",
     "Google AdSense (ca-pub-2031710024449901) puede mostrar publicidad. Respetamos los rechazos existentes, Global Privacy Control y la política regional del servidor. Los anuncios no personalizados pueden usar cookies. En regiones que exigen una CMP certificada, no solicitamos anuncios hasta verificar su configuración. Las páginas legales no cargan el SDK publicitario.",
     "Los proveedores pueden usar direcciones IP, cookies, datos del dispositivo e interacciones para entrega, medición y prevención del fraude. Puedes cambiar aquí tu preferencia publicitaria. Contacto: support@1in8billion.live. También se aplican las políticas de Google y Microsoft, los ajustes del navegador y las normas regionales."
   ],
   "termsText": [
-    "This One Life es un juego ficticio gratuito para entretenimiento y reflexión personal. Los personajes, decisiones y resultados no predicen la salud, ingresos, relaciones o esperanza de vida de personas reales. Los nacimientos describen una distribución poblacional, no el valor humano.",
+    "1 in 8 Billion es un juego ficticio gratuito para entretenimiento y reflexión personal. Los personajes, decisiones y resultados no predicen la salud, ingresos, relaciones o esperanza de vida de personas reales. Los nacimientos describen una distribución poblacional, no el valor humano.",
     "No hay cuentas. Tú debes conservar el respaldo del pasaporte y los datos del navegador. El almacenamiento puede no estar disponible o ser borrado. No podemos recuperar progreso que solo existe en tu dispositivo. Revisa los códigos importados antes de combinar o sustituir registros.",
     "Respeta al sitio y a las demás personas. No lo uses para acosar, distribuir material ilegal ni presentar ficción como biografías reales. La historia puede incluir pérdidas, enfermedades y decisiones difíciles. El modo suave reduce movimiento y sonido. Puedes detenerte cuando quieras.",
     "El software incluye componentes bajo licencia MIT, disponible en el pie de página. Los datos conservan las licencias de sus proveedores. Los sitios externos tienen condiciones propias. Las funciones pueden cambiar. Para cualquier consulta: support@1in8billion.live."
@@ -167,8 +168,8 @@
   "dataset": "Conjunto de datos",
   "advertisement": "Publicidad",
   "alternatives": [
-    "ofrece avance anual, pausa, velocidad ajustable y decisiones automáticas. Publica duraciones aproximadas de 30, 60 y 90 minutos y cita fuentes de la ONU, el Banco Mundial y la OMS.",
-    "presenta un simulador gratuito sin registro y utiliza nacimientos de 2023 del WPP 2024 de la ONU. Ofrece un recuerdo de pago separado. Consulta su página para precios e idiomas actuales."
+    "177 · Nacimientos anuales o población, a elección del jugador · Pausa, velocidad y decisiones automáticas",
+    "Nacimientos mundiales de 2023; 194 lugares · Velocidad ajustable y pausa"
   ],
   "gameUI": {
     "near the campus": "cerca del campus",
@@ -184,7 +185,7 @@
     "Chapter progress": "Progreso del capítulo",
     "This page includes family care and physical exhaustion. You may stop here or continue reading.": "Esta página trata sobre cuidados familiares y agotamiento. Puedes parar aquí o seguir leyendo.",
     "This page includes family expectations and pressure around personal choices. No answer is required of you.": "Esta página incluye expectativas familiares y presión sobre decisiones personales. No hay una respuesta obligatoria.",
-    "One of thirty featured birthplaces": "Uno de los treinta lugares incluidos",
+    "One of thirty featured birthplaces": "Lugares de nacimiento",
     "Someone beside you": "Alguien a tu lado",
     "Something kept": "Algo que guardaste",
     "Another page of the family": "Otra página de la familia",
@@ -364,20 +365,22 @@
       "Edad / contenido",
       "Relación"
     ],
-    "lifePace": "Unos 30 / 60 / 90 minutos; pausa, velocidad y Auto",
-    "appPace": "Unos 60 minutos; opciones de 30 / 90, hasta 16×",
-    "lifeBirth": "Nacimientos anuales o población, a elección del jugador",
+    "lifePace": "Pausa, velocidad y decisiones automáticas",
+    "appPace": "Velocidad ajustable y pausa",
+    "lifeBirth": "177 países y territorios; nacimientos o población ONU",
     "appBirth": "Nacimientos mundiales de 2023; 194 lugares",
     "ourBirth": "172 países y territorios; nacimientos o población ONU",
-    "lifePrice": "Gratis en portada; sin muro de registro observado",
-    "appPrice": "Vidas gratis, sin cuenta; recuerdo opcional US$3.99 (revisado 2026-11-04)",
+    "lifePrice": "Gratis, sin registro. Pase de recuerdos opcional por 3 USD",
+    "appPrice": "Vidas gratis, sin cuenta; recuerdo opcional US$3.99",
     "ourPrice": "Gratis, sin cuenta ni muro de pago · 6 tarjetas y copia local",
     "theirAge": "15+ según el sitio",
     "ourAge": "Historias ficticias; consulta el aviso de contenido",
     "relation": "Independiente, sin relación con los otros dos sitios",
-    "snapshot": "Según los sitios enlazados, revisados el 2026-11-04. Los precios y las funciones pueden cambiar.",
-    "lifeRelation": "Su página de información indica que este sitio no está relacionado",
-    "appRelation": "Independiente, sin afiliación con 1in8b.life"
+    "snapshot": "Según los sitios enlazados, revisados el {date}. Los precios y las funciones pueden cambiar.",
+    "lifeRelation": "Indica que su sitio oficial es 1in8b.life",
+    "appRelation": "Independiente, sin afiliación con 1in8b.life",
+    "lifeLanguages": "21",
+    "appLanguages": "15"
   },
   "regionNames": {
     "145": "Asia occidental",
@@ -432,7 +435,9 @@
     "review": "Repasar esta vida",
     "nextLife": "Comenzar otra vida",
     "shareSave": "Guardar y compartir",
-    "compareScroll": "Desliza de lado para comparar. La primera columna permanece visible."
+    "compareScroll": "Desliza de lado para comparar. La primera columna permanece visible.",
+    "light": "Claro",
+    "dark": "Oscuro"
   },
   "homeArchive": {
     "featuredTitle": "Historias de vida destacadas",
@@ -447,5 +452,6 @@
       "Países"
     ],
     "latest": "Última"
-  }
+  },
+  "slow": "Lento"
 }
