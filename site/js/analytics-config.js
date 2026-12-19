@@ -18,6 +18,32 @@
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
   document.head.append(script);
+  // A topic landing can also come from a bookmark. Never count it as proof of a 301.
+  if (location.pathname.endsWith('/about/')) {
+    const topics = ['guides','quick-play','speed-controls','auto-mode','replay-links',
+      'japan-vs-united-states','south-korea-vs-japan','india-vs-united-states',
+      'china-vs-united-states','taiwan-vs-japan','nigeria-vs-united-states'];
+    const topic = topics.find(key => location.hash === '#' + key);
+    if (topic) {
+      const measure = () => {
+        const section = document.getElementById(topic);
+        if (!section) return;
+        try { window.gtag('event','about_topic_open',{topic}); } catch {}
+        section.addEventListener('click', event => {
+          const link = event.target.closest?.('a[href]');
+          if (!link || link.origin !== location.origin) return;
+          const home = location.pathname.slice(0, -'about/'.length);
+          const destination = link.pathname === home + 'play/' ? 'play'
+            : link.pathname === home + 'passport/' ? 'passport'
+            : link.pathname === home && link.hash === '#life-pace' ? 'pace' : null;
+          if (!destination) return;
+          try { window.gtag('event','about_topic_action',{topic,destination}); } catch {}
+        });
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', measure, {once:true});
+      else measure();
+    }
+  }
   document.addEventListener('click', event => {
     const link = event.target.closest?.('[data-be-born],.daily-home-link');
     if (!link || link.dataset.trackedStart) return;

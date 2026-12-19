@@ -1,0 +1,43 @@
+/* Standalone About-page answers also serve visitors arriving at a fragment. */
+.about-jumps { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; }
+.about-jumps a { display: inline-flex; align-items: center; min-height: 44px; }
+.about-jumps a:not(.btn-crimson) { font-size: 15px; font-weight: 600; }
+.about-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+#guides, #compare, #birth-share-vs-population-share, .about-topic { scroll-margin-top: 20px; }
+.about-topic { display: flex; flex-direction: column; padding: 14px 18px; font-size: 15px; }
+.about-topic h3 { margin: 0; font-size: 17px; text-wrap: balance; }
+.about-topic p { margin: 6px 0; }
+.about-topic:target { border-color: var(--c-teal); box-shadow: 0 0 0 4px var(--c-teal-soft); }
+#guides:target h2, #compare:target h2, .about-topic:target h3 { color: var(--c-teal); }
+#guides:focus-visible, .about-topic:focus-visible { outline-color: var(--c-teal); }
+.about-topic:focus-visible { outline-offset: -2px; }
+.about-topic a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 600;
+}
+.about-topic > a { text-wrap: balance; }
+.about-topic > a:first-of-type { margin-top: auto; }
+.about-topic ul { list-style: none; padding: 0; margin: 0; }
+.about-topic li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 8px;
+  padding-bottom: 9px;
+  border-top: 1px solid var(--c-line);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.about-topic .birth-ratio { width: 100%; color: var(--c-mut); }
+.about-topic strong { color: var(--c-ink); font-size: 15px; }
+.about-topic ul + a { border-top: 1px solid var(--c-line); width: 100%; font-size: 13px; font-weight: 500; }

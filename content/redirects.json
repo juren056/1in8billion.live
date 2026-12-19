@@ -332,19 +332,19 @@
   },
   {
    "from": "/compare/japan-vs-united-states/",
-   "to": "/play/?country=japan",
+   "to": "/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/compare/south-korea-vs-japan/",
-   "to": "/play/?country=south-korea",
+   "to": "/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/compare/india-vs-united-states/",
-   "to": "/play/?country=india",
+   "to": "/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -356,7 +356,7 @@
   },
   {
    "from": "/guides/quick-play/",
-   "to": "/play/",
+   "to": "/about/#quick-play",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -368,19 +368,19 @@
   },
   {
    "from": "/guides/replay-links/",
-   "to": "/play/",
+   "to": "/about/#replay-links",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/guides/",
-   "to": "/play/",
+   "to": "/about/#guides",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/ja/guides/quick-play/",
-   "to": "/ja/play/",
+   "to": "/ja/about/#quick-play",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -392,7 +392,7 @@
   },
   {
    "from": "/ja/guides/replay-links/",
-   "to": "/ja/play/",
+   "to": "/ja/about/#replay-links",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -404,13 +404,13 @@
   },
   {
    "from": "/ja/guides/",
-   "to": "/ja/play/",
+   "to": "/ja/about/#guides",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/ko/guides/quick-play/",
-   "to": "/ko/play/",
+   "to": "/ko/about/#quick-play",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -422,7 +422,7 @@
   },
   {
    "from": "/ko/guides/replay-links/",
-   "to": "/ko/play/",
+   "to": "/ko/about/#replay-links",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -434,13 +434,13 @@
   },
   {
    "from": "/ko/guides/",
-   "to": "/ko/play/",
+   "to": "/ko/about/#guides",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/zh-tw/guides/quick-play/",
-   "to": "/zh-tw/play/",
+   "to": "/zh-tw/about/#quick-play",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -452,7 +452,7 @@
   },
   {
    "from": "/zh-tw/guides/replay-links/",
-   "to": "/zh-tw/play/",
+   "to": "/zh-tw/about/#replay-links",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -464,7 +464,7 @@
   },
   {
    "from": "/zh-tw/guides/",
-   "to": "/zh-tw/play/",
+   "to": "/zh-tw/about/#guides",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -512,31 +512,31 @@
   },
   {
    "from": "/guides/auto-mode/",
-   "to": "/play/",
+   "to": "/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/guides/speed-controls/",
-   "to": "/play/",
+   "to": "/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/compare/china-vs-united-states/",
-   "to": "/play/?country=china",
+   "to": "/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/compare/taiwan-vs-japan/",
-   "to": "/play/?country=taiwan",
+   "to": "/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/compare/nigeria-vs-united-states/",
-   "to": "/play/?country=nigeria",
+   "to": "/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -602,19 +602,19 @@
   },
   {
    "from": "/zh-cn/compare/japan-vs-united-states/",
-   "to": "/zh-cn/play/?country=japan",
+   "to": "/zh-cn/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/zh-cn/compare/south-korea-vs-japan/",
-   "to": "/zh-cn/play/?country=south-korea",
+   "to": "/zh-cn/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/zh-cn/compare/india-vs-united-states/",
-   "to": "/zh-cn/play/?country=india",
+   "to": "/zh-cn/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -626,7 +626,7 @@
   },
   {
    "from": "/zh-cn/guides/quick-play/",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#quick-play",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -638,13 +638,13 @@
   },
   {
    "from": "/zh-cn/guides/replay-links/",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#replay-links",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/zh-cn/guides/",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#guides",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -692,31 +692,31 @@
   },
   {
    "from": "/zh-cn/guides/auto-mode/",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/zh-cn/guides/speed-controls/",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/zh-cn/compare/china-vs-united-states/",
-   "to": "/zh-cn/play/?country=china",
+   "to": "/zh-cn/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/zh-cn/compare/taiwan-vs-japan/",
-   "to": "/zh-cn/play/?country=taiwan",
+   "to": "/zh-cn/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/zh-cn/compare/nigeria-vs-united-states/",
-   "to": "/zh-cn/play/?country=nigeria",
+   "to": "/zh-cn/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -764,19 +764,19 @@
   },
   {
    "from": "/es/compare/japan-vs-united-states/",
-   "to": "/es/play/?country=japan",
+   "to": "/es/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/es/compare/south-korea-vs-japan/",
-   "to": "/es/play/?country=south-korea",
+   "to": "/es/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/es/compare/india-vs-united-states/",
-   "to": "/es/play/?country=india",
+   "to": "/es/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -788,7 +788,7 @@
   },
   {
    "from": "/es/guides/quick-play/",
-   "to": "/es/play/",
+   "to": "/es/about/#quick-play",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -800,13 +800,13 @@
   },
   {
    "from": "/es/guides/replay-links/",
-   "to": "/es/play/",
+   "to": "/es/about/#replay-links",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/es/guides/",
-   "to": "/es/play/",
+   "to": "/es/about/#guides",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -854,31 +854,31 @@
   },
   {
    "from": "/es/guides/auto-mode/",
-   "to": "/es/play/",
+   "to": "/es/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/es/guides/speed-controls/",
-   "to": "/es/play/",
+   "to": "/es/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/es/compare/china-vs-united-states/",
-   "to": "/es/play/?country=china",
+   "to": "/es/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/es/compare/taiwan-vs-japan/",
-   "to": "/es/play/?country=taiwan",
+   "to": "/es/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/es/compare/nigeria-vs-united-states/",
-   "to": "/es/play/?country=nigeria",
+   "to": "/es/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -926,19 +926,19 @@
   },
   {
    "from": "/pt-br/compare/japan-vs-united-states/",
-   "to": "/pt-br/play/?country=japan",
+   "to": "/pt-br/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/pt-br/compare/south-korea-vs-japan/",
-   "to": "/pt-br/play/?country=south-korea",
+   "to": "/pt-br/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/pt-br/compare/india-vs-united-states/",
-   "to": "/pt-br/play/?country=india",
+   "to": "/pt-br/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -950,7 +950,7 @@
   },
   {
    "from": "/pt-br/guides/quick-play/",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#quick-play",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -962,13 +962,13 @@
   },
   {
    "from": "/pt-br/guides/replay-links/",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#replay-links",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/pt-br/guides/",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#guides",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1016,31 +1016,31 @@
   },
   {
    "from": "/pt-br/guides/auto-mode/",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/pt-br/guides/speed-controls/",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/pt-br/compare/china-vs-united-states/",
-   "to": "/pt-br/play/?country=china",
+   "to": "/pt-br/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/pt-br/compare/taiwan-vs-japan/",
-   "to": "/pt-br/play/?country=taiwan",
+   "to": "/pt-br/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/pt-br/compare/nigeria-vs-united-states/",
-   "to": "/pt-br/play/?country=nigeria",
+   "to": "/pt-br/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1088,19 +1088,19 @@
   },
   {
    "from": "/fr/compare/japan-vs-united-states/",
-   "to": "/fr/play/?country=japan",
+   "to": "/fr/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/fr/compare/south-korea-vs-japan/",
-   "to": "/fr/play/?country=south-korea",
+   "to": "/fr/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/fr/compare/india-vs-united-states/",
-   "to": "/fr/play/?country=india",
+   "to": "/fr/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1112,7 +1112,7 @@
   },
   {
    "from": "/fr/guides/quick-play/",
-   "to": "/fr/play/",
+   "to": "/fr/about/#quick-play",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1124,13 +1124,13 @@
   },
   {
    "from": "/fr/guides/replay-links/",
-   "to": "/fr/play/",
+   "to": "/fr/about/#replay-links",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/fr/guides/",
-   "to": "/fr/play/",
+   "to": "/fr/about/#guides",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1178,31 +1178,31 @@
   },
   {
    "from": "/fr/guides/auto-mode/",
-   "to": "/fr/play/",
+   "to": "/fr/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/fr/guides/speed-controls/",
-   "to": "/fr/play/",
+   "to": "/fr/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/fr/compare/china-vs-united-states/",
-   "to": "/fr/play/?country=china",
+   "to": "/fr/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/fr/compare/taiwan-vs-japan/",
-   "to": "/fr/play/?country=taiwan",
+   "to": "/fr/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/fr/compare/nigeria-vs-united-states/",
-   "to": "/fr/play/?country=nigeria",
+   "to": "/fr/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1250,19 +1250,19 @@
   },
   {
    "from": "/de/compare/japan-vs-united-states/",
-   "to": "/de/play/?country=japan",
+   "to": "/de/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/de/compare/south-korea-vs-japan/",
-   "to": "/de/play/?country=south-korea",
+   "to": "/de/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/de/compare/india-vs-united-states/",
-   "to": "/de/play/?country=india",
+   "to": "/de/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1274,7 +1274,7 @@
   },
   {
    "from": "/de/guides/quick-play/",
-   "to": "/de/play/",
+   "to": "/de/about/#quick-play",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1286,13 +1286,13 @@
   },
   {
    "from": "/de/guides/replay-links/",
-   "to": "/de/play/",
+   "to": "/de/about/#replay-links",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/de/guides/",
-   "to": "/de/play/",
+   "to": "/de/about/#guides",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1340,31 +1340,31 @@
   },
   {
    "from": "/de/guides/auto-mode/",
-   "to": "/de/play/",
+   "to": "/de/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/de/guides/speed-controls/",
-   "to": "/de/play/",
+   "to": "/de/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/de/compare/china-vs-united-states/",
-   "to": "/de/play/?country=china",
+   "to": "/de/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/de/compare/taiwan-vs-japan/",
-   "to": "/de/play/?country=taiwan",
+   "to": "/de/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/de/compare/nigeria-vs-united-states/",
-   "to": "/de/play/?country=nigeria",
+   "to": "/de/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1412,19 +1412,19 @@
   },
   {
    "from": "/ru/compare/japan-vs-united-states/",
-   "to": "/ru/play/?country=japan",
+   "to": "/ru/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/ru/compare/south-korea-vs-japan/",
-   "to": "/ru/play/?country=south-korea",
+   "to": "/ru/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/ru/compare/india-vs-united-states/",
-   "to": "/ru/play/?country=india",
+   "to": "/ru/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1436,7 +1436,7 @@
   },
   {
    "from": "/ru/guides/quick-play/",
-   "to": "/ru/play/",
+   "to": "/ru/about/#quick-play",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1448,13 +1448,13 @@
   },
   {
    "from": "/ru/guides/replay-links/",
-   "to": "/ru/play/",
+   "to": "/ru/about/#replay-links",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/ru/guides/",
-   "to": "/ru/play/",
+   "to": "/ru/about/#guides",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1502,31 +1502,31 @@
   },
   {
    "from": "/ru/guides/auto-mode/",
-   "to": "/ru/play/",
+   "to": "/ru/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/ru/guides/speed-controls/",
-   "to": "/ru/play/",
+   "to": "/ru/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/ru/compare/china-vs-united-states/",
-   "to": "/ru/play/?country=china",
+   "to": "/ru/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/ru/compare/taiwan-vs-japan/",
-   "to": "/ru/play/?country=taiwan",
+   "to": "/ru/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page"
   },
   {
    "from": "/ru/compare/nigeria-vs-united-states/",
-   "to": "/ru/play/?country=nigeria",
+   "to": "/ru/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page"
   },
@@ -1754,37 +1754,37 @@
   },
   {
    "from": "/compare/japan-vs-united-states",
-   "to": "/play/?country=japan",
+   "to": "/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/compare/japan-vs-united-states/index.html",
-   "to": "/play/?country=japan",
+   "to": "/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/compare/south-korea-vs-japan",
-   "to": "/play/?country=south-korea",
+   "to": "/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/compare/south-korea-vs-japan/index.html",
-   "to": "/play/?country=south-korea",
+   "to": "/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/compare/india-vs-united-states",
-   "to": "/play/?country=india",
+   "to": "/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/compare/india-vs-united-states/index.html",
-   "to": "/play/?country=india",
+   "to": "/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -1802,13 +1802,13 @@
   },
   {
    "from": "/guides/quick-play",
-   "to": "/play/",
+   "to": "/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/guides/quick-play/index.html",
-   "to": "/play/",
+   "to": "/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -1826,37 +1826,37 @@
   },
   {
    "from": "/guides/replay-links",
-   "to": "/play/",
+   "to": "/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/guides/replay-links/index.html",
-   "to": "/play/",
+   "to": "/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/guides",
-   "to": "/play/",
+   "to": "/about/#guides",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/guides/index.html",
-   "to": "/play/",
+   "to": "/about/#guides",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/ja/guides/quick-play",
-   "to": "/ja/play/",
+   "to": "/ja/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ja/guides/quick-play/index.html",
-   "to": "/ja/play/",
+   "to": "/ja/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -1874,13 +1874,13 @@
   },
   {
    "from": "/ja/guides/replay-links",
-   "to": "/ja/play/",
+   "to": "/ja/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ja/guides/replay-links/index.html",
-   "to": "/ja/play/",
+   "to": "/ja/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -1898,25 +1898,25 @@
   },
   {
    "from": "/ja/guides",
-   "to": "/ja/play/",
+   "to": "/ja/about/#guides",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ja/guides/index.html",
-   "to": "/ja/play/",
+   "to": "/ja/about/#guides",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/ko/guides/quick-play",
-   "to": "/ko/play/",
+   "to": "/ko/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ko/guides/quick-play/index.html",
-   "to": "/ko/play/",
+   "to": "/ko/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -1934,13 +1934,13 @@
   },
   {
    "from": "/ko/guides/replay-links",
-   "to": "/ko/play/",
+   "to": "/ko/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ko/guides/replay-links/index.html",
-   "to": "/ko/play/",
+   "to": "/ko/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -1958,25 +1958,25 @@
   },
   {
    "from": "/ko/guides",
-   "to": "/ko/play/",
+   "to": "/ko/about/#guides",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ko/guides/index.html",
-   "to": "/ko/play/",
+   "to": "/ko/about/#guides",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/zh-tw/guides/quick-play",
-   "to": "/zh-tw/play/",
+   "to": "/zh-tw/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-tw/guides/quick-play/index.html",
-   "to": "/zh-tw/play/",
+   "to": "/zh-tw/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -1994,13 +1994,13 @@
   },
   {
    "from": "/zh-tw/guides/replay-links",
-   "to": "/zh-tw/play/",
+   "to": "/zh-tw/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-tw/guides/replay-links/index.html",
-   "to": "/zh-tw/play/",
+   "to": "/zh-tw/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2018,13 +2018,13 @@
   },
   {
    "from": "/zh-tw/guides",
-   "to": "/zh-tw/play/",
+   "to": "/zh-tw/about/#guides",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-tw/guides/index.html",
-   "to": "/zh-tw/play/",
+   "to": "/zh-tw/about/#guides",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2114,61 +2114,61 @@
   },
   {
    "from": "/guides/auto-mode",
-   "to": "/play/",
+   "to": "/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/guides/auto-mode/index.html",
-   "to": "/play/",
+   "to": "/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/guides/speed-controls",
-   "to": "/play/",
+   "to": "/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/guides/speed-controls/index.html",
-   "to": "/play/",
+   "to": "/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/compare/china-vs-united-states",
-   "to": "/play/?country=china",
+   "to": "/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/compare/china-vs-united-states/index.html",
-   "to": "/play/?country=china",
+   "to": "/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/compare/taiwan-vs-japan",
-   "to": "/play/?country=taiwan",
+   "to": "/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/compare/taiwan-vs-japan/index.html",
-   "to": "/play/?country=taiwan",
+   "to": "/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/compare/nigeria-vs-united-states",
-   "to": "/play/?country=nigeria",
+   "to": "/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/compare/nigeria-vs-united-states/index.html",
-   "to": "/play/?country=nigeria",
+   "to": "/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2294,37 +2294,37 @@
   },
   {
    "from": "/zh-cn/compare/japan-vs-united-states",
-   "to": "/zh-cn/play/?country=japan",
+   "to": "/zh-cn/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-cn/compare/japan-vs-united-states/index.html",
-   "to": "/zh-cn/play/?country=japan",
+   "to": "/zh-cn/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/zh-cn/compare/south-korea-vs-japan",
-   "to": "/zh-cn/play/?country=south-korea",
+   "to": "/zh-cn/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-cn/compare/south-korea-vs-japan/index.html",
-   "to": "/zh-cn/play/?country=south-korea",
+   "to": "/zh-cn/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/zh-cn/compare/india-vs-united-states",
-   "to": "/zh-cn/play/?country=india",
+   "to": "/zh-cn/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-cn/compare/india-vs-united-states/index.html",
-   "to": "/zh-cn/play/?country=india",
+   "to": "/zh-cn/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2342,13 +2342,13 @@
   },
   {
    "from": "/zh-cn/guides/quick-play",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-cn/guides/quick-play/index.html",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2366,25 +2366,25 @@
   },
   {
    "from": "/zh-cn/guides/replay-links",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-cn/guides/replay-links/index.html",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/zh-cn/guides",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#guides",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-cn/guides/index.html",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#guides",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2474,61 +2474,61 @@
   },
   {
    "from": "/zh-cn/guides/auto-mode",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-cn/guides/auto-mode/index.html",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/zh-cn/guides/speed-controls",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-cn/guides/speed-controls/index.html",
-   "to": "/zh-cn/play/",
+   "to": "/zh-cn/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/zh-cn/compare/china-vs-united-states",
-   "to": "/zh-cn/play/?country=china",
+   "to": "/zh-cn/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-cn/compare/china-vs-united-states/index.html",
-   "to": "/zh-cn/play/?country=china",
+   "to": "/zh-cn/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/zh-cn/compare/taiwan-vs-japan",
-   "to": "/zh-cn/play/?country=taiwan",
+   "to": "/zh-cn/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-cn/compare/taiwan-vs-japan/index.html",
-   "to": "/zh-cn/play/?country=taiwan",
+   "to": "/zh-cn/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/zh-cn/compare/nigeria-vs-united-states",
-   "to": "/zh-cn/play/?country=nigeria",
+   "to": "/zh-cn/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/zh-cn/compare/nigeria-vs-united-states/index.html",
-   "to": "/zh-cn/play/?country=nigeria",
+   "to": "/zh-cn/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2618,37 +2618,37 @@
   },
   {
    "from": "/es/compare/japan-vs-united-states",
-   "to": "/es/play/?country=japan",
+   "to": "/es/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/es/compare/japan-vs-united-states/index.html",
-   "to": "/es/play/?country=japan",
+   "to": "/es/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/es/compare/south-korea-vs-japan",
-   "to": "/es/play/?country=south-korea",
+   "to": "/es/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/es/compare/south-korea-vs-japan/index.html",
-   "to": "/es/play/?country=south-korea",
+   "to": "/es/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/es/compare/india-vs-united-states",
-   "to": "/es/play/?country=india",
+   "to": "/es/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/es/compare/india-vs-united-states/index.html",
-   "to": "/es/play/?country=india",
+   "to": "/es/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2666,13 +2666,13 @@
   },
   {
    "from": "/es/guides/quick-play",
-   "to": "/es/play/",
+   "to": "/es/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/es/guides/quick-play/index.html",
-   "to": "/es/play/",
+   "to": "/es/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2690,25 +2690,25 @@
   },
   {
    "from": "/es/guides/replay-links",
-   "to": "/es/play/",
+   "to": "/es/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/es/guides/replay-links/index.html",
-   "to": "/es/play/",
+   "to": "/es/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/es/guides",
-   "to": "/es/play/",
+   "to": "/es/about/#guides",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/es/guides/index.html",
-   "to": "/es/play/",
+   "to": "/es/about/#guides",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2798,61 +2798,61 @@
   },
   {
    "from": "/es/guides/auto-mode",
-   "to": "/es/play/",
+   "to": "/es/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/es/guides/auto-mode/index.html",
-   "to": "/es/play/",
+   "to": "/es/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/es/guides/speed-controls",
-   "to": "/es/play/",
+   "to": "/es/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/es/guides/speed-controls/index.html",
-   "to": "/es/play/",
+   "to": "/es/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/es/compare/china-vs-united-states",
-   "to": "/es/play/?country=china",
+   "to": "/es/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/es/compare/china-vs-united-states/index.html",
-   "to": "/es/play/?country=china",
+   "to": "/es/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/es/compare/taiwan-vs-japan",
-   "to": "/es/play/?country=taiwan",
+   "to": "/es/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/es/compare/taiwan-vs-japan/index.html",
-   "to": "/es/play/?country=taiwan",
+   "to": "/es/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/es/compare/nigeria-vs-united-states",
-   "to": "/es/play/?country=nigeria",
+   "to": "/es/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/es/compare/nigeria-vs-united-states/index.html",
-   "to": "/es/play/?country=nigeria",
+   "to": "/es/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2942,37 +2942,37 @@
   },
   {
    "from": "/pt-br/compare/japan-vs-united-states",
-   "to": "/pt-br/play/?country=japan",
+   "to": "/pt-br/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/pt-br/compare/japan-vs-united-states/index.html",
-   "to": "/pt-br/play/?country=japan",
+   "to": "/pt-br/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/pt-br/compare/south-korea-vs-japan",
-   "to": "/pt-br/play/?country=south-korea",
+   "to": "/pt-br/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/pt-br/compare/south-korea-vs-japan/index.html",
-   "to": "/pt-br/play/?country=south-korea",
+   "to": "/pt-br/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/pt-br/compare/india-vs-united-states",
-   "to": "/pt-br/play/?country=india",
+   "to": "/pt-br/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/pt-br/compare/india-vs-united-states/index.html",
-   "to": "/pt-br/play/?country=india",
+   "to": "/pt-br/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -2990,13 +2990,13 @@
   },
   {
    "from": "/pt-br/guides/quick-play",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/pt-br/guides/quick-play/index.html",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3014,25 +3014,25 @@
   },
   {
    "from": "/pt-br/guides/replay-links",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/pt-br/guides/replay-links/index.html",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/pt-br/guides",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#guides",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/pt-br/guides/index.html",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#guides",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3122,61 +3122,61 @@
   },
   {
    "from": "/pt-br/guides/auto-mode",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/pt-br/guides/auto-mode/index.html",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/pt-br/guides/speed-controls",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/pt-br/guides/speed-controls/index.html",
-   "to": "/pt-br/play/",
+   "to": "/pt-br/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/pt-br/compare/china-vs-united-states",
-   "to": "/pt-br/play/?country=china",
+   "to": "/pt-br/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/pt-br/compare/china-vs-united-states/index.html",
-   "to": "/pt-br/play/?country=china",
+   "to": "/pt-br/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/pt-br/compare/taiwan-vs-japan",
-   "to": "/pt-br/play/?country=taiwan",
+   "to": "/pt-br/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/pt-br/compare/taiwan-vs-japan/index.html",
-   "to": "/pt-br/play/?country=taiwan",
+   "to": "/pt-br/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/pt-br/compare/nigeria-vs-united-states",
-   "to": "/pt-br/play/?country=nigeria",
+   "to": "/pt-br/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/pt-br/compare/nigeria-vs-united-states/index.html",
-   "to": "/pt-br/play/?country=nigeria",
+   "to": "/pt-br/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3266,37 +3266,37 @@
   },
   {
    "from": "/fr/compare/japan-vs-united-states",
-   "to": "/fr/play/?country=japan",
+   "to": "/fr/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/fr/compare/japan-vs-united-states/index.html",
-   "to": "/fr/play/?country=japan",
+   "to": "/fr/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/fr/compare/south-korea-vs-japan",
-   "to": "/fr/play/?country=south-korea",
+   "to": "/fr/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/fr/compare/south-korea-vs-japan/index.html",
-   "to": "/fr/play/?country=south-korea",
+   "to": "/fr/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/fr/compare/india-vs-united-states",
-   "to": "/fr/play/?country=india",
+   "to": "/fr/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/fr/compare/india-vs-united-states/index.html",
-   "to": "/fr/play/?country=india",
+   "to": "/fr/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3314,13 +3314,13 @@
   },
   {
    "from": "/fr/guides/quick-play",
-   "to": "/fr/play/",
+   "to": "/fr/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/fr/guides/quick-play/index.html",
-   "to": "/fr/play/",
+   "to": "/fr/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3338,25 +3338,25 @@
   },
   {
    "from": "/fr/guides/replay-links",
-   "to": "/fr/play/",
+   "to": "/fr/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/fr/guides/replay-links/index.html",
-   "to": "/fr/play/",
+   "to": "/fr/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/fr/guides",
-   "to": "/fr/play/",
+   "to": "/fr/about/#guides",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/fr/guides/index.html",
-   "to": "/fr/play/",
+   "to": "/fr/about/#guides",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3446,61 +3446,61 @@
   },
   {
    "from": "/fr/guides/auto-mode",
-   "to": "/fr/play/",
+   "to": "/fr/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/fr/guides/auto-mode/index.html",
-   "to": "/fr/play/",
+   "to": "/fr/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/fr/guides/speed-controls",
-   "to": "/fr/play/",
+   "to": "/fr/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/fr/guides/speed-controls/index.html",
-   "to": "/fr/play/",
+   "to": "/fr/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/fr/compare/china-vs-united-states",
-   "to": "/fr/play/?country=china",
+   "to": "/fr/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/fr/compare/china-vs-united-states/index.html",
-   "to": "/fr/play/?country=china",
+   "to": "/fr/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/fr/compare/taiwan-vs-japan",
-   "to": "/fr/play/?country=taiwan",
+   "to": "/fr/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/fr/compare/taiwan-vs-japan/index.html",
-   "to": "/fr/play/?country=taiwan",
+   "to": "/fr/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/fr/compare/nigeria-vs-united-states",
-   "to": "/fr/play/?country=nigeria",
+   "to": "/fr/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/fr/compare/nigeria-vs-united-states/index.html",
-   "to": "/fr/play/?country=nigeria",
+   "to": "/fr/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3590,37 +3590,37 @@
   },
   {
    "from": "/de/compare/japan-vs-united-states",
-   "to": "/de/play/?country=japan",
+   "to": "/de/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/de/compare/japan-vs-united-states/index.html",
-   "to": "/de/play/?country=japan",
+   "to": "/de/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/de/compare/south-korea-vs-japan",
-   "to": "/de/play/?country=south-korea",
+   "to": "/de/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/de/compare/south-korea-vs-japan/index.html",
-   "to": "/de/play/?country=south-korea",
+   "to": "/de/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/de/compare/india-vs-united-states",
-   "to": "/de/play/?country=india",
+   "to": "/de/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/de/compare/india-vs-united-states/index.html",
-   "to": "/de/play/?country=india",
+   "to": "/de/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3638,13 +3638,13 @@
   },
   {
    "from": "/de/guides/quick-play",
-   "to": "/de/play/",
+   "to": "/de/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/de/guides/quick-play/index.html",
-   "to": "/de/play/",
+   "to": "/de/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3662,25 +3662,25 @@
   },
   {
    "from": "/de/guides/replay-links",
-   "to": "/de/play/",
+   "to": "/de/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/de/guides/replay-links/index.html",
-   "to": "/de/play/",
+   "to": "/de/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/de/guides",
-   "to": "/de/play/",
+   "to": "/de/about/#guides",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/de/guides/index.html",
-   "to": "/de/play/",
+   "to": "/de/about/#guides",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3770,61 +3770,61 @@
   },
   {
    "from": "/de/guides/auto-mode",
-   "to": "/de/play/",
+   "to": "/de/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/de/guides/auto-mode/index.html",
-   "to": "/de/play/",
+   "to": "/de/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/de/guides/speed-controls",
-   "to": "/de/play/",
+   "to": "/de/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/de/guides/speed-controls/index.html",
-   "to": "/de/play/",
+   "to": "/de/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/de/compare/china-vs-united-states",
-   "to": "/de/play/?country=china",
+   "to": "/de/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/de/compare/china-vs-united-states/index.html",
-   "to": "/de/play/?country=china",
+   "to": "/de/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/de/compare/taiwan-vs-japan",
-   "to": "/de/play/?country=taiwan",
+   "to": "/de/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/de/compare/taiwan-vs-japan/index.html",
-   "to": "/de/play/?country=taiwan",
+   "to": "/de/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/de/compare/nigeria-vs-united-states",
-   "to": "/de/play/?country=nigeria",
+   "to": "/de/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/de/compare/nigeria-vs-united-states/index.html",
-   "to": "/de/play/?country=nigeria",
+   "to": "/de/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3914,37 +3914,37 @@
   },
   {
    "from": "/ru/compare/japan-vs-united-states",
-   "to": "/ru/play/?country=japan",
+   "to": "/ru/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ru/compare/japan-vs-united-states/index.html",
-   "to": "/ru/play/?country=japan",
+   "to": "/ru/about/#japan-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/ru/compare/south-korea-vs-japan",
-   "to": "/ru/play/?country=south-korea",
+   "to": "/ru/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ru/compare/south-korea-vs-japan/index.html",
-   "to": "/ru/play/?country=south-korea",
+   "to": "/ru/about/#south-korea-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/ru/compare/india-vs-united-states",
-   "to": "/ru/play/?country=india",
+   "to": "/ru/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ru/compare/india-vs-united-states/index.html",
-   "to": "/ru/play/?country=india",
+   "to": "/ru/about/#india-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3962,13 +3962,13 @@
   },
   {
    "from": "/ru/guides/quick-play",
-   "to": "/ru/play/",
+   "to": "/ru/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ru/guides/quick-play/index.html",
-   "to": "/ru/play/",
+   "to": "/ru/about/#quick-play",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -3986,25 +3986,25 @@
   },
   {
    "from": "/ru/guides/replay-links",
-   "to": "/ru/play/",
+   "to": "/ru/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ru/guides/replay-links/index.html",
-   "to": "/ru/play/",
+   "to": "/ru/about/#replay-links",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/ru/guides",
-   "to": "/ru/play/",
+   "to": "/ru/about/#guides",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ru/guides/index.html",
-   "to": "/ru/play/",
+   "to": "/ru/about/#guides",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
@@ -4094,61 +4094,61 @@
   },
   {
    "from": "/ru/guides/auto-mode",
-   "to": "/ru/play/",
+   "to": "/ru/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ru/guides/auto-mode/index.html",
-   "to": "/ru/play/",
+   "to": "/ru/about/#auto-mode",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/ru/guides/speed-controls",
-   "to": "/ru/play/",
+   "to": "/ru/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ru/guides/speed-controls/index.html",
-   "to": "/ru/play/",
+   "to": "/ru/about/#speed-controls",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/ru/compare/china-vs-united-states",
-   "to": "/ru/play/?country=china",
+   "to": "/ru/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ru/compare/china-vs-united-states/index.html",
-   "to": "/ru/play/?country=china",
+   "to": "/ru/about/#china-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/ru/compare/taiwan-vs-japan",
-   "to": "/ru/play/?country=taiwan",
+   "to": "/ru/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ru/compare/taiwan-vs-japan/index.html",
-   "to": "/ru/play/?country=taiwan",
+   "to": "/ru/about/#taiwan-vs-japan",
    "status": 301,
    "kind": "legacy-page-index-html"
   },
   {
    "from": "/ru/compare/nigeria-vs-united-states",
-   "to": "/ru/play/?country=nigeria",
+   "to": "/ru/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-no-slash"
   },
   {
    "from": "/ru/compare/nigeria-vs-united-states/index.html",
-   "to": "/ru/play/?country=nigeria",
+   "to": "/ru/about/#nigeria-vs-united-states",
    "status": 301,
    "kind": "legacy-page-index-html"
   },

@@ -37,6 +37,8 @@ function asset(file) {
 }
 
 const css = ['tokens.css', 'site.css', 'game.css'].map(f => fs.readFileSync('site/css/' + f, 'utf8')).join('\n');
+// Keep the guide CSS out of shared resources and unrelated page modification dates.
+const guideStyles = fs.readFileSync('site/css/about-guide.css', 'utf8');
 const cssUrl = '/assets/site.' + hash(css) + '.css';
 write(cssUrl, css);
 
@@ -86,7 +88,8 @@ for (const route of routes.newPages) {
   const advertising = showAd
     ? adSlot('footer', allowGameEntry) + '<script type="module" src="/content-ads-bootstrap.js"></script>'
     : '';
-  write(route + 'index.html', page({ route, row, lang, c, body, advertising, assets: {...assets, storyLocale: storyLocales[lang.prefix || 'en'], storyLocaleFallback: storyLocales.en}, sprite }));
+  const html = page({ route, row, lang, c, body, advertising, assets: {...assets, storyLocale: storyLocales[lang.prefix || 'en'], storyLocaleFallback: storyLocales.en}, sprite });
+  write(route + 'index.html', row.page === 'about' ? html.replace('</head>', () => `<style>${guideStyles}</style></head>`) : html);
 }
 
 const en = languages.find(l => l.hreflang === 'en');

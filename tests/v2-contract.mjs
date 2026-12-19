@@ -17,7 +17,28 @@ export const checks={
    assert.equal(headings[0][1].replace(/<[^>]+>/g,'').trim(),esc(expected),p+' visible H1');
   }
  },
- redirects(){const out=fs.readFileSync('dist/_redirects','utf8').trim().split('\n');assert.equal(out.length,843);for(const r of routes.redirects){assert(out.includes(`${r.from} ${r.to} 301`));assert(routes.newPages.includes(r.to.split('?')[0])||r.to==='/public-assets/og.png');assert(!routes.redirects.some(x=>x.from===r.to.split('?')[0]),r.from+' must not chain');}assert.equal(fs.readFileSync('content/redirects.json','utf8'),fs.readFileSync('handoff/seo/redirects.json','utf8'));},
+ redirects(){
+  const out=fs.readFileSync('dist/_redirects','utf8').trim().split(/\r?\n/);
+  const handoff=fs.readFileSync('handoff/seo/_redirects.draft','utf8').trim().split(/\r?\n/).filter(line=>line&&!line.startsWith('#'));
+  const sources=new Set(routes.redirects.map(r=>r.from));
+  assert.equal(out.length,843);
+  assert.equal(sources.size,843);
+  assert.deepEqual(out,routes.redirects.map(r=>`${r.from} ${r.to} ${r.status}`));
+  assert.deepEqual(handoff,out);
+  const pages=new Map();
+  for(const {from,to,status} of routes.redirects){
+   assert.equal(status,301,from);
+   const target=new URL(to,origin);
+   assert.equal(target.origin,origin,from);
+   assert(routes.newPages.includes(target.pathname)||to==='/public-assets/og.png',from);
+   assert(!sources.has(target.pathname),from+' must not chain');
+   if(target.hash){
+    if(!pages.has(target.pathname))pages.set(target.pathname,html(target.pathname));
+    assert(pages.get(target.pathname).includes(' id="'+target.hash.slice(1)+'"'),from+' missing target '+to);
+   }
+  }
+  assert.equal(fs.readFileSync('content/redirects.json','utf8'),fs.readFileSync('handoff/seo/redirects.json','utf8'));
+ },
  sources(){const data=JSON.parse(fs.readFileSync('content/data/world-countries.json')),pub=JSON.parse(fs.readFileSync('dist/data/countries.json'));assert.deepEqual(data,pub);assert.equal(data.countries.length,172);assert.equal(new Set(data.countries.map(c=>c.id)).size,172);for(const c of data.countries){assert(c.births>0&&c.pop>0&&c.le>30);}},
  privacy(){for(const p of routes.newPages){const h=html(p);assert.equal((h.match(/data-site-clarity/g)||[]).length,1,p);assert.equal((h.match(/src="\/analytics-config.js"/g)||[]).length,1,p);if(p.endsWith('/play/'))assert(h.includes('id="game" class="screen-shell" data-clarity-mask="true"'));if(p.endsWith('/passport/'))assert(h.includes('data-clarity-mask="true"'));if(p.endsWith('/privacy/')){assert(h.includes('Google Analytics'));assert(h.includes('Microsoft Clarity'));assert(h.includes('https://privacy.microsoft.com/privacystatement'));assert(!h.includes('src="/content-ads-bootstrap.js"'));}}},
  icons(){for(const p of routes.newPages){const h=html(p);assert(h.includes('href="/public-assets/icon-96.png"'));assert(h.includes('sizes="180x180"'));assert(h.includes('href="/manifest.json"'));assert(h.includes('href="#i-play"'));}for(const name of fs.readdirSync('handoff/design/icons/public-assets'))assert.deepEqual(fs.readFileSync('dist/public-assets/'+name),fs.readFileSync('handoff/design/icons/public-assets/'+name));assert.deepEqual(fs.readFileSync('dist/manifest.json'),fs.readFileSync('handoff/design/icons/manifest.json'));},

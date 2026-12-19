@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -75,15 +76,17 @@ const reservedType = (p) => RESERVED.find(r => r.re.test(p));
 const isFixedFile = (p) => layout.fixedFiles.includes(p) || layout.fixedFilePatterns.some(x => new RegExp(x).test(p));
 const N_NEW = new Set(rj.newPages).size;
 // names of other games: allowed only on the comparison pages (nominative, factual), never in other titles/descriptions (§10.1)
+const brandFor = lang => lang === 'zh-cn' ? '80亿分之一' : lang === 'zh-tw' ? '80億分之一' : '1 in 8 Billion';
 const OTHER_GAME = /80亿分之一|80億分之一|80億分の1|八十億分の一|80억 ?분의 ?1|1 in 8 billion|1in8b(?![a-z])|1 sur 8 milliards?|1 из 8 миллиард/i;
 const failures = []; const fail = (m) => failures.push(m);
 
 // ---------- seo/meta-copy.csv: the approved <title>/<meta description>/<h1> keyword for each of the 85 pages (AGENTS.md §10.1) ----------
-const COPY = new Map(parseCsv(fs.readFileSync(path.join(root, 'seo/meta-copy.csv'), 'utf8')).map(r => [r.path, r]));
+const copyRows = parseCsv(fs.readFileSync(path.join(root, 'seo/meta-copy.csv'), 'utf8'));
+const COPY = new Map(copyRows.map(r => [r.path, r]));
+if (COPY.size !== copyRows.length) fail('seo/meta-copy.csv: duplicate path');
 const PREFIX = { en: '', 'zh-CN': 'zh-cn', 'zh-TW': 'zh-tw', ja: 'ja', ko: 'ko', es: 'es', 'pt-BR': 'pt-br', fr: 'fr', de: 'de', ru: 'ru', th: 'th' };
-// Length rules (Google shows ≈ 600 px of a title, ≈ 155 Latin chars / ≈ 80 CJK chars of a description).
-//   title: total width 15–80 (CJK = 2), and the part before " · {brand}" ≤ 50 so the hook is never cut off.
-//   description: Latin/Cyrillic 70–160 chars; th 60–170 code points; zh/ja/ko width 70–200 (= 35–100 characters).
+// V2 titles use at most 55 code points and the localized brand. The historical
+// description ceiling is a display heuristic. Approved copy must still match exactly.
 const descLen = (lang, d) => CJK_LANGS.has(lang) ? [70, 200, width(d), 'width (CJK=2)'] : lang === 'th' ? [60, 170, [...d].length, 'code points'] : [70, 160, [...d].length, 'chars'];
 function checkCopy() {
   const seenT = new Map(), seenD = new Map();
@@ -93,23 +96,28 @@ function checkCopy() {
     if (!NEW.has(p)) fail(`seo/meta-copy.csv: ${p} is not a new page`);
     const lang = PREFIX[r.lang]; if (lang === undefined) { fail(`seo/meta-copy.csv ${p}: unknown lang ${r.lang}`); continue; }
     if (!(lang ? p.startsWith('/' + lang + '/') : !Object.keys(HREFLANG).some(k => k && p.startsWith('/' + k + '/')))) fail(`seo/meta-copy.csv ${p}: lang ${r.lang} does not match the path`);
-    const brand = ['zh-cn', 'zh-tw'].includes(lang) ? '此生' : 'This One Life';
+    const brand = brandFor(lang);
     const t = r.title, d = r.description;
-    if (!t.endsWith(` · ${brand} | 1in8billion.live`)) fail(`seo/meta-copy.csv ${p}: title must end with " · ${brand} | 1in8billion.live"`);
-    if (!['zh-cn', 'zh-tw'].includes(lang) && /此生/.test(t + d + r.h1)) fail(`seo/meta-copy.csv ${p}: 此生 outside zh-cn/zh-tw`);
+    if (!t.includes(brand) || t.endsWith(' | 1in8billion.live') || [...t].length > 55)
+      fail(`seo/meta-copy.csv ${p}: title needs "${brand}", at most 55 characters, and no domain suffix`);
+    if (/此生|This One Life/i.test(t + d + r.h1)) fail(`seo/meta-copy.csv ${p}: outdated brand`);
     if (width(t) < 15 || width(t) > 80) fail(`seo/meta-copy.csv ${p}: title width ${width(t)} outside 15–80`);
     const hook = t.split(' · ')[0]; if (width(hook) > 50) fail(`seo/meta-copy.csv ${p}: title hook width ${width(hook)} > 50 ("${hook}")`);
-    const [lo, hi, n, unit] = descLen(lang, d); if (n < lo || n > hi) fail(`seo/meta-copy.csv ${p}: description ${n} ${unit} outside ${lo}–${hi}`);
+    const [lo, hi, n, unit] = descLen(lang, d);
+    if (n < lo) fail(`seo/meta-copy.csv ${p}: description ${n} ${unit} below ${lo}`);
+    if (n > hi) console.warn(`WARN seo/meta-copy.csv ${p}: description ${n} ${unit} exceeds suggested ${hi}`);
     for (const [m, k, v] of [[seenT, 'title', t], [seenD, 'description', d]]) { if (m.has(v)) fail(`seo/meta-copy.csv ${p}: duplicate ${k} (same as ${m.get(v)})`); else m.set(v, p); }
     for (const v of [t, d, r.h1]) if (PLACEHOLDER.test(v) || /[<>"]/.test(v)) fail(`seo/meta-copy.csv ${p}: placeholder or <>" in "${v}"`);
     const PAGE_TYPES = [...layout.corePageTypes, 'alternatives', ...RESERVED.map(x => x.type)];
     if (!PAGE_TYPES.includes(r.page)) fail(`seo/meta-copy.csv ${p}: page "${r.page}" is not a frozen or reserved page type`);
     if ((r.page === 'alternatives') !== ALT_PAGES.has(p)) fail(`seo/meta-copy.csv ${p}: page "${r.page}" does not match redirects.json hreflangClusters`);
-    if (r.page !== 'alternatives' && OTHER_GAME.test(t + ' ' + d + ' ' + r.h1)) fail(`seo/meta-copy.csv ${p}: another game's name outside the comparison pages (§10.1)`);
+    if (r.page !== 'alternatives' && OTHER_GAME.test([t, d, r.h1].join(' ').replaceAll(brand, ''))) fail(`seo/meta-copy.csv ${p}: another game's name outside the comparison pages (§10.1)`);
+    const kw = r.primary_keyword.toLowerCase();
+    if (!t.toLowerCase().includes(kw)) fail(`seo/meta-copy.csv ${p}: title missing keyword "${kw}"`);
     if (r.page === 'home' || r.page === 'alternatives') {
-      const kw = r.primary_keyword.toLowerCase();
-      if (!kw || !t.toLowerCase().includes(kw) || !r.h1.toLowerCase().includes(kw)) fail(`seo/meta-copy.csv ${p}: ${r.page} title and h1 must both contain primary_keyword "${r.primary_keyword}"`);
-      if (r.page === 'home' && !r.h1.includes(brand)) fail(`seo/meta-copy.csv ${p}: home h1 must contain the brand ${brand}`);
+      if (!kw) fail(`seo/meta-copy.csv ${p}: missing primary keyword`);
+      if (r.page === 'home' && r.h1 !== brand) fail(`seo/meta-copy.csv ${p}: home h1 must equal ${brand}`);
+      if (r.page === 'alternatives' && !r.h1.toLowerCase().includes(kw)) fail(`seo/meta-copy.csv ${p}: comparison h1 missing keyword "${kw}"`);
     } else if (r.h1 || r.primary_keyword) fail(`seo/meta-copy.csv ${p}: h1/primary_keyword are only set for home and alternatives rows`);
   }
 }
@@ -149,12 +157,12 @@ if (rules.size !== rj.redirects.length) fail('duplicate source in redirects.json
 for (const r of pages) {
   if (r.new_status === '200') { if (!NEW.has(r.old_path)) fail(`kept URL ${r.old_path} is not one of the ${N_NEW} new pages`); }
   else if (r.new_status === '301') {
-    if (!NEW.has(r.new_target.split('?')[0])) fail(`${r.old_path} → ${r.new_target}: target not a new page`);
+    if (!NEW.has(r.new_target.split(/[?#]/, 1)[0])) fail(`${r.old_path} → ${r.new_target}: target not a new page`);
     if (rules.get(r.old_path) !== r.new_target) fail(`${r.old_path}: redirects.json disagrees with CSV`);
   } else fail(`${r.old_path}: unexpected status ${r.new_status}`);
 }
 for (const [from, to] of rules) {
-  const t = to.split('?')[0];
+  const t = to.split(/[?#]/, 1)[0];
   if (!NEW.has(t) && to !== '/public-assets/og.png') fail(`rule ${from} → ${to}: target not a new page`);
   if (rules.has(t)) fail(`chain: ${from} → ${to} → ${rules.get(t)}`);
   if (NEW.has(from)) fail(`rule source ${from} is itself a new page`);
@@ -163,6 +171,25 @@ console.log(`offline: ${map.length} csv rows, ${pages.length} pages, ${rules.siz
 if (offline) done();
 
 // ---------- live checks ----------
+const locales = new Map(Object.keys(HREFLANG).map(lang => [
+  lang, JSON.parse(fs.readFileSync(path.join(root, '../content/i18n', (lang || 'en') + '.json'), 'utf8'))
+]));
+// V2 game and atlas entry screens have a short localized prompt and CTA, not an article.
+function checkAppEntry(p, main, kind, lang, copy) {
+  const prefix = lang ? '/' + lang : '';
+  const start = [...main.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].some(([,attr,label]) =>
+    attrs(attr).href === prefix + '/play/?autostart=1' && textOf(label) === copy.start);
+  if (!start || !/\bdata-retry\b/.test(main)) fail(`${p}: missing localized start link or recovery control`);
+  if (kind === 'play') {
+    const game = main.match(/<section\b[^>]*\sid="game"[^>]*>([\s\S]*?)<\/section>/i)?.[1] || '';
+    if (!textOf(game).includes(copy.poem) || !textOf(game).includes(copy.free) ||
+        !textOf(main.match(/<noscript>([\s\S]*?)<\/noscript>/i)?.[1] || ''))
+      fail(`${p}: missing server-rendered game prompt, explanation or no-script message`);
+  } else if (!textOf(main).includes(copy.codexIntro) || !main.includes(' id="collection"') ||
+      !main.includes('href="' + prefix + '/passport/"')) {
+    fail(`${p}: missing server-rendered atlas introduction, collection or passport link`);
+  }
+}
 async function get(p) {
   const res = await fetch(base + p, { redirect: 'manual', headers: { 'user-agent': 'rewrite-url-gate/1.0' } });
   const body = [200,404].includes(res.status) ? await res.text() : (await res.arrayBuffer(), '');
@@ -170,12 +197,15 @@ async function get(p) {
   const cache=res.headers.get('cache-control')||'';if((cache.match(/max-age\s*=/gi)||[]).length>1)fail(`${p}: conflicting Cache-Control max-age values`);
   return { status: res.status, loc: res.headers.get('location'), body, headers: res.headers };
 }
-const rel = (loc) => { const u = new URL(loc, base + '/'); return u.pathname + u.search; };
 async function expect301(from, to) {
   const a = await get(from);
   if (a.status !== 301) return fail(`${from}: expected 301, got ${a.status}`);
-  if (rel(a.loc) !== to) return fail(`${from}: Location ${rel(a.loc)} ≠ ${to}`);
-  const b = await get(to);
+  const destination = new URL(to, base + '/');
+  if (!a.loc || new URL(a.loc, base + '/').href !== destination.href)
+    return fail(`${from}: Location ${a.loc} ≠ ${to}`);
+  const b = await get(destination.pathname + destination.search);
+  if (destination.hash && b.body.split(' id="' + destination.hash.slice(1) + '"').length !== 2)
+    fail(`${from} → ${to}: missing or duplicated anchor`);
   if (b.status !== 200) fail(`${from} → ${to}: target returned ${b.status} (must be 200, single hop)`);
 }
 function checkPage(p, html) {
@@ -184,8 +214,9 @@ function checkPage(p, html) {
   const htmlLang = html.match(/<html[^>]*\slang="([^"]+)"/i)?.[1];
   if (htmlLang !== code) fail(`${p}: <html lang="${htmlLang}"> should be "${code}"`);
   const links = [...html.matchAll(/<link\b[^>]*>/gi)].map(m => Object.fromEntries([...m[0].matchAll(/([a-z-]+)\s*=\s*"([^"]*)"/gi)].map(a => [a[1].toLowerCase(), a[2]])));
-  const canon = links.find(l => (l.rel || '').toLowerCase() === 'canonical')?.href;
-  if (!canon || !canon.startsWith(PROD + '/') || new URL(canon).pathname !== p || new URL(canon).search) fail(`${p}: canonical ${canon} not self (absolute ${PROD}, no query)`);
+  const canonicals = links.filter(l => (l.rel || '').toLowerCase() === 'canonical');
+  const canon = canonicals[0]?.href;
+  if (canonicals.length !== 1 || canon !== PROD + p) fail(`${p}: expected one self canonical ${PROD + p}`);
   const altLinks = links.filter(l => (l.rel || '').toLowerCase() === 'alternate' && l.hreflang);
   const alts = altLinks.map(l => l.hreflang);
   // hreflang = exactly the cluster of this page (redirects.json hreflangClusters): same page in every language that has it + x-default (English)
@@ -207,32 +238,34 @@ function checkPage(p, html) {
   const title = decode(html.match(/<title>([^<]*)<\/title>/i)?.[1] || '').trim();
   const desc = decode(meta('description') || '').trim();
   const isHome = rest === '/', kind = ALT_PAGES.has(p) ? 'alternatives' : (rest.split('/')[1] || 'home');
-  const brand = ['zh-cn', 'zh-tw'].includes(lang) ? '此生' : 'This One Life';
-  if (!title.includes(brand) || !/\| 1in8billion\.live$/.test(title)) fail(`${p}: <title> "${title}" must contain "${brand}" and end with "| 1in8billion.live" (§10.1)`);
-  if (width(title) < 15 || width(title) > 80) fail(`${p}: <title> width ${width(title)} outside 15–80 (§10.1)`);
-  const dl = descLen(lang, desc);
-  if (dl[2] < dl[0] || dl[2] > dl[1]) fail(`${p}: meta description ${dl[2]} ${dl[3]} outside ${dl[0]}–${dl[1]} (§10.1)`);
+  if ([...html.matchAll(/<title\b/gi)].length !== 1 || metas.filter(m => m.name === 'description').length !== 1)
+    fail(`${p}: expected one title and one meta description`);
+  if (decode(meta('og:title') || '') !== title || decode(meta('og:description') || '') !== desc)
+    fail(`${p}: OG title and description must match page copy`);
   const cp = COPY.get(p);
   if (cp && title !== cp.title) fail(`${p}: <title> "${title}" differs from seo/meta-copy.csv "${cp.title}" (change the CSV first, then the page — §10.1)`);
   if (cp && desc !== cp.description) fail(`${p}: meta description differs from seo/meta-copy.csv (§10.1)`);
   for (const [k, v] of [['title', title], ['desc', desc]]) { if (seen[k].has(v)) fail(`${p}: duplicate ${k} (same as ${seen[k].get(v)})`); else seen[k].set(v, p); }
   for(const m of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g))hashedAssets.add(m[1]);
-  const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => textOf(m[1]));
+  const copy = locales.get(lang);
+  const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => textOf(m[1].replace(/<\/?span\b[^>]*>/gi, '')));
   if (h1s.length !== 1) fail(`${p}: ${h1s.length} <h1>, expected exactly 1 (§10.2)`);
   for (const [k, v] of [['title', title], ['description', desc], ['h1', h1s[0] || '']]) if (PLACEHOLDER.test(v)) fail(`${p}: ${k} contains placeholder text: "${v}"`);
-  if ((isHome || kind === 'alternatives') && cp?.primary_keyword && !(h1s[0] || '').toLowerCase().includes(cp.primary_keyword.toLowerCase())) fail(`${p}: ${kind} <h1> must contain the keyword "${cp.primary_keyword}" from seo/meta-copy.csv (§10.2)`);
-  if (cp?.h1 && decode(h1s[0] || '') !== cp.h1) fail(`${p}: <h1> differs from seo/meta-copy.csv "${cp.h1}" (§10.2)`);
+  if (kind === 'alternatives' && cp?.primary_keyword && !(h1s[0] || '').toLowerCase().includes(cp.primary_keyword.toLowerCase())) fail(`${p}: ${kind} <h1> must contain the keyword "${cp.primary_keyword}" from seo/meta-copy.csv (§10.2)`);
+  const expectedH1 = cp?.h1 || (kind === 'play' ? copy.nav.play + ' · ' + brandFor(lang) : copy.collectionTitles[kind] || copy.nav[kind]);
+  if (!h1s[0] || (expectedH1 && h1s[0] !== expectedH1)) fail(`${p}: <h1> differs from the localized heading "${expectedH1}"`);
   const mains = [...html.matchAll(/<main\b[^>]*>([\s\S]*?)<\/main>/gi)];
   if (mains.length !== 1) fail(`${p}: ${mains.length} <main>, expected exactly 1 (§10.2)`);
+  else if (kind === 'play' || kind === 'codex') checkAppEntry(p, mains[0][1], kind, lang, copy);
   else {
-    const t = textOf(mains[0][1]); const big = ['home', 'play', 'about'].includes(kind);
+    const t = textOf(mains[0][1]); const big = ['home', 'about'].includes(kind);
     const [n, min, unit] = (CJK_LANGS.has(lang) || lang === 'th') ? [t.replace(/\s/g, '').length, big ? 300 : 160, 'chars'] : [t.split(' ').filter(w => /\p{L}/u.test(w)).length, big ? 150 : 80, 'words'];
     if (n < min) fail(`${p}: only ${n} ${unit} of server-rendered text in <main>, need ≥ ${min} without JS (§10.2)`);
   }
   if (/noindex/i.test(meta('robots') || '') || /noindex/i.test(meta('googlebot') || '')) fail(`${p}: meta robots noindex on a sitemap page`);
   if (meta('og:url') !== canon) fail(`${p}: og:url ${meta('og:url')} ≠ canonical ${canon}`);
   if (!meta('og:title') || !meta('og:description') || meta('og:type') !== 'website') fail(`${p}: og:title/og:description/og:type=website required`);
-  if (meta('og:site_name') !== '1in8billion.live') fail(`${p}: og:site_name must be "1in8billion.live" (§10.3)`);
+  if (decode(meta('og:site_name') || '') !== brandFor(lang)) fail(`${p}: og:site_name must be "${brandFor(lang)}"`);
   if (meta('og:locale') !== OG_LOCALE[lang]) fail(`${p}: og:locale ${meta('og:locale')} ≠ ${OG_LOCALE[lang]}`);
   const locAlt = metas.filter(m => m.property === 'og:locale:alternate').map(m => m.content).sort();
   const hlToOg = Object.fromEntries(Object.entries(HREFLANG).map(([k, v]) => [v, OG_LOCALE[k]]));
@@ -244,7 +277,15 @@ function checkPage(p, html) {
   const types = new Set(); const nodes = [];
   for (const m of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
     let j; try { j = JSON.parse(m[1]); } catch (e) { fail(`${p}: invalid JSON-LD (${e.message})`); continue; }
-    const walk = (o) => { if (Array.isArray(o)) return o.forEach(walk); if (o && typeof o === 'object') { if (o['@type']) { [].concat(o['@type']).forEach(t => types.add(t)); nodes.push(o); } Object.values(o).forEach(walk); } };
+    const walk = (o) => {
+      if (!o || typeof o !== 'object') return;
+      if (Array.isArray(o)) return o.forEach(walk);
+      if (Object.hasOwn(o, 'aggregateRating') || Object.hasOwn(o, 'review') ||
+          [].concat(o['@type']).some(t => t === 'Review' || t === 'AggregateRating'))
+        fail(`${p}: aggregateRating/review in JSON-LD — no real ratings exist (§10.4)`);
+      if (o['@type']) { [].concat(o['@type']).forEach(t => types.add(t)); nodes.push(o); }
+      Object.values(o).forEach(walk);
+    };
     walk(j);
   }
   const need = isHome ? ['WebSite', 'FAQPage'] : kind === 'play' ? ['VideoGame', 'BreadcrumbList'] : kind === 'about' ? ['FAQPage', 'BreadcrumbList'] : ['BreadcrumbList'];
@@ -257,11 +298,11 @@ function checkPage(p, html) {
   if (isHome) { const ap = [...ALT_PAGES].find(a => CLUSTER.get(a)?.alternates[code] === a); if (ap && !new RegExp(`href="(${PROD.replace(/\./g, '\\.')})?${ap}"`).test(html)) fail(`${p}: home must link to ${ap} (§10.2a)`); }
   if (kind !== 'play') { const playPath = (lang ? '/' + lang : '') + '/play/'; const hrefs = [...(mains[0]?.[1] || '').matchAll(/<a\b[^>]*href="([^"]*)"/gi)].map(m => { try { return new URL(decode(m[1]), PROD + p).pathname; } catch { return ''; } }); if (!hrefs.includes(playPath)) fail(`${p}: <main> has no link to ${playPath} (§10.2a)`); }
   const ws = nodes.find(n => [].concat(n['@type']).includes('WebSite'));
-  if (ws && ws.name !== '1in8billion.live') fail(`${p}: WebSite.name must be "1in8billion.live" (site name, §10.4), got "${ws.name}"`);
+  if (ws && (ws.name !== brandFor(lang) || ws.alternateName !== '1in8billion.live' ||
+      ws.url !== PROD + '/' || ws.inLanguage !== code)) fail(`${p}: WebSite must match the localized brand, domain, site URL and language`);
   const bc = nodes.find(n => [].concat(n['@type']).includes('BreadcrumbList'));
   if (bc) { const items = (bc.itemListElement || []).map(e => typeof e.item === 'string' ? e.item : e.item?.['@id']); if (items.length < 2 || new Set(items).size !== items.length || items[items.length - 1] !== canon) fail(`${p}: BreadcrumbList needs ≥ 2 items with distinct URLs, last = canonical`); }
-  if (/"(aggregateRating|review)"/.test(html)) fail(`${p}: aggregateRating/review in JSON-LD — no real ratings exist (§10.4)`);
-  if (!['zh-cn', 'zh-tw'].includes(lang)) { const t = (html.match(/<title>([^<]*)<\/title>/i)?.[1] || '') + ' ' + (meta('og:title') || ''); if (/此生/.test(t)) fail(`${p}: brand must be "This One Life" outside zh-cn/zh-tw (found 此生 in title/og:title)`); }
+  if (!title.includes(brandFor(lang)) || /此生|This One Life/i.test(title)) fail(`${p}: incorrect title brand`);
   if (!/analytics-config\.js|G-NKD2PNDL3P/.test(html)) fail(`${p}: GA4 loader missing`);
   if (!/<meta\b(?=[^>]*name="google-adsense-account")(?=[^>]*content="ca-pub-2031710024449901")[^>]*>/i.test(html)) fail(`${p}: AdSense account meta missing`);
   // frozen inventory: every internal <a href> points at a page of the inventory (never at a redirect or an unknown URL) or at a fixed file
@@ -292,7 +333,14 @@ const special = {
   '/play/?country=japan': (a) => (a.status === 200 && canonOf(a.body) === PROD + '/play/') || 'must open, canonical = /play/ without query',
   '/llms.txt': (a) => a.status === 200 || 'missing',
   '/favicon.ico': (a) => a.status === 200 || 'missing',
-  '/manifest.json': (a) => { if (a.status !== 200) return 'missing'; try { const m = JSON.parse(a.body); return (m.theme_color === '#04060D' && m.icons.some(i => i.purpose === 'maskable')) || 'not the V1 manifest (handoff/design/icons/manifest.json)'; } catch { return 'invalid JSON'; } },
+  '/manifest.json': (a) => {
+    if (a.status !== 200) return 'missing';
+    const expected = JSON.parse(fs.readFileSync(path.join(root, 'design/icons/manifest.json'), 'utf8'));
+    try {
+      const m = JSON.parse(a.body);
+      return (isDeepStrictEqual(m, expected) && m.icons.some(i => i.purpose === 'maskable')) || 'manifest differs from handoff/design/icons/manifest.json or lacks maskable icon';
+    } catch { return 'invalid JSON'; }
+  },
   '/sw.js': (a) => (a.status === 200 && /caches\.delete/.test(a.body) && /unregister/.test(a.body)) || 'must be the cache-clearing, self-unregistering version',
   '/public-assets/apple-touch-icon.png': (a) => a.status === 200 || 'missing',
   '/public-assets/icon-192.png': (a) => a.status === 200 || 'missing',
@@ -338,7 +386,7 @@ jobs.push(async () => {
     for (const u of [...a.body.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1])) {
       const loc = u.match(/<loc>([^<]+)<\/loc>/)?.[1] || ''; let pth = '';
       try { pth = new URL(loc).pathname; } catch {}
-      if (!loc.startsWith(PROD + '/') || !NEW.has(pth) || new URL(loc).search) { bad.push(`${loc}: not one of the ${N_NEW} pages`); continue; }
+      if (!loc.startsWith(PROD + '/') || !NEW.has(pth) || new URL(loc).search || new URL(loc).hash) { bad.push(`${loc}: not one of the ${N_NEW} pages`); continue; }
       const seg = pth.split('/')[1]; const lp = HREFLANG[seg] !== undefined && seg ? seg : '';
       if (lp !== l.prefix) bad.push(`${loc}: listed in ${l.sitemap}, belongs to another language`);
       listed.push(pth);

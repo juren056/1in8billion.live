@@ -130,6 +130,40 @@ test('required packs reject recoverable HTTP failures, missing data and incomple
   assert.deepEqual(calls,['/partial','/ok','/bad']);
 });
 
+test('only named guide and pair landings report a topic, with no raw URL or game data', () => {
+  const source = fs.readFileSync('dist/analytics-config.js','utf8');
+  function measure(path, gpc = false) {
+    const location = new URL(path, 'https://1in8billion.live');
+    let action;
+    const ctx = vm.createContext({URL, location, navigator:{globalPrivacyControl:gpc}, document:{
+      createElement:()=>({}), head:{append(){}}, addEventListener(){},
+      getElementById:()=>({addEventListener(type,cb){ if (type==='click') action=cb; }})
+    }});
+    ctx.window=ctx;
+    vm.runInContext(source,ctx);
+    const home = new URL('../', location);
+    for (const href of [home + 'play/?country=JPN&seed=PRIVATE',home + 'passport/',home + '#life-pace',
+        home + '#PRIVATE','/about/#method','https://example.org/play/']) {
+      action?.({target:{closest:()=>new URL(href,location)}});
+    }
+    return JSON.parse(JSON.stringify((ctx.dataLayer||[]).filter(a=>a[0]==='event').map(a=>[a[1],a[2]])));
+  }
+  const targets = new Set(JSON.parse(fs.readFileSync('content/redirects.json')).redirects
+    .map(r=>r.to).filter(to=>to.includes('/about/#')));
+  assert.equal(targets.size,86);
+  for (const target of targets) {
+    const topic = target.split('#')[1];
+    assert.deepEqual(measure(target),[
+      ['about_topic_open',{topic}], ['about_topic_action',{topic,destination:'play'}],
+      ['about_topic_action',{topic,destination:'passport'}], ['about_topic_action',{topic,destination:'pace'}]
+    ]);
+  }
+  for (const path of ['/about/','/about/#quick-play?note=PRIVATE','/play/#quick-play','/about/#result=PRIVATE']) {
+    assert.deepEqual(measure(path),[]);
+  }
+  assert.deepEqual(measure('/about/#guides',true),[]);
+});
+
 test('measurement retains safe campaign labels and strips referrer paths, seeds and fragments',()=>{
   const run=(query,gpc=false)=>{
     const location=new URL('https://1in8billion.live/play/'+query);

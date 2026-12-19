@@ -35,11 +35,13 @@ const manifest = fs.readFileSync(path.join(root, 'design/icons/manifest.json'), 
 
 function page(p, broken, auditDefect='') {
   const { lang, rest } = split(p); const kind = ALT.has(p) ? 'alternatives' : rest.split('/')[1] || 'home'; const id = NEW.indexOf(p);
-  const brand = lang === 'zh-cn' || lang === 'zh-tw' ? '此生' : 'This One Life';
+  const brand = lang === 'zh-cn' ? '80亿分之一' : lang === 'zh-tw' ? '80億分之一' : '1 in 8 Billion';
   let title = esc(COPY.get(p).title);
   if (broken && p === '/de/codex/') title = esc(COPY.get('/fr/codex/').title); // defect 1: duplicate of /fr/codex/ (and ≠ meta-copy.csv)
   const desc = esc(COPY.get(p).description);
-  const h1 = auditDefect==='dash'&&p==='/ja/codex/'?'— / 30':esc(COPY.get(p).h1 || `${kind} ${lang || 'en'}`);
+  const copy = JSON.parse(fs.readFileSync(path.join(root, '../content/i18n', (lang || 'en') + '.json'), 'utf8'));
+  const heading = COPY.get(p).h1 || (kind === 'play' ? copy.nav.play + ' · ' + brand : copy.collectionTitles[kind] || copy.nav[kind]);
+  const h1 = auditDefect === 'dash' && p === '/ja/codex/' ? '— / 30' : esc(heading).replace(/^80[亿億]/, '<span>$&</span>');
   const body = CJK.has(lang) || lang === 'th' ? cjk(320, id) : words(170, id);
   const canon = PROD + p;
   const cl = CL.get(p);
@@ -47,9 +49,10 @@ function page(p, broken, auditDefect='') {
   const loc = Object.keys(OGL).filter(k => k !== lang && L[k] in cl).map(k => `<meta property="og:locale:alternate" content="${OGL[k]}">`).join('');
   const home = PROD + (lang ? '/' + lang + '/' : '/');
   const ld = [];
-  if (kind === 'home') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: '1in8billion.live', alternateName: brand, url: PROD + '/', inLanguage: L[lang] });
+  if (kind === 'home') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: brand, alternateName: '1in8billion.live', url: PROD + '/', inLanguage: L[lang] });
   else ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: brand, item: home }, { '@type': 'ListItem', position: 2, name: kind, item: canon }] });
   if (kind === 'play') ld.push({ '@context': 'https://schema.org', '@type': 'VideoGame', name: brand, url: canon, gamePlatform: 'Web browser', isAccessibleForFree: true });
+  if (auditDefect === 'rating' && p === '/') ld[0].publisher = { review: { name: 'Injected rating' } };
   const faqQ = `Mock question ${id} for ${kind}?`;
   if (kind === 'about' || kind === 'home') ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: faqQ, acceptedAnswer: { '@type': 'Answer', text: 'Mock answer.' } }] });
   const faqHtml = (kind === 'about' || kind === 'home') && !(broken && p === '/fr/about/') ? `<h2>${faqQ}</h2><p>Mock answer.</p>` : ''; // defect 7: FAQ only in JSON-LD
@@ -57,16 +60,26 @@ function page(p, broken, auditDefect='') {
   const badLink = !broken ? '' : p === '/de/terms/' ? '<a href="/de/guides/">old</a>' : p === '/th/about/' ? '<a href="/th/blog/">new</a>' : ''; // defect 11: link to a redirect; defect 12: link to a URL outside the frozen inventory
   const altLink = kind === 'home' ? [...ALT].filter(a => CL.get(a)[L[lang]] === a).map(a => `<a href="${a}">compare</a>`).join('') : '';
   const reviewed = kind === 'alternatives' && !(broken && p === '/fr/alternatives/1in8b/') ? '<p>Checked <time datetime="2026-11-01">2026-11-01</time></p>' : ''; // defect 9: comparison page without a review date
-  const siteName = broken && p === '/ja/' ? '' : '<meta property="og:site_name" content="1in8billion.live">'; // defect 2
+  const siteName = broken && p === '/ja/' ? '' : `<meta property="og:site_name" content="${brand}">`; // defect 2
   const h1html = broken && p === '/es/' ? `<h1>${h1}</h1><h1>extra</h1>` : `<h1>${h1}</h1>`; // defect 3: two h1
+  const start = `<a href="${lang ? '/' + lang : ''}/play/?autostart=1">${esc(copy.start)}</a><button data-retry>Reload</button>`;
+  const content = kind === 'play'
+    ? `<noscript>Enable JS</noscript><section id="game"><h2>${esc(copy.poem)}</h2><p>${esc(copy.free)}</p>${start}</section>`
+    : kind === 'codex'
+      ? `<p>${esc(copy.codexIntro)}</p><div id="collection"></div>${start}<a href="${lang ? '/' + lang : ''}/passport/">Passport</a>`
+      : `<p>${body}</p>`;
+  const ids = new Set([...RULES.values()].filter(to => to.startsWith(p+'#')).map(to => to.split('#')[1]));
+  if (auditDefect === 'anchor' && p === '/about/') ids.delete('quick-play');
+  const topics = [...ids].map(id => `<section id="${id}"></section>`).join('');
   return `<!doctype html><html lang="${L[lang]}"><head><meta charset="utf-8"><title>${title}</title><meta name="description" content="${desc}">
 <link rel="canonical" href="${canon}">${alts}
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${canon}">${siteName}
 <meta property="og:locale" content="${OGL[lang]}">${loc}<meta property="og:image" content="${PROD}/public-assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="alt ${id}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${PROD}/public-assets/og.png">
 <meta name="google-adsense-account" content="ca-pub-2031710024449901"><link rel="stylesheet" href="/assets/mock.012345abcdef.css"><script src="/analytics-config.js"></script><script>/* clarity z10y02dkut */</script>
+<script type="application/json" id="page-config">{"review":"localized label"}</script>
 ${ld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('')}</head>
-<body><main>${h1html}<p>${body}</p>${faqHtml}${playLink}${altLink}${reviewed}${badLink}<a href="/play/?country=japan">japan</a><a href="https://example.org/x">ext</a></main></body></html>`;
+<body><main>${h1html}${topics}${auditDefect === 'prompt' && p === '/play/' ? '' : content}${faqHtml}${playLink}${altLink}${reviewed}${badLink}<a href="/play/?country=japan">japan</a><a href="https://example.org/x">ext</a></main></body></html>`;
 }
 const LP = (p) => split(p).lang;
 const SITEMAPS = Object.keys(L).map(k => `/sitemap-${k || 'en'}.xml`);
@@ -86,13 +99,18 @@ function serve(broken, leak = false, auditDefect='') {
     '/analytics-config.js': 'G-NKD2PNDL3P', '/release.json': '{}', '/data/countries.json': '[]', '/api/keepsake/health': '{"ok":true}', '/LICENSE': 'MIT',
   };
   for (const f of fs.readdirSync(path.join(root, 'design/icons/public-assets'))) S['/public-assets/' + f] = fs.readFileSync(path.join(root, 'design/icons/public-assets', f));
+  if (auditDefect === 'manifest') S['/manifest.json'] = JSON.stringify({ ...JSON.parse(manifest), theme_color: '#04060D' });
   if (broken) delete S["/LICENSE"]; // defect 5
   return http.createServer((req, res) => {
     const u = new URL('http://x'+req.url); const p = u.pathname;
     if (p.startsWith('/handoff/') || p.startsWith('/handoff-report/')) { res.writeHead(leak ? 200 : 404, { 'content-type': 'text/plain' }); return res.end(leak ? 'repo-only file' : ''); } // [2b]
     if(p.includes('//')){res.writeHead(301,{location:PROD+p.replace(/\/{2,}/g,'/')+u.search});return res.end();}
     if(['/404.html','/404'].includes(p)){res.writeHead(404,{'content-type':'text/html'});return res.end('<meta name="robots" content="noindex">');}
-    if (RULES.has(p)) { res.writeHead(301, { location: RULES.get(p) + u.search }); return res.end(); }
+    if (RULES.has(p)) {
+      const location = new URL(RULES.get(p), PROD);
+      if (!location.search) location.search = u.search;
+      res.writeHead(301, { location: location.pathname + location.search + location.hash }); return res.end();
+    }
     if (NEW.includes(p)) { res.writeHead(200, { 'content-type': 'text/html' }); return res.end(page(p, broken,auditDefect)); }
     if(p==='/assets/mock.012345abcdef.css'){res.writeHead(200,{'content-type':'text/css','cache-control':auditDefect==='cache'?'public, max-age=0, must-revalidate, public, max-age=31536000, immutable':'public, max-age=31536000, immutable'});return res.end('body{}');}
     if (p === '/sitemap.xml') { res.writeHead(200); return res.end(sitemapIndex()); }
@@ -151,10 +169,10 @@ function tamper(name, edit) {
 }
 const addPage = (J, p, csv, row) => { J.newPages.push(p); J.hreflangClusters.push({ page: 'x', alternates: { en: p, 'x-default': p } }); J.redirects.push({ from: p + 'index.html', to: p }, { from: p.slice(0, -1), to: p }); return csv.trimEnd() + '\n' + row + '\n'; };
 const T = [
-  [await tamper('page outside reserved patterns', (J, Y, csv) => addPage(J, '/blog/', csv, '/blog/,en,guide,Mock blog title for a self-test · This One Life | 1in8billion.live,' + 'Mock description for the gate self-test only; it is long enough to pass the length window of the gate check.' + ',,,,')), 1, /\/blog\/: new page outside the frozen inventory/],
+  [await tamper('page outside reserved patterns', (J, Y, csv) => addPage(J, '/blog/', csv, '/blog/,en,guide,Mock blog title for a self-test · 1 in 8 Billion,' + 'Mock description for the gate self-test only; it is long enough to pass the length window of the gate check.' + ',,,,')), 1, /\/blog\/: new page outside the frozen inventory/],
   [await tamper('frozen page removed', (J, Y) => { Y.frozenPages = Y.frozenPages.filter(p => p !== '/ru/about/'); }), 1, /frozenPages changed/],
-  [await tamper('valid reserved page added', (J, Y, csv) => addPage(J, '/guides/how-birth-odds-work/', csv, '/guides/how-birth-odds-work/,en,guide,Mock guide title for a self-test · This One Life | 1in8billion.live,' + 'Mock description for the gate self-test only; it is long enough to pass the length window of the gate check.' + ',,,,')), 0, /PASS/],
+  [await tamper('valid reserved page added', (J, Y, csv) => addPage(J, '/guides/how-birth-odds-work/', csv, '/guides/how-birth-odds-work/,en,guide,Mock guide title for a self-test · 1 in 8 Billion,' + 'Mock description for the gate self-test only; it is long enough to pass the length window of the gate check.' + ',,,,')), 0, /PASS/],
 ];
 for (const [r, code, re] of T) { const good3 = r.code === code && re.test(r.o); console.log(`[3] offline, ${r.name} → exit ${r.code} ${good3 ? 'as expected' : 'WRONG'}`); if (!good3) { ok = false; console.log(r.o); } }
-for(const [defect,pattern] of [['dash',/h1 contains placeholder/],['cache',/conflicting Cache-Control max-age/]]){const r=await run(false,false,defect);const caught=r.code===1&&pattern.test(r.o);console.log(`[4] audit ${defect} defect → exit ${r.code} ${caught?'caught':'MISSED'}`);if(!caught){ok=false;console.log(r.o);}}
+for(const [defect,pattern] of [['dash',/h1 contains placeholder/],['cache',/conflicting Cache-Control max-age/],['anchor',/missing or duplicated anchor/],['manifest',/manifest differs/],['rating',/aggregateRating\/review in JSON-LD/],['prompt',/missing server-rendered game prompt/]]){const r=await run(false,false,defect);const caught=r.code===1&&pattern.test(r.o);console.log(`[4] audit ${defect} defect → exit ${r.code} ${caught?'caught':'MISSED'}`);if(!caught){ok=false;console.log(r.o);}}
 console.log(ok ? 'SELFTEST PASS' : 'SELFTEST FAIL'); process.exit(ok ? 0 : 1);

@@ -26,6 +26,22 @@ for (const lang of languages) {
   }
 }
 
+test('localized About shortcuts lead to visible answers and the home pace selector', () => {
+  for (const lang of languages) {
+    const p = prefix(lang);
+    const about = snapshots.get(p + '/about/').body;
+    for (const id of ['guides','compare']) {
+      assert(about.indexOf('href="#' + id + '"') >= 0);
+      assert(about.indexOf('href="#' + id + '"') < about.indexOf('id="' + id + '"'));
+    }
+    const quick = about.split('id="quick-play"')[1].split('</article>')[0];
+    assert(quick.includes('href="' + p + '/#life-pace"'));
+    const home = snapshots.get(p + '/').body;
+    assert.equal(home.split('id="life-pace"').length, 2);
+    assert.match(home, /data-opt-group="length"[^>]*id="life-pace"[^>]*>[\s\S]*?data-val="quick"/);
+  }
+});
+
 test('all 85 routes agree with localized settings, headings and visible FAQ answers', () => {
   assert.equal(snapshots.size, 85);
   assert.equal(world.countries.length, 172);
@@ -86,26 +102,61 @@ test('all seven comparison places use reproducible annual birth shares and curre
   }
 });
 
-test('the 44 guide and 42 country-pair mappings are proposals only, with both places present', () => {
-  const proposals = csv('handoff/seo/intent-proposals.csv');
-  const redirects = new Map(routes.redirects.map(r => [r.from,r.to]));
+test('44 guide and 42 country-pair routes and their two aliases lead to the localized answer', () => {
+  const mappings = csv('handoff/seo/intent-proposals.csv');
+  const handoff = new Map(csv('handoff/seo/redirects-map.csv').map(r => [r.old_path, r]));
+  const redirects = new Map(routes.redirects.map(r => [r.from, r]));
   assert.equal(redirects.size, 843);
-  assert.equal(new Set(proposals.map(r => r.legacy_url)).size, 86);
-  assert.equal(proposals.filter(r => r.legacy_url.includes('/guides/')).length, 44);
-  assert.equal(proposals.filter(r => r.legacy_url.includes('/compare/')).length, 42);
-  for (const item of proposals) {
-    const [path, id] = item.proposed_destination.split('#');
-    const { body, lang } = snapshots.get(path);
-    assert.equal(item.status, 'review');
-    assert.equal(redirects.get(item.legacy_url), item.current_destination);
-    assert(item.legacy_url.startsWith(prefix(lang) + '/'), item.legacy_url);
-    assert(body.includes('id="' + id + '"'), item.proposed_destination);
-    if (id.includes('-vs-')) {
-      const block = body.split('id="' + id + '"')[1].split('</details>')[0];
-      for (const slug of id.split('-vs-')) {
-        const place = world.countries.find(c => c.slug === slug);
-        assert(block.includes('data-country="' + place.id + '"'), item.proposed_destination);
+  assert.equal(mappings.length, 86);
+  assert.equal(new Set(mappings.map(r => r.proposed_destination)).size, 86);
+  assert.equal(mappings.filter(r => r.legacy_url.includes('/guides/')).length, 44);
+  assert.equal(mappings.filter(r => r.legacy_url.includes('/compare/')).length, 42);
+  const migrated = new Set();
+
+  for (const { legacy_url: source, current_destination: old, proposed_destination: target, status } of mappings) {
+    const [path, id] = target.split('#');
+    assert(snapshots.has(path), target);
+    const { body, lang, locale, c } = snapshots.get(path);
+    const p = prefix(lang);
+    const pair = id.includes('-vs-');
+    const topic = pair ? 'compare/' + id : id === 'guides' ? 'guides' : 'guides/' + id;
+    assert.equal(source, p + '/' + topic + '/');
+    assert.equal(target, p + '/about/#' + id);
+    assert.equal(status, 'mapped', source);
+    assert.equal(old, p + '/play/' + (pair ? '?country=' + id.split('-vs-')[0] : ''), source);
+    assert.equal(handoff.get(source)?.new_target, target, source);
+    assert.equal(handoff.get(source)?.new_status, '301', source);
+    for (const from of [source, source.slice(0, -1), source + 'index.html']) {
+      const rule = redirects.get(from);
+      assert.equal(rule?.status, 301, from);
+      assert.equal(rule.to, target, from);
+      assert(!redirects.has(path), from + ' redirect chain');
+      migrated.add(from);
+    }
+
+    const sections = body.split(' id="' + id + '"');
+    assert.equal(sections.length, 2, target + ' needs exactly one anchor');
+    const tag = id === 'guides' ? 'section' : 'article';
+    const openingTag = sections[0].slice(sections[0].lastIndexOf('<'));
+    assert.equal(openingTag.split(' ')[0], '<' + tag, target);
+    const block = sections[1].split('</' + tag + '>')[0];
+    if (pair) {
+      const ids = id.split('-vs-').map(slug => world.countries.find(c => c.slug === slug).id);
+      assert.deepEqual([...block.matchAll(/data-country="([^"]+)"/g)].map(m => m[1]), ids, target);
+      for (const country of ids) {
+        const row = block.split('data-country="' + country + '"')[1].split('</li>')[0];
+        assert(row.includes('href="' + p + '/play/?country=' + country + '&amp;autostart=1"'), target);
+        assert(row.includes('<strong>') && row.includes('LE '), target);
       }
+    } else {
+      const g = guides[locale];
+      const expected = { guides: g.guide, 'quick-play': c.faq[1][1], 'speed-controls': g.speed,
+        'auto-mode': g.autoRule, 'replay-links': g.replay };
+      assert(expected[id] && block.includes(esc(expected[id])), target + ' missing answer');
+      const action = id === 'replay-links' ? '/passport/' : '/play/';
+      assert(block.includes('href="' + p + action + '"'), target + ' missing action');
     }
   }
+  assert.equal(migrated.size, 258);
+  assert.deepEqual(new Set(routes.redirects.filter(r => r.to.includes('#')).map(r => r.from)), migrated);
 });

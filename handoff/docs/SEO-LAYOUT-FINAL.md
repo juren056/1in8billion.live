@@ -72,10 +72,10 @@
 |---|---|---|---|
 | 国家页 | `{p}/countries/{slug}/` | 只能用 `seo/country-slugs.csv` 里的 slug（来自 live `/data/countries.json` 的 172 个国家和地区，规则是英文短名转成小写，非字母数字换成 `-`，例如 `united-states`、`south-korea`、`cote-d-ivoire`）。表外的新国家用同样的规则，从 ISO 3166-1 英文短名生成，先加进 csv。国家改名也**不改 slug** | 没有页面。旧的 6 个国家 × 7 种语言 = 42 个网址在 301 → `{p}/play/?country={slug}`（见 §2） |
 | 国家目录 | `{p}/countries/` | — | 没有页面。旧网址在 301 → `{p}/play/` |
-| 国家对比 | `{p}/compare/{a}-vs-{b}/` | a 和 b 都来自 country-slugs.csv，a ≠ b。**第一次上线时用的顺序就是永久顺序**，反过来的顺序永远不做页面（闸门检查）。新的对比页按字母顺序排（旧的 6 组保留 live 的原顺序，例如 `south-korea-vs-japan`） | 没有页面。旧的 6 组 × 7 种语言 = 42 个网址在 301 |
+| 国家对比 | `{p}/compare/{a}-vs-{b}/` | a 和 b 都来自 country-slugs.csv，a ≠ b。**第一次上线时用的顺序就是永久顺序**，反过来的顺序永远不做页面（闸门检查）。新的对比页按字母顺序排（旧的 6 组保留 live 的原顺序，例如 `south-korea-vs-japan`） | 没有页面。旧的 6 组 × 7 种语言 = 42 个网址一跳到同语言 `{p}/about/#{a}-vs-{b}`，保留两国次序并列出各自的开局入口 |
 | 对比目录 | `{p}/compare/` | — | 没有页面。旧网址在 301 → `{p}/play/` |
-| 指南 | `{p}/guides/{slug}/` | 英文、小写 ASCII、≤ 60 字符，各语言同一个 slug | 没有页面。旧指南在 301 |
-| 指南目录 | `{p}/guides/` | — | 没有页面。旧网址在 301 → `{p}/play/` |
+| 指南 | `{p}/guides/{slug}/` | 英文、小写 ASCII、≤ 60 字符，各语言同一个 slug | 旧玩法指南一跳到同语言 `{p}/about/#{slug}`。选型与数据类指南沿用原规则 |
+| 指南目录 | `{p}/guides/` | — | 旧网址一跳到 `{p}/about/#guides` |
 | 同类游戏对比 | `{p}/alternatives/{slug}/` | slug = 被比较的那个网站（现在是 `1in8b`），各语言同一个 slug | 8 个在线（§1.2）。zh-tw、ko、th 以后可以加 `/{p}/alternatives/1in8b/`，加入同一组 hreflang |
 
 **收回规则（reclaim）**：旧网址如果正好落在预留模式里（例如 `/countries/japan/`、`/fr/compare/japan-vs-united-states/`、`/guides/quick-play/`），以后做了同一主题的新页面，就**在原网址直接改成 200**，同时删掉这个旧网址的 3 条规则（本身、不带斜杠、index.html），补上 2 条规范化规则。网址本身不变，所以这不算改网址。收回后不能再改回 301。有 2 类例外**永远保持 301**：`{p}/guides/choosing-a-life-simulator/`（它的意图已经由同类游戏对比页承接）和 §2.3 里所有不在预留模式里的旧网址。
@@ -98,13 +98,13 @@ live 的日语对比页地址是 `/ja/alternatives/`，不是 `/ja/alternatives/
 
 ### 2.1 总数
 
-旧站 sitemap 里共 258 个页面：**39 个原网址保留 200**（10 个首页、7 种语言的 about/privacy/terms 共 21 个、8 个同类游戏对比页），**219 个一次 301**（目标：play 148、about 51、passport 10、alternatives 8、home 2）。没有一个 301 指向另一个 301，也没有 404。另有 17 个特殊地址（文件、参数、旧跳转），见附录 A。
+旧站 sitemap 里共 258 个页面：**39 个原网址保留 200**（10 个首页、7 种语言的 about/privacy/terms 共 21 个、8 个同类游戏对比页），**219 个一次 301**（目标：play 62、about 137、passport 10、alternatives 8、home 2）。没有一个 301 指向另一个 301，也没有 404。另有 17 个特殊地址（文件、参数、旧跳转），见附录 A。
 
 | 规则 | 数量 |
 |---|---|
-| 对比页 → 游玩页并预设前一个国家 | 42 |
+| 双国对比 → 关于页两国数据与开局入口 | 42 |
 | 国家页 → 游玩页并预设该国 | 42 |
-| 玩法类指南 → 游玩页 | 34 |
+| 玩法类指南 → 关于页对应操作说明 | 34 |
 | 关于/隐私/条款：同网址保留，内容重写 | 21 |
 | 玩法/概率页 → 关于页 | 20 |
 | 数据方法类指南 → 关于页 | 17 |
@@ -112,13 +112,15 @@ live 的日语对比页地址是 `/ja/alternatives/`，不是 `/ja/alternatives/
 | 首页：同网址换成新首页 | 10 |
 | 国家目录 → 游玩页 | 10 |
 | 对比目录 → 游玩页 | 10 |
-| 指南目录 → 游玩页 | 10 |
+| 指南目录 → 关于页指南区 | 10 |
 | 纪念册 → 人生护照 | 10 |
 | 选游戏指南 → 同语言同类游戏对比页 | 8 |
 | 同类游戏对比页：同网址保留，内容重写 | 8 |
 | 选游戏指南 → 首页（该语言没有同类游戏对比页） | 2 |
 
 `redirects.json` 共 843 条静态规则（Cloudflare 上限 2000）：legacy-page 219、legacy-page-no-slash 219、legacy-page-index-html 219、normalize-index-html 85、normalize-trailing-slash 84、legacy-support-noindex 10、legacy-undefined 6、asset 1。
+
+[旧指南与国家对照表](../seo/intent-proposals.csv) 记录 86 项迁移。`current_destination` 保留变更前地址，`proposed_destination` 是采用的目标，`mapped` 表示已写入规则。带斜杠、不带斜杠及 `index.html` 三种旧网址直接跳到同一个答案。片段只标识当前页面中的位置，canonical、hreflang 和 sitemap 继续指向不带片段的页面。
 
 ### 2.2 高流量旧网址（GSC 2026-10-19 至 11-01，见 `seo/gsc-2026-11-04.md`）
 
@@ -129,12 +131,12 @@ live 的日语对比页地址是 `/ja/alternatives/`，不是 `/ja/alternatives/
 | `/fr/` | 24 / 201（http 版另有 14 / 183） | 200 | 没有 |
 | `/ja/alternatives/` | 24 / 63（http 版另有 14 / 61） | 200 | 没有 |
 | `/ru/` | 22 / 343 | 200 | 没有 |
-| `/guides/` | 10 / 424 | 301 → `/play/`（指南目录 → 游玩页） | **失去**：指南目录没了，`/play/` 的 H2 区块承接玩法意图。预留 `/guides/`，以后有 ≥ 3 篇指南时可以原网址收回 |
+| `/guides/` | 10 / 424 | 301 → `/about/#guides` | 英语指南区 |
 | `/about/` | 10 / 385 | 200 | 没有 |
 | `/how-it-works/` | 9 / 218 | 301 → `/about/` | **失去**：内容并入 `/about/` 的「怎么玩 / 出生概率怎么算」区块。不在预留模式里，永久 301 |
 | `/zh-tw/` `/ja/` `/de/` `/ko/` | 9 / 135、9 / 110、5 / 105、5 / 66 | 200 | 没有 |
 | `/fr/how-it-works/` | 8 / 129 | 301 → `/fr/about/` | **失去**：同 `/how-it-works/` |
-| `/ru/guides/` | 6 / 70 | 301 → `/ru/play/` | **失去**：同 `/guides/` |
+| `/ru/guides/` | 6 / 70 | 301 → `/ru/about/#guides` | 俄语指南区 |
 | `/fr/alternatives/1in8b/` | 5 / 63 | 200 | 没有 |
 
 ### 2.3 永久 301（不在预留模式里，以后也不能收回）
@@ -328,29 +330,29 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/ja/compare/` | 301 → `/ja/play/` | 对比目录 → 游玩页 |
 | `/ko/compare/` | 301 → `/ko/play/` | 对比目录 → 游玩页 |
 | `/zh-tw/compare/` | 301 → `/zh-tw/play/` | 对比目录 → 游玩页 |
-| `/compare/japan-vs-united-states/` | 301 → `/play/?country=japan` | 对比页 → 游玩页并预设前一个国家 |
-| `/compare/south-korea-vs-japan/` | 301 → `/play/?country=south-korea` | 对比页 → 游玩页并预设前一个国家 |
-| `/compare/india-vs-united-states/` | 301 → `/play/?country=india` | 对比页 → 游玩页并预设前一个国家 |
+| `/compare/japan-vs-united-states/` | 301 → `/about/#japan-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/compare/south-korea-vs-japan/` | 301 → `/about/#south-korea-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/compare/india-vs-united-states/` | 301 → `/about/#india-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/guides/choosing-a-life-simulator/` | 301 → `/alternatives/1in8b/` | 选游戏指南 → 同语言同类游戏对比页 |
-| `/guides/quick-play/` | 301 → `/play/` | 玩法类指南 → 游玩页 |
+| `/guides/quick-play/` | 301 → `/about/#quick-play` | 玩法指南 → 同语言操作说明 |
 | `/guides/birth-share-vs-population-share/` | 301 → `/about/` | 数据方法类指南 → 关于页 |
-| `/guides/replay-links/` | 301 → `/play/` | 玩法类指南 → 游玩页 |
-| `/guides/` | 301 → `/play/` | 指南目录 → 游玩页 |
-| `/ja/guides/quick-play/` | 301 → `/ja/play/` | 玩法类指南 → 游玩页 |
+| `/guides/replay-links/` | 301 → `/about/#replay-links` | 玩法指南 → 同语言操作说明 |
+| `/guides/` | 301 → `/about/#guides` | 玩法指南 → 同语言操作说明 |
+| `/ja/guides/quick-play/` | 301 → `/ja/about/#quick-play` | 玩法指南 → 同语言操作说明 |
 | `/ja/guides/birth-share-vs-population-share/` | 301 → `/ja/about/` | 数据方法类指南 → 关于页 |
-| `/ja/guides/replay-links/` | 301 → `/ja/play/` | 玩法类指南 → 游玩页 |
+| `/ja/guides/replay-links/` | 301 → `/ja/about/#replay-links` | 玩法指南 → 同语言操作说明 |
 | `/ja/guides/choosing-a-life-simulator/` | 301 → `/ja/alternatives/` | 选游戏指南 → 同语言同类游戏对比页 |
-| `/ja/guides/` | 301 → `/ja/play/` | 指南目录 → 游玩页 |
-| `/ko/guides/quick-play/` | 301 → `/ko/play/` | 玩法类指南 → 游玩页 |
+| `/ja/guides/` | 301 → `/ja/about/#guides` | 玩法指南 → 同语言操作说明 |
+| `/ko/guides/quick-play/` | 301 → `/ko/about/#quick-play` | 玩法指南 → 同语言操作说明 |
 | `/ko/guides/birth-share-vs-population-share/` | 301 → `/ko/about/` | 数据方法类指南 → 关于页 |
-| `/ko/guides/replay-links/` | 301 → `/ko/play/` | 玩法类指南 → 游玩页 |
+| `/ko/guides/replay-links/` | 301 → `/ko/about/#replay-links` | 玩法指南 → 同语言操作说明 |
 | `/ko/guides/choosing-a-life-simulator/` | 301 → `/ko/` | 选游戏指南 → 首页（该语言没有同类游戏对比页） |
-| `/ko/guides/` | 301 → `/ko/play/` | 指南目录 → 游玩页 |
-| `/zh-tw/guides/quick-play/` | 301 → `/zh-tw/play/` | 玩法类指南 → 游玩页 |
+| `/ko/guides/` | 301 → `/ko/about/#guides` | 玩法指南 → 同语言操作说明 |
+| `/zh-tw/guides/quick-play/` | 301 → `/zh-tw/about/#quick-play` | 玩法指南 → 同语言操作说明 |
 | `/zh-tw/guides/birth-share-vs-population-share/` | 301 → `/zh-tw/about/` | 数据方法类指南 → 关于页 |
-| `/zh-tw/guides/replay-links/` | 301 → `/zh-tw/play/` | 玩法类指南 → 游玩页 |
+| `/zh-tw/guides/replay-links/` | 301 → `/zh-tw/about/#replay-links` | 玩法指南 → 同语言操作说明 |
 | `/zh-tw/guides/choosing-a-life-simulator/` | 301 → `/zh-tw/` | 选游戏指南 → 首页（该语言没有同类游戏对比页） |
-| `/zh-tw/guides/` | 301 → `/zh-tw/play/` | 指南目录 → 游玩页 |
+| `/zh-tw/guides/` | 301 → `/zh-tw/about/#guides` | 玩法指南 → 同语言操作说明 |
 | `/guides/model-experiment/` | 301 → `/about/` | 数据方法类指南 → 关于页 |
 | `/countries/japan/` | 301 → `/play/?country=japan` | 国家页 → 游玩页并预设该国 |
 | `/countries/india/` | 301 → `/play/?country=india` | 国家页 → 游玩页并预设该国 |
@@ -360,11 +362,11 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/countries/nigeria/` | 301 → `/play/?country=nigeria` | 国家页 → 游玩页并预设该国 |
 | `/alternatives/1in8b/` | 200 原网址 | 同类游戏对比页：同网址保留，内容重写 |
 | `/ja/alternatives/` | 200 原网址 | 同类游戏对比页：同网址保留，内容重写 |
-| `/guides/auto-mode/` | 301 → `/play/` | 玩法类指南 → 游玩页 |
-| `/guides/speed-controls/` | 301 → `/play/` | 玩法类指南 → 游玩页 |
-| `/compare/china-vs-united-states/` | 301 → `/play/?country=china` | 对比页 → 游玩页并预设前一个国家 |
-| `/compare/taiwan-vs-japan/` | 301 → `/play/?country=taiwan` | 对比页 → 游玩页并预设前一个国家 |
-| `/compare/nigeria-vs-united-states/` | 301 → `/play/?country=nigeria` | 对比页 → 游玩页并预设前一个国家 |
+| `/guides/auto-mode/` | 301 → `/about/#auto-mode` | 玩法指南 → 同语言操作说明 |
+| `/guides/speed-controls/` | 301 → `/about/#speed-controls` | 玩法指南 → 同语言操作说明 |
+| `/compare/china-vs-united-states/` | 301 → `/about/#china-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/compare/taiwan-vs-japan/` | 301 → `/about/#taiwan-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/compare/nigeria-vs-united-states/` | 301 → `/about/#nigeria-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/keepsake/` | 301 → `/passport/` | 纪念册 → 人生护照 |
 | `/ja/keepsake/` | 301 → `/ja/passport/` | 纪念册 → 人生护照 |
 | `/ko/keepsake/` | 301 → `/ko/passport/` | 纪念册 → 人生护照 |
@@ -379,14 +381,14 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/zh-cn/terms/` | 200 原网址 | 关于/隐私/条款：同网址保留，内容重写 |
 | `/zh-cn/contact/` | 301 → `/zh-cn/about/` | 来源/联系 → 并入关于页 |
 | `/zh-cn/compare/` | 301 → `/zh-cn/play/` | 对比目录 → 游玩页 |
-| `/zh-cn/compare/japan-vs-united-states/` | 301 → `/zh-cn/play/?country=japan` | 对比页 → 游玩页并预设前一个国家 |
-| `/zh-cn/compare/south-korea-vs-japan/` | 301 → `/zh-cn/play/?country=south-korea` | 对比页 → 游玩页并预设前一个国家 |
-| `/zh-cn/compare/india-vs-united-states/` | 301 → `/zh-cn/play/?country=india` | 对比页 → 游玩页并预设前一个国家 |
+| `/zh-cn/compare/japan-vs-united-states/` | 301 → `/zh-cn/about/#japan-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/zh-cn/compare/south-korea-vs-japan/` | 301 → `/zh-cn/about/#south-korea-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/zh-cn/compare/india-vs-united-states/` | 301 → `/zh-cn/about/#india-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/zh-cn/guides/choosing-a-life-simulator/` | 301 → `/zh-cn/alternatives/1in8b/` | 选游戏指南 → 同语言同类游戏对比页 |
-| `/zh-cn/guides/quick-play/` | 301 → `/zh-cn/play/` | 玩法类指南 → 游玩页 |
+| `/zh-cn/guides/quick-play/` | 301 → `/zh-cn/about/#quick-play` | 玩法指南 → 同语言操作说明 |
 | `/zh-cn/guides/birth-share-vs-population-share/` | 301 → `/zh-cn/about/` | 数据方法类指南 → 关于页 |
-| `/zh-cn/guides/replay-links/` | 301 → `/zh-cn/play/` | 玩法类指南 → 游玩页 |
-| `/zh-cn/guides/` | 301 → `/zh-cn/play/` | 指南目录 → 游玩页 |
+| `/zh-cn/guides/replay-links/` | 301 → `/zh-cn/about/#replay-links` | 玩法指南 → 同语言操作说明 |
+| `/zh-cn/guides/` | 301 → `/zh-cn/about/#guides` | 玩法指南 → 同语言操作说明 |
 | `/zh-cn/guides/model-experiment/` | 301 → `/zh-cn/about/` | 数据方法类指南 → 关于页 |
 | `/zh-cn/countries/japan/` | 301 → `/zh-cn/play/?country=japan` | 国家页 → 游玩页并预设该国 |
 | `/zh-cn/countries/india/` | 301 → `/zh-cn/play/?country=india` | 国家页 → 游玩页并预设该国 |
@@ -395,11 +397,11 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/zh-cn/countries/china/` | 301 → `/zh-cn/play/?country=china` | 国家页 → 游玩页并预设该国 |
 | `/zh-cn/countries/nigeria/` | 301 → `/zh-cn/play/?country=nigeria` | 国家页 → 游玩页并预设该国 |
 | `/zh-cn/alternatives/1in8b/` | 200 原网址 | 同类游戏对比页：同网址保留，内容重写 |
-| `/zh-cn/guides/auto-mode/` | 301 → `/zh-cn/play/` | 玩法类指南 → 游玩页 |
-| `/zh-cn/guides/speed-controls/` | 301 → `/zh-cn/play/` | 玩法类指南 → 游玩页 |
-| `/zh-cn/compare/china-vs-united-states/` | 301 → `/zh-cn/play/?country=china` | 对比页 → 游玩页并预设前一个国家 |
-| `/zh-cn/compare/taiwan-vs-japan/` | 301 → `/zh-cn/play/?country=taiwan` | 对比页 → 游玩页并预设前一个国家 |
-| `/zh-cn/compare/nigeria-vs-united-states/` | 301 → `/zh-cn/play/?country=nigeria` | 对比页 → 游玩页并预设前一个国家 |
+| `/zh-cn/guides/auto-mode/` | 301 → `/zh-cn/about/#auto-mode` | 玩法指南 → 同语言操作说明 |
+| `/zh-cn/guides/speed-controls/` | 301 → `/zh-cn/about/#speed-controls` | 玩法指南 → 同语言操作说明 |
+| `/zh-cn/compare/china-vs-united-states/` | 301 → `/zh-cn/about/#china-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/zh-cn/compare/taiwan-vs-japan/` | 301 → `/zh-cn/about/#taiwan-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/zh-cn/compare/nigeria-vs-united-states/` | 301 → `/zh-cn/about/#nigeria-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/zh-cn/keepsake/` | 301 → `/zh-cn/passport/` | 纪念册 → 人生护照 |
 | `/es/` | 200 原网址 | 首页：同网址换成新首页 |
 | `/es/how-it-works/` | 301 → `/es/about/` | 玩法/概率页 → 关于页 |
@@ -411,14 +413,14 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/es/terms/` | 200 原网址 | 关于/隐私/条款：同网址保留，内容重写 |
 | `/es/contact/` | 301 → `/es/about/` | 来源/联系 → 并入关于页 |
 | `/es/compare/` | 301 → `/es/play/` | 对比目录 → 游玩页 |
-| `/es/compare/japan-vs-united-states/` | 301 → `/es/play/?country=japan` | 对比页 → 游玩页并预设前一个国家 |
-| `/es/compare/south-korea-vs-japan/` | 301 → `/es/play/?country=south-korea` | 对比页 → 游玩页并预设前一个国家 |
-| `/es/compare/india-vs-united-states/` | 301 → `/es/play/?country=india` | 对比页 → 游玩页并预设前一个国家 |
+| `/es/compare/japan-vs-united-states/` | 301 → `/es/about/#japan-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/es/compare/south-korea-vs-japan/` | 301 → `/es/about/#south-korea-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/es/compare/india-vs-united-states/` | 301 → `/es/about/#india-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/es/guides/choosing-a-life-simulator/` | 301 → `/es/alternatives/1in8b/` | 选游戏指南 → 同语言同类游戏对比页 |
-| `/es/guides/quick-play/` | 301 → `/es/play/` | 玩法类指南 → 游玩页 |
+| `/es/guides/quick-play/` | 301 → `/es/about/#quick-play` | 玩法指南 → 同语言操作说明 |
 | `/es/guides/birth-share-vs-population-share/` | 301 → `/es/about/` | 数据方法类指南 → 关于页 |
-| `/es/guides/replay-links/` | 301 → `/es/play/` | 玩法类指南 → 游玩页 |
-| `/es/guides/` | 301 → `/es/play/` | 指南目录 → 游玩页 |
+| `/es/guides/replay-links/` | 301 → `/es/about/#replay-links` | 玩法指南 → 同语言操作说明 |
+| `/es/guides/` | 301 → `/es/about/#guides` | 玩法指南 → 同语言操作说明 |
 | `/es/guides/model-experiment/` | 301 → `/es/about/` | 数据方法类指南 → 关于页 |
 | `/es/countries/japan/` | 301 → `/es/play/?country=japan` | 国家页 → 游玩页并预设该国 |
 | `/es/countries/india/` | 301 → `/es/play/?country=india` | 国家页 → 游玩页并预设该国 |
@@ -427,11 +429,11 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/es/countries/china/` | 301 → `/es/play/?country=china` | 国家页 → 游玩页并预设该国 |
 | `/es/countries/nigeria/` | 301 → `/es/play/?country=nigeria` | 国家页 → 游玩页并预设该国 |
 | `/es/alternatives/1in8b/` | 200 原网址 | 同类游戏对比页：同网址保留，内容重写 |
-| `/es/guides/auto-mode/` | 301 → `/es/play/` | 玩法类指南 → 游玩页 |
-| `/es/guides/speed-controls/` | 301 → `/es/play/` | 玩法类指南 → 游玩页 |
-| `/es/compare/china-vs-united-states/` | 301 → `/es/play/?country=china` | 对比页 → 游玩页并预设前一个国家 |
-| `/es/compare/taiwan-vs-japan/` | 301 → `/es/play/?country=taiwan` | 对比页 → 游玩页并预设前一个国家 |
-| `/es/compare/nigeria-vs-united-states/` | 301 → `/es/play/?country=nigeria` | 对比页 → 游玩页并预设前一个国家 |
+| `/es/guides/auto-mode/` | 301 → `/es/about/#auto-mode` | 玩法指南 → 同语言操作说明 |
+| `/es/guides/speed-controls/` | 301 → `/es/about/#speed-controls` | 玩法指南 → 同语言操作说明 |
+| `/es/compare/china-vs-united-states/` | 301 → `/es/about/#china-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/es/compare/taiwan-vs-japan/` | 301 → `/es/about/#taiwan-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/es/compare/nigeria-vs-united-states/` | 301 → `/es/about/#nigeria-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/es/keepsake/` | 301 → `/es/passport/` | 纪念册 → 人生护照 |
 | `/pt-br/` | 200 原网址 | 首页：同网址换成新首页 |
 | `/pt-br/how-it-works/` | 301 → `/pt-br/about/` | 玩法/概率页 → 关于页 |
@@ -443,14 +445,14 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/pt-br/terms/` | 200 原网址 | 关于/隐私/条款：同网址保留，内容重写 |
 | `/pt-br/contact/` | 301 → `/pt-br/about/` | 来源/联系 → 并入关于页 |
 | `/pt-br/compare/` | 301 → `/pt-br/play/` | 对比目录 → 游玩页 |
-| `/pt-br/compare/japan-vs-united-states/` | 301 → `/pt-br/play/?country=japan` | 对比页 → 游玩页并预设前一个国家 |
-| `/pt-br/compare/south-korea-vs-japan/` | 301 → `/pt-br/play/?country=south-korea` | 对比页 → 游玩页并预设前一个国家 |
-| `/pt-br/compare/india-vs-united-states/` | 301 → `/pt-br/play/?country=india` | 对比页 → 游玩页并预设前一个国家 |
+| `/pt-br/compare/japan-vs-united-states/` | 301 → `/pt-br/about/#japan-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/pt-br/compare/south-korea-vs-japan/` | 301 → `/pt-br/about/#south-korea-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/pt-br/compare/india-vs-united-states/` | 301 → `/pt-br/about/#india-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/pt-br/guides/choosing-a-life-simulator/` | 301 → `/pt-br/alternatives/1in8b/` | 选游戏指南 → 同语言同类游戏对比页 |
-| `/pt-br/guides/quick-play/` | 301 → `/pt-br/play/` | 玩法类指南 → 游玩页 |
+| `/pt-br/guides/quick-play/` | 301 → `/pt-br/about/#quick-play` | 玩法指南 → 同语言操作说明 |
 | `/pt-br/guides/birth-share-vs-population-share/` | 301 → `/pt-br/about/` | 数据方法类指南 → 关于页 |
-| `/pt-br/guides/replay-links/` | 301 → `/pt-br/play/` | 玩法类指南 → 游玩页 |
-| `/pt-br/guides/` | 301 → `/pt-br/play/` | 指南目录 → 游玩页 |
+| `/pt-br/guides/replay-links/` | 301 → `/pt-br/about/#replay-links` | 玩法指南 → 同语言操作说明 |
+| `/pt-br/guides/` | 301 → `/pt-br/about/#guides` | 玩法指南 → 同语言操作说明 |
 | `/pt-br/guides/model-experiment/` | 301 → `/pt-br/about/` | 数据方法类指南 → 关于页 |
 | `/pt-br/countries/japan/` | 301 → `/pt-br/play/?country=japan` | 国家页 → 游玩页并预设该国 |
 | `/pt-br/countries/india/` | 301 → `/pt-br/play/?country=india` | 国家页 → 游玩页并预设该国 |
@@ -459,11 +461,11 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/pt-br/countries/china/` | 301 → `/pt-br/play/?country=china` | 国家页 → 游玩页并预设该国 |
 | `/pt-br/countries/nigeria/` | 301 → `/pt-br/play/?country=nigeria` | 国家页 → 游玩页并预设该国 |
 | `/pt-br/alternatives/1in8b/` | 200 原网址 | 同类游戏对比页：同网址保留，内容重写 |
-| `/pt-br/guides/auto-mode/` | 301 → `/pt-br/play/` | 玩法类指南 → 游玩页 |
-| `/pt-br/guides/speed-controls/` | 301 → `/pt-br/play/` | 玩法类指南 → 游玩页 |
-| `/pt-br/compare/china-vs-united-states/` | 301 → `/pt-br/play/?country=china` | 对比页 → 游玩页并预设前一个国家 |
-| `/pt-br/compare/taiwan-vs-japan/` | 301 → `/pt-br/play/?country=taiwan` | 对比页 → 游玩页并预设前一个国家 |
-| `/pt-br/compare/nigeria-vs-united-states/` | 301 → `/pt-br/play/?country=nigeria` | 对比页 → 游玩页并预设前一个国家 |
+| `/pt-br/guides/auto-mode/` | 301 → `/pt-br/about/#auto-mode` | 玩法指南 → 同语言操作说明 |
+| `/pt-br/guides/speed-controls/` | 301 → `/pt-br/about/#speed-controls` | 玩法指南 → 同语言操作说明 |
+| `/pt-br/compare/china-vs-united-states/` | 301 → `/pt-br/about/#china-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/pt-br/compare/taiwan-vs-japan/` | 301 → `/pt-br/about/#taiwan-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/pt-br/compare/nigeria-vs-united-states/` | 301 → `/pt-br/about/#nigeria-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/pt-br/keepsake/` | 301 → `/pt-br/passport/` | 纪念册 → 人生护照 |
 | `/fr/` | 200 原网址 | 首页：同网址换成新首页 |
 | `/fr/how-it-works/` | 301 → `/fr/about/` | 玩法/概率页 → 关于页 |
@@ -475,14 +477,14 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/fr/terms/` | 200 原网址 | 关于/隐私/条款：同网址保留，内容重写 |
 | `/fr/contact/` | 301 → `/fr/about/` | 来源/联系 → 并入关于页 |
 | `/fr/compare/` | 301 → `/fr/play/` | 对比目录 → 游玩页 |
-| `/fr/compare/japan-vs-united-states/` | 301 → `/fr/play/?country=japan` | 对比页 → 游玩页并预设前一个国家 |
-| `/fr/compare/south-korea-vs-japan/` | 301 → `/fr/play/?country=south-korea` | 对比页 → 游玩页并预设前一个国家 |
-| `/fr/compare/india-vs-united-states/` | 301 → `/fr/play/?country=india` | 对比页 → 游玩页并预设前一个国家 |
+| `/fr/compare/japan-vs-united-states/` | 301 → `/fr/about/#japan-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/fr/compare/south-korea-vs-japan/` | 301 → `/fr/about/#south-korea-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/fr/compare/india-vs-united-states/` | 301 → `/fr/about/#india-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/fr/guides/choosing-a-life-simulator/` | 301 → `/fr/alternatives/1in8b/` | 选游戏指南 → 同语言同类游戏对比页 |
-| `/fr/guides/quick-play/` | 301 → `/fr/play/` | 玩法类指南 → 游玩页 |
+| `/fr/guides/quick-play/` | 301 → `/fr/about/#quick-play` | 玩法指南 → 同语言操作说明 |
 | `/fr/guides/birth-share-vs-population-share/` | 301 → `/fr/about/` | 数据方法类指南 → 关于页 |
-| `/fr/guides/replay-links/` | 301 → `/fr/play/` | 玩法类指南 → 游玩页 |
-| `/fr/guides/` | 301 → `/fr/play/` | 指南目录 → 游玩页 |
+| `/fr/guides/replay-links/` | 301 → `/fr/about/#replay-links` | 玩法指南 → 同语言操作说明 |
+| `/fr/guides/` | 301 → `/fr/about/#guides` | 玩法指南 → 同语言操作说明 |
 | `/fr/guides/model-experiment/` | 301 → `/fr/about/` | 数据方法类指南 → 关于页 |
 | `/fr/countries/japan/` | 301 → `/fr/play/?country=japan` | 国家页 → 游玩页并预设该国 |
 | `/fr/countries/india/` | 301 → `/fr/play/?country=india` | 国家页 → 游玩页并预设该国 |
@@ -491,11 +493,11 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/fr/countries/china/` | 301 → `/fr/play/?country=china` | 国家页 → 游玩页并预设该国 |
 | `/fr/countries/nigeria/` | 301 → `/fr/play/?country=nigeria` | 国家页 → 游玩页并预设该国 |
 | `/fr/alternatives/1in8b/` | 200 原网址 | 同类游戏对比页：同网址保留，内容重写 |
-| `/fr/guides/auto-mode/` | 301 → `/fr/play/` | 玩法类指南 → 游玩页 |
-| `/fr/guides/speed-controls/` | 301 → `/fr/play/` | 玩法类指南 → 游玩页 |
-| `/fr/compare/china-vs-united-states/` | 301 → `/fr/play/?country=china` | 对比页 → 游玩页并预设前一个国家 |
-| `/fr/compare/taiwan-vs-japan/` | 301 → `/fr/play/?country=taiwan` | 对比页 → 游玩页并预设前一个国家 |
-| `/fr/compare/nigeria-vs-united-states/` | 301 → `/fr/play/?country=nigeria` | 对比页 → 游玩页并预设前一个国家 |
+| `/fr/guides/auto-mode/` | 301 → `/fr/about/#auto-mode` | 玩法指南 → 同语言操作说明 |
+| `/fr/guides/speed-controls/` | 301 → `/fr/about/#speed-controls` | 玩法指南 → 同语言操作说明 |
+| `/fr/compare/china-vs-united-states/` | 301 → `/fr/about/#china-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/fr/compare/taiwan-vs-japan/` | 301 → `/fr/about/#taiwan-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/fr/compare/nigeria-vs-united-states/` | 301 → `/fr/about/#nigeria-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/fr/keepsake/` | 301 → `/fr/passport/` | 纪念册 → 人生护照 |
 | `/de/` | 200 原网址 | 首页：同网址换成新首页 |
 | `/de/how-it-works/` | 301 → `/de/about/` | 玩法/概率页 → 关于页 |
@@ -507,14 +509,14 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/de/terms/` | 200 原网址 | 关于/隐私/条款：同网址保留，内容重写 |
 | `/de/contact/` | 301 → `/de/about/` | 来源/联系 → 并入关于页 |
 | `/de/compare/` | 301 → `/de/play/` | 对比目录 → 游玩页 |
-| `/de/compare/japan-vs-united-states/` | 301 → `/de/play/?country=japan` | 对比页 → 游玩页并预设前一个国家 |
-| `/de/compare/south-korea-vs-japan/` | 301 → `/de/play/?country=south-korea` | 对比页 → 游玩页并预设前一个国家 |
-| `/de/compare/india-vs-united-states/` | 301 → `/de/play/?country=india` | 对比页 → 游玩页并预设前一个国家 |
+| `/de/compare/japan-vs-united-states/` | 301 → `/de/about/#japan-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/de/compare/south-korea-vs-japan/` | 301 → `/de/about/#south-korea-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/de/compare/india-vs-united-states/` | 301 → `/de/about/#india-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/de/guides/choosing-a-life-simulator/` | 301 → `/de/alternatives/1in8b/` | 选游戏指南 → 同语言同类游戏对比页 |
-| `/de/guides/quick-play/` | 301 → `/de/play/` | 玩法类指南 → 游玩页 |
+| `/de/guides/quick-play/` | 301 → `/de/about/#quick-play` | 玩法指南 → 同语言操作说明 |
 | `/de/guides/birth-share-vs-population-share/` | 301 → `/de/about/` | 数据方法类指南 → 关于页 |
-| `/de/guides/replay-links/` | 301 → `/de/play/` | 玩法类指南 → 游玩页 |
-| `/de/guides/` | 301 → `/de/play/` | 指南目录 → 游玩页 |
+| `/de/guides/replay-links/` | 301 → `/de/about/#replay-links` | 玩法指南 → 同语言操作说明 |
+| `/de/guides/` | 301 → `/de/about/#guides` | 玩法指南 → 同语言操作说明 |
 | `/de/guides/model-experiment/` | 301 → `/de/about/` | 数据方法类指南 → 关于页 |
 | `/de/countries/japan/` | 301 → `/de/play/?country=japan` | 国家页 → 游玩页并预设该国 |
 | `/de/countries/india/` | 301 → `/de/play/?country=india` | 国家页 → 游玩页并预设该国 |
@@ -523,11 +525,11 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/de/countries/china/` | 301 → `/de/play/?country=china` | 国家页 → 游玩页并预设该国 |
 | `/de/countries/nigeria/` | 301 → `/de/play/?country=nigeria` | 国家页 → 游玩页并预设该国 |
 | `/de/alternatives/1in8b/` | 200 原网址 | 同类游戏对比页：同网址保留，内容重写 |
-| `/de/guides/auto-mode/` | 301 → `/de/play/` | 玩法类指南 → 游玩页 |
-| `/de/guides/speed-controls/` | 301 → `/de/play/` | 玩法类指南 → 游玩页 |
-| `/de/compare/china-vs-united-states/` | 301 → `/de/play/?country=china` | 对比页 → 游玩页并预设前一个国家 |
-| `/de/compare/taiwan-vs-japan/` | 301 → `/de/play/?country=taiwan` | 对比页 → 游玩页并预设前一个国家 |
-| `/de/compare/nigeria-vs-united-states/` | 301 → `/de/play/?country=nigeria` | 对比页 → 游玩页并预设前一个国家 |
+| `/de/guides/auto-mode/` | 301 → `/de/about/#auto-mode` | 玩法指南 → 同语言操作说明 |
+| `/de/guides/speed-controls/` | 301 → `/de/about/#speed-controls` | 玩法指南 → 同语言操作说明 |
+| `/de/compare/china-vs-united-states/` | 301 → `/de/about/#china-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/de/compare/taiwan-vs-japan/` | 301 → `/de/about/#taiwan-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/de/compare/nigeria-vs-united-states/` | 301 → `/de/about/#nigeria-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/de/keepsake/` | 301 → `/de/passport/` | 纪念册 → 人生护照 |
 | `/ru/` | 200 原网址 | 首页：同网址换成新首页 |
 | `/ru/how-it-works/` | 301 → `/ru/about/` | 玩法/概率页 → 关于页 |
@@ -539,14 +541,14 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/ru/terms/` | 200 原网址 | 关于/隐私/条款：同网址保留，内容重写 |
 | `/ru/contact/` | 301 → `/ru/about/` | 来源/联系 → 并入关于页 |
 | `/ru/compare/` | 301 → `/ru/play/` | 对比目录 → 游玩页 |
-| `/ru/compare/japan-vs-united-states/` | 301 → `/ru/play/?country=japan` | 对比页 → 游玩页并预设前一个国家 |
-| `/ru/compare/south-korea-vs-japan/` | 301 → `/ru/play/?country=south-korea` | 对比页 → 游玩页并预设前一个国家 |
-| `/ru/compare/india-vs-united-states/` | 301 → `/ru/play/?country=india` | 对比页 → 游玩页并预设前一个国家 |
+| `/ru/compare/japan-vs-united-states/` | 301 → `/ru/about/#japan-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/ru/compare/south-korea-vs-japan/` | 301 → `/ru/about/#south-korea-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/ru/compare/india-vs-united-states/` | 301 → `/ru/about/#india-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/ru/guides/choosing-a-life-simulator/` | 301 → `/ru/alternatives/1in8b/` | 选游戏指南 → 同语言同类游戏对比页 |
-| `/ru/guides/quick-play/` | 301 → `/ru/play/` | 玩法类指南 → 游玩页 |
+| `/ru/guides/quick-play/` | 301 → `/ru/about/#quick-play` | 玩法指南 → 同语言操作说明 |
 | `/ru/guides/birth-share-vs-population-share/` | 301 → `/ru/about/` | 数据方法类指南 → 关于页 |
-| `/ru/guides/replay-links/` | 301 → `/ru/play/` | 玩法类指南 → 游玩页 |
-| `/ru/guides/` | 301 → `/ru/play/` | 指南目录 → 游玩页 |
+| `/ru/guides/replay-links/` | 301 → `/ru/about/#replay-links` | 玩法指南 → 同语言操作说明 |
+| `/ru/guides/` | 301 → `/ru/about/#guides` | 玩法指南 → 同语言操作说明 |
 | `/ru/guides/model-experiment/` | 301 → `/ru/about/` | 数据方法类指南 → 关于页 |
 | `/ru/countries/japan/` | 301 → `/ru/play/?country=japan` | 国家页 → 游玩页并预设该国 |
 | `/ru/countries/india/` | 301 → `/ru/play/?country=india` | 国家页 → 游玩页并预设该国 |
@@ -555,11 +557,11 @@ Sitemap: https://1in8billion.live/sitemap.xml
 | `/ru/countries/china/` | 301 → `/ru/play/?country=china` | 国家页 → 游玩页并预设该国 |
 | `/ru/countries/nigeria/` | 301 → `/ru/play/?country=nigeria` | 国家页 → 游玩页并预设该国 |
 | `/ru/alternatives/1in8b/` | 200 原网址 | 同类游戏对比页：同网址保留，内容重写 |
-| `/ru/guides/auto-mode/` | 301 → `/ru/play/` | 玩法类指南 → 游玩页 |
-| `/ru/guides/speed-controls/` | 301 → `/ru/play/` | 玩法类指南 → 游玩页 |
-| `/ru/compare/china-vs-united-states/` | 301 → `/ru/play/?country=china` | 对比页 → 游玩页并预设前一个国家 |
-| `/ru/compare/taiwan-vs-japan/` | 301 → `/ru/play/?country=taiwan` | 对比页 → 游玩页并预设前一个国家 |
-| `/ru/compare/nigeria-vs-united-states/` | 301 → `/ru/play/?country=nigeria` | 对比页 → 游玩页并预设前一个国家 |
+| `/ru/guides/auto-mode/` | 301 → `/ru/about/#auto-mode` | 玩法指南 → 同语言操作说明 |
+| `/ru/guides/speed-controls/` | 301 → `/ru/about/#speed-controls` | 玩法指南 → 同语言操作说明 |
+| `/ru/compare/china-vs-united-states/` | 301 → `/ru/about/#china-vs-united-states` | 双国对比 → 两国数据与开局入口 |
+| `/ru/compare/taiwan-vs-japan/` | 301 → `/ru/about/#taiwan-vs-japan` | 双国对比 → 两国数据与开局入口 |
+| `/ru/compare/nigeria-vs-united-states/` | 301 → `/ru/about/#nigeria-vs-united-states` | 双国对比 → 两国数据与开局入口 |
 | `/ru/keepsake/` | 301 → `/ru/passport/` | 纪念册 → 人生护照 |
 
 特殊地址（17 行，`lang` 为空）：

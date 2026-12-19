@@ -1,4 +1,4 @@
-import { aboutGuide } from './about-guide.mjs';
+import { aboutGuide, aboutNavigation } from './about-guide.mjs';
 import fs from 'node:fs';
 import { surfaceCopy } from './home-copy.mjs';
 import { esc, prefix, brand, clusters, languages, comparisonCheckedOn } from '../../scripts/site-utils.mjs';
@@ -137,7 +137,7 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
               </div>
             </div>
 
-            <div class="paper-card seg-box" data-opt-group="length">
+            <div class="paper-card seg-box" data-opt-group="length" id="life-pace" tabindex="-1">
               <h3>${esc(h.pace)}</h3>
               <div class="seg-list">
                 <button type="button" data-val="quick">
@@ -321,7 +321,10 @@ export function content({ type, row, c, lang, contentBreakAd = '', earlyBreakAd 
       <article class="content-section">
         <h1>${esc(c.nav.about)}</h1>
         <p>${esc(c.aboutIntro)}</p>
-        <div><a class="btn-crimson" href="${play}?autostart=1">${esc(c.start)}</a></div>
+        <div class="about-jumps">
+          <a class="btn-crimson" href="${play}?autostart=1">${esc(c.start)}</a>
+          ${aboutNavigation(lang)}
+        </div>
         ${how}
         ${earlyBreakAd}
         <h2>${esc(c.sources)}</h2>
