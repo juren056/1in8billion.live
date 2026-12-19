@@ -1,4 +1,4 @@
-import {tSim,textSim,loadSimLocalePack,fetchSimJson} from './sim-i18n.js';
+import {tSim,tSimRaw,textSim,loadSimLocalePack,fetchSimJson} from './sim-i18n.js';
 import {
   CURRENCIES, INVEST_OPTIONS, WAYS_OF_LIVING, SPEND_ACTIONS,
   FOCUS_OPTIONS, APTITUDE_KEYS
@@ -59,7 +59,6 @@ export async function mountGame(config) {
   let autoTimer = null;
   let pendingDecision = null;
   let pendingPause = null;
-  let expandedLogIndices = new Set();
   let villageState = { gather: false, lantern: false };
   let cardFlipped = false;
   let slideStep = 0;
@@ -276,7 +275,6 @@ export async function mountGame(config) {
     speed = 1;
     stopLoop();
     pendingDecision = pendingPause = null;
-    expandedLogIndices = new Set();
     cardFlipped = false;
     if (replay && !heirLife) track('replay_start',{daily:!!life.isDaily,practice:!!life.dailyPractice});
     if (life.fromShare) track('share_open',{});
@@ -526,6 +524,56 @@ export async function mountGame(config) {
     }
   }
 
+  // Only emphasize phrases from the translated story pack, never a player's journal.
+  const highlights = tSimRaw('logHighlights') || {};
+  function logItem(entry, idx) {
+    const {kind, age, source, unchosen} = entry;
+    const text = String(entry.text ?? '');
+    const choice = kind === 'decision' || entry.checkResult;
+    const changes = Object.entries(entry.deltas || {}).filter(([,v]) => Number.isFinite(v) && Math.round(v));
+    const setback = kind === 'life' && changes.length && changes.every(([,v]) => v < 0);
+    let phrase;
+    if (choice) phrase = text.split(': ')[0];
+    else if (kind === 'life') {
+      const event = spPack.events.find(e => e.source === source && highlights[e.id] && text.includes(highlights[e.id]));
+      phrase = event ? highlights[event.id] : tSim('ui.conflictFocus');
+    }
+    const at = phrase ? text.indexOf(phrase) : -1;
+    const story = at < 0 ? esc(text) : esc(text.slice(0,at)) + '<strong>' + esc(phrase) + '</strong>' + esc(text.slice(at + phrase.length));
+    const starred = life.bookmarks.some(b => b.idx === idx);
+    return `<li class="log-item kind-${esc(kind)}${setback ? ' setback' : ''}">
+      <details>
+        <summary class="log-main" data-toggle-log="${idx}">
+          <span class="log-age">${esc(age)} <small>${tSim('ui.c0038')}</small></span>
+          <span class="log-txt">${story}</span>
+          ${changes.length ? `<span class="log-changes">${changes.map(([key,v]) => {
+            const amount = key === 'netAssets' ? fmtMoney(Math.abs(v)) : Math.abs(Math.round(v));
+            return `<span class="${v > 0 ? 'gain' : 'cost'}">${esc(tSim('ui.stat_'+key,null,key))} <b>${v > 0 ? '+' : '−'}${esc(amount)}</b></span>`;
+          }).join('')}</span>` : ''}
+        </summary>
+        <div class="log-detail">
+          ${unchosen?.length ? `<p>${tSim('ui.c0114')} ${esc(unchosen.join(' / '))}</p>` : ''}
+          ${source ? `<span class="log-source">${esc(sourceLabel(source))}</span>` : ''}
+        </div>
+      </details>
+      <button type="button" class="star-btn" data-star="${idx}" aria-pressed="${starred}" aria-label="${esc(tSim('ui.bookmark') + ' · ' + tSim('ui.ageTitle',{age}) + ' · ' + text)}">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.8 2.85 5.87 6.48.93-4.68 4.55 1.1 6.44L12 17.53l-5.75 3.06 1.1-6.44L2.67 9.6l6.48-.93Z"/></svg>
+      </button>
+    </li>`;
+  }
+
+  function updateLog() {
+    const list = q('.log-list');
+    // Log indexes are permanent. Prepend only new records to retain focus and open details.
+    const count = list.childElementCount;
+    if (count === life.log.length) return;
+    const anchor = (list.scrollTop > 1 || list.contains(document.activeElement)) && list.firstElementChild;
+    const top = anchor && anchor.getBoundingClientRect().top;
+    list.insertAdjacentHTML('afterbegin', life.log.slice(count).map((e,i) => logItem(e,count+i)).reverse().join(''));
+    if (anchor) list.scrollTop += anchor.getBoundingClientRect().top - top;
+    else if (count && speed < 8) list.firstElementChild.classList.add('log-new');
+  }
+
   function renderPlayShell() {
     const speeds = [1, 2, 4, 8, 16, 32, 64];
     host.innerHTML = `
@@ -569,7 +617,10 @@ export async function mountGame(config) {
             <div class="scene-caption" data-scene-cap></div>
           </section>
           <section class="paper-card focus-card" data-focus-card></section>
-          <section class="paper-card log-card" data-log-card></section>
+          <section class="paper-card log-card" data-log-card aria-labelledby="log-title">
+            <div class="card-h"><h3 id="log-title"><svg aria-hidden="true"><use href="#i-codex"/></svg>${tSim('ui.c0112')}</h3><small>${tSim('ui.c0113')}</small></div>
+            <ol class="log-list" role="list"></ol>
+          </section>
         </section>
         <aside class="col-right">
           <div class="right-tabs" role="tablist">${[['family', tSim('ui.c0063',null)], ['peers', tSim('ui.c0064',null)], ['country', tSim('ui.c0065',null)], ['map', tSim('ui.c0066',null)]].map(([k, l], i) => `<button role="tab" data-rtab="${k}" aria-selected="${k === rightTab}">${l}${k==='peers'&&peerUnread?'<i class="tab-dot" aria-hidden="true"></i>':''}</button>`).join('')}</div>
@@ -700,35 +751,7 @@ export async function mountGame(config) {
       `;
     }
 
-    // Center: Life Record (newest first + expandable deltas/unchosen + star bookmark)
-    const logCard = q('[data-log-card]');
-    if (logCard) {
-      const items = [...life.log].map((entry, idx) => ({ entry, idx })).reverse();
-      logCard.innerHTML = `
-        <div class="card-h"><h4>${tSim('ui.c0112',null)}</h4><small>${tSim('ui.c0113',null)}</small></div>
-        <div class="log-list">
-          ${items.map(({ entry, idx }) => {
-            const isExp = expandedLogIndices.has(idx);
-            const isStar = life.bookmarks.some(b => b.idx === idx);
-            const deltaStr = entry.deltas
-              ? Object.entries(entry.deltas).filter(([, v]) => v).map(([k, v]) => `${tSim('ui.stat_'+k,null,k)} ${v > 0 ? '+' : ''}${Math.round(v)}`).join(' · ')
-              : '';
-            return `<div class="log-item kind-${entry.kind}">
-              <div class="log-main" data-toggle-log="${idx}">
-                <span class="log-age">${entry.age}</span>
-                <span class="log-txt">${esc(entry.text)}</span>
-                <button class="star-btn${isStar ? ' starred' : ''}" data-star="${idx}" aria-label="${esc(tSim('ui.bookmark'))}">${isStar ? '★' : '☆'}</button>
-              </div>
-              ${isExp ? `<div class="log-detail">
-                ${deltaStr ? `<p>${esc(deltaStr)}</p>` : ''}
-                ${entry.source ? `<span class="cite-pill">${esc(sourceLabel(entry.source))}</span>` : ''}
-                ${entry.unchosen?.length ? `<p class="unchosen">${tSim('ui.c0114',null)} ${esc(entry.unchosen.join(' / '))}</p>` : ''}
-              </div>` : ''}
-            </div>`;
-          }).join('')}
-        </div>
-      `;
-    }
+    updateLog();
 
     // Right Column Tabs
     qa('[data-rtab]').forEach(b => {b.setAttribute('aria-selected',String(b.dataset.rtab===rightTab));b.querySelector('.tab-dot')?.remove();if(b.dataset.rtab==='peers'&&peerUnread)b.insertAdjacentHTML('beforeend','<i class="tab-dot" aria-hidden="true"></i>');});
@@ -1056,17 +1079,11 @@ const optsHtml = pendingDecision.options.map((o, i) => {
       const exists = life.bookmarks.findIndex(b => b.idx === idx);
       if (exists >= 0) life.bookmarks.splice(exists, 1);
       else if (life.log[idx]) { life.bookmarks.push({ idx, age: life.log[idx].age, text: life.log[idx].text }); snd('star'); }
-      saveCurrent(); renderPlayBody();
+      e.target.closest('[data-star]').setAttribute('aria-pressed', String(exists < 0));
+      saveCurrent();
       return;
     }
-    if (logIdx !== undefined) {
-      const idx = Number(logIdx);
-      if (expandedLogIndices.has(idx)) expandedLogIndices.delete(idx);
-      else expandedLogIndices.add(idx);
-      snd('ui');
-      renderPlayBody();
-      return;
-    }
+    if (logIdx !== undefined) { snd('ui'); return; }
     if (sp) { speed = Number(sp); if(!saveCurrent())return; qa('.sp-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.speed) === speed)); snd('ui'); startLoop(); return; }
     if (foc) { life.focus = foc; saveCurrent(); snd('ui'); renderPlayBody(); return; }
     if (rtab) { if(rtab==='peers')peerUnread=false;rightTab = rtab; snd('ui'); renderPlayBody(); return; }
@@ -1268,7 +1285,7 @@ const optsHtml = pendingDecision.options.map((o, i) => {
       }
       return;
     }
-    if (e.key === ' ' && !focus?.closest('button,a')) { e.preventDefault(); q('[data-pause-btn]')?.click(); }
+    if (e.key === ' ' && !focus?.closest('button,a,summary')) { e.preventDefault(); q('[data-pause-btn]')?.click(); }
     else if (e.key.toLowerCase() === 'n') skipToNextDecision();
   });
 

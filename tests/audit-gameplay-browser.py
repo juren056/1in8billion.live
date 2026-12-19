@@ -112,6 +112,39 @@ def run(browser):
     page.wait_for_selector("[data-phase=ready]")
     assert active()["checkpoint"]["paused"] and not archive().get("dailyRecords")
     click("resume-life")
+    # Reading, starring and appending a note must keep the same journal entry in view.
+    journal = page.locator(".log-list")
+    choice = journal.locator(".kind-decision summary").last
+    assert choice.locator("strong").inner_text()
+    assert journal.locator(".kind-life strong").count()
+    choice.focus()
+    page.keyboard.press("Space")
+    entry = choice.locator("..")
+    assert entry.evaluate("el => el.open") and active()["checkpoint"]["paused"]
+    idx = choice.get_attribute("data-toggle-log")
+    star = journal.locator(f'[data-star="{idx}"]')
+    star.focus()
+    top = journal.evaluate("el => el.scrollTop")
+    page.keyboard.press("Enter")
+    assert star.get_attribute("aria-pressed") == "true"
+    assert star.evaluate("el => el === document.activeElement")
+    assert journal.evaluate("el => el.scrollTop") == top
+    assert active()["bookmarks"][-1]["idx"] == int(idx)
+    def position():
+        return choice.evaluate("el => el.getBoundingClientRect().top - el.closest('ol').getBoundingClientRect().top")
+    before_note = position()
+    click("open-thought")
+    note = "<b>日记</b> & 警报与宵禁"
+    page.locator("#thought-input").fill(note)
+    click("save-thought")
+    assert abs(position() - before_note) <= 1 and entry.evaluate("el => el.open")
+    assert note in journal.locator(".kind-thought .log-txt").first.inner_text()
+    assert not journal.locator(".kind-thought strong").count()
+    page.reload()
+    page.wait_for_selector("[data-phase=play]")
+    assert star.get_attribute("aria-pressed") == "true"
+    star.press("Space")
+    assert star.get_attribute("aria-pressed") == "false" and not active()["bookmarks"]
     click("exit-life")
     page.keyboard.press("Escape")
     assert active()["checkpoint"]["paused"]
